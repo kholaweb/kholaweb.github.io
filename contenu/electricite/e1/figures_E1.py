@@ -6,7 +6,8 @@
 Le composeur de pages les convertit pour le web (couleurs suivant le thème).
 """
 import os, sys
-sys.path.insert(0, r'C:\Users\utilisateur\Documents\kholor\kholor_edition\kholor_claude_code\kholor_production')
+sys.path.insert(0, os.path.join(os.path.expanduser('~'), 'Documents', 'kholor', 'kholor_edition',
+                                'kholor_claude_code', 'kholor_production'))
 sys.dont_write_bytecode = True
 from kholor_svg import *
 

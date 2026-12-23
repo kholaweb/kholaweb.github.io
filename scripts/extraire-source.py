@@ -10,8 +10,9 @@ import os, re, sys, json, zipfile, glob
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
-MIROIR = r'C:\Users\utilisateur\Documents\Kholaweb Reloaded'
-OUTILS = r'C:\Users\utilisateur\Documents\kholor\kholor_edition\kholor_claude_code\kholor_production\relecture'
+MIROIR = os.path.join(os.path.expanduser('~'), 'Documents', 'Kholaweb Reloaded')
+OUTILS = os.path.join(os.path.expanduser('~'), 'Documents', 'kholor', 'kholor_edition',
+                      'kholor_claude_code', 'kholor_production', 'relecture')
 sys.path.insert(0, OUTILS)
 sys.dont_write_bytecode = True
 from extraire_exercice import Livre, jetons, style_de, q, W, R   # noqa: E402
