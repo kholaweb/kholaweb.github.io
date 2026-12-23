@@ -1,0 +1,140 @@
+"""Vérification de E3.1 à E3.12 : chaque formule écrite est comparée à l'intégration numérique
+du réseau, construite à partir des seuls composants.  py contenu/electricite/e3/verif_E3.py"""
+import math, os, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+from verif_reseau import transitoire, vrai, bilan   # noqa: E402
+
+exp, cos, sin, sqrt, log, pi = math.exp, math.cos, math.sin, math.sqrt, math.log, math.pi
+zero = lambda t: 0.0
+un = lambda v: (lambda t: v)
+
+
+def courbe(nom, obtenu, formule, instants, echelle, tol=2e-3):
+    """Écart entre la solution numérique et la formule, rapporté à une grandeur d'échelle."""
+    pire = max(abs(obtenu(t) - formule(t)) for t in instants) / abs(echelle)
+    vrai(nom, pire < tol, 'écart relatif %.2e' % pire)
+
+
+def dates(a, b, n=40):
+    return [a + (b - a) * (k + .5) / n for k in range(n)]
+
+
+# E3.1
+R, C, E, T = 2.0, .5, 3.0, 1.4
+tau = R * C
+s = transitoire([('E', 'e', 'p', '0', lambda t: E if t <= T else 0.0), ('R', 'r', 'p', 'a', R),
+                 ('C', 'c', 'a', '0', C, 0.0)], 5.0)
+u = lambda t: E * (1 - exp(-t / tau)) if t <= T else E * (exp(T / tau) - 1) * exp(-t / tau)
+i = lambda t: E / R * exp(-t / tau) if t <= T else -E / R * (exp(T / tau) - 1) * exp(-t / tau)
+courbe('E3.1 u', lambda t: s(t)[0]['a'], u, dates(0, 5), E)
+courbe('E3.1 i', lambda t: s(t)[1]['c'], i, dates(0.01, 5), E / R)
+
+# E3.2
+R, L, C, q0 = .3, 1.3, .7, 2.0
+lam, w0 = R / (2 * L), 1 / sqrt(L * C)
+W = sqrt(w0**2 - lam**2)
+s = transitoire([('C', 'c', 'a', '0', C, q0 / C), ('L', 'l', 'a', 'm', L, 0.0), ('R', 'r', 'm', '0', R)], 12.0)
+q = lambda t: q0 * exp(-lam * t) * (cos(W * t) + lam / W * sin(W * t))
+courbe('E3.2 q', lambda t: C * s(t)[0]['a'], q, dates(0, 12), q0)
+energie = lambda t: (C * s(t)[0]['a']**2 + L * s(t)[1]['l']**2) / 2
+Tp = 2 * pi / W
+vrai('E3.2 décroissance de W', abs(energie(1 + Tp) / energie(1) - exp(-2 * lam * Tp)) < 1e-3)
+vrai('E3.2 Q = omega0 / (2 lambda)', abs(w0 / (2 * lam) - sqrt(L / C) / R) < 1e-12)
+
+# E3.3 : avec le saut de la tension d'entrée en t = T
+R, C, Cp, k, T = 10.0, .6, .4, 2.0, .9
+tau, a = R * (C + Cp), C / (C + Cp)
+s = transitoire([('E', 'e', 'p', '0', lambda t: k * t if t <= T else 0.0), ('C', 'c', 'p', 's', C, 0.0),
+                 ('C', 'cp', 's', '0', Cp, 0.0), ('R', 'r', 's', '0', R)], 4.0)
+avant = lambda t: a * k * tau * (1 - exp(-t / tau))
+saut = a * k * (tau * (1 - exp(-T / tau)) - T)
+courbe('E3.3 0<t<T', lambda t: s(t)[0]['s'], avant, dates(0, T), a * k * T)
+courbe('E3.3 t>T', lambda t: s(t)[0]['s'], lambda t: saut * exp(-(t - T) / tau), dates(T + .01, 4), a * k * T)
+vrai('E3.3 le saut est négatif et petit', saut < 0 and abs(saut) < .06 * a * k * T)
+vrai('E3.3 approximation du saut', abs(saut / (-a * k * T**2 / (2 * tau)) - 1) < .04)
+
+# E3.4
+R, C, u0 = 1.0, 1.0, 3.0
+s = transitoire([('C', 'c1', 'a', '0', C, u0), ('R', 'r1', 'a', 'b', R), ('R', 'r2', 'b', '0', R),
+                 ('C', 'c2', 'b', '0', C, 0.0)], 8.0)
+v = lambda t: u0 / sqrt(5) * (exp((-3 + sqrt(5)) / 2 * t) - exp((-3 - sqrt(5)) / 2 * t))
+courbe('E3.4 v', lambda t: s(t)[0]['b'], v, dates(0, 8), u0)
+tm = log((3 + sqrt(5)) / (3 - sqrt(5))) / sqrt(5)
+vrai('E3.4 tm', abs(tm - 0.8608) < 1e-3 and v(tm) >= max(v(tm - .02), v(tm + .02)), str(tm))
+vrai('E3.4 v max', abs(v(tm) - 0.825) < 2e-3, str(v(tm)))
+
+# E3.5  (L/R = RC = tau)
+R, tau, E = 2.0, .8, 5.0
+L, C = R * tau, tau / R
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('L', 'l', 'p', 'm', L, 0.0), ('R', 'r1', 'm', 'b', R),
+                 ('C', 'c', 'b', '0', C, 0.0), ('R', 'r2', 'b', '0', R)], 6.0)
+i = lambda t: E / (2 * R) * (1 + exp(-t / tau) * (sin(t / tau) - cos(t / tau)))
+courbe('E3.5 i', lambda t: s(t)[1]['l'], i, dates(0, 6), E / R)
+vrai('E3.5 maximum', i(pi * tau / 2) > max(i(pi * tau / 2 - .05), i(pi * tau / 2 + .05)))
+
+# E3.6
+R1, R2, L, I0, E = 3.0, 2.0, 4.0, 1.5, 6.0
+s = transitoire([('J', 'o', '0', 'a', un(I0)), ('R', 'r1', 'a', '0', R1), ('R', 'r2', 'a', 'm', R2),
+                 ('L', 'l', 'm', '0', L, 0.0)], 5.0)
+tau = L / (R1 + R2)
+courbe('E3.6 i', lambda t: s(t)[1]['l'], lambda t: R1 * I0 / (R1 + R2) * (1 - exp(-t / tau)), dates(0, 5), I0)
+s = transitoire([('E', 'e', 'a', '0', un(E)), ('R', 'r1', 'a', '0', R1), ('R', 'r2', 'a', 'm', R2),
+                 ('L', 'l', 'm', '0', L, 0.0)], 6.0)
+courbe('E3.6 i source de tension', lambda t: s(t)[1]['l'],
+       lambda t: E / R2 * (1 - exp(-t * R2 / L)), dates(0, 6), E / R2)
+
+# E3.7
+R, C, E, Re = 1.5, .8, 2.0, 1.0
+tau = R * C
+s = transitoire([('E', 'e', 'in', '0', un(E)), ('R', 'a', 'in', 'p', Re), ('R', 'b', 'p', '0', Re),
+                 ('R', 'g', 'm', '0', R), ('R', 'f', 'o', 'm', R), ('C', 'c', 'o', 'm', C, 0.0),
+                 ('AOP', 'aop', 'p', 'm', 'o')], 6.0)
+courbe('E3.7 Vs', lambda t: s(t)[0]['o'], lambda t: E * (1 - exp(-t / tau) / 2), dates(0, 6), E)
+
+# E3.8 et E3.9
+R, C, L, E = 3.0, .5, .9, 4.0
+tau, w0 = R * C, 1 / sqrt(L * C)
+Om = sqrt(w0**2 - 1 / (4 * tau**2))
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('C', 'c', 'p', 'a', C, 0.0), ('R', 'r', 'a', '0', R),
+                 ('L', 'l', 'a', '0', L, 0.0)], 10.0, pas=400000)
+courbe('E3.8 u', lambda t: s(t)[0]['a'],
+       lambda t: E * exp(-t / (2 * tau)) * (cos(Om * t) - sin(Om * t) / (2 * tau * Om)), dates(0, 10), E)
+courbe('E3.9 i', lambda t: s(t)[1]['c'],
+       lambda t: E / R * exp(-t / (2 * tau)) * (cos(Om * t) + tau / Om * (w0**2 - 1 / (2 * tau**2)) * sin(Om * t)),
+       dates(.01, 10), E / R)
+
+# E3.10
+R, Rp, C, E = 2.0, 3.0, .7, 5.0
+tp = R * Rp * C / (R + Rp)
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('R', 'r', 'p', 'a', R), ('C', 'c', 'a', '0', C, 0.0),
+                 ('R', 'rp', 'a', '0', Rp)], 6.0)
+courbe('E3.10 u', lambda t: s(t)[0]['a'], lambda t: E * Rp / (R + Rp) * (1 - exp(-t / tp)), dates(0, 6), E)
+
+# E3.11
+R, r, L, C, E = 4.0, 6.0, .5, .2, 3.0
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('R', 'R', 'p', 'a', R), ('L', 'l', 'a', '0', L, 0.0),
+                 ('C', 'c', 'a', '0', C, 0.0), ('R', 'r', 'a', '0', r)], 20.0, pas=800000)
+h = .01
+lam, w0 = (R + r) / (2 * R * r * C), 1 / sqrt(L * C)
+for t in (.3, .8, 1.7):
+    i3 = [s(t + d)[1]['r'] for d in (-h, 0, h)]
+    res = (i3[2] - 2 * i3[1] + i3[0]) / h**2 + 2 * lam * (i3[2] - i3[0]) / (2 * h) + w0**2 * i3[1]
+    vrai('E3.11 équation en i3 à t = %s' % t, abs(res) / (w0**2 * E / r) < 2e-3, str(res))
+debut, fin_ = s(.0001)[1], s(20.0)[1]
+vrai('E3.11 à 0+', abs(debut['R'] - E / R) < 2e-3 and abs(debut['c'] - E / R) < 2e-3
+     and abs(debut['r']) < 2e-3 and abs(debut['l']) < 2e-3, str(debut))
+vrai('E3.11 à l’infini', abs(fin_['l'] - E / R) < 2e-3 and abs(fin_['r']) < 2e-3 and abs(fin_['c']) < 2e-3)
+vrai('E3.11 condition', (lam < w0) == (sqrt(L / C) < 2 * R * r / (R + r)))
+
+# E3.12
+C, L, R, Q0 = .5, 1.0, .6, 1.0
+lam, w0 = R / (2 * L), sqrt(2 / (L * C))
+W = sqrt(w0**2 - lam**2)
+s = transitoire([('C', 'g', 'a', '0', C, Q0 / C), ('L', 'l', 'a', 'm', L, 0.0), ('R', 'r', 'm', 'd', R),
+                 ('C', 'd', 'd', '0', C, 0.0)], 10.0, pas=400000)
+courbe('E3.12 u', lambda t: s(t)[0]['a'],
+       lambda t: Q0 / (2 * C) * (1 + exp(-lam * t) * (cos(W * t) + lam / W * sin(W * t))), dates(0, 10), Q0 / C)
+courbe('E3.12 i', lambda t: s(t)[1]['l'],
+       lambda t: Q0 * w0**2 / (2 * W) * exp(-lam * t) * sin(W * t), dates(0, 10), Q0)
+
+bilan()

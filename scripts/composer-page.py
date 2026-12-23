@@ -37,6 +37,9 @@ sys.stdout.reconfigure(encoding='utf-8', errors='backslashreplace')
 # Recueils Kholor, par chapitre (bande de bas de page)
 RECUEILS = {
     'E1': ('Lois de Kirchhoff. Réseaux en régime continu', 23, 'https://payhip.com/b/pHb4u'),
+    'E2': ('Théorèmes généraux. Réseaux linéaires en régime continu', 25, 'https://payhip.com/b/Z7oAg'),
+    'E3': ('Réseaux linéaires du premier et du second ordre en régime transitoire', 40,
+           'https://payhip.com/b/Z4YW'),
 }
 ANCRES = [('electricite', 'Électricité'), ('electromagnetisme', 'Électromagnétisme'),
           ('electronique', 'Électronique'), ('mecanique', 'Mécanique'),
@@ -170,12 +173,15 @@ def blocs(texte):
 
 
 def corps(liste, figures, role, marge, code):
-    out, questions = [], []
+    out, questions, numerotees = [], [], [0]
 
     def vider():
         if not questions:
             return
-        out.append('  <ol class="questions">\n' + '\n'.join('    <li>%s</li>' % q for q in questions) + '\n  </ol>')
+        # la numérotation continue quand une figure sépare deux questions
+        suite = ' style="counter-reset:q %d"' % numerotees[0] if numerotees[0] else ''
+        out.append('  <ol class="questions"%s>\n' % suite + '\n'.join('    <li>%s</li>' % q for q in questions) + '\n  </ol>')
+        numerotees[0] += len(questions)
         questions.clear()
 
     for genre, arg, c in liste:
@@ -218,8 +224,14 @@ def cible(voisin, discipline, chapitre):
     return '../../../' + voisin['externalUrl'].split('hdehaan.free.fr/', 1)[1]
 
 
+# titres abrégés de la navigation, quand le titre entier ne tient pas sur la ligne
+TITRES_COURTS = {'E2.4': 'Superposition des états', 'E2.16': 'Pont de Wheatstone',
+                 'E3.2': 'Facteur de qualité', 'E3.4': 'Circuit de Wien',
+                 'E3.10': 'Réponse à un échelon', 'E4.6': 'Courants d’un circuit RLC', 'E4.8': 'Courant dans une maille', 'E3.12': 'Décharge dans un RLC'}
+
+
 def titre_court(e):
-    return e['title'].split('. ')[0].rstrip('.').replace("'", '\u2019')
+    return TITRES_COURTS.get(e['code'], e['title']).split('. ')[0].rstrip('.').replace("'", '\u2019')
 
 
 def navigation(d, c, i):

@@ -1,0 +1,66 @@
+@meta
+titre: Réponse à une tension en dent de scie
+chapeau: Une impulsion en dent de scie traverse un diviseur à condensateurs. La chute brusque de la tension d'entrée fait sauter la tension de sortie.
+description: E3.3 Réponse d'un circuit à deux condensateurs et une résistance à une impulsion en dent de scie, avec le saut de la tension de sortie.
+motscles: régime transitoire, dent de scie, condensateurs, continuité de la charge, diviseur capacitif, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le circuit de la figure suivante. À l'instant initial, les condensateurs \(C\) et \(C'\) sont déchargés. On applique à l'entrée la tension \(e\left(t\right)\) ; la tension de sortie est \(s\left(t\right)\).
+
+@fig E3_3_enon_img1.svg | Le condensateur C relie l'entrée au nœud de sortie ; le condensateur C prime et la résistance R sont en parallèle entre ce nœud et la masse. À droite, graphe de e(t) : une rampe de 0 à kT entre les dates 0 et T, puis zéro.
+
+@q Établir l'équation différentielle reliant \(s\), \(ds/dt\) et \(de/dt\). On pose \(\tau=R\left(C+C'\right)\).
+
+@q La tension d'entrée est une impulsion de durée \(T\) : \(e=kt\) pour \(0\lt t\leqslant T\), où \(k\) est une constante, et \(e=0\) sinon. Exprimer \(s\left(t\right)\) pour toute date, sachant que \(T\ll\tau\).
+
+@corrige
+
+La tension d'entrée est continue à la date \(0\), mais elle chute brusquement de \(kT\) à zéro à la date \(T\). On résout l'équation différentielle de part et d'autre de cette date, et l'on raccorde les deux solutions par la conservation de la charge au nœud de sortie.
+
+@h2 1. Équation différentielle.
+
+Soit \(i\) l'intensité du courant qui traverse le condensateur \(C\). La loi des mailles s'écrit \(e=q/C+s\), et sa dérivée
+
+@eq \frac{de}{dt}=\frac{i}{C}+\frac{ds}{dt}
+
+La loi des nœuds à la sortie donne
+
+@eq i=\frac{s}{R}+C'\,\frac{ds}{dt}
+
+En éliminant \(i\), on obtient
+
+@res(1) \frac{ds}{dt}+\frac{s}{\tau}=\alpha\,\frac{de}{dt}
+
+avec \(\alpha=C/\left(C+C'\right)\).
+
+@h2 2. Expression de \(s\left(t\right)\).
+
+Pour \(t\leqslant 0\), \(s=0\). Pour \(0\lt t\lt T\), le second membre vaut \(\alpha k\) et \(s\left(0\right)=0\), d'où
+
+@res(2) s=\alpha k\tau\left(1-e^{-t/\tau}\right)
+
+Comme \(t\lt T\ll\tau\), on a \(s\simeq\alpha kt\) : la sortie reproduit l'entrée, atténuée du facteur \(\alpha\).
+
+À la date \(T\), la tension d'entrée varie de \(\Delta e=-kT\). L'intensité dans la résistance restant finie, la charge totale des deux armatures reliées au nœud de sortie, \(C's-C\left(e-s\right)\), est continue. La variation \(\Delta s\) de la tension de sortie vérifie donc
+
+@eq C'\,\Delta s=C\left(\Delta e-\Delta s\right)
+
+soit
+
+@eq \Delta s=\alpha\,\Delta e=-\alpha kT
+
+La tension de sortie juste après la date \(T\) vaut alors
+
+@eq(3) s\left(T^{+}\right)=\alpha k\tau\left(1-e^{-T/\tau}\right)-\alpha kT
+
+Pour \(t\gt T\), le second membre de l'équation (1) est nul, et \(s=s\left(T^{+}\right)e^{-\left(t-T\right)/\tau}\). Le développement \(e^{-T/\tau}\simeq 1-T/\tau+T^{2}/2\tau^{2}\) donne \(s\left(T^{+}\right)\simeq-\alpha kT^{2}/2\tau\), d'où
+
+@res(4) s\simeq-\alpha kT\,\frac{T}{2\tau}\,e^{-\left(t-T\right)/\tau}
+
+@fig E3_3_cor_img1.svg | Graphe de e(t) et de s(t). La tension s suit une rampe atténuée jusqu'à T, saute à une petite valeur négative, puis remonte vers zéro.
+
+La queue négative qui suit l'impulsion est très petite devant la valeur maximale \(\alpha kT\), dans le rapport \(T/2\tau\). Au premier ordre en \(T/\tau\), la sortie est donc \(s=\alpha\,e\) à toute date.
+
+@note Erreur du corrigé publié : il suppose s continue en T et donne s ≈ αkT exp(-t/τ) après T. La tension d'entrée étant discontinue, s saute de -αkT et la valeur après T est du second ordre, négative. Vérifié par intégration numérique (verif_E3.py).
