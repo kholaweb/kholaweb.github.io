@@ -1,0 +1,78 @@
+@meta
+titre: Étude d'un montage réjecteur
+chapeau: Le montage en double T supprime une fréquence sans utiliser de bobine. Trois applications du théorème de Millman donnent sa fonction de transfert.
+description: E5.7 Filtre réjecteur en double T : fonction de transfert, bande de réjection, gain et phase.
+motscles: double T, filtre réjecteur, théorème de Millman, bande de réjection, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant, dont la sortie est ouverte.
+
+@fig E5_7_enon_img1.svg | Double T entre l'entrée E et la sortie S : une branche à deux résistances R avec au point milieu A un condensateur 2C vers la masse ; une branche à deux condensateurs C avec au point milieu B une résistance R sur 2 vers la masse.
+
+@q À l'aide du théorème de Millman, déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) en fonction de \(x=RC\omega\).
+
+@q Exprimer le gain en décibels et déterminer son comportement asymptotique.
+
+@q La bande de réjection est l'ensemble des pulsations pour lesquelles \(\left|\underline{H}\right|\leqslant H_{\text{max}}/\sqrt{2}\). Déterminer ses limites.
+
+@q Étudier les variations de l'argument \(\varphi\) de \(\underline{H}\), puis tracer les courbes de réponse en gain et en phase en fonction de \(X=\log x\), en précisant les valeurs remarquables.
+
+@corrige
+
+Trois potentiels sont inconnus, ceux des points \(A\), \(B\) et \(S\), la masse étant prise pour origine : on écrit le théorème de Millman en chacun d'eux.
+
+@h2 1. Fonction de transfert.
+
+Aucun courant ne sort du montage. Le théorème de Millman, écrit aux points \(A\), \(B\) et \(S\), donne
+
+@eq \underline{V}_A\left(\frac{2}{R}+2\,\mathrm{j}C\omega\right)=\frac{\underline{e}+\underline{s}}{R}
+
+@eq \underline{V}_B\left(\frac{2}{R}+2\,\mathrm{j}C\omega\right)=\mathrm{j}C\omega\left(\underline{e}+\underline{s}\right)
+
+@eq \underline{s}\left(\frac{1}{R}+\mathrm{j}C\omega\right)=\frac{\underline{V}_A}{R}+\mathrm{j}C\omega\,\underline{V}_B
+
+Avec \(x=RC\omega\), ces relations deviennent
+
+@eq(1) 2\left(1+\mathrm{j}x\right)\underline{V}_A=\underline{e}+\underline{s}
+
+@eq(2) 2\left(1+\mathrm{j}x\right)\underline{V}_B=\mathrm{j}x\left(\underline{e}+\underline{s}\right)
+
+@eq(3) \left(1+\mathrm{j}x\right)\underline{s}=\underline{V}_A+\mathrm{j}x\,\underline{V}_B
+
+En multipliant la relation (3) par \(2\left(1+\mathrm{j}x\right)\) puis en y reportant les relations (1) et (2), on obtient
+
+@eq 2\left(1+\mathrm{j}x\right)^{2}\underline{s}=\left(1-x^{2}\right)\left(\underline{e}+\underline{s}\right)
+
+Comme \(2\left(1+\mathrm{j}x\right)^{2}-\left(1-x^{2}\right)=1-x^{2}+4\,\mathrm{j}x\), on en déduit
+
+@res(4) \underline{H}=\frac{1-x^{2}}{1-x^{2}+4\,\mathrm{j}x}
+
+@h2 2. Gain et comportement asymptotique.
+
+Pour \(x\neq 1\), la relation (4) s'écrit \(\underline{H}=1/\left[1+4\,\mathrm{j}x/\left(1-x^{2}\right)\right]\). Le gain en décibels est donc
+
+@res(5) G_{\mathrm{dB}}=-10\log\left[1+\frac{16x^{2}}{\left(1-x^{2}\right)^{2}}\right]
+
+Le gain tend vers zéro aux basses comme aux hautes fréquences, et vers \(-\infty\) pour \(x=1\).
+
+@h2 3. Bande de réjection.
+
+La valeur maximale du module est 1. La condition \(\left|\underline{H}\right|\leqslant 1/\sqrt{2}\) revient à \(\left(1-x^{2}\right)^{2}\leqslant 16x^{2}\), soit \(\left|1-x^{2}\right|\leqslant 4x\). Les limites de la bande sont les racines positives de \(x^{2}\pm 4x-1=0\) :
+
+@res(6) \begin{gathered}x_1=\sqrt{5}-2\simeq 0{,}24 \\[6pt]  x_2=\sqrt{5}+2\simeq 4{,}24\end{gathered}
+
+La bande de réjection est \(x_1\leqslant x\leqslant x_2\), soit, avec \(X=\log x\), de \(X=-0{,}63\) à \(X=0{,}63\). Sa largeur est \(\Delta x=4\), soit \(\Delta\omega=4/RC\). La relation (4) a la forme obtenue à l'exercice E5.2, avec \(Q=1/4\) : la réjection est peu sélective.
+
+@h2 4. Courbes de réponse.
+
+@fig E5_7_cor_img1.svg | Gain en décibels en fonction de X : nul aux extrémités, creux infini en zéro, moins 3 décibels en moins 0,63 et plus 0,63.
+
+La phase est
+
+@res(7) \varphi=-\arctan\frac{4x}{1-x^{2}}
+
+Elle décroît de \(0\) à \(-\pi/2\) pour \(x\lt 1\), puis de \(\pi/2\) à \(0\) pour \(x\gt 1\). En \(x=1\), \(\underline{H}\) est nul : son argument n'est pas défini, et le changement de signe de \(1-x^{2}\) produit un saut de \(\pi\). La phase vaut \(-\pi/4\) pour \(x=x_1\) et \(\pi/4\) pour \(x=x_2\).
+
+@fig E5_7_cor_img2.svg | Phase en fonction de X : de zéro à moins pi sur deux, saut en X nul, puis de pi sur deux à zéro.

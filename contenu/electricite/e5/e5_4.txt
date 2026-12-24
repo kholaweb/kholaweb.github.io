@@ -1,0 +1,90 @@
+@meta
+titre: Biporte RC du second ordre
+chapeau: Deux cellules (R, C) en cascade. La seconde charge la première : la fonction de transfert n'est pas le produit de deux passe-bas isolés, mais elle se factorise tout de même.
+description: E5.4 Filtre passe-bas formé de deux cellules RC en cascade : fonction de transfert, factorisation et pulsation de coupure.
+motscles: filtre RC, second ordre, cascade, pulsation de coupure, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le circuit ci-dessous, alimenté par une tension sinusoïdale \(e\) d'amplitude constante. La sortie est ouverte.
+
+@fig E5_4_enon_img1.svg | Résistance R1, puis condensateur C1 en dérivation au point A, puis résistance R2, puis condensateur C2 en dérivation aux bornes de la sortie.
+
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) du montage.
+
+@q Montrer qu'elle peut s'écrire sous la forme suivante, où \(a\) et \(b\) sont les racines d'une équation du second degré que l'on déterminera.
+
+@eq \underline{H}=\frac{1}{\left(1+\mathrm{j}\dfrac{\omega}{a}\right)\left(1+\mathrm{j}\dfrac{\omega}{b}\right)}
+
+@q Dans le cas \(R_1=R_2=R\) et \(C_1=C_2=C\), déterminer la pulsation de coupure, étudier les variations de \(\left|\underline{H}\right|\) et tracer la courbe de réponse en gain en fonction de \(\log x\), avec \(x=\omega/\omega_o\) et \(\omega_o=1/RC\).
+
+@corrige
+
+La seconde cellule prélève un courant sur la première : on ne peut pas multiplier les fonctions de transfert des deux cellules isolées. On introduit le potentiel du point \(A\), repéré par rapport au fil inférieur.
+
+@h2 1. Fonction de transfert.
+
+La résistance \(R_2\) et le condensateur \(C_2\) forment un diviseur de tension :
+
+@eq \underline{s}=\frac{\underline{V}_A}{1+\mathrm{j}R_2C_2\omega}
+
+Le théorème de Millman en \(A\) donne
+
+@eq \underline{V}_A\left(\frac{1}{R_1}+\frac{1}{R_2}+\mathrm{j}C_1\omega\right)=\frac{\underline{e}}{R_1}+\frac{\underline{s}}{R_2}
+
+En reportant \(\underline{V}_A=\underline{s}\left(1+\mathrm{j}R_2C_2\omega\right)\) dans cette relation puis en multipliant par \(R_1\), on obtient
+
+@eq \underline{s}\left[\left(1+\mathrm{j}R_2C_2\omega\right)\left(1+\frac{R_1}{R_2}+\mathrm{j}R_1C_1\omega\right)-\frac{R_1}{R_2}\right]=\underline{e}
+~~~
+\begin{aligned}\underline{s}\,\Big[&\left(1+\mathrm{j}R_2C_2\omega\right)\left(1+\frac{R_1}{R_2}+\mathrm{j}R_1C_1\omega\right)\\[4pt]&-\frac{R_1}{R_2}\Big]=\underline{e}\end{aligned}
+
+Le développement du crochet donne
+
+@res(1) \underline{H}=\frac{1}{1-R_1R_2C_1C_2\,\omega^{2}+\mathrm{j}\omega\left(R_1C_1+R_2C_2+R_1C_2\right)}
+~~~
+\underline{H}=\dfrac{1}{\begin{aligned}&1-R_1R_2C_1C_2\,\omega^{2}\\&+\mathrm{j}\omega\left(R_1C_1+R_2C_2+R_1C_2\right)\end{aligned}}
+
+@h2 2. Forme factorisée.
+
+Le produit proposé se développe en
+
+@eq \left(1+\mathrm{j}\frac{\omega}{a}\right)\left(1+\mathrm{j}\frac{\omega}{b}\right)=1-\frac{\omega^{2}}{ab}+\mathrm{j}\omega\left(\frac{1}{a}+\frac{1}{b}\right)
+~~~
+\begin{aligned}\left(1+\mathrm{j}\frac{\omega}{a}\right)\left(1+\mathrm{j}\frac{\omega}{b}\right)={}&1-\frac{\omega^{2}}{ab}\\&+\mathrm{j}\omega\left(\frac{1}{a}+\frac{1}{b}\right)\end{aligned}
+
+L'identification avec le dénominateur de la relation (1) donne
+
+@eq \begin{gathered}\frac{1}{ab}=R_1R_2C_1C_2 \\[6pt] \frac{1}{a}+\frac{1}{b}=R_1C_1+R_2C_2+R_1C_2\end{gathered}
+
+On en déduit le produit et la somme de \(a\) et de \(b\) :
+
+@eq \begin{gathered}ab=\frac{1}{R_1R_2C_1C_2} \\[6pt]  a+b=\frac{1}{R_1C_1}+\frac{1}{R_2C_2}+\frac{1}{R_2C_1}\end{gathered}
+
+Ainsi \(a\) et \(b\) sont les racines de l'équation
+
+@res(2) y^{2}-\left(\frac{1}{R_1C_1}+\frac{1}{R_2C_2}+\frac{1}{R_2C_1}\right)y+\frac{1}{R_1R_2C_1C_2}=0
+~~~
+\begin{aligned}y^{2}&-\left(\frac{1}{R_1C_1}+\frac{1}{R_2C_2}+\frac{1}{R_2C_1}\right)y\\[4pt]&+\frac{1}{R_1R_2C_1C_2}=0\end{aligned}
+
+En posant \(\alpha=1/R_1C_1\), \(\beta=1/R_2C_2\) et \(\gamma=1/R_2C_1\), le discriminant de cette équation s'écrit
+
+@eq \Delta=\left(\alpha-\beta\right)^{2}+\gamma^{2}+2\gamma\left(\alpha+\beta\right)
+
+Il est positif, de même que la somme et le produit des racines : \(a\) et \(b\) sont deux réels positifs. La fonction de transfert est celle de deux passe-bas du premier ordre, de pulsations de coupure \(a\) et \(b\), placés en cascade sans que le second charge le premier.
+
+@h2 3. Cas de deux cellules identiques.
+
+La relation (1) devient
+
+@res(3) \underline{H}=\frac{1}{1-x^{2}+3\,\mathrm{j}x}
+
+Son module vérifie \(1/\left|\underline{H}\right|^{2}=1+7x^{2}+x^{4}\) : il décroît constamment depuis sa valeur maximale 1. La pulsation de coupure est définie par \(\left|\underline{H}\right|=1/\sqrt{2}\), soit \(x^{4}+7x^{2}-1=0\), d'où
+
+@res(4) \begin{gathered}x_c=\sqrt{\frac{\sqrt{53}-7}{2}}\simeq 0{,}37 \\[6pt] \omega_c\simeq\frac{0{,}37}{RC}\end{gathered}
+
+Avec \(X=\log x\), le gain \(G_{\mathrm{dB}}=-10\log\left(1+7x^{2}+x^{4}\right)\) admet les asymptotes \(G_{\mathrm{dB}}=0\) et \(G_{\mathrm{dB}}=-40X\). Il vaut \(-3\ \mathrm{dB}\) pour \(x=x_c\), soit \(X=-0{,}43\), et \(-9{,}5\ \mathrm{dB}\) pour \(x=1\). L'équation (2) s'écrit ici \(y^{2}-3\,\omega_o\,y+\omega_o^{2}=0\), de racines
+
+@eq \begin{gathered}a=\frac{3-\sqrt{5}}{2}\,\omega_o\simeq 0{,}38\,\omega_o \\[6pt] b=\frac{3+\sqrt{5}}{2}\,\omega_o\simeq 2{,}6\,\omega_o\end{gathered}
+
+@fig E5_4_cor_img1.svg | Gain en décibels en fonction de log x : asymptote nulle puis asymptote de pente moins quarante décibels par décade, courbe passant par moins 3 décibels en moins 0,43 et moins 9,5 décibels en zéro.

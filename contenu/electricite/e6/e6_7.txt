@@ -1,0 +1,116 @@
+@meta
+titre: Filtre passe-bande. Décomposition en série de Fourier
+chapeau: Trois amplificateurs opérationnels forment un filtre passe-bande très sélectif. Excité par un signal carré, il en extrait l'harmonique de rang 3.
+description: E6.7 Filtre passe-bande à trois amplificateurs opérationnels : fonction de transfert, bande passante et réponse à un signal carré.
+motscles: filtre passe-bande, facteur de qualité, série de Fourier, harmonique, amplificateur opérationnel, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant. Les amplificateurs opérationnels sont idéaux et fonctionnent en régime linéaire.
+
+@fig E6_7_enon_img1.svg | Trois amplificateurs. Le premier reçoit e par une résistance R ; sa contre-réaction associe R et C en parallèle, et sa sortie est s. Le deuxième inverse s à l'aide de deux résistances R1. Le troisième, avec la résistance R2 et le condensateur C, intègre cette tension ; sa sortie est ramenée à l'entrée du premier par la résistance R3.
+
+On donne \(C=680\ \mathrm{nF}\), \(R_2=R_3=47\ \mathrm{\Omega}\) et \(R=6{,}8\ \mathrm{k\Omega}\).
+
+@q Montrer que la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) se met sous la forme suivante, et préciser \(H_{\text{o}}\).
+
+@eq \underline{H}=\frac{-H_{\text{o}}}{1+\mathrm{j}Q\left(\dfrac{\omega}{\omega_o}-\dfrac{\omega_o}{\omega}\right)}
+
+@q Déterminer la pulsation de résonance \(\omega_o\), la bande passante \(\Delta\omega\) à \(-3\ \mathrm{dB}\) et le facteur de qualité \(Q=\omega_o/\Delta\omega\).
+
+@q Déterminer le diagramme asymptotique du gain en décibels, l'ordonnée du point d'intersection des asymptotes, et donner l'allure de la courbe en fonction de \(X=\log x\), avec \(x=\omega/\omega_o\).
+
+@q Le montage reçoit le signal carré représenté ci-dessous, d'amplitude \(E=10\ \mathrm{V}\) et de fréquence \(f=1650\ \mathrm{Hz}\).
+
+@fig E6_7_enon_img2.svg | Tension carrée valant plus E sur la première demi-période et moins E sur la seconde.
+
+Cette tension se décompose en série de Fourier.
+
+@eq e\left(t\right)=a_0+\sum_{n=1}^{\infty}\left(a_n\sin n\omega t+b_n\cos n\omega t\right)
+
+Déterminer \(a_0\) et les coefficients \(b_n\), puis montrer que
+
+@eq a_n=\frac{2E}{n\pi}\left[1-\left(-1\right)^{n}\right]
+
+En déduire les amplitudes du fondamental et des harmoniques de rangs 3 et 5.
+
+@q Caractériser le signal de sortie : nature, fréquence et amplitude.
+
+@corrige
+
+Chaque étage impose une relation simple entre sa tension d'entrée et sa tension de sortie ; la loi des nœuds à l'entrée du premier amplificateur les rassemble. Le montage étant linéaire, chaque harmonique du signal carré est ensuite filtré séparément.
+
+@h2 1. Fonction de transfert.
+
+Le deuxième étage est un inverseur de gain \(-1\), et sa sortie vaut \(-\underline{s}\). Le troisième est un intégrateur inverseur, qui reçoit \(-\underline{s}\) ; sa sortie \(\underline{s}_3\) est telle que
+
+@eq \underline{s}_3=\frac{\underline{s}}{\mathrm{j}R_2C\omega}
+
+À l'entrée inverseuse du premier amplificateur, au potentiel nul, la loi des nœuds donne
+
+@eq \frac{\underline{e}}{R}+\underline{s}\left(\frac{1}{R}+\mathrm{j}C\omega\right)+\frac{\underline{s}_3}{R_3}=0
+
+En reportant \(\underline{s}_3\), on obtient
+
+@res(1) \underline{H}=\frac{-1}{1+\mathrm{j}\left(RC\omega-\dfrac{R}{R_2R_3C\omega}\right)}
+
+C'est la forme annoncée, avec \(H_{\text{o}}=1\).
+
+@h2 2. Résonance et bande passante.
+
+L'identification avec la forme de l'énoncé, \(Q/\omega_o=RC\) et \(Q\,\omega_o=R/R_2R_3C\), donne
+
+@res(2) \omega_o=\frac{1}{C\sqrt{R_2R_3}}
+
+@res(3) Q=\frac{R}{\sqrt{R_2R_3}}
+
+Les limites de la bande passante vérifient \(Q\left(x-1/x\right)=\pm 1\). Chacune de ces équations a une seule racine positive, et les deux racines diffèrent de \(1/Q\), d'où
+
+@res(4) \Delta\omega=\frac{\omega_o}{Q}=\frac{1}{RC}
+
+@num \begin{gathered}\omega_o=3{,}13\times 10^{4}\ \mathrm{rad\cdot s^{-1}} \\[4pt] f_o=4{,}98\ \mathrm{kHz} \\[4pt] Q=145 \\[4pt] \Delta f=34\ \mathrm{Hz}\end{gathered}
+
+@h2 3. Diagramme de Bode.
+
+Le gain en décibels est
+
+@eq G_{\mathrm{dB}}=-10\log\left[1+Q^{2}\left(x-\frac{1}{x}\right)^{2}\right]
+
+Aux basses fréquences, le diagramme asymptotique est la droite
+
+@eq G_{\mathrm{dB}}=20X-20\log Q
+
+et, aux hautes fréquences,
+
+@eq G_{\mathrm{dB}}=-20X-20\log Q
+
+Les deux droites se coupent en \(X=0\), à l'ordonnée
+
+@res(5) -20\log Q=-43\ \mathrm{dB}
+
+En \(X=0\), la courbe réelle atteint 0 dB : elle présente un pic très étroit.
+
+@fig E6_7_cor_img1.svg | Gain en décibels en fonction de X : pic très aigu atteignant zéro en X nul, au-dessus de deux asymptotes qui se coupent à moins 43 décibels.
+
+@h2 4. Décomposition du signal carré.
+
+La valeur moyenne du signal est nulle, donc \(a_0=0\). La fonction \(e\) étant impaire, les coefficients \(b_n\) des cosinus sont nuls. Les coefficients des sinus valent, avec \(T=2\pi/\omega\),
+
+@eq a_n=\frac{2E}{T}\left(\int_{0}^{T/2}\sin n\omega t\,dt-\int_{T/2}^{T}\sin n\omega t\,dt\right)
+~~~
+\begin{aligned}a_n={}&\frac{2E}{T}\int_{0}^{T/2}\sin n\omega t\,dt\\&-\frac{2E}{T}\int_{T/2}^{T}\sin n\omega t\,dt\end{aligned}
+
+La première intégrale vaut \(\left[1-\left(-1\right)^{n}\right]/n\omega\), la seconde lui est opposée. Il vient
+
+@res(6) a_n=\frac{2E}{n\pi}\left[1-\left(-1\right)^{n}\right]
+
+Les harmoniques de rang pair sont absents, et les trois premiers termes présents ont pour amplitudes
+
+@num \begin{gathered}a_1=12{,}7\ \mathrm{V} \\[4pt] a_3=4{,}24\ \mathrm{V} \\[4pt] a_5=2{,}55\ \mathrm{V}\end{gathered}
+
+@h2 5. Signal de sortie.
+
+L'harmonique de rang 3, de fréquence \(3f=4950\ \mathrm{Hz}\), est le seul proche de \(f_o\). Sa fréquence est à 30 Hz de \(f_o\), plus que la demi-largeur \(\Delta f/2=17\ \mathrm{Hz}\) de la bande passante : pour lui, \(Q\left(x-1/x\right)=-1{,}74\) et \(\left|\underline{H}\right|=0{,}50\). Le fondamental et l'harmonique de rang 5 ne sortent qu'avec des amplitudes de 33 mV et 17 mV. La sortie est donc pratiquement sinusoïdale, de fréquence 4950 Hz et d'amplitude
+
+@res(7) \frac{4E}{3\pi}\left|\underline{H}\right|=2{,}1\ \mathrm{V}

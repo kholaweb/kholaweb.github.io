@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M6.7 Sismographe de La Coste — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="M6.7 Sismographe de La Coste : équation exacte du mouvement, condition de repos horizontal et longue période.">
+<meta name="keywords" content="mécanique, moment cinétique, sismographe, pendule, petites oscillations, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/m6/m6_7.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/m6/m6_7.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">M6 — Théorème du moment cinétique.</a>
+  <span class="sep">›</span>
+  M6.7
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · M6.7</p>
+  <h1>Sismographe de La Coste</h1>
+  <p class="chapeau">Une tige retenue par un ressort de longueur à vide nulle peut avoir une période d’oscillation très longue. Le dispositif détecte ainsi les mouvements lents du sol.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Une tige, de masse négligeable et de longueur <span class="lie">\(L\),</span> portant un point matériel \(A\) de masse <span class="lie">\(m\),</span> oscille sans frottement autour de l’axe \(Oz\) horizontal d’un référentiel terrestre <span class="lie">\(Oxyz\),</span> \(Oy\) étant la verticale ascendante. Un ressort, d’extrémités \(B\) et <span class="lie">\(C\),</span> exerce sur la tige une force de rappel \(K\,\overrightarrow{CB}\) proportionnelle à sa longueur <span class="lie">\(CB\).</span> On note <span class="lie">\(OA=a\),</span> <span class="lie">\(OB=b\),</span> <span class="lie">\(OC=l\),</span> <span class="lie">\(\left(\overrightarrow{u}_x,\overrightarrow{OB}\right)=\alpha\),</span> où \(\alpha\) est un angle fixe, et <span class="lie">\(\theta=\left(\overrightarrow{u}_x,\overrightarrow{OA}\right)\).</span></p>
+
+  <figure class="schema schema-enonce" style="--l:19.3rem">
+<svg role="img" aria-label="La tige, qui porte la masse en A et le ressort en C, fait l’angle thêta avec l’horizontale Ox ; le ressort relie C au point fixe B, situé dans la direction faisant l’angle alpha avec Ox." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 67.64 56.8"><g transform="translate(6 50.8)"><line class="ks-s" x1="-5" y1="0" x2="56.31" y2="0"/><polygon fill="currentColor" points="58,0 56.31,0.929 56.31,-0.929"/><line class="ks-s" x1="0" y1="5" x2="0" y2="-46.31"/><polygon fill="currentColor" points="0,-48 0.929,-46.31 -0.929,-46.31"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(59 3.2) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M415 -3 513 391C514 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 100C369 71 329 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C313 -11 344 13 357 26C319 -139 245 -183 195 -183C147 -183 133 -145 133 -140C133 -140 134 -138 141 -137C172 -132 184 -105 184 -89C184 -68 168 -57 150 -57C138 -57 99 -63 99 -119C99 -171 140 -205 195 -205C299 -205 390 -102 415 -3Z" transform="translate(1.4 -47) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="12.613" y2="-37.959"/><line class="ks-s" x1="0" y1="0" x2="43.945" y2="-13.594"/><line class="ks-s" x1="43.945" y1="-13.594" x2="37.679" y2="-18.467"/><line class="ks-s" x1="37.679" y1="-18.467" x2="36.025" y2="-17.726"/><line class="ks-s" x1="36.025" y1="-17.726" x2="36.647" y2="-21.296"/><line class="ks-s" x1="36.647" y1="-21.296" x2="33.34" y2="-19.815"/><line class="ks-s" x1="33.34" y1="-19.815" x2="33.961" y2="-23.385"/><line class="ks-s" x1="33.961" y1="-23.385" x2="30.654" y2="-21.903"/><line class="ks-s" x1="30.654" y1="-21.903" x2="31.276" y2="-25.473"/><line class="ks-s" x1="31.276" y1="-25.473" x2="27.968" y2="-23.991"/><line class="ks-s" x1="27.968" y1="-23.991" x2="28.59" y2="-27.562"/><line class="ks-s" x1="28.59" y1="-27.562" x2="25.283" y2="-26.08"/><line class="ks-s" x1="25.283" y1="-26.08" x2="25.904" y2="-29.65"/><line class="ks-s" x1="25.904" y1="-29.65" x2="22.597" y2="-28.168"/><line class="ks-s" x1="22.597" y1="-28.168" x2="23.219" y2="-31.739"/><line class="ks-s" x1="23.219" y1="-31.739" x2="19.911" y2="-30.257"/><line class="ks-s" x1="19.911" y1="-30.257" x2="20.533" y2="-33.827"/><line class="ks-s" x1="20.533" y1="-33.827" x2="18.879" y2="-33.086"/><line class="ks-s" x1="18.879" y1="-33.086" x2="12.613" y2="-37.959"/><circle cx="12.613" cy="-37.959" r="0.90" fill="currentColor"/><circle cx="43.945" cy="-13.594" r="0.90" fill="currentColor"/><circle cx="28.660" cy="-8.866" r="1.60" fill="currentColor"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(14.613 -38.559) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M810 681C811 685 812 691 812 695C812 695 811 705 801 705C801 705 794 705 785 694L722 620C679 689 621 705 571 705C365 705 150 480 150 245C150 81 257 -22 395 -22C590 -22 699 192 699 240C699 250 689 250 684 250C678 250 671 250 668 242C617 73 492 9 409 9C325 9 237 65 237 207C237 269 262 426 342 536C410 628 502 674 579 674C685 674 721 578 721 491C721 465 716 433 716 430C716 420 726 420 731 420C742 420 745 421 749 438Z" transform="translate(46.145 -12.994) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M692 18C692 31 684 31 668 31C616 31 613 39 611 65L568 691C567 713 566 716 550 716C534 716 530 709 524 698L192 113C149 37 106 33 71 31C60 30 59 12 59 12C59 9 60 0 71 0C96 0 125 3 151 3C182 3 214 0 244 0C249 0 262 0 262 19C262 30 254 30 246 31C240 32 204 34 204 65C204 74 209 86 218 103L290 229H518L529 63C529 43 505 31 462 31C451 31 439 31 439 12C439 0 451 0 454 0C491 0 531 3 569 3C604 3 640 0 674 0C680 0 692 0 692 18ZM516 260H307L493 587Z" transform="translate(26.95 -11.866) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-4.306 3.6) scale(0.003528 -0.003528)"/></g><path class="ks-s" d="M 9.000 -0.000 A 9.000 9.000 0 0 0 8.598 -2.660"/><g fill="currentColor"><path d="M455 500C455 566 437 705 335 705C196 705 42 423 42 194C42 100 71 -11 162 -11C303 -11 455 276 455 500ZM389 562C389 513 381 462 357 363H148C165 427 185 507 225 578C252 627 289 683 334 683C383 683 389 619 389 562ZM348 331C337 285 316 200 278 128C243 60 205 11 162 11C129 11 108 40 108 133C108 175 114 233 140 331Z" transform="translate(10.445 -0.604) scale(0.003528 -0.003528)"/></g><path class="ks-s" d="M 17.000 -0.000 A 17.000 17.000 0 0 0 5.360 -16.133"/><g fill="currentColor"><path d="M602 383C602 383 601 393 590 393C580 393 580 390 575 372C557 309 524 233 477 174V236C477 393 384 442 310 442C173 442 41 299 41 158C41 65 101 -11 203 -11C266 -11 338 12 414 73C427 20 460 -11 505 -11C558 -11 589 44 589 60C589 67 583 70 577 70C570 70 567 67 564 60C546 11 508 11 508 11C477 11 477 89 477 113C477 134 477 136 487 148C581 266 602 383 602 383ZM410 99C322 22 245 11 205 11C145 11 115 56 115 120C115 169 141 277 173 328C220 401 274 420 309 420C408 420 408 289 408 211C408 174 408 116 410 99Z" transform="translate(15.09 -10.602) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="54" y1="-40" x2="54" y2="-31.69"/><polygon fill="currentColor" points="54,-30 53.071,-31.69 54.929,-31.69"/><g fill="currentColor"><path d="M374 -63 483 375C487 390 487 392 487 396C487 417 470 422 460 422C448 422 425 414 421 385C407 414 380 442 337 442C225 442 110 294 110 153C110 68 157 0 232 0C283 0 326 41 338 53L317 -31C305 -81 299 -102 271 -136C231 -183 191 -183 176 -183C163 -183 132 -183 105 -172C125 -164 137 -143 137 -126C137 -113 128 -94 102 -94C84 -94 53 -108 53 -147C53 -187 90 -205 174 -205C279 -205 355 -139 374 -63ZM358 132C350 100 289 22 234 22C180 22 178 98 178 109C178 157 208 274 229 321C254 375 298 420 337 420C397 420 406 336 406 328L403 314Z" transform="translate(55.4 -35) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <ol class="questions">
+    <li>En appliquant le théorème du moment cinétique, établir l’équation différentielle en <span class="lie">\(\theta\).</span></li>
+    <li>À quelle condition sur <span class="lie">\(m\),</span> <span class="lie">\(g\),</span> <span class="lie">\(l\),</span> <span class="lie">\(a\),</span> <span class="lie">\(b\),</span> \(K\) et \(\alpha\) l’angle définissant la position de repos est-il nul ?</li>
+    <li>Trouver l’expression de la période des petites oscillations en fonction de <span class="lie">\(a\),</span> \(g\) et <span class="lie">\(\alpha\).</span> On donne \(a=5\) cm. Quelle doit être la valeur de \(\alpha\) pour avoir une période \(T_{\text{o}}\) de 20 s ?</li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>Seuls le poids et la tension du ressort ont un moment sur l’axe <span class="lie">\(Oz\).</span></p>
+
+  <h2>1. Équation différentielle.</h2>
+
+  <p>Le moment du poids vaut <span class="lie">\(-mga\cos\theta\).</span> Celui de la tension est la composante suivant \(Oz\) du produit</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \overrightarrow{OC}\wedge K\left(\overrightarrow{OB}-\overrightarrow{OC}\right)=K\,\overrightarrow{OC}\wedge\overrightarrow{OB} \]</div>
+  </div>
+
+  <p>soit <span class="lie">\(Klb\sin\left(\alpha-\theta\right)\).</span> Le moment cinétique vaut <span class="lie">\(ma^{2}\dot{\theta}\),</span> et le théorème du moment cinétique sur \(Oz\) s’écrit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ ma^{2}\ddot{\theta}=-mga\cos\theta+Klb\sin\left(\alpha-\theta\right) \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <h2>2. Position de repos horizontale.</h2>
+
+  <p>La relation (1) doit être vérifiée par <span class="lie">\(\theta=0\),</span> avec <span class="lie">\(\ddot{\theta}=0\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ mga=Klb\sin\alpha \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <h2>3. Période des petites oscillations.</h2>
+
+  <p>On remplace \(Klb\) à l’aide de la relation (2), puis on développe <span class="lie">\(\sin\left(\alpha-\theta\right)\) :</span> les termes en \(\cos\theta\) se compensent et il reste, sans approximation,</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \ddot{\theta}+\frac{g}{a\tan\alpha}\,\sin\theta=0 \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <p>Pour les petites oscillations, <span class="lie">\(\sin\theta\simeq\theta\),</span> et la période vaut</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ T_{\text{o}}=2\pi\sqrt{\frac{a\tan\alpha}{g}} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <p>Pour \(a=5\) cm et \(T_{\text{o}}=20\) s, la relation (4) donne <span class="lie">\(\tan\alpha=gT_{\text{o}}^{2}/\left(4\pi^{2}a\right)\simeq 1990\),</span> soit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \alpha\simeq 89{,}97^{\circ} \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  </div>
+
+  <p>Le point \(B\) est presque à la verticale de <span class="lie">\(O\).</span> La période de 20 s est obtenue avec \(a=5\) cm seulement, mais elle est très sensible au réglage de <span class="lie">\(\alpha\).</span></p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="m6_6.html">← M6.6<span class="titre-exo"> Lois de Binet</span></a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

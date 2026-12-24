@@ -1,0 +1,78 @@
+@meta
+titre: Pont de Wien
+chapeau: Deux résistances égales et deux condensateurs égaux forment un passe-bande qui transmet au plus le tiers de l'amplitude d'entrée, et dont la courbe de réponse est symétrique en échelle logarithmique.
+description: E5.1 Pont de Wien : fonction de transfert, diagramme de Bode, bande passante du filtre passe-bande.
+motscles: pont de Wien, fonction de transfert, diagramme de Bode, passe-bande, bande passante, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le circuit ci-dessous, alimenté par une tension sinusoïdale \(e\) d'amplitude constante. La sortie est ouverte.
+
+@fig E5_1_enon_img1.svg | Quadripôle : en série entre l'entrée et la sortie un condensateur C puis une résistance R ; en dérivation sur la sortie un condensateur C et une résistance R.
+
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) en fonction de \(x=RC\omega\).
+
+@q Étudier les variations du gain en décibels \(G_{\mathrm{dB}}\) en fonction de \(X=\log x\), déterminer la largeur de la bande passante et tracer la courbe de réponse en gain.
+
+@q Étudier les variations de l'argument \(\varphi\) de la fonction de transfert en fonction de \(X\).
+
+@corrige
+
+Les deux dipôles \(\left(R,C\right)\), l'un série et l'autre parallèle, forment un pont diviseur de tension. La fonction de transfert se déduit du rapport de leurs impédances.
+
+@h2 1. Fonction de transfert.
+
+Les impédances du dipôle série et du dipôle parallèle sont
+
+@eq \begin{gathered}\underline{Z}_1=R+\frac{1}{\mathrm{j}C\omega}=R\left(1-\frac{\mathrm{j}}{x}\right) \\[6pt] \underline{Z}_2=\frac{R}{1+\mathrm{j}x}\end{gathered}
+
+Le pont diviseur donne \(\underline{H}=\underline{Z}_2/\left(\underline{Z}_1+\underline{Z}_2\right)=1/\left(1+\underline{Z}_1/\underline{Z}_2\right)\), avec
+
+@eq \frac{\underline{Z}_1}{\underline{Z}_2}=\left(1-\frac{\mathrm{j}}{x}\right)\left(1+\mathrm{j}x\right)=2+\mathrm{j}\left(x-\frac{1}{x}\right)
+
+Il vient
+
+@res(1) \underline{H}=\frac{1}{3+\mathrm{j}\left(x-\dfrac{1}{x}\right)}
+
+@h2 2. Courbe de réponse en gain et bande passante.
+
+Le gain en décibels est
+
+@res(2) G_{\mathrm{dB}}=-10\log\left[9+\left(x-\frac{1}{x}\right)^{2}\right]
+
+La quantité \(x-1/x\) change de signe quand on remplace \(x\) par \(1/x\) : le gain prend les mêmes valeurs en \(X\) et en \(-X\), et la courbe est symétrique par rapport à l'axe \(X=0\). La quantité \(x-1/x\) croît avec \(x\) et s'annule pour \(x=1\) : son carré décroît puis croît. Le gain croît donc pour \(X\lt 0\), il est maximal pour \(x=1\), où il vaut \(-20\log 3\simeq -9{,}5\ \mathrm{dB}\), puis il décroît.
+
+Lorsque \(x\) tend vers zéro, \(\underline{H}\simeq\mathrm{j}x\) ; lorsque \(x\) tend vers l'infini, \(\underline{H}\simeq -\mathrm{j}/x\). Les asymptotes sont donc
+
+@eq \begin{gathered}G_{\mathrm{dB}}=20X\quad\text{(basses fréquences)} \\[6pt]  G_{\mathrm{dB}}=-20X\quad\text{(hautes fréquences)}\end{gathered}
+
+La bande passante est l'ensemble des pulsations pour lesquelles \(\left|\underline{H}\right|\geqslant H_{\text{max}}/\sqrt{2}\), avec \(H_{\text{max}}=1/3\), soit
+
+@eq 9+\left(x-\frac{1}{x}\right)^{2}\leqslant 18
+
+c'est-à-dire
+
+@eq \left|x-\frac{1}{x}\right|\leqslant 3
+
+Ses limites sont les racines positives de \(x^{2}\mp 3x-1=0\) :
+
+@res(3) \begin{gathered}x_1=\frac{\sqrt{13}-3}{2}\simeq 0{,}30 \\[6pt]  x_2=\frac{\sqrt{13}+3}{2}\simeq 3{,}30\end{gathered}
+
+soit \(X=\mp 0{,}52\). La largeur de la bande passante est
+
+@res(4) \begin{gathered}\Delta x=3 \\[6pt] \Delta\omega=\frac{3}{RC}\end{gathered}
+
+@fig E5_1_cor_img1.svg | Gain en décibels en fonction de X : deux asymptotes de pentes plus et moins vingt décibels par décade, maximum de moins 9,5 décibels en X nul, bande passante de X égal moins 0,52 à plus 0,52.
+
+Le montage est un passe-bande peu sélectif, centré sur \(\omega=1/RC\).
+
+@h2 3. Courbe de réponse en phase.
+
+La partie réelle du dénominateur de \(\underline{H}\) est positive, d'où
+
+@res(5) \varphi=-\arctan\left[\frac{1}{3}\left(x-\frac{1}{x}\right)\right]
+
+Comme \(x-1/x\) croît avec \(x\), la phase décroît de \(\pi/2\) à \(-\pi/2\). Elle s'annule pour \(X=0\) : à la pulsation centrale, la sortie est en phase avec l'entrée.
+
+@fig E5_1_cor_img2.svg | Phase en fonction de X, décroissant de pi sur deux à moins pi sur deux en passant par zéro.

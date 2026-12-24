@@ -3,7 +3,7 @@
  * Contrôle la mise en page d'une page d'exercice dans un vrai navigateur, là où
  * scripts/verifier-page.js ne juge que les formules.
  *
- * Quatre contrôles, à plusieurs largeurs, corrigé ouvert :
+ * Cinq contrôles, à plusieurs largeurs, corrigé ouvert :
  *
  *   1. débordement — la page ne doit jamais déborder horizontalement ; une
  *      formule trop large défile dans son propre cadre ;
@@ -14,7 +14,9 @@
  *      sans espace. La virgule qui suit se retrouve alors seule en tête de
  *      ligne. Le remède est <span class="lie">, encore faut-il voir le défaut :
  *      il ne se manifeste qu'à certaines largeurs ;
- *   4. justification — le texte courant doit être en justify.
+ *   4. justification — le texte courant doit être en justify ;
+ *   5. formule qui défile — une équation plus large que son cadre se lit mal au
+ *      téléphone. La scinder, ou lui donner une variante étroite (~~~).
  *
  * puppeteer-core n'est pas une dépendance du dépôt : le site n'en a pas besoin
  * pour être servi. L'installer dans un répertoire de travail temporaire, puis
@@ -68,6 +70,15 @@ function releve() {
     const tronques = liens.filter(a => a.scrollWidth > a.clientWidth + 1);
     if (tronques.length) {
       defauts.push(tronques.length + ' lien(s) de navigation tronqué(s)');
+    }
+  }
+
+  for (const cadre of document.querySelectorAll('.eq-corps')) {
+    const trop = cadre.scrollWidth - cadre.clientWidth;
+    if (cadre.clientWidth > 0 && trop > 1) {
+      const tex = cadre.querySelector('annotation');
+      defauts.push('formule qui défile de ' + trop + ' px : '
+        + (tex ? tex.textContent.trim().slice(0, 60) : ''));
     }
   }
 

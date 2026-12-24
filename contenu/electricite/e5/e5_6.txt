@@ -1,0 +1,72 @@
+@meta
+titre: Filtre passe-haut du second ordre
+chapeau: Ce filtre prend la tension aux bornes de la bobine d'un circuit série. Sa courbe de gain est le reflet de celle du passe-bas : même condition de résonance, asymptotes échangées.
+description: E5.6 Filtre passe-haut du second ordre : fonction de transfert, résonance, diagrammes de Bode.
+motscles: passe-haut, second ordre, circuit RLC, facteur de qualité, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le circuit ci-dessous, alimenté par une tension sinusoïdale \(e\) d'amplitude constante. La sortie est ouverte.
+
+@fig E5_6_enon_img1.svg | Une résistance R, un condensateur C et une bobine L en série ; la tension de sortie s est prise aux bornes de la bobine.
+
+On pose \(\omega_o=1/\sqrt{LC}\), \(x=\omega/\omega_o\) et \(Q=1/\left(RC\omega_o\right)\).
+
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) du montage en fonction de \(x\) et \(Q\).
+
+@q Déterminer le comportement asymptotique du gain, évaluer la qualité de cette représentation et discuter les variations selon la valeur de \(Q\). Tracer la courbe de réponse en gain en fonction de \(X=\log x\).
+
+@q Étudier les variations de l'argument \(\varphi\) de \(\underline{H}\) et tracer la courbe de réponse en phase en fonction de \(X\).
+
+@corrige
+
+Les trois éléments sont en série : la tension de la bobine s'obtient par un pont diviseur.
+
+@h2 1. Fonction de transfert.
+
+Le pont diviseur donne
+
+@eq \underline{H}=\frac{\mathrm{j}L\omega}{R+\mathrm{j}L\omega+\dfrac{1}{\mathrm{j}C\omega}}=\frac{-LC\omega^{2}}{1-LC\omega^{2}+\mathrm{j}RC\omega}
+
+Or \(LC\omega^{2}=x^{2}\) et \(RC\omega=x/Q\), d'où
+
+@res(1) \underline{H}=\frac{-x^{2}}{1-x^{2}+\mathrm{j}\dfrac{x}{Q}}
+
+@h2 2. Courbe de réponse en gain.
+
+La relation (1) s'écrit aussi
+
+@eq \underline{H}=\frac{1}{1-\dfrac{1}{x^{2}}-\dfrac{\mathrm{j}}{Qx}}
+
+d'où le gain
+
+@res(2) G_{\mathrm{dB}}=-10\log\left[\left(1-\frac{1}{x^{2}}\right)^{2}+\frac{1}{Q^{2}x^{2}}\right]
+
+Avec \(X=\log x\), le diagramme asymptotique est formé, en basses fréquences, de la droite \(G_{\mathrm{dB}}=40X\) et, en hautes fréquences, de la droite \(G_{\mathrm{dB}}=0\), sécantes à l'origine. Pour \(x=1\), le gain vaut \(20\log Q\), alors que le diagramme asymptotique donne zéro : la représentation asymptotique est médiocre lorsque \(Q\) est très différent de 1.
+
+Le module \(\left|\underline{H}\right|\) est celui du passe-bas de l'exercice E5.3, où \(x\) est remplacé par \(1/x\) : la courbe de gain est la symétrique de la sienne par rapport à l'axe des ordonnées. Pour étudier son maximum, on pose \(u=1/x^{2}\), d'où
+
+@eq \frac{1}{\left|\underline{H}\right|^{2}}=f\left(u\right)=\left(1-u\right)^{2}+\frac{u}{Q^{2}}
+
+La dérivée \(f'\left(u\right)=-2\left(1-u\right)+1/Q^{2}\) s'annule pour \(u=1-1/\left(2Q^{2}\right)\). Si \(Q\gt 1/\sqrt{2}\), cette valeur est positive et le gain présente un maximum \(G_{\text{max}}\) à la pulsation réduite
+
+@res(3) x_r=\frac{1}{\sqrt{1-\dfrac{1}{2Q^{2}}}}
+
+La valeur minimale de \(f\) est alors \(1/Q^{2}-1/\left(4Q^{4}\right)\), d'où
+
+@res(4) G_{\text{max}}=20\log\frac{Q}{\sqrt{1-\dfrac{1}{4Q^{2}}}}
+
+Si \(Q\leqslant 1/\sqrt{2}\), la dérivée de \(f\) reste positive et le gain croît constamment. Lorsque \(Q\) est grand devant 1, \(x_r\simeq 1\) et \(G_{\text{max}}\simeq 20\log Q\).
+
+@fig E5_6_cor_img1.svg | Gain en décibels en fonction de X pour Q égal 4, 2, un sur racine de deux et 0,4 : asymptote de pente plus quarante décibels par décade, puis zéro, avec un maximum pour les grandes valeurs de Q.
+
+@h2 3. Courbe de réponse en phase.
+
+Le numérateur de la relation (1) est un réel négatif, d'argument \(\pi\). L'argument \(\varphi\) de \(\underline{H}\) vaut donc
+
+@res(5) \varphi=\pi-\arg\left(1-x^{2}+\mathrm{j}\frac{x}{Q}\right)
+
+Le dénominateur a une partie imaginaire positive, et la cotangente de son argument, égale à \(Q\left(1/x-x\right)\), décroît quand \(x\) croît : cet argument croît de \(0\) à \(\pi\) et vaut \(\pi/2\) pour \(x=1\). La phase décroît donc de \(\pi\) à \(0\) et vaut \(\pi/2\) pour \(x=1\), quel que soit \(Q\). La transition est d'autant plus brusque que \(Q\) est grand.
+
+@fig E5_6_cor_img2.svg | Phase en fonction de X pour quatre valeurs de Q, décroissant de pi à zéro et passant par pi sur deux en X nul.

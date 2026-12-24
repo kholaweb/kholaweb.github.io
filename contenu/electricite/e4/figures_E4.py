@@ -2,7 +2,7 @@
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
-from schemas import Dessin, planche   # noqa: E402
+from schemas import Dessin, planche, line, COURBES   # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 
@@ -56,11 +56,11 @@ g = d.graphe(0, 40, 22, 8)
 d.axes(g, 2.9, -.1, 4.6, 'x', 'U_m/E_m')
 d.courbe(g, lambda x: 1 / abs(1 - x * x), 0, .877); d.courbe(g, lambda x: 1 / abs(1 - x * x), 1.118, 2.7)
 d.rappel(g, (1, 0), (1, 4.4)); d.repere(g, x=1, nom='1'); d.repere(g, y=1, nom='1')
-g = d.graphe(94, 20, 22, 18 / math.pi)
-d.axes(g, 2.9, -.2, math.pi * 1.35, 'x', 'φ')
-d.courbe(g, lambda x: 0.0, 0, 1); d.courbe(g, lambda x: math.pi, 1, 2.7)
-d.rappel(g, (1, 0), (1, math.pi)); d.rappel(g, (0, math.pi), (1, math.pi))
-d.repere(g, x=1, nom='1'); d.repere(g, y=math.pi, nom='π')
+g = d.graphe(94, 40, 22, 18 / math.pi)
+d.axes(g, 2.9, -math.pi * 1.35, .9, 'x', 'φ')
+d.courbe(g, lambda x: 0.0, 0, 1); d.courbe(g, lambda x: -math.pi, 1, 2.7)
+d.rappel(g, (1, 0), (1, -math.pi)); d.rappel(g, (0, -math.pi), (1, -math.pi))
+d.repere(g, x=1, nom='1', cote='h'); d.repere(g, y=-math.pi, nom='-π')
 d.save('E4_4_cor_img1', F)
 
 
@@ -74,10 +74,10 @@ d.axes(g, 2.9, -.1, 4.6, 'x', 'U_m/E_m')
 for k, q in enumerate((4.0, 2.0, 1 / math.sqrt(2), .4)):
     d.courbe(g, gain(q), 0, 2.7, couleur=k, n=900)
 d.repere(g, x=1, nom='1'); d.repere(g, y=1, nom='1')
-for x, q, nom, dx in ((1.06, 4.0, 'Q = 4', 2), (1.16, 2.0, 'Q = 2', 3)):
-    d.texte(g.X(x) + dx, g.Y(gain(q)(x)), nom, 'start')
-d.texte(g.X(.56), g.Y(1.1), 'Q = `0,71`', 'middle')
-d.texte(g.X(.62), g.Y(gain(.4)(.62)) + 4.2, 'Q = `0,4`', 'end')
+for k, nom in enumerate(('Q = `4`', 'Q = `2`', 'Q = `1/√2`', 'Q = `0,4`')):
+    x, y = g.X(1.75), g.Y(4.1) + 4.8 * k
+    d.brut(line((x, y), (x + 5.5, y), color=COURBES[k]), (x, y - 1), (x + 5.5, y + 1))
+    d.texte(x + 7, y + 1.1, nom, 'start')
 d.save('E4_4_cor_img2', F)
 
 # ------------------------------------------------------------------ E4.5
@@ -105,7 +105,7 @@ k = 420.0                                                     # mm par ampère
 O = (0.0, 0.0)
 P = lambda z: (z.real * k, -z.imag * k)
 d = Dessin()
-d.fil((-4, 0), (62, 0), pointille=True); d.texte(62, 3.6, 'u', 'end')
+d.fil((0, 0), (62, 0), pointille=True); d.texte(62, 3.6, 'u', 'end')
 for z in (IL, IC, I):
     d.fleche(O, P(z))
 d.fil(P(IC), P(I), pointille=True); d.fil(P(IL), P(I), pointille=True)
@@ -120,7 +120,7 @@ d.save('E4_6_cor_img1', F)
 def cellule():
     d = Dessin()
     d.borne((0, 0), 'A_1'); d.borne((0, 30), 'B_1'); d.bob((.6, 0), (32, 0), 'L'); d.bob((32, 0), (62, 0), 'L')
-    d.cond((32, 0), (32, 30), 'C', 'd'); d.res((62, 0), (62, 30), 'Z_2', 'd'); d.fil((.6, 30), (62, 30))
+    d.cond((32, 0), (32, 30), 'C', 'd'); d.res((62, 0), (62, 30), 'Z_2', 'd'); d.fil((.6, 30), (62, 30)); d.fil((64.5, 17.4), (66.7, 17.4))
     d.fleche((3, 27), (3, 3), 'u_1', 'd'); d.fleche((54, 27), (54, 3), 'u_2', 'g')
     d.noeud((32, 0), 'K', 'h'); d.noeud((32, 30), 'M', 'b'); d.noeud((62, 0), 'A_2', 'h'); d.noeud((62, 30), 'B_2', 'b')
     return d

@@ -1,0 +1,100 @@
+@meta
+titre: Fonction de transfert. Caractéristiques du signal de sortie
+chapeau: Un filtre passe-bande sélectif reçoit un signal carré. Il n'en retient pratiquement qu'un harmonique, et la sortie est presque sinusoïdale.
+description: E6.2 Filtre actif passe-bande : fonction de transfert, diagramme de Bode et réponse à un signal carré.
+motscles: filtre passe-bande, facteur de qualité, amplificateur opérationnel, signal carré, série de Fourier, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant. L'amplificateur opérationnel est idéal et fonctionne en régime linéaire. La tension d'entrée \(e\) est d'abord sinusoïdale, de pulsation \(\omega\).
+
+@fig E6_2_enon_img1.svg | L'entrée e est reliée par la résistance R1 au point A. Le point A est relié à la masse par R, à la sortie par un condensateur C, et à l'entrée inverseuse par un second condensateur C. La résistance R2 relie la sortie à l'entrée inverseuse ; l'entrée non inverseuse est à la masse.
+
+@q Déterminer la fonction de transfert et la mettre sous la forme suivante, avec \(x=\omega/\omega_o\).
+
+@eq \underline{H}=\frac{H_{\text{o}}}{1+\mathrm{j}Q\left(x-\dfrac{1}{x}\right)}
+
+Exprimer \(H_{\text{o}}\), \(Q\) et \(\omega_o\). On posera \(R'=RR_1/\left(R+R_1\right)\).
+
+@q On donne \(C=1{,}0\ \mathrm{nF}\), \(R=0{,}56\ \mathrm{k\Omega}\), \(R_1=22\ \mathrm{k\Omega}\) et \(R_2=220\ \mathrm{k\Omega}\). Calculer \(H_{\text{o}}\), \(Q\) et \(\omega_o\).
+
+@q Tracer le diagramme de Bode en amplitude en fonction de \(X=\log x\).
+
+@q Le filtre reçoit un signal carré de fréquence \(f=4{,}8\ \mathrm{kHz}\), de développement
+
+@eq e\left(t\right)=\frac{2E_{\text{o}}}{\pi}\sum_{p=0}^{\infty}\frac{\sin\left[\left(2p+1\right)\omega t\right]}{2p+1}
+
+Déterminer les caractéristiques du signal de sortie.
+
+@corrige
+
+L'entrée non inverseuse est à la masse, et l'entrée inverseuse est donc au potentiel nul. Deux lois des nœuds, au point \(A\) et à l'entrée inverseuse, suffisent. Le signal carré étant une somme de sinusoïdes et le montage linéaire, chaque harmonique est ensuite filtré séparément.
+
+@h2 1. Fonction de transfert.
+
+La loi des nœuds au point \(A\) donne
+
+@eq \underline{v}_A\left(\frac{1}{R'}+2\,\mathrm{j}C\omega\right)=\frac{\underline{e}}{R_1}+\mathrm{j}C\omega\,\underline{s}
+
+À l'entrée inverseuse, la loi des nœuds s'écrit
+
+@eq \mathrm{j}C\omega\,\underline{v}_A+\frac{\underline{s}}{R_2}=0
+
+En reportant \(\underline{v}_A\) dans la première relation, on obtient
+
+@eq \underline{s}\left(\frac{1}{\mathrm{j}R'R_2C\omega}+\frac{2}{R_2}+\mathrm{j}C\omega\right)=-\,\frac{\underline{e}}{R_1}
+~~~
+\begin{gathered}\underline{s}\left(\frac{1}{\mathrm{j}R'R_2C\omega}+\frac{2}{R_2}+\mathrm{j}C\omega\right)\\[4pt]=-\,\frac{\underline{e}}{R_1}\end{gathered}
+
+soit
+
+@eq(1) \underline{H}=\frac{-R_2/2R_1}{1+\mathrm{j}\left(\dfrac{R_2C\omega}{2}-\dfrac{1}{2R'C\omega}\right)}
+
+L'identification avec la forme demandée donne
+
+@res(2) H_{\text{o}}=-\,\frac{R_2}{2R_1}
+
+@res(3) \omega_o=\frac{1}{C\sqrt{R'R_2}}
+
+@res(4) Q=\frac{1}{2}\sqrt{\frac{R_2}{R'}}
+
+@h2 2. Applications numériques.
+
+@num \begin{gathered}R'=546\ \mathrm{\Omega} \\[4pt] H_{\text{o}}=-5{,}0 \\[4pt] Q=10 \\[4pt] \omega_o=9{,}12\times 10^{4}\ \mathrm{rad\cdot s^{-1}}\end{gathered}
+
+La fréquence centrale \(f_o=\omega_o/2\pi\) vaut 14,5 kHz.
+
+@h2 3. Diagramme de Bode.
+
+Le gain en décibels s'écrit
+
+@eq G_{\mathrm{dB}}=20\log\left|H_{\text{o}}\right|-10\log\left[1+Q^{2}\left(x-\frac{1}{x}\right)^{2}\right]
+~~~
+\begin{aligned}G_{\mathrm{dB}}={}&20\log\left|H_{\text{o}}\right|\\&-10\log\left[1+Q^{2}\left(x-\frac{1}{x}\right)^{2}\right]\end{aligned}
+
+Aux basses fréquences, le diagramme asymptotique est la droite
+
+@eq G_{\mathrm{dB}}=-6+20X
+
+et, aux hautes fréquences,
+
+@eq G_{\mathrm{dB}}=-6-20X
+
+Les deux droites se coupent en \(X=0\), à \(-6\ \mathrm{dB}\). La courbe réelle y atteint \(20\log 5\), soit \(14\ \mathrm{dB}\) : le pic, situé 20 dB au-dessus des asymptotes, traduit la sélectivité du filtre.
+
+@fig E6_2_cor_img1.svg | Gain en décibels en fonction de X : un pic étroit de quatorze décibels en X nul, au-dessus de deux asymptotes qui se coupent à moins six décibels.
+
+@h2 4. Signal de sortie.
+
+Le rapport \(f_o/f\) vaut 3,02 : l'harmonique de rang 3, de fréquence \(3f=14{,}4\ \mathrm{kHz}\), est presque à la fréquence centrale. Pour lui, \(x=0{,}992\), d'où
+
+@num \begin{gathered}\left|\underline{H}\right|=4{,}93 \\[4pt] \arg\underline{H}=-2{,}98\ \mathrm{rad}\end{gathered}
+
+L'amplitude correspondante à la sortie vaut
+
+@eq \frac{2E_{\text{o}}}{3\pi}\times 4{,}93=1{,}05\,E_{\text{o}}
+
+Les harmoniques voisins sont très atténués : le fondamental sort avec l'amplitude \(0{,}12\,E_{\text{o}}\), l'harmonique de rang 5 avec \(0{,}060\,E_{\text{o}}\). La sortie est donc voisine d'une sinusoïde de fréquence 14,4 kHz, légèrement déformée par ces deux termes :
+
+@res(5) s\left(t\right)\simeq 1{,}05\,E_{\text{o}}\sin\left(3\omega t-2{,}98\right)

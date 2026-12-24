@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M7.6 Mouvement d’un satellite artificiel — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="M7.6 Problème sur un satellite : trajectoire, énergie, freinage atmosphérique, durée de chute et trajectoire en spirale.">
+<meta name="keywords" content="mécanique, forces centrales, satellite, frottement, spirale, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/m7/m7_6.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/m7/m7_6.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">M7 — Force centrale conservative. Mouvements newtoniens.</a>
+  <span class="sep">›</span>
+  M7.6
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · M7.6</p>
+  <h1>Mouvement d’un satellite artificiel</h1>
+  <p class="chapeau">De la trajectoire elliptique à la chute due au freinage atmosphérique, ce problème suit toute la vie d’un satellite.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>On considère un satellite de masse \(m\) soumis à l’attraction gravitationnelle de la Terre, supposée sphérique, de centre <span class="lie">\(O\),</span> de rayon \(R_T\) et de masse <span class="lie">\(M_T\).</span> On admet que <span class="lie">\(m\ll M_T\),</span> la Terre pouvant donc être considérée comme fixe. On pose <span class="lie">\(k=GM_Tm\),</span> où \(G\) est la constante de la gravitation universelle.</p>
+
+  <p><strong>Partie 1.</strong></p>
+
+  <ol class="questions">
+    <li>Donner l’expression de la force \(\overrightarrow{f}\) s’exerçant sur le satellite.</li>
+    <li>Montrer que la trajectoire du satellite par rapport à la Terre est plane. On pourra faire l’étude en coordonnées cylindriques <span class="lie">\(\left(r,\theta,z\right)\),</span> de vecteurs unitaires <span class="lie">\(\left(\overrightarrow{u}_r,\overrightarrow{u}_{\theta},\overrightarrow{u}_z\right)\),</span> avec \(\overrightarrow{u}_z\) orthogonal au plan de la trajectoire.</li>
+    <li>La trajectoire du satellite est une ellipse d’équation <span class="lie">\(r=p/\left(1+e\cos\theta\right)\),</span> où le paramètre \(p\) et l’excentricité \(e\) sont des constantes, l’axe polaire étant confondu avec l’axe focal. Exprimer \(p\) en fonction de \(L\) (moment cinétique du satellite par rapport à <span class="lie">\(O\)),</span> \(k\) et <span class="lie">\(m\).</span></li>
+  </ol>
+
+  <p>On nomme périgée \(P\) le point de la trajectoire le plus proche de la Terre et apogée \(A\) le plus éloigné. On note \(\left(r_P,v_P\right)\) et \(\left(r_A,v_A\right)\) la distance au centre et la vitesse du satellite en ces points.</p>
+
+  <ol class="questions" style="counter-reset:q 3">
+    <li>Calculer l’excentricité \(e\) en fonction de \(r_A\) et <span class="lie">\(r_P\).</span></li>
+    <li>Calculer le rapport \(v_P/v_A\) en fonction de <span class="lie">\(e\).</span></li>
+  </ol>
+
+  <p><strong>Partie 2.</strong></p>
+
+  <ol class="questions" style="counter-reset:q 5">
+    <li>Déterminer l’énergie potentielle \(E_p\left(r\right)\) du satellite, avec <span class="lie">\(E_p\left(\infty\right)=0\).</span> La trajectoire étant désormais supposée circulaire et uniforme, de rayon <span class="lie">\(r_{\text{o}}=R_T+h\),</span> établir une relation simple entre l’énergie cinétique \(E_{\mathrm{c}}\) et l’énergie potentielle.</li>
+  </ol>
+
+  <p>Le satellite subit des frottements sur les hautes couches de l’atmosphère, équivalents à une force de freinage de module <span class="lie">\(f=\lambda mv^{2}\).</span> Ce freinage est très faible, et les révolutions restent presque circulaires : à chacune, l’altitude <span class="lie">\(h\),</span> comptée à partir de la surface de la Terre, varie de <span class="lie">\(\Delta h\),</span> avec \(\Delta h\lt 0\) et <span class="lie">\(\left|\Delta h\right|\ll h\).</span></p>
+
+  <ol class="questions" style="counter-reset:q 6">
+    <li>Calculer la variation de vitesse \(\Delta v\) en fonction de \(\Delta h\) et de la période \(T\) de révolution.</li>
+    <li>Justifier l’évolution de la vitesse du satellite.</li>
+    <li>Exprimer \(\lambda\) en fonction de <span class="lie">\(h\),</span> \(\Delta h\) et <span class="lie">\(R_T\).</span></li>
+    <li>La perte relative d’énergie mécanique étant faible à chaque révolution, calculer le temps \(\tau\) au bout duquel le satellite s’écrasera sur la Terre, en supposant que la loi de frottement reste la même pendant toute la chute.</li>
+  </ol>
+
+  <p>Sur quelques révolutions, la trajectoire du satellite peut être décrite dans son plan par l’équation polaire <span class="lie">\(r=r_{\text{o}}\,\mathrm{e}^{-\alpha\theta}\),</span> où \(e\) désigne ici la base de l’exponentielle.</p>
+
+  <ol class="questions" style="counter-reset:q 10">
+    <li>Exprimer \(\alpha\) en fonction de <span class="lie">\(\Delta h\),</span> \(R_T\) et <span class="lie">\(h\).</span></li>
+    <li>Exprimer en fonction de \(r_{\text{o}}\) et \(\alpha\) la distance \(D\) parcourue par le satellite au cours d’une révolution. Comparer à la circonférence d’une orbite circulaire.</li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>La première partie utilise les lois des forces centrales. La seconde repose sur la relation entre vitesse et rayon d’une orbite circulaire, conservée approximativement malgré le freinage.</p>
+
+  <h2>1. Force.</h2>
+
+  <p>En notant \(M\) la position du satellite et <span class="lie">\(\overrightarrow{u}_r=\overrightarrow{OM}/r\),</span> la force s’écrit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \overrightarrow{f}=-\frac{k}{r^{2}}\,\overrightarrow{u}_r \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <h2>2. Mouvement plan.</h2>
+
+  <p>La force est centrale, donc \(\overrightarrow{L_O}=\overrightarrow{OM}\wedge m\overrightarrow{v}\) est constant. Le satellite reste dans le plan passant par \(O\) et perpendiculaire à ce vecteur.</p>
+
+  <h2>3. Paramètre.</h2>
+
+  <p>Avec \(u=1/r\) et <span class="lie">\(L=mr^{2}\dot{\theta}\),</span> la formule de Binet de l’accélération donne</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \frac{d^{2}u}{d\theta^{2}}+u=\frac{mk}{L^{2}} \]</div>
+  </div>
+
+  <p>dont la solution est de la forme \(u=\left(mk/L^{2}\right)\left(1+e\cos\theta\right)\) pour un axe polaire dirigé vers le périgée. On identifie</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ p=\frac{L^{2}}{mk} \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <h2>4. Excentricité.</h2>
+
+  <p>On a \(r_P=p/\left(1+e\right)\) et <span class="lie">\(r_A=p/\left(1-e\right)\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ e=\frac{r_A-r_P}{r_A+r_P} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <h2>5. Rapport des vitesses.</h2>
+
+  <p>En \(P\) et en <span class="lie">\(A\),</span> la vitesse est orthoradiale. La conservation du moment cinétique, <span class="lie">\(r_Pv_P=r_Av_A\),</span> donne</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \frac{v_P}{v_A}=\frac{1+e}{1-e} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <h2>6. Énergie sur une orbite circulaire.</h2>
+
+  <p>La relation <span class="lie">\(dE_p=-\overrightarrow{f}\cdot d\overrightarrow{OM}\),</span> avec <span class="lie">\(E_p\left(\infty\right)=0\),</span> donne <span class="lie">\(E_p=-k/r\).</span> Sur un cercle, <span class="lie">\(mv^{2}/r_{\text{o}}=k/r_{\text{o}}^{2}\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ E_{\mathrm{c}}=-\frac{E_p}{2} \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  </div>
+
+  <p>L’énergie mécanique vaut alors <span class="lie">\(E_{\mathrm{m}}=-E_{\mathrm{c}}\).</span></p>
+
+  <h2>7. Variation de vitesse.</h2>
+
+  <p>Comme <span class="lie">\(v^{2}=GM_T/\left(R_T+h\right)\),</span> la variation relative de \(v\) est <span class="lie">\(\Delta v/v=-\Delta h/2\left(R_T+h\right)\).</span> Avec <span class="lie">\(vT=2\pi\left(R_T+h\right)\),</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \Delta v=-\frac{\pi\,\Delta h}{T} \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  </div>
+
+  <h2>8. Évolution de la vitesse.</h2>
+
+  <p>Puisque <span class="lie">\(\Delta h\lt 0\),</span> la vitesse <strong>augmente</strong>. Le frottement diminue l’énergie mécanique ; comme <span class="lie">\(E_{\mathrm{c}}=-E_{\mathrm{m}}\),</span> l’énergie cinétique croît.</p>
+
+  <h2>9. Coefficient de frottement.</h2>
+
+  <p>Sur une révolution, la variation d’énergie mécanique est le travail du frottement, et elle vaut aussi l’opposé de celle de l’énergie cinétique :</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ -mv\,\Delta v=-\lambda mv^{2}\cdot 2\pi\left(R_T+h\right) \]</div>
+  </div>
+
+  <p>En y portant la relation (6), on obtient</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \lambda=-\frac{\Delta h}{4\pi\left(R_T+h\right)^{2}} \]</div>
+    <span class="eq-num">(7)</span>
+  </div>
+  </div>
+
+  <h2>10. Durée de la chute.</h2>
+
+  <p>La puissance du frottement vaut <span class="lie">\(-\lambda mv^{3}\),</span> et <span class="lie">\(E_{\mathrm{m}}=-mv^{2}/2\).</span> On a donc <span class="lie">\(mv\,dv/dt=\lambda mv^{3}\),</span> soit</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \frac{dv}{v^{2}}=\lambda\,dt \]</div>
+  </div>
+
+  <p>La vitesse passe de \(\sqrt{GM_T/\left(R_T+h\right)}\) à <span class="lie">\(\sqrt{GM_T/R_T}\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \tau=\frac{1}{\lambda\sqrt{GM_T}}\left(\sqrt{R_T+h}-\sqrt{R_T}\right) \]</div>
+    <span class="eq-num">(8)</span>
+  </div>
+  </div>
+
+  <h2>11. Coefficient de la spirale.</h2>
+
+  <p>Après un tour, <span class="lie">\(r_{\text{o}}\mathrm{e}^{-2\pi\alpha}=r_{\text{o}}+\Delta h\).</span> Pour <span class="lie">\(\alpha\ll 1\),</span> <span class="lie">\(\mathrm{e}^{-2\pi\alpha}\simeq 1-2\pi\alpha\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \alpha=-\frac{\Delta h}{2\pi\left(R_T+h\right)} \]</div>
+    <span class="eq-num">(9)</span>
+  </div>
+  </div>
+
+  <h2>12. Longueur d’une révolution.</h2>
+
+  <p>L’élément de longueur vérifie <span class="lie">\(ds^{2}=dr^{2}+r^{2}d\theta^{2}\),</span> avec <span class="lie">\(dr=-\alpha r\,d\theta\),</span> soit <span class="lie">\(ds=r\sqrt{1+\alpha^{2}}\,d\theta\).</span> L’intégration sur un tour donne</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ D=\frac{r_{\text{o}}\sqrt{1+\alpha^{2}}}{\alpha}\left(1-\mathrm{e}^{-2\pi\alpha}\right) \]</div>
+    <span class="eq-num">(10)</span>
+  </div>
+  </div>
+
+  <p>Au premier ordre en <span class="lie">\(\alpha\),</span> <span class="lie">\(D\simeq 2\pi r_{\text{o}}\left(1-\pi\alpha\right)\),</span> soit la circonférence \(2\pi r_{\text{o}}\) diminuée de <span class="lie">\(\pi\left|\Delta h\right|\).</span></p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="m7_5.html">← M7.5<span class="titre-exo"> Rencontre orbitale</span></a>
+    <a href="m7_7.html">M7.7<span class="titre-exo"> Comètes</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

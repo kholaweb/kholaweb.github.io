@@ -1,0 +1,262 @@
+"""Schémas des exercices M2.1 à M2.11."""
+import math, os, sys
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
+from schemas import Dessin, planche, COURBES   # noqa: E402
+
+F = os.path.join(ICI, 'figures')
+PI, cos, sin, exp, sqrt = math.pi, math.cos, math.sin, math.exp, math.sqrt
+
+
+def trace(d, pts, couleur=0):
+    """Ligne continue colorée passant par les points (en mm, ordonnées vers le bas)."""
+    ch = 'M ' + ' L '.join('%.3f %.3f' % p for p in pts)
+    d.brut('<path d="%s" fill="none" stroke="%s" stroke-width="0.3"/>' % (ch, COURBES[couleur]), *pts)
+
+
+def courbe(d, f, t0, t1, n=600, couleur=0):
+    """Courbe paramétrée f(t) = (x, y) en mm, y compté vers le haut."""
+    pts = [f(t0 + (t1 - t0) * k / n) for k in range(n + 1)]
+    trace(d, [(x, -y) for x, y in pts], couleur)
+
+
+def pt(x, y):
+    return (x, -y)
+
+
+def axes(d, x0, x1, y0, y1, nx='x', ny='y', origine=True):
+    d.fleche(pt(x0, 0), pt(x1, 0)); d.fleche(pt(0, y0), pt(0, y1))
+    d.texte(x1 + 1.0, 3.2, nx, 'start'); d.texte(1.4, -y1 + 1.0, ny, 'start')
+    if origine:
+        d.texte(-1.4, 3.4, 'O', 'end')
+
+
+def vecteur(d, p, v, nom=None, cote='h'):
+    d.fleche(pt(*p), pt(p[0] + v[0], p[1] + v[1]), nom, cote)
+
+
+def arc(d, o, r, a0, a1, nom=None, ecart=1.8):
+    """Arc de centre o (y vers le haut) entre les angles polaires a0 et a1."""
+    p, q = (o[0] + r * cos(a0), o[1] + r * sin(a0)), (o[0] + r * cos(a1), o[1] + r * sin(a1))
+    d.brut('<path class="s" d="M %.3f %.3f A %.3f %.3f 0 %d 0 %.3f %.3f"/>'
+           % (p[0], -p[1], r, r, 1 if a1 - a0 > PI else 0, q[0], -q[1]), pt(*p), pt(*q))
+    if nom:
+        m = (a0 + a1) / 2
+        d.texte(o[0] + (r + ecart) * cos(m), -(o[1] + (r + ecart) * sin(m)) + 1.1, nom)
+
+
+def polaire(d, r, th, L=9.0, ortho=True):
+    """Point M(r, th), rayon vecteur, angle et base polaire. Rend M."""
+    M = (r * cos(th), r * sin(th))
+    d.fil((0, 0), pt(*M), pointille=True)
+    vecteur(d, M, (L * cos(th), L * sin(th)), 'u_r', 'd')
+    if ortho:
+        vecteur(d, M, (-L * sin(th), L * cos(th)), 'u_θ', 'h')
+    d.point(pt(*M), 'M', 'bd', 1.4)
+    return M
+
+
+
+
+def disque(d, p, r=1.3):
+    d.brut('<circle cx="%.3f" cy="%.3f" r="%.2f" fill="#000"/>' % (p[0], -p[1], r), pt(p[0] - r, p[1] - r), pt(p[0] + r, p[1] + r))
+
+
+def cercle(d, o, r, ry=None):
+    ry = r if ry is None else ry
+    d.brut('<ellipse class="s" cx="%.3f" cy="%.3f" rx="%.3f" ry="%.3f"/>' % (o[0], -o[1], r, ry),
+           pt(o[0] - r, o[1] - ry), pt(o[0] + r, o[1] + ry))
+
+
+def ligne(d, a, b, pointille=False):
+    d.fil(pt(*a), pt(*b), pointille=pointille)
+
+
+def ressort(d, a, b, n=8, l=1.6):
+    """Ressort en dents de scie de a à b."""
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = sqrt(dx * dx + dy * dy); ux, uy = dx / L, dy / L; nx, ny = -uy, ux
+    debut, fin = .2 * L, .8 * L
+    pts = [a, (a[0] + debut * ux, a[1] + debut * uy)]
+    for k in range(n):
+        s = debut + (fin - debut) * (k + .5) / n
+        e = l if k % 2 == 0 else -l
+        pts.append((a[0] + s * ux + e * nx, a[1] + s * uy + e * ny))
+    pts += [(a[0] + fin * ux, a[1] + fin * uy), b]
+    for p, q in zip(pts, pts[1:]):
+        ligne(d, p, q)
+
+
+def pesanteur(d, x, y, h=10):
+    d.fleche(pt(x, y), pt(x, y - h)); d.texte(x + 1.4, -y + h / 2, 'g', 'start')
+
+
+# M2.1 : pendule conique
+d = Dessin()
+L, al = 44.0, .5
+rc, H = L * sin(al), L * cos(al)
+d.fleche(pt(0, -H - 6), pt(0, 12)); d.texte(1.4, -10, 'z', 'start')
+d.fleche(pt(0, 0), pt(26, 0)); d.texte(27, 3, 'y', 'start')
+d.fleche(pt(0, 0), pt(-17, -8.5)); d.texte(-18, 11, 'x', 'end')
+d.texte(-1.6, -1.2, 'O', 'end')
+cercle(d, (0, -H), rc, .3 * rc)
+M = (rc * sin(.85), -H - .3 * rc * cos(.85))
+ligne(d, (0, 0), M)
+ligne(d, (0, -H), M, True)
+arc(d, (0, 0), 14, -PI / 2, math.atan2(M[1], M[0]), 'α', 2.2)
+disque(d, M)
+d.texte(M[0] + 2.4, -M[1] + 2.4, 'M', 'start')
+d.save('M2_1_enon_img1', F)
+
+# M2.2 : pendule simple
+d = Dessin()
+L, th = 34.0, .72
+d.fleche(pt(-4, 0), pt(32, 0)); d.texte(33, 3, 'y', 'start')
+d.fleche(pt(0, -38), pt(0, 9)); d.texte(1.4, -7, 'z', 'start')
+d.texte(-1.4, -1.2, 'O', 'end')
+M = (L * sin(th), -L * cos(th))
+ligne(d, (0, 0), M); disque(d, M)
+d.texte(M[0] + 2.4, -M[1] + 1.4, 'M', 'start')
+arc(d, (0, 0), 12, -PI / 2, -PI / 2 + th, 'θ', 2.4)
+d.save('M2_2_enon_img1', F)
+
+# M2.3 : sphère dans un bassin
+d = Dessin()
+a, prof = 5.0, 42.0
+ligne(d, (-22, 9), (-22, -prof)); ligne(d, (-22, -prof), (22, -prof)); ligne(d, (22, -prof), (22, 9))
+ligne(d, (-22, a), (22, a))
+cercle(d, (0, 0), a); d.point(pt(0, 0), 'O', 'g', 1.2)
+d.fleche(pt(0, 0), pt(0, -20), 'v_o', 'd')
+d.fleche(pt(27, 0), pt(27, -18)); d.texte(28.4, 19, 'z', 'start'); ligne(d, (25.8, 0), (28.2, 0)); d.texte(28.4, 1, '`0`', 'start')
+ligne(d, (-27, a), (-27, -prof)); ligne(d, (-28.2, a), (-25.8, a)); ligne(d, (-28.2, -prof), (-25.8, -prof))
+d.texte(-29, (prof - a) / 2, 'h', 'end')
+d.save('M2_3_cor_img1', F)
+
+# M2.4 : point sur une sphère
+d = Dessin()
+R, eps, th = 22.0, .16, .85
+cercle(d, (0, 0), R)
+ligne(d, (0, 0), (0, R + 7)); d.texte(-1.8, -R - 4, 'A', 'end')
+M0 = (R * sin(eps), R * cos(eps)); M = (R * sin(th), R * cos(th))
+ligne(d, (0, 0), M0); ligne(d, (0, 0), M)
+disque(d, M0, .9); disque(d, M)
+d.texte(M0[0] + 1.4, -M0[1] - 2.2, 'M_o', 'start'); d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
+arc(d, (0, 0), 14, PI / 2 - eps, PI / 2, 'ε', 2.2)
+arc(d, (0, 0), 8, PI / 2 - th, PI / 2, 'θ', 2.4)
+d.texte(-1.8, 1.4, 'O', 'end')
+d.save('M2_4_enon_img1', F)
+
+# M2.5 : tir avec frottement
+tau, v0, al, g = 1.0, 22.0, .95, 10.0
+traj = lambda t: (1.9 * tau * v0 * cos(al) * (1 - exp(-t / tau)), 1.9 * (tau * (v0 * sin(al) + g * tau) * (1 - exp(-t / tau)) - g * tau * t))
+d = Dessin()
+xa = 1.9 * tau * v0 * cos(al)
+axes(d, -4, xa + 14, -16, 30, 'x', 'z')
+courbe(d, traj, 0, 3.4)
+ligne(d, (xa, -16), (xa, 28), True)
+vecteur(d, (0, 0), (10 * cos(al), 10 * sin(al)))
+d.texte(2.6, -9.6, 'v_o', 'end')
+arc(d, (0, 0), 5, 0, al, 'α', 2.0)
+d.texte(xa, 19.6, 'x = 1/K_3' if False else '`1/`K_3', 'middle')
+d.save('M2_5_cor_img1', F)
+
+# M2.6 : force centrale amortie
+d = Dessin()
+a = 28.0
+sp = lambda t: (a * exp(-t / 4.5) * cos(PI / 2 + t), a * exp(-t / 4.5) * sin(PI / 2 + t))
+axes(d, -26, 26, -20, 36)
+courbe(d, sp, 0, 8, 900)
+d.point(pt(0, a), 'P_o', 'hd', 1.4)
+P = sp(1.0)
+ligne(d, (0, 0), P, True)
+d.point(pt(*P), 'P', 'hg', 1.4)
+arc(d, (0, 0), 14, 0, PI / 2 + 1.0, 'θ', 2.2)
+d.save('M2_6_cor_img1', F)
+
+# M2.7 : particule sur un cerceau
+d = Dessin()
+R, th = 24.0, .68
+cercle(d, (0, 0), R)
+d.fleche(pt(0, 0), pt(R + 12, 0)); d.texte(R + 13, 3, 'y', 'start')
+d.fleche(pt(0, 0), pt(0, -R - 11)); d.texte(-1.6, R + 11, 'x', 'end')
+d.texte(-1.6, -1.2, 'O', 'end')
+M = (R * sin(th), -R * cos(th))
+ligne(d, (0, 0), M)
+vecteur(d, M, (10 * sin(th), -10 * cos(th)), 'u_r', 'd')
+vecteur(d, M, (10 * cos(th), 10 * sin(th)))
+d.texte(M[0] + 11 * cos(th) + 1.6, -(M[1] + 11 * sin(th)), 'u_θ', 'start')
+disque(d, M); d.texte(M[0] + 2.6, -M[1] + .4, 'M', 'start')
+arc(d, (0, 0), 9, -PI / 2, -PI / 2 + th, 'θ', 2.2)
+ligne(d, (0, 0), (R * cos(.6), R * sin(.6))); d.texte(.55 * R * cos(.6), -.55 * R * sin(.6) - 1.6, 'R')
+pesanteur(d, R + 12, R - 4)
+d.save('M2_7_enon_img1', F)
+
+# M2.8 : tir
+d = Dessin()
+axes(d, -3, 46, -3, 32, 'y', 'z')
+vecteur(d, (0, 0), (14 * cos(.8), 14 * sin(.8)), 'v_o', 'h')
+arc(d, (0, 0), 6, 0, .8, 'α', 2.0)
+pesanteur(d, 36, 28)
+d.save('M2_8_enon_img1', F)
+
+# M2.8 : parabole de sûreté et deux tirs
+d = Dessin()
+p = 44.0                      # portée maximale v0²/g
+axes(d, -4, p + 9, -3, 32, 'y', 'z')
+courbe(d, lambda y: (y, p / 2 - y * y / (2 * p)), 0, p, couleur=1)
+ym, zm = .55 * p, .2 * p
+D = sqrt(p * p - 2 * p * zm - ym * ym)
+for u, c in (((p - D) / ym, 0), ((p + D) / ym, 0)):
+    z = lambda y, u=u: y * u - y * y * (1 + u * u) / (2 * p)
+    fin = 2 * p * u / (1 + u * u)
+    courbe(d, lambda y, z=z: (y, z(y)), 0, fin, couleur=c)
+d.point(pt(ym, zm), 'M', 'hd', 1.4)
+d.texte(1.6, -p / 2 - 1.4, 'v_o²/2g' if False else '`sommet`', 'start') if False else None
+d.fil((-.9, -p / 2), (.9, -p / 2)); d.texte(-1.6, -p / 2 + 1.1, 'H', 'end')
+d.fil((p, -.9), (p, .9)); d.texte(p, 3.8, '`2`H')
+d.save('M2_8_cor_img1', F)
+
+# M2.9 : anneau sur un cercle avec ressort
+d = Dessin()
+R, th = 22.0, .72
+cercle(d, (0, 0), R)
+d.fleche(pt(-R - 6, 0), pt(R + 12, 0)); d.texte(R + 13, 3, 'x', 'start')
+d.fleche(pt(0, -R - 5), pt(0, R + 10)); d.texte(1.4, -R - 8, 'z', 'start')
+A, M = (-R, 0), (R * cos(th), R * sin(th))
+ressort(d, A, M)
+ligne(d, (0, 0), M, True)
+d.texte(-R - 1.6, 4.4, 'A', 'end'); d.texte(R + 1.6, 4.4, 'B', 'start'); d.texte(1.4, 4.4, 'O', 'start')
+disque(d, M); d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
+arc(d, (0, 0), 8, 0, th, 'θ', 2.2)
+pesanteur(d, R + 10, R + 4)
+d.save('M2_9_enon_img1', F)
+
+# M2.11 : bille dans un tube tournant
+d = Dessin()
+u, n = (cos(-.24), sin(-.24)), (-sin(-.24), cos(-.24))
+L = 30.0
+for e in (.9, -.9):
+    ligne(d, (-L * u[0] + e * n[0], -L * u[1] + e * n[1]), (L * u[0] + e * n[0], L * u[1] + e * n[1]))
+d.fleche(pt(0, -10), pt(0, 24)); d.texte(1.4, -22, 'z', 'start')
+d.fleche(pt(0, 0), pt(34, 0)); d.texte(35, 3, 'y', 'start')
+d.fleche(pt(0, 0), pt(-16, -13)); d.texte(-17, 15, 'x', 'end')
+d.brut('<path class="s" d="M -5 -15.6 A 5 1.8 0 1 0 5 -15.6"/>', (-5, -17.4), (5, -13.8))
+d.fleche((4.4, -14.9), (5, -15.8)); d.texte(7.4, -14.6, 'ω', 'start')
+B = (17 * u[0], 17 * u[1])
+for p0 in ((0, 0), B):
+    ligne(d, p0, (p0[0] - 7 * n[0], p0[1] - 7 * n[1]), True)
+m0 = (B[0] / 2 - 6 * n[0], B[1] / 2 - 6 * n[1])
+d.fleche(pt(*m0), pt(-6 * n[0], -6 * n[1])); d.fleche(pt(*m0), pt(B[0] - 6 * n[0], B[1] - 6 * n[1]))
+d.texte(m0[0] - 1.0, -m0[1] + 3.8, 'r')
+disque(d, B, 1.2); d.texte(B[0] + .6, -B[1] - 2.8, 'B')
+d.texte(-1.6, -1.6, 'O', 'end')
+d.texte(-L * u[0] - 1.0, L * u[1] - 2.6, 'T')
+pesanteur(d, 26, 20)
+d.save('M2_11_enon_img1', F)
+
+# M2.10 : même figure que M2.6
+d0 = open(os.path.join(F, 'M2_6_cor_img1.svg'), encoding='utf-8').read()
+open(os.path.join(F, 'M2_10_cor_img1.svg'), 'w', encoding='utf-8', newline='\n').write(d0)
+
+planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M2.png'))
+print('figures écrites')

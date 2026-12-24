@@ -1,0 +1,74 @@
+@meta
+titre: Étude d'un filtre coupe-bande. Interprétation de courbes
+chapeau: Le même réjecteur, réglé avec un grand puis un petit facteur de qualité, transforme un créneau de deux façons très différentes.
+description: E5.12 Filtre coupe-bande RLC : dimensionnement et interprétation de sa réponse à un signal créneau.
+motscles: coupe-bande, facteur de qualité, signal créneau, série de Fourier, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le dispositif suivant, dont la sortie est ouverte.
+
+@fig E5_12_enon_img1.svg | Une résistance R en série entre l'entrée et la sortie ; en dérivation sur la sortie, une bobine L en série avec un condensateur C.
+
+@q Montrer qualitativement que ce montage est un filtre coupe-bande.
+
+@q Déterminer la fonction de transfert et les éléments caractéristiques du filtre : fréquence rejetée \(f_o\), facteur de qualité \(Q\), bande coupée à \(-3\ \mathrm{dB}\). Sachant que \(L=10\ \mathrm{mH}\), calculer \(C\) et \(R\) pour que \(f_o\) soit égale à 1000 Hz et \(Q\) égal à 10, puis à \(0{,}1\).
+
+@q Interpréter les réponses des deux filtres à un signal créneau d'amplitude \(0{,}5\ \mathrm{V}\) et de fréquence 1000 Hz, représentées ci-dessous.
+
+@fig E5_12_enon_img2.svg | Réponses au créneau. Pour Q égal 10, la sortie oscille entre plus et moins 0,5 volt avec une forme en arches. Pour Q égal 0,1, la sortie est formée d'impulsions brèves de 1 volt à chaque front, sur un fond faible.
+
+@corrige
+
+Le comportement aux fréquences extrêmes et à la résonance suffit pour identifier le filtre. La réponse au créneau s'interprète à partir de la décomposition de celui-ci en harmoniques.
+
+@h2 1. Étude qualitative.
+
+Aux très basses fréquences, le condensateur se comporte comme un interrupteur ouvert ; aux très hautes fréquences, c'est la bobine qui se comporte ainsi. Dans les deux cas, aucun courant ne traverse \(R\) et \(s=e\). À la résonance du dipôle \(\left(L,C\right)\) série, son impédance est nulle et \(s=0\). Le montage rejette donc les fréquences voisines de
+
+@res(1) f_o=\frac{1}{2\pi\sqrt{LC}}
+
+@h2 2. Fonction de transfert et composants.
+
+Le pont diviseur donne
+
+@eq \underline{H}=\frac{\mathrm{j}\left(L\omega-\dfrac{1}{C\omega}\right)}{R+\mathrm{j}\left(L\omega-\dfrac{1}{C\omega}\right)}
+
+c'est-à-dire, en multipliant le numérateur et le dénominateur par \(\mathrm{j}C\omega\),
+
+@eq \underline{H}=\frac{1-LC\omega^{2}}{1-LC\omega^{2}+\mathrm{j}RC\omega}
+
+soit, avec \(x=f/f_o\),
+
+@res(2) \begin{gathered}\underline{H}=\frac{1-x^{2}}{1-x^{2}+\mathrm{j}\dfrac{x}{Q}} \\[6pt]  Q=\frac{2\pi f_oL}{R}\end{gathered}
+
+La bande coupée à \(-3\ \mathrm{dB}\) est l'ensemble des fréquences pour lesquelles \(\left|\underline{H}\right|\leqslant 1/\sqrt{2}\), soit \(\left|1-x^{2}\right|\leqslant x/Q\). Elle va de \(f_1\) à \(f_2\), avec
+
+@res(3) f_{1,2}=f_o\left(\sqrt{1+\frac{1}{4Q^{2}}}\mp\frac{1}{2Q}\right)
+
+Sa largeur est
+
+@res(4) \Delta f=\frac{f_o}{Q}=\frac{R}{2\pi L}
+
+Les relations (1) et (2) donnent
+
+@eq \begin{gathered}C=\frac{1}{4\pi^{2}f_o^{2}L} \\[6pt] R=\frac{2\pi f_oL}{Q}\end{gathered}
+
+soit, avec les valeurs données,
+
+@num \begin{gathered}C=2{,}5\ \mathrm{\mu F} \\[4pt] R=6{,}3\ \Omega\quad\left(Q=10\right) \\[4pt] R=6{,}3\times 10^{2}\ \Omega\quad\left(Q=0{,}1\right)\end{gathered}
+
+La bande coupée va de \(951\ \mathrm{Hz}\) à \(1051\ \mathrm{Hz}\) pour \(Q=10\), et de \(99\ \mathrm{Hz}\) à \(10{,}1\ \mathrm{kHz}\) pour \(Q=0{,}1\).
+
+@h2 3. Réponses au créneau.
+
+Le créneau d'amplitude \(E=0{,}5\ \mathrm{V}\), de fréquence \(f_o\) et de pulsation \(\omega_o=2\pi f_o\), ne contient que les harmoniques impairs :
+
+@eq e\left(t\right)=\frac{4E}{\pi}\left(\sin\omega_ot+\frac{\sin 3\omega_ot}{3}+\frac{\sin 5\omega_ot}{5}+\dots\right)
+~~~
+\begin{aligned}e\left(t\right)=\frac{4E}{\pi}\Big(&\sin\omega_ot+\frac{\sin 3\omega_ot}{3}\\[4pt]&+\frac{\sin 5\omega_ot}{5}+\dots\Big)\end{aligned}
+
+Pour \(Q=10\), la bande coupée, de largeur \(100\ \mathrm{Hz}\), ne contient que le fondamental. Les harmoniques suivants passent presque sans modification : la sortie est très voisine du créneau privé de son fondamental. Elle vaut \(\pm 0{,}5\ \mathrm{V}\) aux fronts et, au milieu d'une demi-période positive, \(E\left(1-4/\pi\right)\simeq -0{,}14\ \mathrm{V}\) ; la valeur est opposée au milieu d'une demi-période négative.
+
+Pour \(Q=0{,}1\), la bande coupée s'étend d'environ \(99\ \mathrm{Hz}\) à \(10\ \mathrm{kHz}\) : le fondamental est supprimé et les premiers harmoniques sont fortement atténués. Il ne reste pour l'essentiel que les variations rapides, c'est-à-dire les fronts. Au passage d'un front, le courant dans la bobine est continu, donc la tension aux bornes de \(R\) aussi : la sortie subit le même saut de \(1\ \mathrm{V}\) que l'entrée. Elle revient ensuite, en quelques constantes de temps \(L/R=16\ \mathrm{\mu s}\), à la tension du condensateur, qui reste faible car sa constante de temps \(RC=1{,}6\ \mathrm{ms}\) vaut plus de trois demi-périodes.

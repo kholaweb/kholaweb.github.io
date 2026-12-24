@@ -1,0 +1,86 @@
+@meta
+titre: Filtre à avance de phase. Diagramme de Nyquist
+chapeau: Deux pulsations caractéristiques séparées d'une décade : la phase avance jusqu'à environ 55 degrés. Dans le plan complexe, la fonction de transfert décrit un demi-cercle.
+description: E5.13 Correcteur à avance de phase : fonction de transfert, diagramme de Bode et diagramme de Nyquist.
+motscles: avance de phase, diagramme de Nyquist, diagramme de Bode, fonction de transfert, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant, dont la sortie est ouverte.
+
+@fig E5_13_enon_img1.svg | Entre l'entrée e et la sortie s : R1 en parallèle avec C en série sur la ligne, puis R2 en dérivation sur la sortie.
+
+On donne \(R_1=100\ \mathrm{k\Omega}\), \(R_2=11{,}1\ \mathrm{k\Omega}\) et \(C=0{,}50\ \mathrm{nF}\).
+
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) et la mettre sous la forme suivante, en précisant \(K\) et \(\tau\).
+
+@eq \underline{H}=\frac{1}{K}\;\frac{1+\mathrm{j}\omega K\tau}{1+\mathrm{j}\omega\tau}
+
+@q Tracer le diagramme de Bode du filtre en fonction de \(X=\log x\), avec \(x=\omega/\omega_o\), \(\omega_o=\sqrt{\omega_1\omega_2}\), \(\omega_1=1/K\tau\) et \(\omega_2=1/\tau\).
+
+@q On représente \(\underline{H}\) dans le plan complexe par le point \(M\). Soient \(A\) le point correspondant à \(\omega=0\) et \(B\) le point correspondant à \(\omega\to\infty\). Exprimer les nombres complexes associés aux vecteurs \(\overrightarrow{AM}\) et \(\overrightarrow{BM}\).
+
+@q En examinant leur quotient, déterminer la nature du diagramme de Nyquist, courbe décrite par \(M\) quand \(\omega\) varie de zéro à l'infini. Doit-on en conserver la partie située au-dessus ou au-dessous de l'axe réel ?
+
+@corrige
+
+Le dipôle \(\left(R_1,C\right)\) parallèle et la résistance \(R_2\) forment un pont diviseur de tension.
+
+@h2 1. Fonction de transfert.
+
+@eq \begin{aligned}\underline{H}&=\frac{R_2}{R_2+\dfrac{R_1}{1+\mathrm{j}R_1C\omega}}\\[6pt]&=\frac{R_2}{R_1+R_2}\;\frac{1+\mathrm{j}R_1C\omega}{1+\mathrm{j}\dfrac{R_1R_2}{R_1+R_2}C\omega}\end{aligned}
+
+L'identification donne
+
+@res(1) \begin{gathered}K=\frac{R_1+R_2}{R_2} \\[6pt] \tau=\frac{R_1R_2}{R_1+R_2}\,C\end{gathered}
+
+@num \begin{gathered}K=10 \\[6pt] \tau=5{,}0\ \mathrm{\mu s} \\[6pt]  K\tau=R_1C=50\ \mathrm{\mu s}\end{gathered}
+
+@h2 2. Diagramme de Bode.
+
+Les pulsations réduites caractéristiques, \(x_1=\omega_1/\omega_o=1/\sqrt{K}\) et \(x_2=\omega_2/\omega_o=\sqrt{K}\), correspondent à \(X=\mp 0{,}5\). La fonction de transfert s'écrit
+
+@eq \underline{H}=\frac{1+\mathrm{j}x\sqrt{K}}{K\left(1+\mathrm{j}x/\sqrt{K}\right)}
+
+et le gain
+
+@res(2) G_{\mathrm{dB}}=-20\log K+10\log\left(1+Kx^{2}\right)-10\log\left(1+\frac{x^{2}}{K}\right)
+~~~
+\begin{aligned}G_{\mathrm{dB}}={}&-20\log K\\&+10\log\left(1+Kx^{2}\right)\\&-10\log\left(1+\frac{x^{2}}{K}\right)\end{aligned}
+
+Il vaut \(-20\ \mathrm{dB}\) aux basses fréquences et tend vers \(0\ \mathrm{dB}\) aux hautes. Le diagramme asymptotique vaut \(-20\ \mathrm{dB}\) jusqu'à \(X=-0{,}5\), monte de \(20\ \mathrm{dB}\) par décade jusqu'à \(X=0{,}5\), puis reste à \(0\ \mathrm{dB}\). La courbe réelle passe par \(-17\), \(-10\) et \(-3\ \mathrm{dB}\) en \(X=-0{,}5\), \(0\) et \(0{,}5\). La phase est
+
+@res(3) \varphi=\arctan\left(x\sqrt{K}\right)-\arctan\frac{x}{\sqrt{K}}
+
+Elle est positive, d'où le nom d'avance de phase. Sa dérivée, du signe de \(\left(K-1\right)\left(1-x^{2}\right)\), s'annule pour \(x=1\) : la phase est maximale pour \(\omega=\omega_o=1/\left(\tau\sqrt{K}\right)\), où elle vaut
+
+@eq \varphi_{\text{max}}=\arctan\sqrt{K}-\arctan\frac{1}{\sqrt{K}}
+
+soit
+
+@num \begin{gathered}\omega_o=6{,}3\times 10^{4}\ \mathrm{rad\cdot s^{-1}} \\[4pt] \varphi_{\text{max}}=55^{\circ}\end{gathered}
+
+@fig E5_13_cor_img1.svg | Gain en décibels en fonction de X : palier à moins vingt, montée de vingt décibels par décade entre moins 0,5 et 0,5, puis palier à zéro.
+
+@fig E5_13_cor_img2.svg | Phase en fonction de X, positive, maximale à 55 degrés en X nul.
+
+@h2 3. Vecteurs \(\overrightarrow{AM}\) et \(\overrightarrow{BM}\).
+
+Le point \(A\) a pour affixe \(1/K\) et le point \(B\) pour affixe 1 : les vecteurs \(\overrightarrow{AM}\) et \(\overrightarrow{BM}\) ont pour affixes \(\underline{H}-1/K\) et \(\underline{H}-1\). La réduction au même dénominateur donne
+
+@res(4) \begin{gathered}\underline{H}-\frac{1}{K}=\frac{K-1}{K}\;\frac{\mathrm{j}\omega\tau}{1+\mathrm{j}\omega\tau} \\[6pt] \underline{H}-1=-\frac{K-1}{K}\;\frac{1}{1+\mathrm{j}\omega\tau}\end{gathered}
+
+@h2 4. Diagramme de Nyquist.
+
+Le quotient des deux relations est
+
+@eq \frac{\underline{H}-1/K}{\underline{H}-1}=-\mathrm{j}\omega\tau
+
+Ce nombre est imaginaire pur : les vecteurs \(\overrightarrow{AM}\) et \(\overrightarrow{BM}\) sont perpendiculaires. Le point \(M\) appartient donc au cercle de diamètre \(AB\), de centre \(I\) et de rayon \(\rho\) donnés par
+
+@res(5) \begin{gathered}I\left(\frac{K+1}{2K},0\right) \\[6pt] \rho=\frac{K-1}{2K}\end{gathered}
+
+La phase étant positive, la partie imaginaire de \(\underline{H}\) l'est aussi : \(M\) décrit le demi-cercle situé au-dessus de l'axe réel, de \(A\) vers \(B\) lorsque la pulsation croît.
+
+@fig E5_13_cor_img3.svg | Demi-cercle supérieur de diamètre AB sur l'axe réel, de 0,1 à 1, avec un point M vu sous un angle droit.

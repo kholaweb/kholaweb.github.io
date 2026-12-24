@@ -248,6 +248,7 @@ d.fil((30, 0), (50, 0)); d.cond((32, 0), (32, 30), 'C', 'g'); d.res((50, 0), (50
 d.fil((24, 30), (50, 30)); d.interrupteur((12, 30), (24, 30), ouvert=True, nom='K', cote='h'); d.fil((0, 30), (12, 30))
 d.fil((50, 0), (60, 0)); d.fil((50, 30), (60, 30)); d.fleche((59, 27), (59, 3), 'u', 'd')
 d.noeud((32, 0)); d.noeud((32, 30)); d.noeud((50, 0)); d.noeud((50, 30))
+d.brut('', (18, 41.5))
 d.save('E3_10_enon_img1', F)
 
 k = .55                                                       # R'/(R+R')
@@ -258,9 +259,9 @@ d.courbe(g, lambda x: 1 - exp(-x), 0, 4.2); d.courbe(g, lambda x: k * (1 - exp(-
 d.rappel(g, (0, 0), (1.15, 1.15)); d.rappel(g, (0, 1), (4.2, 1)); d.rappel(g, (0, k), (4.2, k))
 d.rappel(g, (1, 1), (1, 0)); d.rappel(g, (k, k), (k, 0))
 d.repere(g, x=1, nom='τ', cote='b'); d.repere(g, x=k, nom="τ'"); d.repere(g, y=1, nom='CE')
-d.repere(g, y=k, nom="CE `R'`/(R+R')")
-d.texte(g.X(2.4), g.Y(1 - exp(-2.4)) + 4.0, "`sans R'`")
-d.texte(g.X(3.0), g.Y(k) + 4.0, "`avec R'`")
+d.repere(g, y=k, nom="CE R'/(R+R')")
+d.texte(g.X(2.4), g.Y(1 - exp(-2.4)) + 4.0, "`sans fuite`")
+d.texte(g.X(3.0), g.Y(k) + 4.0, "`avec fuite`")
 d.save('E3_10_cor_img1', F)
 
 
@@ -276,7 +277,7 @@ def circuit311():
     d.courant((84, 24), (84, 34), 'i_3', 'd')
     for p in ((44, 0), (64, 0), (84, 0), (44, 36), (64, 36), (84, 36)):
         d.noeud(p)
-    d.noeud((0, 0), 'A', 'hg'); d.noeud((0, 36), 'B', 'bg')
+    d.borne((0, 0), 'A', 'hg'); d.noeud((0, 36), 'B', 'bg')
     return d
 
 

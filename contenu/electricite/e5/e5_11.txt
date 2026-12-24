@@ -1,0 +1,86 @@
+@meta
+titre: Réalisation d'un filtre
+chapeau: Deux bobines, un condensateur et une résistance de charge bien choisie réalisent un passe-bas du troisième ordre.
+description: E5.11 Filtre passe-bas du troisième ordre : fonction de transfert par le théorème de Millman et diagramme de Bode.
+motscles: filtre passe-bas, troisième ordre, cellule en T, théorème de Millman, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Le circuit ci-dessous est alimenté entre les bornes d'entrée \(A\) et \(M\) par un générateur de tension sinusoïdale de pulsation \(\omega\) réglable, d'impédance interne négligeable, qui fournit une tension \(e\) de valeur efficace constante. Les bobines sont pures et le condensateur parfait. La sortie est ouverte.
+
+@fig E5_11_enon_img1.svg | Cellule en T : bobine L de A à B, condensateur C de B à la masse M, seconde bobine L de B à la sortie, résistance R en dérivation sur la sortie.
+
+On donne \(L=2{,}0\ \mathrm{mH}\) et \(C=1{,}0\ \mathrm{nF}\), et l'on pose \(R=\sqrt{2L/C}\).
+
+@q En appliquant le théorème de Millman en deux points judicieusement choisis, déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) en fonction du seul paramètre \(x=\omega/\omega_o\), où \(\omega_o=1/\sqrt{2LC}\).
+
+@q En déduire le module \(H\) et le déphasage \(\varphi\) de \(s\) par rapport à \(e\).
+
+@q Tracer les courbes de \(G_{\mathrm{dB}}\) et de \(\varphi\) en fonction de \(\log x\), en précisant les asymptotes et quelques valeurs particulières de \(G_{\mathrm{dB}}\) pour \(0\leqslant\log x\leqslant 1\).
+
+@corrige
+
+Les deux potentiels inconnus sont celui de \(B\) et celui de la sortie : on écrit le théorème de Millman en ces deux points, \(M\) étant à la masse.
+
+@h2 1. Fonction de transfert.
+
+En \(B\), le théorème de Millman donne
+
+@eq \underline{V}_B\left(\frac{2}{\mathrm{j}L\omega}+\mathrm{j}C\omega\right)=\frac{\underline{e}+\underline{s}}{\mathrm{j}L\omega}
+
+soit
+
+@eq(1) \underline{V}_B\left(2-LC\omega^{2}\right)=\underline{e}+\underline{s}
+
+En sortie, il donne
+
+@eq \underline{s}\left(\frac{1}{\mathrm{j}L\omega}+\frac{1}{R}\right)=\frac{\underline{V}_B}{\mathrm{j}L\omega}
+
+soit
+
+@eq(2) \underline{V}_B=\underline{s}\left(1+\mathrm{j}\frac{L\omega}{R}\right)
+
+Or \(LC\omega^{2}=x^{2}/2\) et \(L\omega/R=x/2\). En reportant la relation (2) dans la relation (1), on obtient
+
+@eq \underline{s}\left[\left(2-\frac{x^{2}}{2}\right)\left(1+\mathrm{j}\frac{x}{2}\right)-1\right]=\underline{e}
+
+d'où
+
+@res(3) \underline{H}=\frac{1}{1-\dfrac{x^{2}}{2}+\mathrm{j}x\left(1-\dfrac{x^{2}}{4}\right)}
+
+Avec les valeurs données,
+
+@num \begin{gathered}\omega_o=5{,}0\times 10^{5}\ \mathrm{rad\cdot s^{-1}} \\[6pt]  R=2{,}0\ \mathrm{k\Omega}\end{gathered}
+
+@h2 2. Module et déphasage.
+
+Le module de la relation (3) est
+
+@eq H=\frac{1}{\sqrt{\left(1-\dfrac{x^{2}}{2}\right)^{2}+x^{2}\left(1-\dfrac{x^{2}}{4}\right)^{2}}}
+
+soit, après développement,
+
+@res(4) H=\frac{1}{\sqrt{1-\dfrac{x^{4}}{4}+\dfrac{x^{6}}{16}}}
+
+La partie réelle du dénominateur s'annule pour \(x=\sqrt{2}\), d'où deux expressions de la phase :
+
+@res(5) \varphi=-\arctan\frac{x\left(1-x^{2}/4\right)}{1-x^{2}/2}\quad\left(x\lt\sqrt{2}\right)
+
+Pour \(x\gt\sqrt{2}\), \(\varphi\) s'obtient en retranchant \(\pi\) à cette expression. La phase est continue, et vaut \(-\pi/2\) pour \(x=\sqrt{2}\).
+
+@h2 3. Diagrammes de Bode.
+
+En basses fréquences, \(G_{\mathrm{dB}}\) et \(\varphi\) tendent vers zéro. Avec \(X=\log x\), en hautes fréquences, \(\underline{H}\simeq 4\,\mathrm{j}/x^{3}\), dont l'argument vaut \(\pi/2\) à \(2\pi\) près. La phase étant continue et décroissante à partir de zéro, on en déduit
+
+@eq \begin{gathered}G_{\mathrm{dB}}\simeq 12-60\log x \\[6pt] \varphi\to-\frac{3\pi}{2}\end{gathered}
+
+L'asymptote coupe l'axe des abscisses en \(\log x=0{,}2\). Le gain est maximal lorsque la quantité \(1-x^{4}/4+x^{6}/16\), placée sous la racine dans la relation (4), est minimale. Sa dérivée, \(x^{3}\left(3x^{2}/8-1\right)\), est négative puis positive et s'annule pour \(x^{2}=8/3\) :
+
+@res(6) \begin{gathered}x=\sqrt{\frac{8}{3}}\simeq 1{,}63 \\[6pt]  G_{\text{max}}=+3{,}9\ \mathrm{dB}\end{gathered}
+
+Le gain repasse par \(0\ \mathrm{dB}\) pour \(x=2\). Les valeurs particulières du gain sont \(+0{,}9\ \mathrm{dB}\) pour \(\log x=0\), \(+3{,}9\ \mathrm{dB}\) pour \(\log x=0{,}21\), \(0\ \mathrm{dB}\) pour \(\log x=0{,}30\), \(-15{,}9\ \mathrm{dB}\) pour \(\log x=0{,}50\) et \(-47{,}8\ \mathrm{dB}\) pour \(\log x=1\). La phase vaut \(-56^{\circ}\) pour \(\log x=0\), \(-90^{\circ}\) pour \(0{,}15\), \(-180^{\circ}\) pour \(0{,}30\), \(-230^{\circ}\) pour \(0{,}50\) et \(-258^{\circ}\) pour 1.
+
+@fig E5_11_cor_img1.svg | Gain en décibels en fonction de log x : nul aux basses fréquences, maximum de 3,9 décibels, puis pente de moins soixante décibels par décade.
+
+@fig E5_11_cor_img2.svg | Phase en fonction de log x, décroissant de zéro à moins trois pi sur deux.

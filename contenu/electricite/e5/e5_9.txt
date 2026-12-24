@@ -1,0 +1,88 @@
+@meta
+titre: Double (R, C) série
+chapeau: La fonction de transfert vaut un demi à toute fréquence. Cela ne signifie pas que la sortie soit à tout instant la moitié de l'entrée, comme le montre l'ouverture d'un interrupteur.
+description: E5.9 Simplification abusive d'une fonction de transfert : comparaison avec l'équation différentielle et le régime transitoire.
+motscles: fonction de transfert, équation différentielle, régime libre, régime transitoire, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant, constitué de deux dipôles identiques \(\left(R,C\right)\) parallèles placés en série. La sortie est ouverte.
+
+@fig E5_9_enon_img1.svg | Entre l'entrée u1 et la sortie u2, un dipôle formé de R et C en parallèle ; en dérivation sur la sortie, un second dipôle R et C en parallèle.
+
+@q Déterminer la fonction de transfert du montage.
+
+@q Quelle relation entre \(u_1\) et \(u_2\) cette fonction de transfert suggère-t-elle ?
+
+@q Établir directement l'équation différentielle liant \(u_1\) et \(u_2\). Conclure.
+
+@q Le montage est alimenté par une source de force électromotrice continue \(E\) à travers une résistance \(R\). Un interrupteur \(I\), placé aux bornes de la sortie, est fermé pour \(t\lt 0\), le régime permanent étant atteint, puis ouvert pour \(t\gt 0\). Montrer que la relation de la deuxième question n'est pas vérifiée.
+
+@fig E5_9_enon_img2.svg | La source E alimente, par une résistance R, le montage précédent ; l'interrupteur I court-circuite la sortie. La tension u1 est prise en amont des deux dipôles.
+
+@corrige
+
+Le diviseur de tension donne la fonction de transfert. La loi des nœuds fournit l'équation différentielle, que l'on résout après l'ouverture de l'interrupteur en utilisant la continuité des tensions des condensateurs.
+
+@h2 1. Fonction de transfert.
+
+Les deux dipôles ont la même impédance \(\underline{Z}=R/\left(1+\mathrm{j}RC\omega\right)\) et forment un diviseur de tension :
+
+@res(1) \underline{H}=\frac{\underline{u}_2}{\underline{u}_1}=\frac{1+\mathrm{j}RC\omega}{2\left(1+\mathrm{j}RC\omega\right)}=\frac{1}{2}
+
+@h2 2. Relation suggérée.
+
+On serait tenté d'en déduire que \(u_2\left(t\right)=u_1\left(t\right)/2\) à tout instant. La fonction de transfert ne décrit pourtant que le régime sinusoïdal forcé, une fois le régime libre éteint.
+
+@h2 3. Équation différentielle.
+
+La sortie étant ouverte, la loi des nœuds entre les deux dipôles s'écrit, avec \(\tau=RC\),
+
+@eq \frac{u_1-u_2}{R}+C\,\frac{d\left(u_1-u_2\right)}{dt}=\frac{u_2}{R}+C\,\frac{du_2}{dt}
+
+soit, après multiplication par \(R/\tau\),
+
+@eq \frac{du_1}{dt}+\frac{u_1}{\tau}=2\left(\frac{du_2}{dt}+\frac{u_2}{\tau}\right)
+
+c'est-à-dire
+
+@res(2) \frac{du_2}{dt}+\frac{u_2}{\tau}=\frac{1}{2}\left(\frac{du_1}{dt}+\frac{u_1}{\tau}\right)
+
+La différence \(w=u_2-u_1/2\) vérifie donc \(dw/dt+w/\tau=0\), d'où
+
+@res(3) w\left(t\right)=w\left(0\right)e^{-t/\tau}
+
+La relation \(u_2=u_1/2\) n'est exacte que si les deux condensateurs ont initialement la même tension, c'est-à-dire si \(w\left(0\right)=0\). La simplification du facteur commun \(1+\mathrm{j}RC\omega\) a fait disparaître le régime libre, de constante de temps \(\tau\).
+
+@h2 4. Ouverture de l'interrupteur.
+
+Pour \(t\lt 0\), la sortie est court-circuitée : \(u_2=0\). En régime permanent, le courant \(E/2R\) traverse la résistance de la source et celle du premier dipôle, en série, d'où \(u_1=E/2\). Les tensions des condensateurs sont continues, si bien que
+
+@eq \begin{gathered}u_1\left(0^{+}\right)=\frac{E}{2} \\[6pt] u_2\left(0^{+}\right)=0 \\[6pt] w\left(0^{+}\right)=-\frac{E}{4}\end{gathered}
+
+Pour \(t\gt 0\), le courant débité par la source, \(\left(E-u_1\right)/R\), est égal à chacun des deux membres de la loi des nœuds précédente :
+
+@eq \frac{E-u_1}{R}=\frac{u_1-u_2}{R}+C\,\frac{d\left(u_1-u_2\right)}{dt}
+
+@eq \frac{E-u_1}{R}=\frac{u_2}{R}+C\,\frac{du_2}{dt}
+
+En additionnant ces deux égalités, on obtient
+
+@eq 2\,\frac{E-u_1}{R}=\frac{u_1}{R}+C\,\frac{du_1}{dt}
+
+soit
+
+@eq \frac{du_1}{dt}+\frac{3u_1}{\tau}=\frac{2E}{\tau}
+
+La solution générale est \(u_1=2E/3+A\,e^{-3t/\tau}\). La condition \(u_1\left(0^{+}\right)=E/2\) donne \(A=-E/6\), d'où
+
+@res(4) u_1=\frac{2E}{3}-\frac{E}{6}\,e^{-3t/\tau}
+
+On en déduit, avec la relation (3),
+
+@res(5) u_2=\frac{u_1}{2}+w=\frac{E}{3}-\frac{E}{12}\,e^{-3t/\tau}-\frac{E}{4}\,e^{-t/\tau}
+
+La sortie diffère de \(u_1/2\) du terme \(-\left(E/4\right)e^{-t/\tau}\). L'égalité n'est retrouvée qu'en régime permanent, où \(u_2=u_1/2=E/3\).
+
+@fig E5_9_cor_img1.svg | u1 passe de E sur 2 à 2E sur 3 ; u2 part de zéro et rejoint E sur 3, en restant au-dessous de la moitié de u1.

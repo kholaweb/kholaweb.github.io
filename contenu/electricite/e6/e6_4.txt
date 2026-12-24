@@ -1,0 +1,76 @@
+@meta
+titre: Filtre à structure de Rauch (II)
+chapeau: La même structure que le filtre passe-bande de Rauch, avec un condensateur à la place de la résistance d'entrée. Le montage devient un passe-haut du second ordre.
+description: E6.4 Filtre passe-haut à structure de Rauch : nature, fonction de transfert et diagramme de Bode.
+motscles: filtre de Rauch, filtre passe-haut, fonction de transfert, diagramme de Bode, amplificateur opérationnel, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Dans le montage suivant, l'amplificateur opérationnel est idéal et fonctionne en régime linéaire. La tension d'entrée \(v_{\text{e}}\left(t\right)\) est sinusoïdale, de pulsation \(\omega\).
+
+@fig E6_4_enon_img1.svg | L'entrée E est reliée par un condensateur C au point A. Le point A est relié à la masse par R, à la sortie S par un condensateur C, et à l'entrée inverseuse B par un condensateur C. Une résistance R relie B à S ; l'entrée non inverseuse est à la masse.
+
+@q Chercher, sans établir la fonction de transfert, la nature du filtre.
+
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{v}_{\text{s}}/\underline{v}_{\text{e}}\) en fonction de \(x=\omega/\omega_o\), avec \(\omega_o=1/RC\).
+
+@q Tracer le diagramme de Bode en fonction de \(X=\log x\).
+
+@corrige
+
+La nature du filtre se lit sur les comportements limites des condensateurs. La fonction de transfert résulte ensuite de la loi des nœuds appliquée en \(A\) et en \(B\), ce dernier point étant au potentiel nul.
+
+@h2 1. Nature du filtre.
+
+Aux basses fréquences, les condensateurs se comportent comme des interrupteurs ouverts.
+
+@fig E6_4_cor_img1.svg | Schéma aux basses fréquences : l'entrée est isolée, et aucun courant ne parcourt les deux résistances.
+
+Aucun courant ne traverse alors la résistance \(R\) qui relie \(B\) à la sortie, et la tension de sortie est nulle.
+
+Aux hautes fréquences, on ne peut pas remplacer les trois condensateurs par des fils : le point \(B\), au potentiel nul, serait relié directement à l'entrée. La tension de sortie restant finie, le courant \(\mathrm{j}C\omega\,\underline{v}_A\) que \(B\) reçoit de \(A\), égal à \(-\underline{v}_{\text{s}}/R\), reste fini : le potentiel de \(A\) tend vers zéro. En \(A\), la somme des courants des condensateurs d'entrée et de contre-réaction, égale à \(\underline{v}_A/R+\mathrm{j}C\omega\,\underline{v}_A\), reste finie. La quantité \(\mathrm{j}C\omega\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)\) reste donc finie, ce qui impose \(v_{\text{s}}\simeq-v_{\text{e}}\).
+
+Le montage arrête les basses fréquences et transmet les hautes : c'est un filtre passe-haut.
+
+@h2 2. Fonction de transfert.
+
+La loi des nœuds au point \(A\) donne
+
+@eq \left(1+3\,\mathrm{j}x\right)\underline{v}_A=\mathrm{j}x\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)
+
+Au point \(B\), la loi des nœuds s'écrit
+
+@eq \underline{v}_A=-\,\frac{\underline{v}_{\text{s}}}{\mathrm{j}x}
+
+En reportant cette expression dans la première relation, puis en multipliant par \(\mathrm{j}x\), on obtient
+
+@eq \left(1-x^{2}+3\,\mathrm{j}x\right)\underline{v}_{\text{s}}=x^{2}\,\underline{v}_{\text{e}}
+
+soit
+
+@res(1) \underline{H}=\frac{x^{2}}{1-x^{2}+3\,\mathrm{j}x}
+
+@h2 3. Diagramme de Bode.
+
+Le module vérifie
+
+@eq \left|\underline{H}\right|^{2}=\frac{1}{1+\dfrac{7}{x^{2}}+\dfrac{1}{x^{4}}}
+
+Il croît de 0 à 1. Le gain en décibels est
+
+@res(2) G_{\mathrm{dB}}=-10\log\left(1+\frac{7}{x^{2}}+\frac{1}{x^{4}}\right)
+
+Le diagramme asymptotique est la droite \(G_{\mathrm{dB}}=40X\) aux basses fréquences, l'axe \(G_{\mathrm{dB}}=0\) aux hautes. Les deux droites se coupent en \(X=0\), où le gain réel vaut \(-9{,}5\ \mathrm{dB}\). La pulsation de coupure à \(-3\ \mathrm{dB}\) vérifie \(x^{4}-7x^{2}-1=0\), soit
+
+@num x=2{,}67
+
+@fig E6_4_cor_img2.svg | Gain en décibels en fonction de X : montée de quarante décibels par décade puis palier à zéro, la courbe passant à moins 9,5 décibels en X nul.
+
+La partie imaginaire du dénominateur étant positive, son argument vaut \(\pi/2-\arctan\left[\left(1-x^{2}\right)/3x\right]\), d'où
+
+@res(3) \varphi=\arctan\frac{1-x^{2}}{3x}-\frac{\pi}{2}
+
+Elle décroît de 0 à \(-\pi\) et vaut \(-\pi/2\) pour \(x=1\).
+
+@fig E6_4_cor_img3.svg | Phase en fonction de X, décroissante de zéro à moins pi, égale à moins pi sur deux en X nul.

@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M7.8 Satellite Hipparcos — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="M7.8 Satellite Hipparcos sur son orbite de transfert : vecteur excentricité, ellipse, période et durée de traversée de la ceinture de Van Allen.">
+<meta name="keywords" content="mécanique, forces centrales, Hipparcos, vecteur excentricité, loi des aires, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/m7/m7_8.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/m7/m7_8.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">M7 — Force centrale conservative. Mouvements newtoniens.</a>
+  <span class="sep">›</span>
+  M7.8
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · M7.8</p>
+  <h1>Satellite Hipparcos</h1>
+  <p class="chapeau">Resté sur son orbite de transfert, le satellite traverse deux fois par révolution la ceinture de Van Allen. La loi des aires donne la durée pendant laquelle il est aveuglé.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Ce satellite devait être placé sur une orbite géostationnaire à une altitude \(H=36\,000\) km. Un problème de mise à feu du moteur d’apogée a laissé Hipparcos sur son orbite de transfert, son altitude variant entre \(h=500\) km et <span class="lie">\(H\).</span></p>
+
+  <p>Au cours d’une révolution, il passe dans la ceinture de Van Allen. On suppose que cette ceinture est comprise entre deux sphères de rayons \(r_1=8400\) km et \(r_2=28\,000\) km, centrées sur la Terre. Elle est constituée de particules chargées piégées dans le champ magnétique terrestre, qui « aveuglent » les détecteurs d’Hipparcos et interrompent les mesures des positions des étoiles.</p>
+
+  <p>On assimile la Terre à une sphère de centre <span class="lie">\(O\),</span> de rayon \(R=6400\) km et de masse <span class="lie">\(M\),</span> et le satellite à un point matériel \(S\) de masse <span class="lie">\(m\).</span> Le référentiel géocentrique est supposé galiléen. La période de rotation de la Terre dans ce référentiel, appelée jour sidéral, vaut \(T=86\,164\) s. On note \(G\) la constante de gravitation.</p>
+
+  <ol class="questions">
+    <li>Exprimer la force qui s’exerce sur <span class="lie">\(S\).</span> Montrer que le moment cinétique \(\overrightarrow{L}\) en \(O\) du satellite est une constante du mouvement, et en déduire que le mouvement est plan.</li>
+    <li>Le mouvement s’effectue dans le plan perpendiculaire à l’axe <span class="lie">\(Oz\),</span> et on utilise les coordonnées cylindriques <span class="lie">\(\left(O,\overrightarrow{u}_r,\overrightarrow{u}_{\theta},\overrightarrow{u}_z\right)\).</span> Exprimer la quantité \(r^{2}\dot{\theta}\) en fonction de \(L_z\) et <span class="lie">\(m\).</span> Quel est le nom de cette grandeur ?</li>
+    <li>Montrer que le vecteur excentricité, défini ci-dessous, est une constante du mouvement, \(\overrightarrow{v}\) étant la vitesse du satellite.</li>
+  </ol>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \overrightarrow{e}=\overrightarrow{u}_{\theta}-\frac{L_z}{GMm}\,\overrightarrow{v} \]</div>
+  </div>
+
+  <ol class="questions" style="counter-reset:q 3">
+    <li>On choisit l’origine de l’angle polaire pour avoir <span class="lie">\(\theta=\left(\overrightarrow{e},\overrightarrow{u}_{\theta}\right)\).</span> Montrer que l’équation de la trajectoire peut se mettre sous la forme suivante, où \(e\) est la norme de <span class="lie">\(\overrightarrow{e}\),</span> et en déduire la trajectoire du satellite.</li>
+  </ol>
+
+  <div class="eq">
+    <div class="eq-corps">\[ r\left(\theta\right)=\frac{p}{1-e\cos\theta} \]</div>
+  </div>
+
+  <ol class="questions" style="counter-reset:q 4">
+    <li>Exprimer et calculer \(e\) et \(p\) en fonction de <span class="lie">\(h\),</span> \(H\) et <span class="lie">\(R\).</span></li>
+    <li>Exprimer et calculer le demi-grand axe \(a\) de la trajectoire.</li>
+    <li>Énoncer sans démonstration la troisième loi de Kepler.</li>
+    <li>Exprimer la période \(T_h\) de révolution d’Hipparcos en fonction de <span class="lie">\(T\),</span> <span class="lie">\(R\),</span> \(H\) et <span class="lie">\(h\).</span> Calculer \(T_h\) en heures.</li>
+    <li>Déterminer les valeurs numériques des angles \(\theta_1\) et \(\theta_2\) d’entrée et de sortie de la ceinture de Van Allen, comprises entre 0 et 180°.</li>
+    <li>Représenter sur un schéma clair la trajectoire du satellite et l’aire \(\mathcal{A}\) balayée par \(\overrightarrow{OS}\) lors d’un passage dans la ceinture de Van Allen.</li>
+    <li>On prend la valeur approchée <span class="lie">\(\mathcal{A}=200\cdot 10^{6}\;\text{km}^{2}\).</span> Déterminer le rapport \(\rho=t_{\text{o}}/T_h\) en fonction de \(\mathcal{A}\) et de l’aire \(\mathcal{A}_{\mathrm{e}}\) de l’ellipse, où \(t_{\text{o}}\) est la durée totale d’inactivité d’Hipparcos sur une période. Faire l’application numérique. On donne l’aire de l’ellipse :</li>
+  </ol>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \mathcal{A}_{\mathrm{e}}=\frac{\pi p^{2}}{\left(1-e^{2}\right)^{3/2}} \]</div>
+  </div>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>La constance du vecteur excentricité donne directement l’équation de la trajectoire, et la loi des aires convertit ensuite les aires balayées en durées.</p>
+
+  <h2>1. Moment cinétique.</h2>
+
+  <p>En notant <span class="lie">\(\overrightarrow{u}_r=\overrightarrow{OS}/r\),</span> la force s’écrit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \overrightarrow{F}=-\frac{GMm}{r^{2}}\,\overrightarrow{u}_r \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <p>Son moment en \(O\) est nul, donc \(\overrightarrow{L}\) est constant. Le vecteur <span class="lie">\(\overrightarrow{OS}\),</span> perpendiculaire à <span class="lie">\(\overrightarrow{L}\),</span> reste dans un plan fixe.</p>
+
+  <h2>2. Constante des aires.</h2>
+
+  <p>La composante de \(\overrightarrow{L}\) sur \(Oz\) vaut <span class="lie">\(L_z=mr^{2}\dot{\theta}\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ r^{2}\dot{\theta}=\frac{L_z}{m} \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <p>C’est la constante des aires, double de la vitesse aréolaire.</p>
+
+  <h2>3. Vecteur excentricité.</h2>
+
+  <p>On a <span class="lie">\(d\overrightarrow{u}_{\theta}/dt=-\dot{\theta}\,\overrightarrow{u}_r\),</span> et la relation fondamentale donne <span class="lie">\(d\overrightarrow{v}/dt=-\left(GM/r^{2}\right)\overrightarrow{u}_r\).</span> Avec la relation (2),</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \frac{d\overrightarrow{e}}{dt}=\left(-\dot{\theta}+\frac{L_z}{mr^{2}}\right)\overrightarrow{u}_r=\overrightarrow{0} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <h2>4. Équation de la trajectoire.</h2>
+
+  <p>On projette la définition de \(\overrightarrow{e}\) sur <span class="lie">\(\overrightarrow{u}_{\theta}\),</span> avec <span class="lie">\(\overrightarrow{v}\cdot\overrightarrow{u}_{\theta}=r\dot{\theta}=L_z/mr\) :</span></p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ e\cos\theta=1-\frac{L_z^{2}}{GMm^{2}r} \]</div>
+  </div>
+
+  <p>soit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ r=\frac{p}{1-e\cos\theta} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <p>avec <span class="lie">\(p=L_z^{2}/GMm^{2}\).</span> La relation (4) est l’équation d’une conique de foyer <span class="lie">\(O\).</span> Le satellite restant à distance finie, c’est une <strong>ellipse</strong>, dont l’apogée est en \(\theta=0\) et le périgée en <span class="lie">\(\theta=\pi\).</span></p>
+
+  <h2>5. Excentricité et paramètre.</h2>
+
+  <p>Les rayons extrêmes sont \(p/\left(1-e\right)=R+H\) et <span class="lie">\(p/\left(1+e\right)=R+h\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ e=\frac{H-h}{2R+H+h}\simeq 0{,}720 \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  </div>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ p=\frac{2\left(R+H\right)\left(R+h\right)}{2R+H+h}\simeq 11\,870\;\text{km} \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  </div>
+
+  <h2>6. Demi-grand axe.</h2>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ a=R+\frac{H+h}{2}=24\,650\;\text{km} \]</div>
+    <span class="eq-num">(7)</span>
+  </div>
+  </div>
+
+  <h2>7. Troisième loi de Kepler.</h2>
+
+  <p>Pour tous les satellites de la Terre, le carré de la période divisé par le cube du demi-grand axe a la même valeur, <span class="lie">\(4\pi^{2}/GM\).</span></p>
+
+  <h2>8. Période d’Hipparcos.</h2>
+
+  <p>Un satellite géostationnaire a la période \(T\) sur un cercle de rayon <span class="lie">\(R+H\).</span> La troisième loi de Kepler donne</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ T_h=T\left(\frac{R+\left(H+h\right)/2}{R+H}\right)^{3/2}\simeq 10{,}6\;\text{h} \]</div>
+    <span class="eq-num">(8)</span>
+  </div>
+  </div>
+
+  <h2>9. Entrée et sortie de la ceinture.</h2>
+
+  <p>La relation (4) donne <span class="lie">\(\cos\theta=\left(1-p/r\right)/e\).</span> Pour \(r=r_1\) et <span class="lie">\(r=r_2\),</span> on obtient</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \begin{gathered}\theta_1\simeq 125^{\circ} \\[6pt] \theta_2\simeq 36{,}9^{\circ}\end{gathered} \]</div>
+    <span class="eq-num">(9)</span>
+  </div>
+  </div>
+
+  <h2>10. Aire balayée.</h2>
+
+  <p>Le satellite est dans la ceinture quand \(\theta\) est compris entre \(\theta_2\) et <span class="lie">\(\theta_1\),</span> puis de nouveau dans la partie symétrique par rapport au grand axe.</p>
+
+  <figure class="schema" style="--l:24.2rem">
+<svg role="img" aria-label="L’ellipse d’Hipparcos, la Terre et les deux cercles limitant la ceinture ; l’aire balayée lors d’un passage est hachurée." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 84.79 58"><g transform="translate(29 29)"><path d="M 42.401 -0.000 L 42.393 -0.444 L 42.368 -0.887 L 42.326 -1.330 L 42.268 -1.772 L 42.194 -2.211 L 42.103 -2.649 L 41.997 -3.084 L 41.874 -3.516 L 41.736 -3.945 L 41.583 -4.371 L 41.414 -4.792 L 41.230 -5.209 L 41.032 -5.621 L 40.819 -6.028 L 40.593 -6.429 L 40.353 -6.825 L 40.100 -7.215 L 39.835 -7.599 L 39.557 -7.976 L 39.267 -8.346 L 38.965 -8.710 L 38.653 -9.066 L 38.330 -9.415 L 37.998 -9.756 L 37.655 -10.090 L 37.304 -10.415 L 36.943 -10.733 L 36.575 -11.043 L 36.199 -11.344 L 35.816 -11.637 L 35.426 -11.922 L 35.030 -12.199 L 34.627 -12.467 L 34.220 -12.726 L 33.808 -12.978 L 33.391 -13.220 L 32.970 -13.455 L 32.545 -13.681 L 32.118 -13.899 L 31.687 -14.108 L 31.254 -14.309 L 30.819 -14.502 L 30.383 -14.688 L 29.945 -14.865 L 29.506 -15.034 L 29.066 -15.195 L 28.626 -15.349 L 28.186 -15.496 L 27.747 -15.635 L 27.308 -15.766 L 26.870 -15.891 L 26.433 -16.008 L 25.997 -16.119 L 25.562 -16.222 L 25.130 -16.320 L 24.700 -16.410 L 24.271 -16.495 L 23.845 -16.573 L 23.422 -16.645 L 23.001 -16.712 L 22.584 -16.772 L 22.169 -16.827 L 21.757 -16.877 L 21.349 -16.921 L 20.944 -16.960 L 20.542 -16.994 L 20.144 -17.023 L 19.750 -17.048 L 19.359 -17.068 L 18.973 -17.083 L 18.590 -17.094 L 18.211 -17.101 L 17.836 -17.104 L 17.465 -17.103 L 17.098 -17.098 L 16.735 -17.090 L 16.377 -17.077 L 16.022 -17.062 L 15.672 -17.043 L 15.326 -17.021 L 14.984 -16.996 L 14.646 -16.968 L 14.313 -16.937 L 13.984 -16.903 L 13.658 -16.867 L 13.337 -16.828 L 13.021 -16.786 L 12.708 -16.742 L 12.400 -16.696 L 12.095 -16.648 L 11.795 -16.597 L 11.499 -16.545 L 11.207 -16.490 L 10.919 -16.434 L 10.635 -16.376 L 10.354 -16.316 L 10.078 -16.254 L 9.806 -16.191 L 9.537 -16.127 L 9.273 -16.061 L 9.012 -15.993 L 8.754 -15.924 L 8.501 -15.854 L 8.251 -15.783 L 8.005 -15.711 L 7.762 -15.637 L 7.523 -15.562 L 7.288 -15.487 L 7.055 -15.410 L 6.827 -15.333 L 6.601 -15.254 L 6.379 -15.175 L 6.160 -15.095 L 5.945 -15.015 L 5.732 -14.933 L 5.523 -14.851 L 5.317 -14.769 L 5.114 -14.686 L 4.914 -14.602 L 4.717 -14.518 L 4.523 -14.433 L 4.332 -14.348 L 4.144 -14.262 L 3.958 -14.176 L 3.775 -14.090 L 3.595 -14.003 L 3.418 -13.916 L 3.243 -13.828 L 3.071 -13.741 L 2.902 -13.653 L 2.735 -13.565 L 2.571 -13.476 L 2.409 -13.388 L 2.249 -13.299 L 2.092 -13.210 L 1.938 -13.121 L 1.785 -13.032 L 1.635 -12.943 L 1.487 -12.853 L 1.342 -12.764 L 1.198 -12.674 L 1.057 -12.585 L 0.918 -12.495 L 0.780 -12.406 L 0.645 -12.316 L 0.512 -12.226 L 0.381 -12.137 L 0.252 -12.047 L 0.125 -11.958 L 0.000 -11.868 L -0.123 -11.779 L -0.245 -11.689 L -0.365 -11.600 L -0.482 -11.510 L -0.599 -11.421 L -0.713 -11.332 L -0.826 -11.243 L -0.937 -11.154 L -1.046 -11.065 L -1.154 -10.977 L -1.260 -10.888 L -1.364 -10.800 L -1.467 -10.711 L -1.569 -10.623 L -1.669 -10.535 L -1.767 -10.447 L -1.864 -10.359 L -1.959 -10.272 L -2.054 -10.184 L -2.146 -10.097 L -2.237 -10.010 L -2.327 -9.923 L -2.416 -9.836 L -2.503 -9.749 L -2.589 -9.663 L -2.674 -9.576 L -2.757 -9.490 L -2.839 -9.404 L -2.920 -9.318 L -3.000 -9.233 L -3.078 -9.147 L -3.156 -9.062 L -3.232 -8.977 L -3.307 -8.892 L -3.381 -8.807 L -3.453 -8.722 L -3.525 -8.638 L -3.596 -8.554 L -3.665 -8.470 L -3.734 -8.386 L -3.801 -8.302 L -3.867 -8.219 L -3.933 -8.135 L -3.997 -8.052 L -4.061 -7.969 L -4.123 -7.886 L -4.184 -7.804 L -4.245 -7.721 L -4.304 -7.639 L -4.363 -7.557 L -4.421 -7.475 L -4.478 -7.393 L -4.534 -7.312 L -4.589 -7.231 L -4.643 -7.149 L -4.696 -7.068 L -4.749 -6.988 L -4.800 -6.907 L -4.851 -6.826 L -4.901 -6.746 L -4.951 -6.666 L -4.999 -6.586 L -5.047 -6.506 L -5.094 -6.426 L -5.140 -6.347 L -5.185 -6.268 L -5.230 -6.188 L -5.273 -6.109 L -5.317 -6.031 L -5.359 -5.952 L -5.401 -5.873 L -5.442 -5.795 L -5.482 -5.717 L -5.522 -5.639 L -5.561 -5.561 L -5.599 -5.483 L -5.636 -5.405 L -5.673 -5.328 L -5.710 -5.250 L -5.745 -5.173 L -5.780 -5.096 L -5.814 -5.019 L -5.848 -4.942 L -5.881 -4.865 L -5.914 -4.789 L -5.946 -4.712 L -5.977 -4.636 L -6.007 -4.560 L -6.038 -4.484 L -6.067 -4.408 L -6.096 -4.332 L -6.124 -4.256 L -6.152 -4.181 L -6.179 -4.105 L -6.206 -4.030 L -6.232 -3.955 L -6.257 -3.880 L -6.282 -3.805 L -6.306 -3.730 L -6.330 -3.655 L -6.354 -3.580 L -6.376 -3.505 L -6.399 -3.431 L -6.420 -3.356 L -6.442 -3.282 L -6.462 -3.208 L -6.482 -3.134 L -6.502 -3.060 L -6.521 -2.986 L -6.540 -2.912 L -6.558 -2.838 L -6.576 -2.764 L -6.593 -2.690 L -6.609 -2.617 L -6.626 -2.543 L -6.641 -2.470 L -6.656 -2.396 L -6.671 -2.323 L -6.685 -2.250 L -6.699 -2.177 L -6.712 -2.104 L -6.725 -2.030 L -6.738 -1.957 L -6.750 -1.885 L -6.761 -1.812 L -6.772 -1.739 L -6.782 -1.666 L -6.792 -1.593 L -6.802 -1.520 L -6.811 -1.448 L -6.820 -1.375 L -6.828 -1.303 L -6.836 -1.230 L -6.843 -1.157 L -6.850 -1.085 L -6.856 -1.012 L -6.862 -0.940 L -6.868 -0.868 L -6.873 -0.795 L -6.878 -0.723 L -6.882 -0.651 L -6.886 -0.578 L -6.889 -0.506 L -6.892 -0.434 L -6.894 -0.361 L -6.896 -0.289 L -6.898 -0.217 L -6.899 -0.145 L -6.899 -0.072 L -6.900 -0.000 L -6.899 0.072 L -6.899 0.145 L -6.898 0.217 L -6.896 0.289 L -6.894 0.361 L -6.892 0.434 L -6.889 0.506 L -6.886 0.578 L -6.882 0.651 L -6.878 0.723 L -6.873 0.795 L -6.868 0.868 L -6.862 0.940 L -6.856 1.012 L -6.850 1.085 L -6.843 1.157 L -6.836 1.230 L -6.828 1.303 L -6.820 1.375 L -6.811 1.448 L -6.802 1.520 L -6.792 1.593 L -6.782 1.666 L -6.772 1.739 L -6.761 1.812 L -6.750 1.885 L -6.738 1.957 L -6.725 2.030 L -6.712 2.104 L -6.699 2.177 L -6.685 2.250 L -6.671 2.323 L -6.656 2.396 L -6.641 2.470 L -6.626 2.543 L -6.609 2.617 L -6.593 2.690 L -6.576 2.764 L -6.558 2.838 L -6.540 2.912 L -6.521 2.986 L -6.502 3.060 L -6.482 3.134 L -6.462 3.208 L -6.442 3.282 L -6.420 3.356 L -6.399 3.431 L -6.376 3.505 L -6.354 3.580 L -6.330 3.655 L -6.306 3.730 L -6.282 3.805 L -6.257 3.880 L -6.232 3.955 L -6.206 4.030 L -6.179 4.105 L -6.152 4.181 L -6.124 4.256 L -6.096 4.332 L -6.067 4.408 L -6.038 4.484 L -6.007 4.560 L -5.977 4.636 L -5.946 4.712 L -5.914 4.789 L -5.881 4.865 L -5.848 4.942 L -5.814 5.019 L -5.780 5.096 L -5.745 5.173 L -5.710 5.250 L -5.673 5.328 L -5.636 5.405 L -5.599 5.483 L -5.561 5.561 L -5.522 5.639 L -5.482 5.717 L -5.442 5.795 L -5.401 5.873 L -5.359 5.952 L -5.317 6.031 L -5.273 6.109 L -5.230 6.188 L -5.185 6.268 L -5.140 6.347 L -5.094 6.426 L -5.047 6.506 L -4.999 6.586 L -4.951 6.666 L -4.901 6.746 L -4.851 6.826 L -4.800 6.907 L -4.749 6.988 L -4.696 7.068 L -4.643 7.149 L -4.589 7.231 L -4.534 7.312 L -4.478 7.393 L -4.421 7.475 L -4.363 7.557 L -4.304 7.639 L -4.245 7.721 L -4.184 7.804 L -4.123 7.886 L -4.061 7.969 L -3.997 8.052 L -3.933 8.135 L -3.867 8.219 L -3.801 8.302 L -3.734 8.386 L -3.665 8.470 L -3.596 8.554 L -3.525 8.638 L -3.453 8.722 L -3.381 8.807 L -3.307 8.892 L -3.232 8.977 L -3.156 9.062 L -3.078 9.147 L -3.000 9.233 L -2.920 9.318 L -2.839 9.404 L -2.757 9.490 L -2.674 9.576 L -2.589 9.663 L -2.503 9.749 L -2.416 9.836 L -2.327 9.923 L -2.237 10.010 L -2.146 10.097 L -2.054 10.184 L -1.959 10.272 L -1.864 10.359 L -1.767 10.447 L -1.669 10.535 L -1.569 10.623 L -1.467 10.711 L -1.364 10.800 L -1.260 10.888 L -1.154 10.977 L -1.046 11.065 L -0.937 11.154 L -0.826 11.243 L -0.713 11.332 L -0.599 11.421 L -0.482 11.510 L -0.365 11.600 L -0.245 11.689 L -0.123 11.779 L -0.000 11.868 L 0.125 11.958 L 0.252 12.047 L 0.381 12.137 L 0.512 12.226 L 0.645 12.316 L 0.780 12.406 L 0.918 12.495 L 1.057 12.585 L 1.198 12.674 L 1.342 12.764 L 1.487 12.853 L 1.635 12.943 L 1.785 13.032 L 1.938 13.121 L 2.092 13.210 L 2.249 13.299 L 2.409 13.388 L 2.571 13.476 L 2.735 13.565 L 2.902 13.653 L 3.071 13.741 L 3.243 13.828 L 3.418 13.916 L 3.595 14.003 L 3.775 14.090 L 3.958 14.176 L 4.144 14.262 L 4.332 14.348 L 4.523 14.433 L 4.717 14.518 L 4.914 14.602 L 5.114 14.686 L 5.317 14.769 L 5.523 14.851 L 5.732 14.933 L 5.945 15.015 L 6.160 15.095 L 6.379 15.175 L 6.601 15.254 L 6.827 15.333 L 7.055 15.410 L 7.288 15.487 L 7.523 15.562 L 7.762 15.637 L 8.005 15.711 L 8.251 15.783 L 8.501 15.854 L 8.754 15.924 L 9.012 15.993 L 9.273 16.061 L 9.537 16.127 L 9.806 16.191 L 10.078 16.254 L 10.354 16.316 L 10.635 16.376 L 10.919 16.434 L 11.207 16.490 L 11.499 16.545 L 11.795 16.597 L 12.095 16.648 L 12.400 16.696 L 12.708 16.742 L 13.021 16.786 L 13.337 16.828 L 13.658 16.867 L 13.984 16.903 L 14.313 16.937 L 14.646 16.968 L 14.984 16.996 L 15.326 17.021 L 15.672 17.043 L 16.022 17.062 L 16.377 17.077 L 16.735 17.090 L 17.098 17.098 L 17.465 17.103 L 17.836 17.104 L 18.211 17.101 L 18.590 17.094 L 18.973 17.083 L 19.359 17.068 L 19.750 17.048 L 20.144 17.023 L 20.542 16.994 L 20.944 16.960 L 21.349 16.921 L 21.757 16.877 L 22.169 16.827 L 22.584 16.772 L 23.001 16.712 L 23.422 16.645 L 23.845 16.573 L 24.271 16.495 L 24.700 16.410 L 25.130 16.320 L 25.562 16.222 L 25.997 16.119 L 26.433 16.008 L 26.870 15.891 L 27.308 15.766 L 27.747 15.635 L 28.186 15.496 L 28.626 15.349 L 29.066 15.195 L 29.506 15.034 L 29.945 14.865 L 30.383 14.688 L 30.819 14.502 L 31.254 14.309 L 31.687 14.108 L 32.118 13.899 L 32.545 13.681 L 32.970 13.455 L 33.391 13.220 L 33.808 12.978 L 34.220 12.726 L 34.627 12.467 L 35.030 12.199 L 35.426 11.922 L 35.816 11.637 L 36.199 11.344 L 36.575 11.043 L 36.943 10.733 L 37.304 10.415 L 37.655 10.090 L 37.998 9.756 L 38.330 9.415 L 38.653 9.066 L 38.965 8.710 L 39.267 8.346 L 39.557 7.976 L 39.835 7.599 L 40.100 7.215 L 40.353 6.825 L 40.593 6.429 L 40.819 6.028 L 41.032 5.621 L 41.230 5.209 L 41.414 4.792 L 41.583 4.371 L 41.736 3.945 L 41.874 3.516 L 41.997 3.084 L 42.103 2.649 L 42.194 2.211 L 42.268 1.772 L 42.326 1.330 L 42.368 0.887 L 42.393 0.444 L 42.401 0.000" fill="none" stroke="#FF0000" stroke-width="0.3"/><circle cx="0" cy="0" r="6.400" fill="#bbb"/><ellipse class="ks-s" cx="0.000" cy="0.000" rx="6.400" ry="6.400"/><circle cx="0.000" cy="0.000" r="0.70" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-4.106 3.6) scale(0.003528 -0.003528)"/></g><ellipse class="ks-s" cx="0.000" cy="0.000" rx="8.400" ry="8.400"/><ellipse class="ks-s" cx="0.000" cy="0.000" rx="28.000" ry="28.000"/><line class="ks-s ks-d" x1="0" y1="0" x2="22.402" y2="-16.797"/><circle cx="22.402" cy="-16.797" r="0.80" fill="currentColor"/><line class="ks-s ks-d" x1="0" y1="0" x2="-4.816" y2="-6.882"/><circle cx="-4.816" cy="-6.882" r="0.80" fill="currentColor"/><line class="ks-s" x1="0" y1="0" x2="18.238" y2="-17.101"/><line class="ks-s" x1="0" y1="0" x2="14.507" y2="-16.955"/><line class="ks-s" x1="0" y1="0" x2="11.234" y2="-16.495"/><line class="ks-s" x1="0" y1="0" x2="8.401" y2="-15.826"/><line class="ks-s" x1="0" y1="0" x2="5.969" y2="-15.024"/><line class="ks-s" x1="0" y1="0" x2="3.888" y2="-14.143"/><line class="ks-s" x1="0" y1="0" x2="2.112" y2="-13.221"/><line class="ks-s" x1="0" y1="0" x2="0.597" y2="-12.284"/><line class="ks-s" x1="0" y1="0" x2="-0.696" y2="-11.345"/><line class="ks-s" x1="0" y1="0" x2="-1.8" y2="-10.417"/><line class="ks-s" x1="0" y1="0" x2="-2.743" y2="-9.505"/><line class="ks-s" x1="0" y1="0" x2="-3.548" y2="-8.611"/><line class="ks-s" x1="0" y1="0" x2="-4.234" y2="-7.737"/><line class="ks-s" x1="1.639" y1="-10.259" x2="2.586" y2="-16.184"/><g fill="currentColor"><path d="M692 18C692 31 684 31 668 31C616 31 613 39 611 65L568 691C567 713 566 716 550 716C534 716 530 709 524 698L192 113C149 37 106 33 71 31C60 30 59 12 59 12C59 9 60 0 71 0C96 0 125 3 151 3C182 3 214 0 244 0C249 0 262 0 262 19C262 30 254 30 246 31C240 32 204 34 204 65C204 74 209 86 218 103L290 229H518L529 63C529 43 505 31 462 31C451 31 439 31 439 12C439 0 451 0 454 0C491 0 531 3 569 3C604 3 640 0 674 0C680 0 692 0 692 18ZM516 260H307L493 587Z" transform="translate(1.559 -16.961) scale(0.003528 -0.003528)"/></g><circle cx="42.401" cy="0.000" r="0.90" fill="currentColor"/><g fill="currentColor"><path d="M483 89V145H458V89C458 31 433 25 422 25C389 25 385 70 385 75V275C385 317 385 356 349 393C310 432 260 448 212 448C130 448 61 401 61 335C61 305 81 288 107 288C135 288 153 308 153 334C153 346 148 379 102 380C129 415 178 426 210 426C259 426 316 387 316 298V261C265 258 195 255 132 225C57 191 32 139 32 95C32 14 129 -11 192 -11C258 -11 304 29 323 76C327 36 354 -6 401 -6C422 -6 483 8 483 89ZM316 140C316 45 244 11 199 11C150 11 109 46 109 96C109 151 151 234 316 240Z" transform="translate(44.401 1.2) scale(0.003528 -0.003528)"/><path d="M521 216C521 343 424 442 312 442C234 442 192 398 172 376V442L28 431V400C99 400 106 394 106 350V-118C106 -163 95 -163 28 -163V-194L140 -191L253 -194V-163C186 -163 175 -163 175 -118V50V59C180 43 222 -11 298 -11C417 -11 521 87 521 216ZM438 216C438 95 368 11 294 11C254 11 216 31 189 72C175 93 175 94 175 114V337C204 388 253 417 304 417C377 417 438 329 438 216Z" transform="translate(46.165 1.2) scale(0.003528 -0.003528)"/><path d="M471 214C471 342 371 448 250 448C125 448 28 339 28 214C28 85 132 -11 249 -11C370 -11 471 87 471 214ZM388 222C388 186 388 132 366 88C344 43 300 14 250 14C207 14 163 35 136 81C111 125 111 186 111 222C111 261 111 315 135 359C162 405 209 426 249 426C293 426 336 404 362 361C388 318 388 260 388 222Z" transform="translate(48.126 1.2) scale(0.003528 -0.003528)"/><path d="M485 404C485 421 473 453 434 453C414 453 370 447 328 406C286 439 244 442 222 442C129 442 60 373 60 296C60 252 82 214 107 193C94 178 76 145 76 110C76 79 89 41 120 21C60 4 28 -39 28 -79C28 -151 127 -206 249 -206C367 -206 471 -155 471 -77C471 -42 457 9 406 37C353 65 295 65 234 65C209 65 166 65 159 66C127 70 106 101 106 133C106 137 106 160 123 180C162 152 203 149 222 149C315 149 384 218 384 295C384 332 368 369 343 392C379 426 415 431 433 431C433 431 440 431 443 430C432 426 427 415 427 403C427 386 440 374 456 374C466 374 485 381 485 404ZM309 296C309 269 308 237 293 212C285 200 262 172 222 172C135 172 135 272 135 295C135 322 136 354 151 379C159 391 182 419 222 419C309 419 309 319 309 296ZM419 -79C419 -133 348 -183 250 -183C149 -183 80 -132 80 -79C80 -33 118 4 162 7H221C307 7 419 7 419 -79Z" transform="translate(49.89 1.2) scale(0.003528 -0.003528)"/><path d="M415 119C415 129 407 131 402 131C393 131 391 125 389 117C354 14 264 14 254 14C204 14 164 44 141 81C111 129 111 195 111 231H390C412 231 415 231 415 252C415 351 361 448 236 448C120 448 28 345 28 220C28 86 133 -11 248 -11C370 -11 415 100 415 119ZM349 252H112C118 401 202 426 236 426C339 426 349 291 349 252ZM346 662C346 680 328 698 310 698C295 698 284 687 280 681L160 528L177 510L329 632C338 639 346 650 346 662Z" transform="translate(51.654 1.2) scale(0.003528 -0.003528)"/><path d="M415 119C415 129 407 131 402 131C393 131 391 125 389 117C354 14 264 14 254 14C204 14 164 44 141 81C111 129 111 195 111 231H390C412 231 415 231 415 252C415 351 361 448 236 448C120 448 28 345 28 220C28 86 133 -11 248 -11C370 -11 415 100 415 119ZM349 252H112C118 401 202 426 236 426C339 426 349 291 349 252Z" transform="translate(53.22 1.2) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="38.711" y2="0"/><polygon fill="currentColor" points="40.401,0 38.711,0.929 38.711,-0.929"/></g></svg>
+  </figure>
+
+  <h2>11. Durée d’inactivité.</h2>
+
+  <p>Les aires balayées sont proportionnelles aux durées, et il y a deux passages par révolution :</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \rho=\frac{2\mathcal{A}}{\mathcal{A}_{\mathrm{e}}} \]</div>
+    <span class="eq-num">(10)</span>
+  </div>
+  </div>
+
+  <p>Avec <span class="lie">\(\mathcal{A}_{\mathrm{e}}\simeq 1{,}32\cdot 10^{9}\;\text{km}^{2}\),</span> on trouve <span class="lie">\(\rho\simeq 0{,}30\).</span> Le satellite est inactif environ 3,2 h à chaque révolution.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="m7_7.html">← M7.7<span class="titre-exo"> Comètes</span></a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

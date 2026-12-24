@@ -226,8 +226,8 @@ class Dessin:
         self.axes(g, x1, y0, y1, nom_x, nom_y, x0)
         for v in xt:
             self.repere(g, x=v, nom=str(v).replace('.', '{,}').replace('{,}', ','), cote=cote_x)
-        for v, nom in yt:
-            self.repere(g, y=v, nom=nom)
+        for v, nom, *cote in yt:
+            self.repere(g, y=v, nom=nom, cote=cote[0] if cote else None)
         return g
 
     def asymptote(self, g, *pts):

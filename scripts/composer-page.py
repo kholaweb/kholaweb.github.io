@@ -28,6 +28,9 @@ ligne vide termine un paragraphe.
 import html, json, os, re, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import typo_math   # noqa: E402
+
 RACINE = Path(__file__).resolve().parent.parent
 CSS = (RACINE / 'scripts' / 'gabarit' / 'page.css').read_text(encoding='utf-8')
 CATALOGUE = json.loads((RACINE / 'data' / 'exercises.json').read_text(encoding='utf-8'))
@@ -197,7 +200,7 @@ def corps(liste, figures, role, marge, code):
             avertir(code, c.replace('Remarque', ''))
             out.append('  <p class="remarque"><strong>Remarque\u00a0:</strong> <em>%s</em></p>' % typographie(c))
         elif genre == 'note':
-            out.append('  <!-- %s -->' % c.replace('--', '-'))
+            pass                     # note de travail : reste dans la source
         elif genre == 'h2':
             out.append('  <h2>%s</h2>' % typographie(c))
         elif genre == 'fig':
@@ -227,7 +230,20 @@ def cible(voisin, discipline, chapitre):
 # titres abrégés de la navigation, quand le titre entier ne tient pas sur la ligne
 TITRES_COURTS = {'E2.4': 'Superposition des états', 'E2.16': 'Pont de Wheatstone',
                  'E3.2': 'Facteur de qualité', 'E3.4': 'Circuit de Wien',
-                 'E3.10': 'Réponse à un échelon', 'E4.6': 'Courants d’un circuit RLC', 'E4.8': 'Courant dans une maille', 'E3.12': 'Décharge dans un RLC'}
+                 'E3.10': 'Réponse à un échelon', 'E4.6': 'Courants d’un circuit RLC', 'E4.8': 'Courant dans une maille', 'E3.12': 'Décharge dans un RLC',
+                 'M1.3': 'Pourtour plan', 'M1.7': 'Point sur une parabole', 'M1.8': 'Spirale sur un cône',
+                 'M1.9': 'Point sur une sextique', 'M1.10': 'Trajectoire gauche', 'M1.11': 'Spirale et accélération',
+                 'M2.3': 'Sphère dans un liquide', 'M2.5': 'Projectile avec frottement', 'M2.6': 'Force centrale amortie',
+                 'M2.7': 'Cerceau avec frottements', 'M2.10': 'Force centrale amortie',
+                 'M3.1': 'Charge sur plan incliné', 'M3.2': 'Force de frottement', 'M3.3': 'Force non conservative', 'M3.4': 'Ressort et bifurcation', 'M3.5': 'Trajectoire elliptique', 'M3.6': 'Puits de potentiel', 'M3.7': 'Système masse-ressort', 'M3.8': 'Énergie et stabilité', 'M3.9': 'Petites oscillations', 'M3.10': 'Équilibres stables', 'M3.11': 'Anneau sur un cercle', 'M3.12': 'Force en 1/r³', 'M3.13': 'Champ Ep = kxy', 'M3.14': 'Puissance constante', 'M3.15': 'Particule en cuvette', 'M3.16': 'Point dans un cône',
+                 'M4.1': 'Association de ressorts', 'M4.2': 'Oscillateurs couplés', 'M4.3': 'Mesure de viscosité', 'M4.4': 'Force atomique', 'M4.5': 'Gravimètre à ressort', 'M4.6': 'Petites oscillations', 'M4.7': 'Force atomique (II)',
+                 'M5.1': 'Amortisseur', 'M5.2': 'Excitation par le support', 'M5.3': 'Sans suspension', 'M5.4': 'Route ondulée', 'M5.5': 'Résonateur',
+                 'M6.1': 'Pendule conique', 'M6.2': 'Oscillations circulaires', 'M6.3': 'Gravimètre à ressort', 'M6.4': 'Lois de force', 'M6.5': 'Champ Ep = kxy', 'M6.6': 'Lois de Binet', 'M6.7': 'Sismographe',
+                 'M7.1': 'Orbite elliptique', 'M7.2': 'Orbite hyperbolique', 'M7.3': 'Météorite', 'M7.4': 'Freinage', 'M7.5': 'Rencontre orbitale', 'M7.6': 'Vie d\'un satellite', 'M7.7': 'Comètes', 'M7.8': 'Hipparcos',
+                 'M8.1': 'Balle et plateau', 'M8.2': 'Deux barres', 'M8.3': 'Droite tournante', 'M8.4': 'Roue', 'M8.5': 'Cerceau tournant', 'M8.6': 'Triangle tournant', 'M8.7': 'Bielle-biellette', 'M8.8': 'Tourniquet', 'M8.9': 'Tige et ellipse', 'M8.10': 'Plateaux', 'M8.11': 'Tige en rotation',
+                 'M9.1': 'Ascenseur', 'M9.2': 'Sismographe', 'M9.3': 'Tige tournante', 'M9.4': 'Tige et ressort', 'M9.5': 'Tige inclinée', 'M9.6': 'Plateau vibrant', 'M9.7': 'Glaçon', 'M9.8': 'Tube tournant', 'M9.9': 'Attache mobile', 'M9.10': 'Équilibre relatif', 'M9.11': 'Anneau et cerceau', 'M9.12': 'Cerceau vertical', 'M9.13': 'Travail de la réaction', 'M9.14': 'Bifurcation', 'M9.15': 'Frottement', 'M9.16': 'Droite mobile', 'M9.17': 'Équilibre sur tige', 'M9.18': 'Wagon', 'M9.19': 'Demi-sphère', 'M9.20': 'Pendule paramétrique', 'M9.21': 'Cercle tournant', 'M9.22': 'Attache accélérée',
+                 'M10.1': 'Balle de fusil', 'M10.2': 'Chute libre', 'M10.3': 'Limite de Roche', 'M10.4': 'Usure des rails', 'M10.5': 'Foucault',
+    'M11.1': 'Support mobile', 'M11.2': 'Poulie et ressort', 'M11.3': 'Théorèmes de Koenig', 'M11.4': 'Sablier', 'M11.5': 'Chute vers le Soleil', 'M11.6': 'Diffusion α', 'M11.7': 'Runge-Lenz', 'M11.8': 'Potentiel de Morse', 'M11.9': 'Rutherford'}
 
 
 def titre_court(e):
@@ -397,6 +413,7 @@ def composer(code):
            enonce=corps(enonce, figures, 'enonce', marge, code),
            corrige=corps(corrige, figures, 'corrige', marge, code),
            suite=navigation(d, c, i), bande=bande(c['code']))
+    sortie = typo_math.page(sortie)
     page.parent.mkdir(parents=True, exist_ok=True)
     page.write_text(sortie, encoding='utf-8', newline='\n')
     print('%s → %s' % (code, page.relative_to(RACINE).as_posix()))
