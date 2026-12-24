@@ -1,0 +1,92 @@
+@meta
+titre: Oscillateur à pont de Wien
+chapeau: Un filtre qui atténue trois fois, un amplificateur qui multiplie par trois : l'oscillation naît.
+description: AO7.1 Filtre de Wien et oscillateur quasi sinusoïdal : fonction de transfert, diagramme de Bode et condition d'oscillation.
+motscles: électronique, amplificateur opérationnel, filtre de Wien, oscillateur quasi sinusoïdal, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le filtre suivant.
+
+@fig AO7_1_enon_img1.svg | Filtre de Wien.
+
+@q Déterminer la fonction de transfert. On posera \(\omega_0=1/\left(RC\right)\), \(x=\omega/\omega_0\) et \(X=\log x\).
+
+@q Déterminer la valeur du gain maximal.
+
+@q Déterminer les fréquences de coupure.
+
+@q Déterminer la phase \(\varphi(x)\).
+
+@q Tracer les diagrammes asymptotiques.
+
+@q Tracer les courbes de réponse en gain et en phase en fonction de \(X\).
+
+On considère le montage suivant, où l'amplificateur opérationnel est idéal. On note \(A=1+R_2/R_1\).
+
+@fig AO7_1_enon_img2.svg | Oscillateur à pont de Wien.
+
+@q À partir des résultats précédents et en utilisant \(v_1=A\,v_2\) en régime linéaire, déterminer l'équation différentielle vérifiée par \(v_2\).
+
+@q Déterminer, suivant la valeur de \(A\), les comportements possibles de \(v_2\).
+
+@corrige
+
+@q Fonction de transfert.
+
+La branche série a pour impédance \(\underline Z_s=R+1/\left(jC\omega\right)\), la branche parallèle \(\underline Z_p=R/\left(1+jRC\omega\right)\). Le filtre est un diviseur de tension, \(\underline H=\underline Z_p/\left(\underline Z_s+\underline Z_p\right)\), d'où
+
+@res \underline H=\frac{1}{3+j\left(x-\dfrac1x\right)}
+
+@q Gain maximal.
+
+Le module est maximal lorsque la partie imaginaire du dénominateur s'annule, pour \(x=1\).
+
+@res H_{max}=\frac13
+
+soit \(-9{,}5\) dB.
+
+@q Fréquences de coupure.
+
+Elles vérifient \(\left|\underline H\right|=H_{max}/\sqrt2\), soit \(\left|x-1/x\right|=3\). Les racines positives de \(x^{2}\mp3x-1=0\) sont \(\left(\sqrt{13}\pm3\right)/2\).
+
+@res x_1=0{,}30\qquad x_2=3{,}3
+
+Les fréquences de coupure valent \(x_1f_0\) et \(x_2f_0\), avec \(f_0=1/\left(2\pi RC\right)\). La bande passante est très large : le facteur de qualité vaut \(1/3\).
+
+@q Phase.
+
+@res \varphi=-\arctan\frac{x-1/x}{3}
+
+@q Asymptotes.
+
+• Pour \(x\ll1\), \(\underline H\approx jx\) : \(G=20\log\left|\underline H\right|=20X\) (pente \(+20\) dB par décade) et \(\varphi\to+90^{\circ}\).
+
+• Pour \(x\gg1\), \(\underline H\approx-j/x\) : \(G=-20X\) et \(\varphi\to-90^{\circ}\).
+
+Les deux asymptotes du gain se coupent en \(X=0\), à 0 dB.
+
+@q Courbes.
+
+@fig AO7_1_cor_img1.svg | Gain en décibels et phase en degrés en fonction de X = log x.
+
+@q Équation différentielle.
+
+La tension \(v_2\) est la sortie du filtre attaqué par \(v_1\) : \(\left(3+j\omega/\omega_0+\omega_0/\left(j\omega\right)\right)\underline v_2=\underline v_1=A\,\underline v_2\). En multipliant par \(j\omega\,\omega_0\) et en remplaçant \(j\omega\) par la dérivation,
+
+@res \frac{\mathrm{d}^{2}v_2}{\mathrm{d}t^{2}}+\left(3-A\right)\omega_0\,\frac{\mathrm{d}v_2}{\mathrm{d}t}+\omega_0^{2}\,v_2=0
+~~~
+\begin{aligned}&\frac{\mathrm{d}^{2}v_2}{\mathrm{d}t^{2}}+\left(3-A\right)\omega_0\,\frac{\mathrm{d}v_2}{\mathrm{d}t}\\&\quad+\omega_0^{2}\,v_2=0\end{aligned}
+
+@q Comportements.
+
+• \(A\lt3\) : l'amortissement est positif, \(v_2\) tend vers zéro (en oscillant si \(A\gt1\)). Rien ne démarre.
+
+• \(A=3\) : oscillations sinusoïdales de pulsation \(\omega_0\), d'amplitude fixée par les conditions initiales.
+
+• \(A\gt3\) : l'amplitude croît exponentiellement, en oscillant si \(A\lt5\). Elle est limitée par la saturation de l'amplificateur, \(\left|v_1\right|\le V_{sat}\), où \(V_{sat}\) est sa tension de saturation.
+
+@res \text{oscillateur si}\ R_2\ge2R_1
+
+En pratique on choisit \(A\) légèrement supérieur à 3 : les oscillations démarrent sur le bruit et restent presque sinusoïdales.

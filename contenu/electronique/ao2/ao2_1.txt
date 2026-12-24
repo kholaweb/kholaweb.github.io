@@ -1,0 +1,66 @@
+@meta
+titre: Dérive d'un intégrateur
+chapeau: Quelques millivolts de décalage suffisent à envoyer un intégrateur en saturation.
+description: AO2.1 Intégrateur à amplificateur opérationnel : loi d'entrée-sortie et dérive due au courant de polarisation ou à la tension de décalage.
+motscles: électronique, amplificateur opérationnel, intégrateur, courant de polarisation, tension de décalage, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant.
+
+@fig AO2_1_enon_img1.svg | Intégrateur inverseur.
+
+@q Écrire la relation qui lie \(v_e(t)\) et \(v_s(t)\). Quelle est la fonction remplie par ce montage tant que l'amplificateur opérationnel, supposé idéal, reste en régime linéaire ?
+
+@q À l'instant \(t=0\), on applique une tension continue \(v_e=-V_0\lt0\). Le condensateur est alors déchargé. Déterminer \(v_s(t)\) pour \(t\gt0\).
+
+@q L'expérience montre qu'avec un amplificateur donné, pour \(v_e=0\), la tension de sortie passe de 0 à 10 V en 2,5 s lorsque \(R=10\ \mathrm{k\Omega}\) et \(C=0{,}10\ \mu\mathrm{F}\). Cette dérive peut venir d'un courant de polarisation \(i_p\), modélisé par le générateur de courant de la figure de gauche, d'une tension de décalage \(V_d\), modélisée par le générateur de tension de la figure de droite, ou des deux défauts à la fois.
+
+@fig AO2_1_enon_img2.svg | Modèles du courant de polarisation (à gauche) et de la tension de décalage (à droite).
+
+• a. La dérive est attribuée au seul courant \(i_p\), supposé constant. Le calculer et préciser son signe.
+
+• b. La dérive est attribuée à la seule tension \(V_d\), supposée constante. Calculer sa valeur algébrique.
+
+• c. Pour ce type d'amplificateur, le constructeur garantit \(\left|i_p\right|\lt200\ \mathrm{pA}\) et \(\left|V_d\right|\lt10\ \mathrm{mV}\). Quel défaut est responsable de la dérive ?
+
+@corrige
+
+@q Relation entrée-sortie.
+
+La borne \(-\) est une masse virtuelle. Le courant \(v_e/R\) qui arrive par \(R\) ne peut pas entrer dans l'amplificateur : il charge le condensateur, soumis à la tension \(-v_s\) entre la borne \(-\) et la sortie.
+
+@eq \frac{v_e}{R}=-C\,\frac{\mathrm{d}v_s}{\mathrm{d}t}
+
+@res v_s(t)=v_s(0)-\frac{1}{RC}\int_0^t v_e(t')\,\mathrm{d}t'
+
+Le montage est un **intégrateur** inverseur.
+
+@q Entrée constante.
+
+Avec \(v_s(0)=0\) et \(v_e=-V_0\),
+
+@res v_s(t)=\frac{V_0}{RC}\,t
+
+La sortie croît linéairement jusqu'à la saturation, atteinte à l'instant \(RCV_{sat}/V_0\), où \(V_{sat}\) est la tension de saturation de l'amplificateur.
+
+@q La dérive.
+
+La pente observée est \(\mathrm{d}v_s/\mathrm{d}t=10/2{,}5=4{,}0\ \mathrm{V\cdot s^{-1}}\).
+
+**a.** La borne \(-\) reste au potentiel nul et \(v_e=0\) : aucun courant ne traverse \(R\). La loi des nœuds montre que le courant \(i_p\) prélevé par le générateur arrive entièrement par le condensateur, \(i_p=C\,\mathrm{d}v_s/\mathrm{d}t\).
+
+@res i_p=+0{,}40\ \mu\mathrm{A}
+
+Le courant est positif : il va bien de la borne \(-\) vers l'intérieur de l'amplificateur, dans le sens de la flèche.
+
+**b.** Le générateur \(V_d\) porte la borne \(E^-\) au potentiel \(V_d\), la borne \(E^+\) étant à la masse. Le courant qui traverse \(R\) vers \(E^-\) vaut \(-V_d/R\), et celui qui arrive en \(E^-\) par le condensateur vaut \(C\,\mathrm{d}\left(v_s-V_d\right)/\mathrm{d}t=C\,\mathrm{d}v_s/\mathrm{d}t\). Leur somme est nulle puisque rien n'entre dans l'amplificateur, d'où \(V_d=RC\,\mathrm{d}v_s/\mathrm{d}t\).
+
+@res V_d=+4{,}0\ \mathrm{mV}
+
+**c.** Le courant nécessaire, 400 nA, est deux mille fois supérieur à la limite de 200 pA. Un courant de 200 pA ne produirait au plus qu'une dérive de \(i_p/C=2\ \mathrm{mV\cdot s^{-1}}\). La tension de décalage trouvée respecte en revanche la garantie.
+
+@res \text{la dérive est due à la tension de décalage}
+~~~
+\begin{gathered}\text{la dérive est due à la}\\\text{tension de décalage}\end{gathered}

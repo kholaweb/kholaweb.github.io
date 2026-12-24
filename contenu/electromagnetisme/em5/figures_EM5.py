@@ -1,0 +1,159 @@
+"""Figures des exercices EM5.1 à EM5.7.  py contenu/electromagnetisme/em5/figures_EM5.py"""
+import math, os, sys
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..'))
+from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
+                       nom_vecteur, arrow, cos, sin, pi, sqrt, COURBES)
+
+F = os.path.join(ICI, 'figures')
+rad = math.radians
+ROUGE = COURBES[0]
+
+
+def fleche(d, pts, k, couleur=ROUGE):
+    """Pointe de parcours posée sur la courbe, au point de rang k."""
+    a, b = pts[k], pts[k + 1]
+    u = (b[0] - a[0], b[1] - a[1]); n = math.hypot(*u)
+    c = (a[0] + 2.6 * u[0] / n, a[1] + 2.6 * u[1] / n)
+    d.brut(arrow(a, c, color=couleur, width=.3), a, c)
+
+
+def sortant(d, p, nom='B', dx=4.4, dy=1.0):
+    """Vecteur perpendiculaire à la figure, dirigé vers le lecteur."""
+    ellipse(d, p, 1.7, 1.7)
+    marque(d, p)
+    nom_vecteur(d, p[0] + dx, p[1] + dy, nom)
+
+
+# EM5.2 et EM5.4 : spirale logarithmique
+def spirale(d, nom_champ=True, nom_centre='`M`_{Ω}'):
+    s, wt = 90.0, 4.0
+    C = (s / (1 + wt * wt), s * wt / (1 + wt * wt))          # M_Ω (y vers le bas)
+    O = (0.0, 0.0)
+    rx, ry = O[0] - C[0], O[1] - C[1]
+    pts = []
+    for k in range(481):
+        th = 4 * pi * k / 480
+        e = math.exp(-th / wt)
+        pts.append((C[0] + e * (rx * cos(th) - ry * sin(th)), C[1] + e * (rx * sin(th) + ry * cos(th))))
+    axe(d, (-10, 0), (34, 0), 'x', 0, 4)
+    axe(d, (0, 36), (0, -12), 'y', 3, 1)
+    courbe(d, pts, couleur=ROUGE)
+    fleche(d, pts, 40)
+    vec(d, (0, 0), (17, 0)); nom_vecteur(d, 14, -2.2, 'v'); d.texte(15.6, -1.6, '_0')
+    marque(d, O, 'O', -3, -1.6)
+    marque(d, C, nom_centre, 6.4, 1)
+    if nom_champ:
+        sortant(d, (-14, -12))
+
+
+d = Dessin(); spirale(d); d.save('EM5_2_cor_img1', F)
+d = Dessin(); spirale(d, True, '`M`_{∞}'); d.save('EM5_4_cor_img1', F)
+
+# EM5.3 : cycloïde
+d = Dessin()
+R = 9.0
+pts = [(R * (t - sin(t)), -R * (1 - cos(t))) for t in (4 * pi * k / 300 for k in range(301))]
+axe(d, (-6, 0), (4 * pi * R + 10, 0), 'x', 0, 4)
+axe(d, (0, 4), (0, -30), 'y', 3, 1)
+courbe(d, pts, couleur=ROUGE)
+fleche(d, pts, 45); fleche(d, pts, 195)
+d.fil((0, -2 * R), (pi * R, -2 * R), pointille=True); d.fil((pi * R, -2 * R), (pi * R, 0), pointille=True)
+d.texte(-4, -2 * R + 1, '2R')
+d.texte(pi * R, 4.2, 'πR'); d.texte(2 * pi * R, 4.2, '2πR')
+marque(d, (0, 0), 'O', -2.6, 4.2)
+d.save('EM5_3_cor_img1', F)
+
+# EM5.5 : les deux cercles
+d = Dessin()
+a = 13.0
+axe(d, (-20, 0), (30, 0), 'x', 0, 4)
+axe(d, (0, 2 * a + 4), (0, -2 * a - 6), 'y', 3, 1)
+for sg, nom in ((1, 'proton'), (-1, 'électron')):
+    pts = [(a * sin(t), sg * a * (1 - cos(t))) for t in (2 * pi * k / 120 for k in range(121))]
+    courbe(d, pts, couleur=ROUGE if sg > 0 else COURBES[1])
+    fleche(d, pts, 30, ROUGE if sg > 0 else COURBES[1])
+    fleche(d, pts, 90, ROUGE if sg > 0 else COURBES[1])
+    marque(d, (0, sg * a), '`C`', -3, 1)
+    d.texte(a + 9, sg * a + 1, '`%s`' % nom)
+marque(d, (0, 0), 'O', -3, -1.6)
+sortant(d, (-24, -20))
+d.save('EM5_5_cor_img1', F)
+
+# EM5.6 : déviation dans la région Ω
+def region(d, L=34.0):
+    d.fil((0, -30), (0, 12)); d.fil((L, -30), (L, 12))
+    axe(d, (-20, 0), (L + 22, 0), 'z', 0, 4)
+    axe(d, (0, 8), (0, -36), 'x', 3, 1)
+    d.texte(L, 16, 'z = L')
+    d.texte(L * .5, -26, 'Ω')
+
+
+d = Dessin()
+region(d)
+rho, L = 44.0, 34.0
+tL = math.asin(L / rho)
+pts = [(rho * sin(t), -rho * (1 - cos(t))) for t in (tL * k / 60 for k in range(61))]
+courbe(d, [(-18, 0), (0, 0)], couleur=ROUGE); courbe(d, pts, couleur=ROUGE)
+fleche(d, pts, 34)
+S = pts[-1]
+fin = (S[0] + 16 * cos(tL), S[1] - 16 * sin(tL))
+vec(d, S, fin)
+d.fil(S, (S[0] + 17, S[1]), pointille=True)
+angle(d, S, 9, 0, math.degrees(tL), 'Δθ', 14.5)
+vec(d, (-18, 0), (-8, 0)); nom_vecteur(d, -13, -2.2, 'v'); d.texte(-11.4, -1.6, '_0')
+marque(d, (0, 0), 'O', -3, 4)
+ellipse(d, (10, -20), 1.7, 1.7); marque(d, (10, -20)); nom_vecteur(d, 14.6, -19, 'B')
+d.save('EM5_6_cor_img1', F)
+
+# EM5.6 : l'hélice, en perspective
+d = Dessin()
+r, pas = 9.0, 17.0
+pts = [(pas * t / (2 * pi) + 5.5 * sin(t), -r * (1 - cos(t)) - 3.8 * sin(t)) for t in (6 * pi * k / 360 for k in range(361))]
+axe(d, (-8, 0), (3 * pas + 16, 0), 'y', 0, 4)
+axe(d, (0, 4), (0, -28), 'x', 3, 1)
+axe(d, (0, 0), (12, -8.3), 'z', 2.5, 0)
+courbe(d, pts, couleur=ROUGE)
+fleche(d, pts, 30); fleche(d, pts, 270)
+courbe(d, [(pas, 5), (2 * pas, 5)]); courbe(d, [(pas, 4), (pas, 6)]); courbe(d, [(2 * pas, 4), (2 * pas, 6)])
+d.texte(1.5 * pas, 10, 'p')
+marque(d, (0, 0), 'O', -3, 4)
+vec(d, (20, -24), (34, -24)); nom_vecteur(d, 37.4, -23, 'B')
+d.save('EM5_6_cor_img2', F)
+
+
+# EM5.7 : cylindre chargé, vu dans le plan xOy
+R = 22.0
+
+
+def cylindre(d):
+    ellipse(d, (0, 0), R, R)
+    axe(d, (-R - 8, 0), (R + 14, 0), 'x', 0, 4)
+    axe(d, (0, R + 6), (0, -R - 10), 'y', 3, 1)
+    marque(d, (0, 0), 'O', -3, 4)
+    marque(d, (R, 0), 'A', 2.8, 4)
+
+
+d = Dessin()
+cylindre(d)
+al = 40
+P = (R - 14 * cos(rad(al)), -14 * sin(rad(al)))
+vec(d, (R, 0), P); nom_vecteur(d, P[0] - 2.6, P[1] - .4, 'v'); d.texte(P[0] - 1.0, P[1] + .2, '_0')
+angle(d, (R, 0), 7, 180 - al, 180, 'α', 10)
+d.texte(-13, -12, 'ρ')
+d.save('EM5_7_enon_img1', F)
+
+d = Dessin()
+cylindre(d)
+al = rad(60)
+for beta, coul, nx, ny in ((.35, COURBES[0], -13, -3.5), (1.0, COURBES[1], -10, -15), (3.0, COURBES[2], 9, -21)):
+    ts = math.atan2(2 * beta * cos(al), beta * beta - 1)
+    pts = [(R * (cos(t) - beta * cos(al) * sin(t)), -R * beta * sin(al) * sin(t))
+           for t in (ts * k / 90 for k in range(91))]
+    courbe(d, pts, couleur=coul)
+    fleche(d, pts, 40, coul)
+    marque(d, pts[-1])
+d.texte(-12, -2.6, '1'); d.texte(-8.5, -13.5, '2'); d.texte(10.6, -14.5, '3')
+d.save('EM5_7_cor_img1', F)
+if __name__ == '__main__':
+    planche(F, os.path.join(os.environ['TEMP'], 'planche_EM.png'))

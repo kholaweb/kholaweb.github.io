@@ -1,0 +1,64 @@
+@meta
+titre: Gain complexe et stabilité
+chapeau: Boucler un amplificateur opérationnel échange du gain contre de la bande passante.
+description: AO1.4 Modèle du premier ordre de l'amplificateur opérationnel : boucle ouverte, montage suiveur, instabilité.
+motscles: électronique, amplificateur opérationnel, fonction de transfert, bande passante, stabilité, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+En régime dépendant du temps, la tension de sortie \(s\) d'un amplificateur opérationnel est liée à la tension différentielle d'entrée \(\varepsilon\) par l'équation différentielle
+
+@eq \tau\,\frac{\mathrm{d}s}{\mathrm{d}t}+s=\mu_0\,\varepsilon
+
+avec \(\tau=5{,}0\times10^{-2}\ \mathrm{s}\) (constante de temps en boucle ouverte) et \(\mu_0=1{,}0\times10^{5}\). Les courants d'entrée sont nuls.
+
+@q Exprimer le gain complexe de l'amplificateur en boucle ouverte en régime sinusoïdal. Préciser la nature et les caractéristiques du filtre correspondant.
+
+@q On considère le montage suiveur ci-dessous en régime sinusoïdal. Exprimer la fonction de transfert \(\underline H=\underline s/\underline e\), préciser la nature et les caractéristiques du filtre. Que remarque-t-on à propos du produit \(H_0\omega_c\), où \(H_0\) est le gain dans la bande passante et \(\omega_c\) la pulsation de coupure ?
+
+@fig AO1_4_enon_img1.svg | Montage suiveur.
+
+@q Que se passe-t-il si l'on permute les bornes \(+\) et \(-\) ?
+
+@corrige
+
+@q Boucle ouverte.
+
+En notation complexe, la dérivation devient une multiplication par \(j\omega\), et l'équation s'écrit \(\left(1+j\tau\omega\right)\underline s=\mu_0\,\underline\varepsilon\).
+
+@res \underline\mu=\frac{\underline s}{\underline\varepsilon}=\frac{\mu_0}{1+j\omega/\omega_0}\qquad\omega_0=\frac{1}{\tau}
+~~~
+\begin{aligned}&\underline\mu=\frac{\underline s}{\underline\varepsilon}=\frac{\mu_0}{1+j\omega/\omega_0}\\&\omega_0=\frac{1}{\tau}\end{aligned}
+
+C'est un filtre **passe-bas du premier ordre**, de gain statique \(\mu_0=10^{5}\) (soit 100 dB) et de pulsation de coupure \(\omega_0=20\ \mathrm{rad\cdot s^{-1}}\) (soit 3,2 Hz).
+
+@q Montage suiveur.
+
+La borne \(+\) est au potentiel \(e\) et la borne \(-\) au potentiel \(s\) : \(\varepsilon=e-s\). En reportant dans la relation précédente,
+
+@eq \left(1+j\tau\omega\right)\underline s=\mu_0\left(\underline e-\underline s\right)
+
+@res \underline H=\frac{H_0}{1+j\omega/\omega_c}\quad H_0=\frac{\mu_0}{1+\mu_0}\quad\omega_c=\frac{1+\mu_0}{\tau}
+~~~
+\begin{aligned}\underline H&=\frac{H_0}{1+j\omega/\omega_c}\\H_0&=\frac{\mu_0}{1+\mu_0}\\\omega_c&=\frac{1+\mu_0}{\tau}\end{aligned}
+
+C'est encore un passe-bas du premier ordre, de gain \(H_0\approx1\) et de pulsation de coupure \(\omega_c\approx2{,}0\times10^{6}\ \mathrm{rad\cdot s^{-1}}\) (soit 318 kHz). Le produit du gain par la pulsation de coupure vaut
+
+@res H_0\,\omega_c=\frac{\mu_0}{\tau}=\mu_0\,\omega_0=2{,}0\times10^{6}\ \mathrm{rad\cdot s^{-1}}
+~~~
+\begin{aligned}H_0\,\omega_c&=\frac{\mu_0}{\tau}=\mu_0\,\omega_0\\&=2{,}0\times10^{6}\ \mathrm{rad\cdot s^{-1}}\end{aligned}
+
+Il est le même qu'en boucle ouverte : la contre-réaction divise le gain par \(1+\mu_0\) et multiplie la bande passante par le même facteur.
+
+@q Bornes permutées.
+
+La borne \(+\) est alors reliée à la sortie et \(\varepsilon=s-e\). L'équation différentielle devient
+
+@eq \tau\,\frac{\mathrm{d}s}{\mathrm{d}t}-\left(\mu_0-1\right)s=-\mu_0\,e
+
+Le régime libre est proportionnel à \(\exp\left[\left(\mu_0-1\right)t/\tau\right]\) : il diverge, avec une constante de temps de \(0{,}5\ \mu\mathrm{s}\).
+
+@res \text{le montage est instable}
+
+La moindre perturbation envoie la sortie en saturation, \(s=\pm V_{sat}\), où \(V_{sat}\) est la tension de saturation de l'amplificateur. Le montage fonctionne alors en comparateur à hystérésis : la sortie ne bascule de \(+V_{sat}\) à \(-V_{sat}\) que lorsque \(e\) dépasse \(+V_{sat}\), et revient lorsque \(e\) descend sous \(-V_{sat}\).

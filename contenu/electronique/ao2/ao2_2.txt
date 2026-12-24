@@ -1,0 +1,68 @@
+@meta
+titre: Intégrateur réel
+chapeau: Une résistance en parallèle sur le condensateur arrête la dérive, au prix d'une intégration limitée.
+description: AO2.2 Intégrateur à amplificateur opérationnel avec résistance de fuite : réponse à un échelon et fonction de transfert.
+motscles: électronique, amplificateur opérationnel, intégrateur, passe-bas, réponse indicielle, fonction de transfert, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Soit le circuit suivant.
+
+@fig AO2_2_enon_img1.svg | Intégrateur avec une résistance R' en parallèle sur le condensateur.
+
+L'amplificateur opérationnel est idéal et fonctionne en régime linéaire. Le condensateur est initialement déchargé.
+
+@q Montrer que le montage est intégrateur en l'absence de \(R'\). Pourquoi place-t-on la résistance \(R'\) en parallèle sur \(C\) ?
+
+@q La résistance \(R'\) est désormais présente. Un échelon de tension est appliqué à l'entrée : \(v_e=E\) pour \(t\gt0\). Établir l'équation différentielle vérifiée par \(v_s(t)\), la résoudre et tracer l'allure de la courbe. Données : \(R=10\ \mathrm{k\Omega}\), \(R'=100\ \mathrm{k\Omega}\), \(C=10\ \mathrm{nF}\), \(E=1{,}0\ \mathrm{V}\). Montrer que le circuit est intégrateur pour \(t\ll t_c\) et donner l'ordre de grandeur de \(t_c\).
+
+@q En régime sinusoïdal, \(v_e=V_m\cos\omega t\). Déterminer la fonction de transfert et le domaine de fréquences où le montage est intégrateur.
+
+@corrige
+
+@q Sans \(R'\).
+
+La borne \(-\) est une masse virtuelle et le courant \(i=v_e/R\) charge le condensateur : \(v_e/R=-C\,\mathrm{d}v_s/\mathrm{d}t\).
+
+@res v_s(t)=-\frac{1}{RC}\int_0^t v_e(t')\,\mathrm{d}t'
+
+Un amplificateur réel présente une tension de décalage et des courants de polarisation, continus, que ce montage intègre indéfiniment : la sortie dérive jusqu'à la saturation. La résistance \(R'\) offre un chemin au courant continu et assure une contre-réaction en continu : le gain statique devient fini, égal à \(-R'/R\).
+
+@q Réponse à un échelon.
+
+La loi des nœuds à la borne \(-\) s'écrit \(i=i'+i_C\), soit
+
+@eq \frac{E}{R}=-\frac{v_s}{R'}-C\,\frac{\mathrm{d}v_s}{\mathrm{d}t}
+
+@res R'C\,\frac{\mathrm{d}v_s}{\mathrm{d}t}+v_s=-\frac{R'}{R}\,E
+
+La tension aux bornes du condensateur, continue, est nulle à l'origine, donc \(v_s(0)=0\). Avec \(\tau=R'C\),
+
+@res v_s(t)=-\frac{R'}{R}\,E\left(1-\mathrm{e}^{-t/\tau}\right)
+
+Numériquement, \(\tau=1{,}0\ \mathrm{ms}\) et la valeur limite vaut \(-10\ \mathrm{V}\) (la tension de saturation est supposée supérieure).
+
+@fig AO2_2_cor_img1.svg | Réponse à un échelon ; la tangente à l'origine est la réponse de l'intégrateur parfait.
+
+Pour \(t\ll\tau\), \(1-\mathrm{e}^{-t/\tau}\approx t/\tau\), d'où
+
+@eq v_s\approx-\frac{E}{RC}\,t
+
+C'est la primitive de l'échelon (droite en tirets sur la figure précédente) : le circuit est intégrateur tant que \(t\ll t_c=\tau\), de l'ordre de la milliseconde. L'écart relatif vaut environ \(t/\left(2\tau\right)\), soit 5 % à \(t=0{,}1\ \mathrm{ms}\).
+
+@q Régime sinusoïdal.
+
+L'impédance du dipôle formé par \(R'\) et \(C\) en parallèle vaut \(\underline Z=R'/\left(1+jR'C\omega\right)\), et le montage est un inverseur de gain \(-\underline Z/R\).
+
+@res \underline H=\frac{\underline v_s}{\underline v_e}=-\frac{R'/R}{1+jR'C\omega}
+
+C'est un passe-bas du premier ordre. Lorsque \(R'C\omega\gg1\),
+
+@eq \underline H\approx-\frac{1}{jRC\omega}
+
+et diviser par \(j\omega\) revient à intégrer. La fréquence de coupure vaut \(1/\left(2\pi R'C\right)=1{,}6\times10^{2}\ \mathrm{Hz}\).
+
+@res \text{intégrateur pour}\ f\gg 160\ \mathrm{Hz}
+
+En pratique, au-dessus de 1,6 kHz.

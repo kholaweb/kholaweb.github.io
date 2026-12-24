@@ -1,0 +1,76 @@
+@meta
+titre: Multivibrateur astable
+chapeau: Un condensateur qui se charge et se décharge entre deux seuils : c'est une horloge.
+description: AO5.3 Multivibrateur astable à amplificateur opérationnel : cycle, période et rapport cyclique réglable par diodes.
+motscles: électronique, amplificateur opérationnel, comparateur, multivibrateur astable, rapport cyclique, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On considère le montage suivant, où l'amplificateur opérationnel est idéal.
+
+@fig AO5_3_enon_img1.svg | Comparateur à hystérésis.
+
+@q On note \(V_{sat}\) la tension de saturation positive. Tracer le graphe \(v_s=f\left(v_e\right)\) et justifier clairement le sens de parcours de cette caractéristique.
+
+On considère maintenant le montage suivant.
+
+@fig AO5_3_enon_img2.svg | Multivibrateur astable.
+
+@q Compte tenu du sens de parcours de la caractéristique, montrer que \(\mathrm{d}v_e/\mathrm{d}t\) doit avoir le signe de \(v_s\) et que cette condition est réalisée par l'adjonction du circuit \(\left(R,C\right)\).
+
+@q À l'instant \(t=0\), la tension \(v_s\) passe de \(-V_{sat}\) à \(+V_{sat}\). Étudier l'évolution de \(v_e\) et préciser la période \(T\). On posera \(k=R_1/\left(R_1+R_2\right)\). Tracer en concordance de temps, sur deux périodes, \(v_s\) et \(v_e\).
+
+@q Le rapport cyclique \(\delta\) est le rapport de la durée de la saturation positive à la période. Déterminer son expression pour le montage suivant, où les diodes sont idéales.
+
+@fig AO5_3_enon_img3.svg | Multivibrateur à rapport cyclique réglable.
+
+@corrige
+
+@q Caractéristique.
+
+La borne \(+\) est au potentiel \(k\,v_s\) et la borne \(-\) au potentiel \(v_e\). La réaction étant positive, la sortie est saturée. Partons de \(v_e\) très négatif : \(\varepsilon=kv_s-v_e\gt0\), donc \(v_s=+V_{sat}\). Cet état persiste tant que \(v_e\lt kV_{sat}\), puis la sortie tombe à \(-V_{sat}\). Au retour, \(v_s=-V_{sat}\) persiste tant que \(v_e\gt-kV_{sat}\). Le cycle est donc parcouru dans le sens horaire.
+
+@fig AO5_3_cor_img1.svg | Cycle parcouru dans le sens horaire.
+
+@q Rôle du circuit RC.
+
+Sur la branche haute, la sortie ne bascule que si \(v_e\) croît jusqu'à \(kV_{sat}\) ; sur la branche basse, que si \(v_e\) décroît jusqu'à \(-kV_{sat}\). Pour que le basculement se répète, \(\mathrm{d}v_e/\mathrm{d}t\) doit avoir le signe de \(v_s\).
+
+Aucun courant n'entre dans l'amplificateur : la résistance \(R\) charge le condensateur, et
+
+@eq RC\,\frac{\mathrm{d}v_e}{\mathrm{d}t}=v_s-v_e
+
+Comme \(\left|v_e\right|\le kV_{sat}\lt V_{sat}=\left|v_s\right|\), le second membre a bien le signe de \(v_s\).
+
+@res \mathrm{sgn}\,\frac{\mathrm{d}v_e}{\mathrm{d}t}=\mathrm{sgn}\,v_s
+
+@q Évolution et période.
+
+À \(t=0\), \(v_e=-kV_{sat}\) et \(v_s=+V_{sat}\). La solution de l'équation est
+
+@eq v_e(t)=V_{sat}\left[1-\left(1+k\right)\mathrm{e}^{-t/RC}\right]
+
+Elle tend vers \(V_{sat}\), mais la sortie bascule dès que \(v_e=kV_{sat}\), à l'instant
+
+@eq t_1=RC\ln\frac{1+k}{1-k}
+
+La décharge qui suit, symétrique, dure autant.
+
+@res T=2RC\ln\frac{1+k}{1-k}=2RC\ln\left(1+\frac{2R_1}{R_2}\right)
+~~~
+\begin{aligned}T&=2RC\ln\frac{1+k}{1-k}\\&=2RC\ln\left(1+\frac{2R_1}{R_2}\right)\end{aligned}
+
+@fig AO5_3_cor_img2.svg | Tensions vₑ (exponentielles) et vₛ (créneaux) sur deux périodes.
+
+@q Rapport cyclique.
+
+Le curseur partage le potentiomètre en \(xR\), du côté de \(D_1\), et \(\left(1-x\right)R\), du côté de \(D_2\). Quand \(v_s=+V_{sat}\), le courant va de la sortie vers E : seule \(D_2\) conduit, et la charge se fait à travers \(r+\left(1-x\right)R\). Quand \(v_s=-V_{sat}\), seule \(D_1\) conduit, et la décharge se fait à travers \(r+xR\). Les durées des deux états sont
+
+@eq t_h=\left[r+\left(1-x\right)R\right]C\ln\frac{1+k}{1-k}\qquad t_b=\left(r+xR\right)C\ln\frac{1+k}{1-k}
+~~~
+\begin{aligned}t_h&=\left[r+\left(1-x\right)R\right]C\ln\frac{1+k}{1-k}\\t_b&=\left(r+xR\right)C\ln\frac{1+k}{1-k}\end{aligned}
+
+@res \delta=\frac{t_h}{t_h+t_b}=\frac{r+\left(1-x\right)R}{2r+R}
+
+Le curseur règle le rapport cyclique sans changer la période, \(T=\left(2r+R\right)C\ln\left[\left(1+k\right)/\left(1-k\right)\right]\) ; le condensateur variable règle la période sans changer le rapport cyclique.

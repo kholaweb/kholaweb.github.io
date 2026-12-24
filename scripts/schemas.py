@@ -193,6 +193,20 @@ class Dessin:
         self.texte(p[0] + 2.4, p[1] + 1.2, '+')
         return {'m': m, 'p': p, 's': sortie}
 
+    def diode(self, a, b, nom=None, cote=None, t=0.5):
+        """Diode entre a (anode) et b (cathode)."""
+        c, u, n, cote = self._repere(a, b, cote, t)
+        h, w = 3.6, 3.8
+        base = (c[0] - u[0] * h / 2, c[1] - u[1] * h / 2)
+        pointe = (c[0] + u[0] * h / 2, c[1] + u[1] * h / 2)
+        g = [(base[0] + n[0] * k * w / 2, base[1] + n[1] * k * w / 2) for k in (1, -1)]
+        barre = [(pointe[0] + n[0] * k * w / 2, pointe[1] + n[1] * k * w / 2) for k in (1, -1)]
+        self.fil(a, base)
+        self.fil(pointe, b)
+        self.fil(g[0], pointe, g[1], g[0])
+        self.fil(*barre)
+        self.etiquette(c, nom, cote, 3.0)
+
     def masse(self, p, haut=False):
         """Symbole de masse sous le point p (au-dessus si haut)."""
         x, y = p

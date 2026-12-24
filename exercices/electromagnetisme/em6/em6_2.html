@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EM6.2 Champ dans le plan d’une spire — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="EM6.2 Champ magnétique en un point du plan d&#x27;une spire circulaire, développement limité à grande distance.">
+<meta name="keywords" content="électromagnétisme, magnétostatique, loi de Biot et Savart, spire circulaire, dipôle magnétique, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/electromagnetisme/em6/em6_2.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/electromagnetisme/em6/em6_2.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">EM6 — Champ magnétique.</a>
+  <span class="sep">›</span>
+  EM6.2
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Électromagnétisme · EM6.2</p>
+  <h1>Champ dans le plan d’une spire</h1>
+  <p class="chapeau">Loin de la spire, dans son plan, on retrouve le champ d’un dipôle.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <figure class="schema schema-enonce" style="--l:24.8rem">
+<svg role="img" aria-label="Spire dans le plan xOy et point M de l’axe Ox." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86.82 47.8"><g transform="translate(23 26.8)"><line class="ks-s" x1="-22" y1="0" x2="60.31" y2="0"/><polygon fill="currentColor" points="62,0 60.31,0.929 60.31,-0.929"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(61.182 4) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="20" x2="0" y2="-22.31"/><polygon fill="currentColor" points="0,-24 0.929,-22.31 -0.929,-22.31"/><g fill="currentColor"><path d="M415 -3 513 391C514 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 100C369 71 329 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C313 -11 344 13 357 26C319 -139 245 -183 195 -183C147 -183 133 -145 133 -140C133 -140 134 -138 141 -137C172 -132 184 -105 184 -89C184 -68 168 -57 150 -57C138 -57 99 -63 99 -119C99 -171 140 -205 195 -205C299 -205 390 -102 415 -3Z" transform="translate(2.143 -23) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="15" y1="0" x2="14.979" y2="-0.785" style="stroke-width:0.6"/><line class="ks-s" x1="14.979" y1="-0.785" x2="14.918" y2="-1.568" style="stroke-width:0.6"/><line class="ks-s" x1="14.918" y1="-1.568" x2="14.815" y2="-2.347" style="stroke-width:0.6"/><line class="ks-s" x1="14.815" y1="-2.347" x2="14.672" y2="-3.119" style="stroke-width:0.6"/><line class="ks-s" x1="14.672" y1="-3.119" x2="14.489" y2="-3.882" style="stroke-width:0.6"/><line class="ks-s" x1="14.489" y1="-3.882" x2="14.266" y2="-4.635" style="stroke-width:0.6"/><line class="ks-s" x1="14.266" y1="-4.635" x2="14.004" y2="-5.376" style="stroke-width:0.6"/><line class="ks-s" x1="14.004" y1="-5.376" x2="13.703" y2="-6.101" style="stroke-width:0.6"/><line class="ks-s" x1="13.703" y1="-6.101" x2="13.365" y2="-6.81" style="stroke-width:0.6"/><line class="ks-s" x1="13.365" y1="-6.81" x2="12.99" y2="-7.5" style="stroke-width:0.6"/><line class="ks-s" x1="12.99" y1="-7.5" x2="12.58" y2="-8.17" style="stroke-width:0.6"/><line class="ks-s" x1="12.58" y1="-8.17" x2="12.135" y2="-8.817" style="stroke-width:0.6"/><line class="ks-s" x1="12.135" y1="-8.817" x2="11.657" y2="-9.44" style="stroke-width:0.6"/><line class="ks-s" x1="11.657" y1="-9.44" x2="11.147" y2="-10.037" style="stroke-width:0.6"/><line class="ks-s" x1="11.147" y1="-10.037" x2="10.607" y2="-10.607" style="stroke-width:0.6"/><line class="ks-s" x1="10.607" y1="-10.607" x2="10.037" y2="-11.147" style="stroke-width:0.6"/><line class="ks-s" x1="10.037" y1="-11.147" x2="9.44" y2="-11.657" style="stroke-width:0.6"/><line class="ks-s" x1="9.44" y1="-11.657" x2="8.817" y2="-12.135" style="stroke-width:0.6"/><line class="ks-s" x1="8.817" y1="-12.135" x2="8.17" y2="-12.58" style="stroke-width:0.6"/><line class="ks-s" x1="8.17" y1="-12.58" x2="7.5" y2="-12.99" style="stroke-width:0.6"/><line class="ks-s" x1="7.5" y1="-12.99" x2="6.81" y2="-13.365" style="stroke-width:0.6"/><line class="ks-s" x1="6.81" y1="-13.365" x2="6.101" y2="-13.703" style="stroke-width:0.6"/><line class="ks-s" x1="6.101" y1="-13.703" x2="5.376" y2="-14.004" style="stroke-width:0.6"/><line class="ks-s" x1="5.376" y1="-14.004" x2="4.635" y2="-14.266" style="stroke-width:0.6"/><line class="ks-s" x1="4.635" y1="-14.266" x2="3.882" y2="-14.489" style="stroke-width:0.6"/><line class="ks-s" x1="3.882" y1="-14.489" x2="3.119" y2="-14.672" style="stroke-width:0.6"/><line class="ks-s" x1="3.119" y1="-14.672" x2="2.347" y2="-14.815" style="stroke-width:0.6"/><line class="ks-s" x1="2.347" y1="-14.815" x2="1.568" y2="-14.918" style="stroke-width:0.6"/><line class="ks-s" x1="1.568" y1="-14.918" x2="0.785" y2="-14.979" style="stroke-width:0.6"/><line class="ks-s" x1="0.785" y1="-14.979" x2="0" y2="-15" style="stroke-width:0.6"/><line class="ks-s" x1="0" y1="-15" x2="-0.785" y2="-14.979" style="stroke-width:0.6"/><line class="ks-s" x1="-0.785" y1="-14.979" x2="-1.568" y2="-14.918" style="stroke-width:0.6"/><line class="ks-s" x1="-1.568" y1="-14.918" x2="-2.347" y2="-14.815" style="stroke-width:0.6"/><line class="ks-s" x1="-2.347" y1="-14.815" x2="-3.119" y2="-14.672" style="stroke-width:0.6"/><line class="ks-s" x1="-3.119" y1="-14.672" x2="-3.882" y2="-14.489" style="stroke-width:0.6"/><line class="ks-s" x1="-3.882" y1="-14.489" x2="-4.635" y2="-14.266" style="stroke-width:0.6"/><line class="ks-s" x1="-4.635" y1="-14.266" x2="-5.376" y2="-14.004" style="stroke-width:0.6"/><line class="ks-s" x1="-5.376" y1="-14.004" x2="-6.101" y2="-13.703" style="stroke-width:0.6"/><line class="ks-s" x1="-6.101" y1="-13.703" x2="-6.81" y2="-13.365" style="stroke-width:0.6"/><line class="ks-s" x1="-6.81" y1="-13.365" x2="-7.5" y2="-12.99" style="stroke-width:0.6"/><line class="ks-s" x1="-7.5" y1="-12.99" x2="-8.17" y2="-12.58" style="stroke-width:0.6"/><line class="ks-s" x1="-8.17" y1="-12.58" x2="-8.817" y2="-12.135" style="stroke-width:0.6"/><line class="ks-s" x1="-8.817" y1="-12.135" x2="-9.44" y2="-11.657" style="stroke-width:0.6"/><line class="ks-s" x1="-9.44" y1="-11.657" x2="-10.037" y2="-11.147" style="stroke-width:0.6"/><line class="ks-s" x1="-10.037" y1="-11.147" x2="-10.607" y2="-10.607" style="stroke-width:0.6"/><line class="ks-s" x1="-10.607" y1="-10.607" x2="-11.147" y2="-10.037" style="stroke-width:0.6"/><line class="ks-s" x1="-11.147" y1="-10.037" x2="-11.657" y2="-9.44" style="stroke-width:0.6"/><line class="ks-s" x1="-11.657" y1="-9.44" x2="-12.135" y2="-8.817" style="stroke-width:0.6"/><line class="ks-s" x1="-12.135" y1="-8.817" x2="-12.58" y2="-8.17" style="stroke-width:0.6"/><line class="ks-s" x1="-12.58" y1="-8.17" x2="-12.99" y2="-7.5" style="stroke-width:0.6"/><line class="ks-s" x1="-12.99" y1="-7.5" x2="-13.365" y2="-6.81" style="stroke-width:0.6"/><line class="ks-s" x1="-13.365" y1="-6.81" x2="-13.703" y2="-6.101" style="stroke-width:0.6"/><line class="ks-s" x1="-13.703" y1="-6.101" x2="-14.004" y2="-5.376" style="stroke-width:0.6"/><line class="ks-s" x1="-14.004" y1="-5.376" x2="-14.266" y2="-4.635" style="stroke-width:0.6"/><line class="ks-s" x1="-14.266" y1="-4.635" x2="-14.489" y2="-3.882" style="stroke-width:0.6"/><line class="ks-s" x1="-14.489" y1="-3.882" x2="-14.672" y2="-3.119" style="stroke-width:0.6"/><line class="ks-s" x1="-14.672" y1="-3.119" x2="-14.815" y2="-2.347" style="stroke-width:0.6"/><line class="ks-s" x1="-14.815" y1="-2.347" x2="-14.918" y2="-1.568" style="stroke-width:0.6"/><line class="ks-s" x1="-14.918" y1="-1.568" x2="-14.979" y2="-0.785" style="stroke-width:0.6"/><line class="ks-s" x1="-14.979" y1="-0.785" x2="-15" y2="-0" style="stroke-width:0.6"/><line class="ks-s" x1="-15" y1="-0" x2="-14.979" y2="0.785" style="stroke-width:0.6"/><line class="ks-s" x1="-14.979" y1="0.785" x2="-14.918" y2="1.568" style="stroke-width:0.6"/><line class="ks-s" x1="-14.918" y1="1.568" x2="-14.815" y2="2.347" style="stroke-width:0.6"/><line class="ks-s" x1="-14.815" y1="2.347" x2="-14.672" y2="3.119" style="stroke-width:0.6"/><line class="ks-s" x1="-14.672" y1="3.119" x2="-14.489" y2="3.882" style="stroke-width:0.6"/><line class="ks-s" x1="-14.489" y1="3.882" x2="-14.266" y2="4.635" style="stroke-width:0.6"/><line class="ks-s" x1="-14.266" y1="4.635" x2="-14.004" y2="5.376" style="stroke-width:0.6"/><line class="ks-s" x1="-14.004" y1="5.376" x2="-13.703" y2="6.101" style="stroke-width:0.6"/><line class="ks-s" x1="-13.703" y1="6.101" x2="-13.365" y2="6.81" style="stroke-width:0.6"/><line class="ks-s" x1="-13.365" y1="6.81" x2="-12.99" y2="7.5" style="stroke-width:0.6"/><line class="ks-s" x1="-12.99" y1="7.5" x2="-12.58" y2="8.17" style="stroke-width:0.6"/><line class="ks-s" x1="-12.58" y1="8.17" x2="-12.135" y2="8.817" style="stroke-width:0.6"/><line class="ks-s" x1="-12.135" y1="8.817" x2="-11.657" y2="9.44" style="stroke-width:0.6"/><line class="ks-s" x1="-11.657" y1="9.44" x2="-11.147" y2="10.037" style="stroke-width:0.6"/><line class="ks-s" x1="-11.147" y1="10.037" x2="-10.607" y2="10.607" style="stroke-width:0.6"/><line class="ks-s" x1="-10.607" y1="10.607" x2="-10.037" y2="11.147" style="stroke-width:0.6"/><line class="ks-s" x1="-10.037" y1="11.147" x2="-9.44" y2="11.657" style="stroke-width:0.6"/><line class="ks-s" x1="-9.44" y1="11.657" x2="-8.817" y2="12.135" style="stroke-width:0.6"/><line class="ks-s" x1="-8.817" y1="12.135" x2="-8.17" y2="12.58" style="stroke-width:0.6"/><line class="ks-s" x1="-8.17" y1="12.58" x2="-7.5" y2="12.99" style="stroke-width:0.6"/><line class="ks-s" x1="-7.5" y1="12.99" x2="-6.81" y2="13.365" style="stroke-width:0.6"/><line class="ks-s" x1="-6.81" y1="13.365" x2="-6.101" y2="13.703" style="stroke-width:0.6"/><line class="ks-s" x1="-6.101" y1="13.703" x2="-5.376" y2="14.004" style="stroke-width:0.6"/><line class="ks-s" x1="-5.376" y1="14.004" x2="-4.635" y2="14.266" style="stroke-width:0.6"/><line class="ks-s" x1="-4.635" y1="14.266" x2="-3.882" y2="14.489" style="stroke-width:0.6"/><line class="ks-s" x1="-3.882" y1="14.489" x2="-3.119" y2="14.672" style="stroke-width:0.6"/><line class="ks-s" x1="-3.119" y1="14.672" x2="-2.347" y2="14.815" style="stroke-width:0.6"/><line class="ks-s" x1="-2.347" y1="14.815" x2="-1.568" y2="14.918" style="stroke-width:0.6"/><line class="ks-s" x1="-1.568" y1="14.918" x2="-0.785" y2="14.979" style="stroke-width:0.6"/><line class="ks-s" x1="-0.785" y1="14.979" x2="-0" y2="15" style="stroke-width:0.6"/><line class="ks-s" x1="-0" y1="15" x2="0.785" y2="14.979" style="stroke-width:0.6"/><line class="ks-s" x1="0.785" y1="14.979" x2="1.568" y2="14.918" style="stroke-width:0.6"/><line class="ks-s" x1="1.568" y1="14.918" x2="2.347" y2="14.815" style="stroke-width:0.6"/><line class="ks-s" x1="2.347" y1="14.815" x2="3.119" y2="14.672" style="stroke-width:0.6"/><line class="ks-s" x1="3.119" y1="14.672" x2="3.882" y2="14.489" style="stroke-width:0.6"/><line class="ks-s" x1="3.882" y1="14.489" x2="4.635" y2="14.266" style="stroke-width:0.6"/><line class="ks-s" x1="4.635" y1="14.266" x2="5.376" y2="14.004" style="stroke-width:0.6"/><line class="ks-s" x1="5.376" y1="14.004" x2="6.101" y2="13.703" style="stroke-width:0.6"/><line class="ks-s" x1="6.101" y1="13.703" x2="6.81" y2="13.365" style="stroke-width:0.6"/><line class="ks-s" x1="6.81" y1="13.365" x2="7.5" y2="12.99" style="stroke-width:0.6"/><line class="ks-s" x1="7.5" y1="12.99" x2="8.17" y2="12.58" style="stroke-width:0.6"/><line class="ks-s" x1="8.17" y1="12.58" x2="8.817" y2="12.135" style="stroke-width:0.6"/><line class="ks-s" x1="8.817" y1="12.135" x2="9.44" y2="11.657" style="stroke-width:0.6"/><line class="ks-s" x1="9.44" y1="11.657" x2="10.037" y2="11.147" style="stroke-width:0.6"/><line class="ks-s" x1="10.037" y1="11.147" x2="10.607" y2="10.607" style="stroke-width:0.6"/><line class="ks-s" x1="10.607" y1="10.607" x2="11.147" y2="10.037" style="stroke-width:0.6"/><line class="ks-s" x1="11.147" y1="10.037" x2="11.657" y2="9.44" style="stroke-width:0.6"/><line class="ks-s" x1="11.657" y1="9.44" x2="12.135" y2="8.817" style="stroke-width:0.6"/><line class="ks-s" x1="12.135" y1="8.817" x2="12.58" y2="8.17" style="stroke-width:0.6"/><line class="ks-s" x1="12.58" y1="8.17" x2="12.99" y2="7.5" style="stroke-width:0.6"/><line class="ks-s" x1="12.99" y1="7.5" x2="13.365" y2="6.81" style="stroke-width:0.6"/><line class="ks-s" x1="13.365" y1="6.81" x2="13.703" y2="6.101" style="stroke-width:0.6"/><line class="ks-s" x1="13.703" y1="6.101" x2="14.004" y2="5.376" style="stroke-width:0.6"/><line class="ks-s" x1="14.004" y1="5.376" x2="14.266" y2="4.635" style="stroke-width:0.6"/><line class="ks-s" x1="14.266" y1="4.635" x2="14.489" y2="3.882" style="stroke-width:0.6"/><line class="ks-s" x1="14.489" y1="3.882" x2="14.672" y2="3.119" style="stroke-width:0.6"/><line class="ks-s" x1="14.672" y1="3.119" x2="14.815" y2="2.347" style="stroke-width:0.6"/><line class="ks-s" x1="14.815" y1="2.347" x2="14.918" y2="1.568" style="stroke-width:0.6"/><line class="ks-s" x1="14.918" y1="1.568" x2="14.979" y2="0.785" style="stroke-width:0.6"/><line class="ks-s" x1="14.979" y1="0.785" x2="15" y2="0" style="stroke-width:0.6"/><line class="ks-s" x1="-9.506" y1="-11.627" x2="-10.432" y2="-10.701" style="stroke-width:0.4"/><polygon fill="currentColor" points="-11.627,-9.506 -11.089,-11.358 -9.775,-10.043"/><g fill="currentColor"><path d="M338 19C338 31 330 31 310 31C248 31 248 38 248 49C248 49 248 56 252 71L387 611C395 643 401 652 470 652C491 652 501 652 501 671C501 683 491 683 487 683C447 683 405 680 364 680C323 680 280 683 239 683C232 683 220 683 220 665C220 652 227 652 247 652C281 652 310 652 310 635C310 632 308 619 307 616L171 72C163 39 154 31 87 31C66 31 57 31 57 13C57 2 64 0 71 0C111 0 153 3 194 3C235 3 278 0 318 0C325 0 338 0 338 19Z" transform="translate(-14.181 -12.5) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="1.5" y1="0" x2="1.498" y2="-0.079"/><line class="ks-s" x1="1.498" y1="-0.079" x2="1.492" y2="-0.157"/><line class="ks-s" x1="1.492" y1="-0.157" x2="1.482" y2="-0.235"/><line class="ks-s" x1="1.482" y1="-0.235" x2="1.467" y2="-0.312"/><line class="ks-s" x1="1.467" y1="-0.312" x2="1.449" y2="-0.388"/><line class="ks-s" x1="1.449" y1="-0.388" x2="1.427" y2="-0.464"/><line class="ks-s" x1="1.427" y1="-0.464" x2="1.4" y2="-0.538"/><line class="ks-s" x1="1.4" y1="-0.538" x2="1.37" y2="-0.61"/><line class="ks-s" x1="1.37" y1="-0.61" x2="1.337" y2="-0.681"/><line class="ks-s" x1="1.337" y1="-0.681" x2="1.299" y2="-0.75"/><line class="ks-s" x1="1.299" y1="-0.75" x2="1.258" y2="-0.817"/><line class="ks-s" x1="1.258" y1="-0.817" x2="1.214" y2="-0.882"/><line class="ks-s" x1="1.214" y1="-0.882" x2="1.166" y2="-0.944"/><line class="ks-s" x1="1.166" y1="-0.944" x2="1.115" y2="-1.004"/><line class="ks-s" x1="1.115" y1="-1.004" x2="1.061" y2="-1.061"/><line class="ks-s" x1="1.061" y1="-1.061" x2="1.004" y2="-1.115"/><line class="ks-s" x1="1.004" y1="-1.115" x2="0.944" y2="-1.166"/><line class="ks-s" x1="0.944" y1="-1.166" x2="0.882" y2="-1.214"/><line class="ks-s" x1="0.882" y1="-1.214" x2="0.817" y2="-1.258"/><line class="ks-s" x1="0.817" y1="-1.258" x2="0.75" y2="-1.299"/><line class="ks-s" x1="0.75" y1="-1.299" x2="0.681" y2="-1.337"/><line class="ks-s" x1="0.681" y1="-1.337" x2="0.61" y2="-1.37"/><line class="ks-s" x1="0.61" y1="-1.37" x2="0.538" y2="-1.4"/><line class="ks-s" x1="0.538" y1="-1.4" x2="0.464" y2="-1.427"/><line class="ks-s" x1="0.464" y1="-1.427" x2="0.388" y2="-1.449"/><line class="ks-s" x1="0.388" y1="-1.449" x2="0.312" y2="-1.467"/><line class="ks-s" x1="0.312" y1="-1.467" x2="0.235" y2="-1.482"/><line class="ks-s" x1="0.235" y1="-1.482" x2="0.157" y2="-1.492"/><line class="ks-s" x1="0.157" y1="-1.492" x2="0.079" y2="-1.498"/><line class="ks-s" x1="0.079" y1="-1.498" x2="0" y2="-1.5"/><line class="ks-s" x1="0" y1="-1.5" x2="-0.079" y2="-1.498"/><line class="ks-s" x1="-0.079" y1="-1.498" x2="-0.157" y2="-1.492"/><line class="ks-s" x1="-0.157" y1="-1.492" x2="-0.235" y2="-1.482"/><line class="ks-s" x1="-0.235" y1="-1.482" x2="-0.312" y2="-1.467"/><line class="ks-s" x1="-0.312" y1="-1.467" x2="-0.388" y2="-1.449"/><line class="ks-s" x1="-0.388" y1="-1.449" x2="-0.464" y2="-1.427"/><line class="ks-s" x1="-0.464" y1="-1.427" x2="-0.538" y2="-1.4"/><line class="ks-s" x1="-0.538" y1="-1.4" x2="-0.61" y2="-1.37"/><line class="ks-s" x1="-0.61" y1="-1.37" x2="-0.681" y2="-1.337"/><line class="ks-s" x1="-0.681" y1="-1.337" x2="-0.75" y2="-1.299"/><line class="ks-s" x1="-0.75" y1="-1.299" x2="-0.817" y2="-1.258"/><line class="ks-s" x1="-0.817" y1="-1.258" x2="-0.882" y2="-1.214"/><line class="ks-s" x1="-0.882" y1="-1.214" x2="-0.944" y2="-1.166"/><line class="ks-s" x1="-0.944" y1="-1.166" x2="-1.004" y2="-1.115"/><line class="ks-s" x1="-1.004" y1="-1.115" x2="-1.061" y2="-1.061"/><line class="ks-s" x1="-1.061" y1="-1.061" x2="-1.115" y2="-1.004"/><line class="ks-s" x1="-1.115" y1="-1.004" x2="-1.166" y2="-0.944"/><line class="ks-s" x1="-1.166" y1="-0.944" x2="-1.214" y2="-0.882"/><line class="ks-s" x1="-1.214" y1="-0.882" x2="-1.258" y2="-0.817"/><line class="ks-s" x1="-1.258" y1="-0.817" x2="-1.299" y2="-0.75"/><line class="ks-s" x1="-1.299" y1="-0.75" x2="-1.337" y2="-0.681"/><line class="ks-s" x1="-1.337" y1="-0.681" x2="-1.37" y2="-0.61"/><line class="ks-s" x1="-1.37" y1="-0.61" x2="-1.4" y2="-0.538"/><line class="ks-s" x1="-1.4" y1="-0.538" x2="-1.427" y2="-0.464"/><line class="ks-s" x1="-1.427" y1="-0.464" x2="-1.449" y2="-0.388"/><line class="ks-s" x1="-1.449" y1="-0.388" x2="-1.467" y2="-0.312"/><line class="ks-s" x1="-1.467" y1="-0.312" x2="-1.482" y2="-0.235"/><line class="ks-s" x1="-1.482" y1="-0.235" x2="-1.492" y2="-0.157"/><line class="ks-s" x1="-1.492" y1="-0.157" x2="-1.498" y2="-0.079"/><line class="ks-s" x1="-1.498" y1="-0.079" x2="-1.5" y2="-0"/><line class="ks-s" x1="-1.5" y1="-0" x2="-1.498" y2="0.079"/><line class="ks-s" x1="-1.498" y1="0.079" x2="-1.492" y2="0.157"/><line class="ks-s" x1="-1.492" y1="0.157" x2="-1.482" y2="0.235"/><line class="ks-s" x1="-1.482" y1="0.235" x2="-1.467" y2="0.312"/><line class="ks-s" x1="-1.467" y1="0.312" x2="-1.449" y2="0.388"/><line class="ks-s" x1="-1.449" y1="0.388" x2="-1.427" y2="0.464"/><line class="ks-s" x1="-1.427" y1="0.464" x2="-1.4" y2="0.538"/><line class="ks-s" x1="-1.4" y1="0.538" x2="-1.37" y2="0.61"/><line class="ks-s" x1="-1.37" y1="0.61" x2="-1.337" y2="0.681"/><line class="ks-s" x1="-1.337" y1="0.681" x2="-1.299" y2="0.75"/><line class="ks-s" x1="-1.299" y1="0.75" x2="-1.258" y2="0.817"/><line class="ks-s" x1="-1.258" y1="0.817" x2="-1.214" y2="0.882"/><line class="ks-s" x1="-1.214" y1="0.882" x2="-1.166" y2="0.944"/><line class="ks-s" x1="-1.166" y1="0.944" x2="-1.115" y2="1.004"/><line class="ks-s" x1="-1.115" y1="1.004" x2="-1.061" y2="1.061"/><line class="ks-s" x1="-1.061" y1="1.061" x2="-1.004" y2="1.115"/><line class="ks-s" x1="-1.004" y1="1.115" x2="-0.944" y2="1.166"/><line class="ks-s" x1="-0.944" y1="1.166" x2="-0.882" y2="1.214"/><line class="ks-s" x1="-0.882" y1="1.214" x2="-0.817" y2="1.258"/><line class="ks-s" x1="-0.817" y1="1.258" x2="-0.75" y2="1.299"/><line class="ks-s" x1="-0.75" y1="1.299" x2="-0.681" y2="1.337"/><line class="ks-s" x1="-0.681" y1="1.337" x2="-0.61" y2="1.37"/><line class="ks-s" x1="-0.61" y1="1.37" x2="-0.538" y2="1.4"/><line class="ks-s" x1="-0.538" y1="1.4" x2="-0.464" y2="1.427"/><line class="ks-s" x1="-0.464" y1="1.427" x2="-0.388" y2="1.449"/><line class="ks-s" x1="-0.388" y1="1.449" x2="-0.312" y2="1.467"/><line class="ks-s" x1="-0.312" y1="1.467" x2="-0.235" y2="1.482"/><line class="ks-s" x1="-0.235" y1="1.482" x2="-0.157" y2="1.492"/><line class="ks-s" x1="-0.157" y1="1.492" x2="-0.079" y2="1.498"/><line class="ks-s" x1="-0.079" y1="1.498" x2="-0" y2="1.5"/><line class="ks-s" x1="-0" y1="1.5" x2="0.079" y2="1.498"/><line class="ks-s" x1="0.079" y1="1.498" x2="0.157" y2="1.492"/><line class="ks-s" x1="0.157" y1="1.492" x2="0.235" y2="1.482"/><line class="ks-s" x1="0.235" y1="1.482" x2="0.312" y2="1.467"/><line class="ks-s" x1="0.312" y1="1.467" x2="0.388" y2="1.449"/><line class="ks-s" x1="0.388" y1="1.449" x2="0.464" y2="1.427"/><line class="ks-s" x1="0.464" y1="1.427" x2="0.538" y2="1.4"/><line class="ks-s" x1="0.538" y1="1.4" x2="0.61" y2="1.37"/><line class="ks-s" x1="0.61" y1="1.37" x2="0.681" y2="1.337"/><line class="ks-s" x1="0.681" y1="1.337" x2="0.75" y2="1.299"/><line class="ks-s" x1="0.75" y1="1.299" x2="0.817" y2="1.258"/><line class="ks-s" x1="0.817" y1="1.258" x2="0.882" y2="1.214"/><line class="ks-s" x1="0.882" y1="1.214" x2="0.944" y2="1.166"/><line class="ks-s" x1="0.944" y1="1.166" x2="1.004" y2="1.115"/><line class="ks-s" x1="1.004" y1="1.115" x2="1.061" y2="1.061"/><line class="ks-s" x1="1.061" y1="1.061" x2="1.115" y2="1.004"/><line class="ks-s" x1="1.115" y1="1.004" x2="1.166" y2="0.944"/><line class="ks-s" x1="1.166" y1="0.944" x2="1.214" y2="0.882"/><line class="ks-s" x1="1.214" y1="0.882" x2="1.258" y2="0.817"/><line class="ks-s" x1="1.258" y1="0.817" x2="1.299" y2="0.75"/><line class="ks-s" x1="1.299" y1="0.75" x2="1.337" y2="0.681"/><line class="ks-s" x1="1.337" y1="0.681" x2="1.37" y2="0.61"/><line class="ks-s" x1="1.37" y1="0.61" x2="1.4" y2="0.538"/><line class="ks-s" x1="1.4" y1="0.538" x2="1.427" y2="0.464"/><line class="ks-s" x1="1.427" y1="0.464" x2="1.449" y2="0.388"/><line class="ks-s" x1="1.449" y1="0.388" x2="1.467" y2="0.312"/><line class="ks-s" x1="1.467" y1="0.312" x2="1.482" y2="0.235"/><line class="ks-s" x1="1.482" y1="0.235" x2="1.492" y2="0.157"/><line class="ks-s" x1="1.492" y1="0.157" x2="1.498" y2="0.079"/><line class="ks-s" x1="1.498" y1="0.079" x2="1.5" y2="0"/><circle cx="0" cy="0" r="0.45" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-5.353 4.6) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(-4.221 -2.5) scale(0.003528 -0.003528)"/></g><circle cx="7.5" cy="-12.99" r="0.45" fill="currentColor"/><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(8.104 -14.79) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="7.5" y2="-12.99"/><g fill="currentColor"><path d="M525 143C525 153 517 153 510 153C498 153 497 152 491 130C477 74 458 11 424 11C398 11 398 38 398 52C398 59 398 75 405 103L473 375C477 389 477 391 477 396C477 417 460 422 450 422C418 422 411 388 410 383C391 426 359 442 327 442C216 442 98 290 98 144C98 59 144 -11 219 -11C255 -11 299 10 339 59C350 10 387 -11 422 -11C459 -11 480 14 495 45C513 83 525 143 525 143ZM346 124C338 92 276 11 221 11C174 11 166 70 166 100C166 150 197 267 215 309C240 370 286 420 327 420C371 420 396 368 396 326C396 326 395 319 393 313Z" transform="translate(0.899 -7.5) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="5" y1="0" x2="4.993" y2="-0.262"/><line class="ks-s" x1="4.993" y1="-0.262" x2="4.973" y2="-0.523"/><line class="ks-s" x1="4.973" y1="-0.523" x2="4.938" y2="-0.782"/><line class="ks-s" x1="4.938" y1="-0.782" x2="4.891" y2="-1.04"/><line class="ks-s" x1="4.891" y1="-1.04" x2="4.83" y2="-1.294"/><line class="ks-s" x1="4.83" y1="-1.294" x2="4.755" y2="-1.545"/><line class="ks-s" x1="4.755" y1="-1.545" x2="4.668" y2="-1.792"/><line class="ks-s" x1="4.668" y1="-1.792" x2="4.568" y2="-2.034"/><line class="ks-s" x1="4.568" y1="-2.034" x2="4.455" y2="-2.27"/><line class="ks-s" x1="4.455" y1="-2.27" x2="4.33" y2="-2.5"/><line class="ks-s" x1="4.33" y1="-2.5" x2="4.193" y2="-2.723"/><line class="ks-s" x1="4.193" y1="-2.723" x2="4.045" y2="-2.939"/><line class="ks-s" x1="4.045" y1="-2.939" x2="3.886" y2="-3.147"/><line class="ks-s" x1="3.886" y1="-3.147" x2="3.716" y2="-3.346"/><line class="ks-s" x1="3.716" y1="-3.346" x2="3.536" y2="-3.536"/><line class="ks-s" x1="3.536" y1="-3.536" x2="3.346" y2="-3.716"/><line class="ks-s" x1="3.346" y1="-3.716" x2="3.147" y2="-3.886"/><line class="ks-s" x1="3.147" y1="-3.886" x2="2.939" y2="-4.045"/><line class="ks-s" x1="2.939" y1="-4.045" x2="2.723" y2="-4.193"/><line class="ks-s" x1="2.723" y1="-4.193" x2="2.5" y2="-4.33"/><g fill="currentColor"><path d="M619 304C619 382 580 442 505 442C360 442 300 248 240 53C132 73 76 129 76 201C76 229 99 339 159 408C167 417 167 421 167 421C167 425 165 431 155 431C127 431 50 286 50 190C50 96 116 23 223 -2L170 -170C166 -183 165 -185 165 -190C165 -212 184 -218 194 -218C199 -218 221 -215 231 -192C234 -184 239 -151 266 -9C275 -10 282 -11 299 -11C465 -11 619 146 619 304ZM591 282C591 169 462 47 308 47C300 47 298 47 290 48C278 48 277 49 277 52L297 160C328 288 406 384 495 384C564 384 591 330 591 282Z" transform="translate(5.775 -2.9) scale(0.003528 -0.003528)"/></g><circle cx="46" cy="0" r="0.45" fill="currentColor"/><g fill="currentColor"><path d="M839 18C839 31 832 31 812 31C754 31 754 39 754 48C754 48 754 56 758 71L893 612C901 644 909 652 972 652C993 652 1002 652 1002 670C1002 683 994 683 977 683H849C827 683 824 683 813 665L473 100L417 661C415 683 413 683 389 683H256C240 683 229 683 229 664C229 652 237 652 256 652C287 652 314 652 314 635C314 632 314 630 310 616L182 101C168 45 130 33 85 31C77 31 66 30 66 12C66 3 72 0 79 0C109 0 143 3 174 3C206 3 241 0 272 0C278 0 290 0 290 18C290 30 283 31 271 31C214 33 212 59 212 74C212 77 212 83 216 99L349 630H350L411 24C413 7 413 0 428 0C441 0 446 7 452 18L825 639H826L685 73C677 39 671 31 603 31C587 31 576 31 576 12C576 0 587 0 590 0C627 0 666 3 704 3C742 3 783 0 820 0C827 0 839 0 839 18Z" transform="translate(44.418 4.4) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="7.5" y1="-12.99" x2="46" y2="0"/></g></svg>
+  </figure>
+
+  <p>Une spire circulaire de centre O, de rayon \(a\) et d’axe Oz est parcourue par un courant d’intensité <span class="lie">\(I\).</span> Un point courant P de la spire est repéré par l’angle \(\varphi\) que fait le vecteur \(\overrightarrow{OP}\) avec l’axe Ox.</p>
+
+  <ol class="questions">
+    <li>Montrer que la composante \(B_z\) du champ magnétique créé en un point M de l’axe Ox très éloigné de la spire (<span class="lie">\(a/x\ll1\),</span> <span class="lie">\(x=OM\))</span> s’écrit, avec <span class="lie">\(u=a/x\),</span></li>
+  </ol>
+
+  <div class="eq">
+    <div class="eq-corps">\[ B_z=\frac{\mu_0I}{4\pi x}\int_0^{2\pi}\frac{u^{2}-u\cos\varphi}{\left(1-2u\cos\varphi+u^{2}\right)^{3/2}}\,\mathrm{d}\varphi \]</div>
+  </div>
+
+  <ol class="questions" style="counter-reset:q 1">
+    <li>Effectuer un développement limité de l’intégrale en \(u\) et obtenir la partie principale du champ <span class="lie">\(\vec B(M)\).</span></li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <ol class="questions">
+    <li>Expression de <span class="lie">\(B_z\).</span></li>
+  </ol>
+
+  <p>Le plan xOy est un plan de symétrie de la spire : en M, le champ lui est perpendiculaire, <span class="lie">\(\vec B=B_z\,\vec u_z\).</span> Avec</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \overrightarrow{PM}=\left(x-a\cos\varphi\right)\vec u_x-a\sin\varphi\,\vec u_y\qquad\mathrm{d}\vec l=a\left(-\sin\varphi\,\vec u_x+\cos\varphi\,\vec u_y\right)\mathrm{d}\varphi \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned}\overrightarrow{PM}&=\left(x-a\cos\varphi\right)\vec u_x-a\sin\varphi\,\vec u_y\\ \mathrm{d}\vec l&=a\left(-\sin\varphi\,\vec u_x+\cos\varphi\,\vec u_y\right)\mathrm{d}\varphi\end{aligned} \]</div>
+  </div>
+
+  <p>on trouve \(\left(\mathrm{d}\vec l\wedge\overrightarrow{PM}\right)\cdot\vec u_z=\left(a^{2}-ax\cos\varphi\right)\mathrm{d}\varphi\) et <span class="lie">\(PM^{2}=x^{2}+a^{2}-2ax\cos\varphi\).</span> La loi de Biot et Savart, <span class="lie">\(\mathrm{d}\vec B=\mu_0I\,\mathrm{d}\vec l\wedge\overrightarrow{PM}/\left(4\pi PM^{3}\right)\),</span> donne en factorisant <span class="lie">\(x\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ B_z=\frac{\mu_0I}{4\pi x}\int_0^{2\pi}\frac{u^{2}-u\cos\varphi}{\left(1+u^{2}-2u\cos\varphi\right)^{3/2}}\,\mathrm{d}\varphi \]</div>
+  </div>
+  </div>
+
+  <ol class="questions" style="counter-reset:q 1">
+    <li>Développement limité.</li>
+  </ol>
+
+  <p>Au premier ordre, <span class="lie">\(\left(1+u^{2}-2u\cos\varphi\right)^{-3/2}\approx1+3u\cos\varphi\).</span> Le numérateur est d’ordre <span class="lie">\(u\) :</span> le produit, limité à l’ordre 2, vaut <span class="lie">\(u^{2}-u\cos\varphi-3u^{2}\cos^{2}\varphi\).</span> Son intégrale sur un tour est <span class="lie">\(2\pi u^{2}-3\pi u^{2}=-\pi u^{2}\).</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \vec B\approx-\frac{\mu_0Ia^{2}}{4x^{3}}\,\vec u_z \]</div>
+  </div>
+  </div>
+
+  <p>En introduisant le moment magnétique de la spire, <span class="lie">\(\vec m=I\pi a^{2}\,\vec u_z\),</span> on écrit <span class="lie">\(\vec B=-\mu_0\vec m/\left(4\pi x^{3}\right)\) :</span> c’est le champ d’un dipôle magnétique dans son plan équatorial.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="em6_1.html">← EM6.1<span class="titre-exo"> Spire carrée</span></a>
+    <a href="em6_3.html">EM6.3<span class="titre-exo"> Sphère bobinée</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

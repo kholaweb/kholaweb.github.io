@@ -1,0 +1,84 @@
+@meta
+titre: Dérivateur à bande passante limitée
+chapeau: La bande passante de l'amplificateur transforme le dérivateur en un filtre très résonant.
+description: AO3.2 Montage dérivateur avec un amplificateur opérationnel à bande passante limitée : résonance, diagramme de Bode et réponse à un signal triangulaire.
+motscles: électronique, amplificateur opérationnel, dérivateur, résonance, facteur de qualité, diagramme de Bode, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On étudie le montage dérivateur suivant.
+
+@fig AO3_2_enon_img1.svg | Montage dérivateur.
+
+L'amplificateur opérationnel n'absorbe aucun courant à ses entrées et suit le modèle à bande passante limitée, \(\tau\,\mathrm{d}s/\mathrm{d}t+s=\mu_0\,\varepsilon\). On donne \(\mu_0=1{,}0\times10^{5}\), \(f_0=1{,}0\ \mathrm{MHz}\) et \(\tau=\mu_0/\left(2\pi f_0\right)\). La constante de temps du montage vérifie \(1/\left(2\pi f_0\right)\ll RC\ll\tau\).
+
+@q Déterminer la fonction de transfert \(\underline H=\underline s/\underline e\) et la simplifier à l'aide de ces données.
+
+@q Déterminer la fréquence de résonance, le facteur de qualité et le gain maximal.
+
+@q Tracer le diagramme de Bode de réponse en gain. Commenter.
+
+@q Le signal d'entrée est triangulaire, de fréquence 100 Hz et d'amplitude 1,0 V. On obtient la sortie ci-dessous. Interpréter ce document et en déduire la valeur de \(RC\).
+
+@fig AO3_2_enon_img2.svg | Tension de sortie pour une entrée triangulaire.
+
+@corrige
+
+@q Fonction de transfert.
+
+Soit \(\underline v\) le potentiel de la borne \(-\), de sorte que \(\underline\varepsilon=-\underline v\). La loi des nœuds sur cette borne et la loi de l'amplificateur s'écrivent
+
+@eq jC\omega\left(\underline e-\underline v\right)=\frac{\underline v-\underline s}{R}\qquad\left(1+j\tau\omega\right)\underline s=-\mu_0\,\underline v
+~~~
+\begin{aligned}jC\omega\left(\underline e-\underline v\right)&=\frac{\underline v-\underline s}{R}\\\left(1+j\tau\omega\right)\underline s&=-\mu_0\,\underline v\end{aligned}
+
+L'élimination de \(\underline v\) donne
+
+@eq \underline H=\frac{-jRC\omega}{1+\left(1+j\tau\omega\right)\left(1+jRC\omega\right)/\mu_0}
+
+Au dénominateur, \(1/\mu_0\) est négligeable devant 1, et \(\left(\tau+RC\right)/\mu_0\approx\tau/\mu_0=1/\left(2\pi f_0\right)\) puisque \(RC\ll\tau\).
+
+@res \underline H\approx\frac{-jRC\omega}{1+j\dfrac{\omega}{2\pi f_0}-\dfrac{RC}{2\pi f_0}\,\omega^{2}}
+
+@q Résonance.
+
+Avec \(\omega_r^{2}=2\pi f_0/RC\) et \(Q\,\omega_r=2\pi f_0\), le dénominateur s'écrit \(1+j\omega/\left(Q\omega_r\right)-\omega^{2}/\omega_r^{2}\). En divisant numérateur et dénominateur par \(j\omega/\left(Q\omega_r\right)\),
+
+@eq \underline H=\frac{-Q^{2}}{1+jQ\left(\dfrac{\omega}{\omega_r}-\dfrac{\omega_r}{\omega}\right)}
+
+C'est un filtre passe-bande du second ordre. Il résonne à la pulsation \(\omega_r\), où le gain vaut \(Q^{2}\).
+
+@res f_r=\sqrt{\frac{f_0}{2\pi RC}}\qquad Q=\sqrt{2\pi f_0RC}\qquad H_{max}=Q^{2}
+~~~
+\begin{aligned}f_r&=\sqrt{\frac{f_0}{2\pi RC}}\\Q&=\sqrt{2\pi f_0RC}\\H_{max}&=Q^{2}\end{aligned}
+
+La condition \(RC\gg1/\left(2\pi f_0\right)\) donne \(Q\gg1\) : la résonance est très aiguë.
+
+@q Diagramme de Bode.
+
+Avec \(X=\log f\) (\(f\) en hertz), les asymptotes de \(G=20\log\left|\underline H\right|\) sont :
+
+• pour \(f\ll f_r\), \(\underline H\approx-jRC\omega\), droite de pente \(+20\) dB par décade : c'est le dérivateur idéal ;
+
+• pour \(f\gg f_r\), \(\underline H\approx jf_0/f\), droite de pente \(-20\) dB par décade, qui coupe l'axe en \(f=f_0\).
+
+Elles se croisent en \(f_r\) à l'ordonnée \(20\log Q\), alors que la courbe y atteint \(40\log Q\).
+
+@fig AO3_2_cor_img1.svg | Gain en décibels en fonction de log f, tracé pour RC = 1 ms.
+
+La figure est tracée pour \(RC=1\ \mathrm{ms}\), valeur obtenue à la dernière question.
+
+Le montage ne dérive que les signaux de fréquence très inférieure à \(f_r\). Autour de \(f_r\), il amplifie énormément : le bruit et la moindre discontinuité excitent la résonance.
+
+@q Signal triangulaire.
+
+La pente du triangle vaut \(\pm4\times1{,}0\times100=\pm400\ \mathrm{V\cdot s^{-1}}\). Le dérivateur idéal donnerait \(s=-RC\,\mathrm{d}e/\mathrm{d}t\), un créneau d'amplitude \(400\,RC\). Sur le document, la sortie oscille autour de deux paliers voisins de \(\pm0{,}40\ \mathrm{V}\), d'où
+
+@res RC=1{,}0\ \mathrm{ms}
+
+On en déduit \(f_r=13\ \mathrm{kHz}\), \(Q=79\) et \(H_{max}=6{,}3\times10^{3}\) (76 dB).
+
+À chaque sommet du triangle, le créneau attendu saute de \(0{,}80\ \mathrm{V}\). Ce saut excite la résonance : une oscillation de fréquence voisine de \(f_r\) se superpose au palier, avec une amplitude initiale de \(0{,}80\ \mathrm{V}\), d'où les pointes à \(1{,}2\ \mathrm{V}\). Elle s'amortit comme \(\mathrm{e}^{-\omega_rt/\left(2Q\right)}=\mathrm{e}^{-t/\left(2RC\right)}\), avec une constante de temps de 2 ms. Sa période, \(80\ \mu\mathrm{s}\), est trop brève pour être résolue à cette échelle, d'où l'aspect de bandes remplies.
+
+Une résistance placée en série avec \(C\) permet d'amortir cette résonance.
