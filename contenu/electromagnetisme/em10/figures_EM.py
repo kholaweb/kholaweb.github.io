@@ -10,9 +10,7 @@ radians = math.radians
 
 
 def angle(d, o, r, a0, a1, s, ecart=2.4):
-    arc(d, o, r, min(a0, a1), max(a0, a1))
-    sens = 1 if a1 > a0 else -1
-    fx(d, add(o, u(a1 - sens * .12), r), add(o, u(a1), r))
+    arc(d, o, r, a0, a1)
     nom(d, add(o, u((a0 + a1) / 2), r + ecart), s)
 
 
@@ -29,12 +27,22 @@ def sens(d, c, rx, ry, a, s=1):
     fx(d, p(a - s * .22), p(a + s * .02))
 
 
-def sortant(d, p, r=2.2):
-    cercle(d, p, r); disque(d, p, .6)
+def rond(d, p, r, couleur='#000'):
+    d.brut(kc.circle(pt(*p), r, color=couleur, width=.25), pt(p[0] - r, p[1] - r), pt(p[0] + r, p[1] + r))
+
+
+def sortant(d, p, r=2.2, couleur='#000'):
+    """Axe (noir) ou champ (bleu acier) sortant de la figure."""
+    rond(d, p, r, couleur); d.brut(kc.point(pt(*p), 1.2, couleur), pt(*p))
+
+
+def circuit(d, a, b):
+    """Conducteur d'un circuit : trait noir épais."""
+    d.brut(kc.line(pt(*a), pt(*b), width=.6), pt(*a), pt(*b))
 
 
 def rect_pts(d, x0, y0, x1, y1, epais=False):
-    f = barre if epais else ligne
+    f = circuit if epais else ligne
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
         f(d, p, q)
 
@@ -46,7 +54,7 @@ def champ(d, x0, y0, x1, y1, pas=6.0):
     while y > y0:
         x = x0 + 2.0 + (k % 2) * pas / 2
         while x < x1:
-            disque(d, (x, y), .22)
+            d.brut(kc.point(pt(x, y), .5, kc.ACIER), pt(x, y))
             x += pas
         y -= pas * .7
         k += 1
@@ -54,11 +62,11 @@ def champ(d, x0, y0, x1, y1, pas=6.0):
 
 def aimant(d, x, y, l=12.0, h=3.6, vertical=False):
     if vertical:
-        rect_pts(d, x - h / 2, y - l / 2, x + h / 2, y + l / 2)
-        fx(d, (x, y - l / 2 + 1), (x, y + l / 2 - 1))
+        rect(d, x - h / 2, y - l / 2, x + h / 2, y + l / 2)
+        vect(d, (x, y - l / 2 + 1), (x, y + l / 2 - 1))
     else:
-        rect_pts(d, x - l / 2, y - h / 2, x + l / 2, y + h / 2)
-        fx(d, (x - l / 2 + 1, y), (x + l / 2 - 1, y))
+        rect(d, x - l / 2, y - h / 2, x + l / 2, y + h / 2)
+        vect(d, (x - l / 2 + 1, y), (x + l / 2 - 1, y))
 
 
 # ------------------------------------------------------------- EM8.1
@@ -66,7 +74,7 @@ d = Dessin()
 a, ph = 13.0, radians(55)
 O, M = (0.0, 0.0), (48.0, 0.0)
 P = (a * cos(ph), a * sin(ph))
-cercle(d, O, a)
+ellipse(d, O, a, a)
 fx(d, (-a - 8, 0), (M[0] + 12, 0)); nom(d, (M[0] + 12, 0), 'x', 2.4, 0)
 fx(d, (0, -a - 6), (0, a + 9)); nom(d, (0, a + 9), 'y', 2.6, -.4)
 ligne(d, O, P); ligne(d, P, M, True)
@@ -85,7 +93,7 @@ d.save('EM8_1_enon_img1', F8)
 d = Dessin()
 x, D = 18.0, 24.0
 fx(d, (-6, -6), (64, -6)); nom(d, (64, -6), 'x', 2.4, 0)
-barre(d, (0, -16), (0, 30)); fx(d, (0, 26), (0, 38)); nom(d, (0, 38), 'y', 2.8, -.4)
+circuit(d, (0, -16), (0, 30)); fx(d, (0, 26), (0, 38)); nom(d, (0, 38), 'y', 2.8, -.4)
 fx(d, (0, 8), (0, 16)); nom(d, (0, 12), 'I', -3.2, 0)
 rect_pts(d, x, 0, x + D, D)
 ligne(d, (x, 0), (x, -6), True); nom(d, (x, -6), 'x(t)', 0, -3.8)
@@ -93,7 +101,7 @@ nom(d, (0, -6), 'O', -3.0, -2.6)
 for p, s, dx, dy in (((x, 0), 'P', -3.0, 1.6), ((x, D), 'Q', -3.0, 1.0), ((x + D, D), 'R', 3.0, 1.0), ((x + D, 0), 'S', 3.0, 1.6)):
     nom(d, p, s, dx, dy)
 cote(d, (x, D + 5), (x + D, D + 5), 'D', 'h')
-fx(d, (x + D, D / 2), (x + D + 14, D / 2)); nom(d, (x + D + 14, D / 2), 'V', 2.8, .6)
+vect(d, (x + D, D / 2), (x + D + 14, D / 2), kc.PRUNE); nom_vecteur(d, (x + D + 14, D / 2), 'V', 2.8, .6)
 d.save('EM10_1_enon_img1', F)
 
 
@@ -103,7 +111,7 @@ def dipole_axe(d, qualitative):
     fx(d, (-16, 0), (66, 0)); nom(d, (66, 0), 'z', 2.4, 0)
     ellipse(d, O, 4.5, a)
     aimant(d, 0, 0)
-    nom(d, (0, 1.8), '𝔐', -3.0, 3.4)
+    nom(d, (0, 1.8), '𝔐', -3.0, 3.4, couleur=kc.VIEUX_ROSE)
     nom(d, P, 'P', 0, -5.0)
     disque(d, O, .7); nom(d, O, 'O', -1.2, -3.8)
     top = (O[0], a)
@@ -113,7 +121,7 @@ def dipole_axe(d, qualitative):
     nom(d, (24, 24 * a / 46), 'r', -.6, 2.8)
     cote(d, (0, -a - 3), (O[0], -a - 3), 'd', 'b')
     if qualitative:
-        fx(d, (-14, 11), (-4, 11)); nom(d, (-9, 11), 'v', 0, 3.2)
+        vect(d, (-14, 11), (-4, 11), kc.PRUNE); nom_vecteur(d, (-9, 11), 'v', 0, 3.2)
 
 
 d = Dessin(); dipole_axe(d, True); d.save('EM10_2_enon_img1', F)
@@ -167,7 +175,7 @@ cote(d, (-a / 2, b + 4), (a / 2, b + 4), 'a', 'h')
 cote(d, (a / 2 + 5, 0), (a / 2 + 5, b), 'b', 'd')
 ligne(d, (-a / 2, 0), (-22, 0), True); ligne(d, (-18, Z), (-22, Z), True)
 cote(d, (-20, 0), (-20, Z), 'Z', 'g')
-sortant(d, (0, -6), 2.6); nom(d, (0, -6), 'B', 5.6, 0)
+sortant(d, (0, -6), 2.6, kc.ACIER); nom_vecteur(d, (0, -6), 'B', 5.6, 0)
 fx(d, (28, -12), (28, b + 10)); nom(d, (28, b + 10), 'z', 2.8, -.4)
 pesanteur(d, 36, b)
 d.save('EM10_6_enon_img1', F)
@@ -177,7 +185,7 @@ fx(d, (0, 0), (58, 0)); fx(d, (0, 0), (0, 30))
 nom(d, (58, 0), 't', 2.4, 0); nom(d, (0, 30), 'B', -3.2, 0)
 tau, B0 = 12.0, 20.0
 courbe(d, lambda t: (t, B0 * (1 - cos(PI * t / tau)) / 2), 0, tau, couleur=0)
-ligne(d, (tau, B0), (52, B0))
+transformation(d, (tau, B0), (52, B0))
 ligne(d, (0, B0), (tau, B0), True); ligne(d, (tau, 0), (tau, B0), True)
 nom(d, (0, B0), 'B_0', -4.0, 0); nom(d, (tau, 0), 'τ', 0, -3.8)
 d.save('EM10_6_enon_img2', F)
@@ -191,7 +199,7 @@ hachures(d, -10, 10, zt + 32, 1)
 ressort(d, (0, zt + 32), (0, zt), 10, 3.0)
 nom(d, (0, zt + 17), 'k', -6.0, 0)
 cote(d, (-a / 2 - 5, zt - a), (-a / 2 - 5, zt), 'a', 'g')
-sortant(d, (18, -19), 2.6); nom(d, (18, -19), 'B', 5.6, 0)
+sortant(d, (18, -19), 2.6, kc.ACIER); nom_vecteur(d, (18, -19), 'B', 5.6, 0)
 nom(d, (24, 0), 'z = 0', 6.4, 0)
 Or = (33.0, 14.0)
 fx(d, Or, (Or[0] + 14, Or[1])); nom(d, (Or[0] + 14, Or[1]), 'y', 2.4, 0)
@@ -214,7 +222,7 @@ for p, q in zip(ressort_pts, ressort_pts[1:]):
     ligne(d, p, q)
 ligne(d, (0, 0), (4 - 1.6, 0)); ligne(d, (L - 4 - 1.6, 0), (L, 0))
 disque(d, (L, 0), .8)
-fx(d, (L, 0), (L + 13, 0)); nom(d, (L + 13, 0), 'F', 2.6, .6)
+vect(d, (L, 0), (L + 13, 0)); nom_vecteur(d, (L + 13, 0), 'F', 2.6, .6)
 fx(d, (0, 21), (L + 16, 21)); nom(d, (L + 16, 21), 'x', 2.4, 0)
 cote(d, (0, 12), (L, 12), 'l', 'h')
 ligne(d, (0, -13), (6, -13)); ligne(d, (6, -13), (6, -21)); ligne(d, (6, -21), (19, -21))

@@ -159,6 +159,10 @@ def pendule(d, O, th, l, nomM='M', r=1.6):
     return M
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals(), trajectoires=True)
+
+
 # M10.2 : repère local sur le globe (vue un peu au-dessus de l'équateur)
 d = Dessin()
 R, lam, phi = 26.0, .75, -.72
@@ -173,10 +177,10 @@ r3 = (cos(lam) * cos(phi), cos(lam) * sin(phi), sin(lam))
 est = (-sin(phi), cos(phi), 0.0)
 nord = (-sin(lam) * cos(phi), -sin(lam) * sin(phi), cos(lam))
 O = proj(r3, R)
-cercle(d, (0, 0), R)
+astre(d, (0, 0), R)
 cercle(d, (0, 0), R, 7.0)
 cercle(d, (0, R * sin(lam) * cos(beta)), R * cos(lam), R * cos(lam) * sin(beta))
-fx(d, (0, -R - 4), (0, R + 14)); nom(d, (0, R + 14), 'ω', -2.6, -1.0, 'end')
+vect(d, (0, -R - 4), (0, R + 14)); nom_vecteur(d, (0, R + 14), 'ω', dx=-2.6, dy=-1.0, ancre='end')
 E = proj((cos(phi), sin(phi), 0.0), R)
 ligne(d, (0, 0), O, True); ligne(d, (0, 0), E, True)
 for u3, k, lettre, dx, dy, anc in ((r3, 17, 'z', 1.8, -1.4, 'start'), (nord, 15, 'y', -1.6, 3.0, 'end'), (est, 15, 'x', 2.0, .4, 'start')):
@@ -186,15 +190,16 @@ disque(d, O, 1.0); nom(d, O, 'O', -2.4, -.6, 'end')
 nom(d, (0, 0), 'T', -2.0, 2.4, 'end')
 am = (lam / 2)
 M = proj((cos(am) * cos(phi), cos(am) * sin(phi), sin(am)), 12)
-for k in range(20):
-    ligne(d, proj((cos(lam * k / 20) * cos(phi), cos(lam * k / 20) * sin(phi), sin(lam * k / 20)), 10),
-          proj((cos(lam * (k + 1) / 20) * cos(phi), cos(lam * (k + 1) / 20) * sin(phi), sin(lam * (k + 1) / 20)), 10))
-nom(d, M, 'λ', 1.2, 0, 'start')
+arc_lam = [pt(*proj((cos(lam * k / 20) * cos(phi), cos(lam * k / 20) * sin(phi), sin(lam * k / 20)), 10)) for k in range(21)]
+(x0, y0), (x1, y1) = arc_lam[-3], arc_lam[-1]
+h = math.hypot(x1 - x0, y1 - y0)
+d.brut(kc.poly(arc_lam, color=kc.ORANGE, width=.25) + kc.head(arc_lam[-1], ((x1 - x0) / h, (y1 - y0) / h), kc.ORANGE), *arc_lam)
+nom(d, M, 'λ', 1.2, 0, 'start', kc.ORANGE)
 d.save('M10_2_enon_img1', F)
 
 # M10.3 : planète et satellite
 d = Dessin()
-cercle(d, (0, 0), 16); cercle(d, (60, 0), 9)
+astre(d, (0, 0), 16); astre(d, (60, 0), 9)
 fx(d, (0, 0), (80, 0))
 disque(d, (0, 0), .8); disque(d, (60, 0), .8); disque(d, (65.5, 0), 1.2)
 nom(d, (0, 0), 'O', -2.0, -3.4, 'end'); nom(d, (60, 0), 'C', -1.0, -3.6, 'end'); nom(d, (65.5, 0), 'P', .4, 2.8, 'start')
@@ -213,8 +218,8 @@ e, n = (sin(al), cos(al)), (cos(al), -sin(al))
 for k in (2.0, -2.0):
     ligne(d, add((0, 0), n, k), add(add((0, 0), e, 44), n, k))
 M = add((0, 0), e, 22); disque(d, M, 1.8)
-vecteur(d, M, (15 * e[0], 15 * e[1])); nom(d, add(M, e, 15), 'v', -2.4, 1.0, 'end')
-arc(d, (0, 0), 11, PI / 2 - al, PI / 2, 'α', 3.0)
+vect(d, M, add(M, e, 15), kc.PRUNE); nom_vecteur(d, add(M, e, 15), 'v', dx=-2.4, dy=1.0, ancre='end')
+arc(d, (0, 0), 11, PI / 2, PI / 2 - al, 'α', 3.0)
 nom(d, (0, 0), 'O', -2.0, -3.2, 'end')
 d.save('M10_4_enon_img1', F)
 

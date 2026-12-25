@@ -10,11 +10,11 @@ F = os.path.join(ICI, 'figures')
 
 def lentille(d, x, h, conv=True, nom_=None, centre=None):
     if conv:
-        fx(d, (x, 0), (x, h)); fx(d, (x, 0), (x, -h))
+        composant_fleche(d, (x, 0), (x, h)); composant_fleche(d, (x, 0), (x, -h))
     else:
-        ligne(d, (x, -h), (x, h))
+        composant(d, (x, -h), (x, h))
         for s in (1, -1):
-            ligne(d, (x, s * h), (x - 1.6, s * (h + 1.8))); ligne(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
+            composant(d, (x, s * h), (x - 1.6, s * (h + 1.8))); composant(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
     if nom_:
         nom(d, (x, h), nom_, 0, 2.8 if conv else 3.6)
     if centre:
@@ -25,14 +25,6 @@ def axe(d, x0, x1):
     ligne(d, (x0, 0), (x1, 0))
     fx(d, (x1 - 6, 0), (x1, 0))
 
-
-def rayon(d, p, q, t=.55, pointille=False):
-    if pointille:
-        ligne(d, p, q, True)
-    else:
-        m = (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
-        fx(d, p, m)
-        ligne(d, m, q)
 
 
 def chemin(p, pente, lentilles, x_fin):
@@ -53,16 +45,16 @@ def trajet(d, p, pente, lentilles, x_fin, fleches=(0,)):
         if k in fleches:
             rayon(d, a, b)
         else:
-            ligne(d, a, b)
+            rayon_trait(d, a, b)
     return pts
 
 
 def objet(d, x, h, n0, n1, dn0=(0, -3.0), dn1=(0, 2.6), pointille=False):
     if pointille:
-        ligne(d, (x, 0), (x, h), True)
-        fx(d, (x, h * .8), (x, h))
+        virtuel(d, (x, 0), (x, h))
+        vect(d, (x, h * .8), (x, h))
     else:
-        fx(d, (x, 0), (x, h))
+        vect(d, (x, 0), (x, h))
     nom(d, (x, 0), n0, *dn0); nom(d, (x, h), n1, *dn1)
 
 
@@ -86,15 +78,15 @@ lentille(d, 0, 19, centre='O')
 rayon(d, (-p, h), (0, h), .5)
 s = -h / f
 rayon(d, (0, h), (f, 0), .3)
-ligne(d, (f, 0), (f + 9, s * 9))
+rayon_trait(d, (f, 0), (f + 9, s * 9))
 rayon(d, (-p, h), (0, 0), .5)
-ligne(d, (0, 0), (f, -h * f / p))
-ligne(d, (-pp, hp), (0, h), True); ligne(d, (-pp, hp), (-p, h), True)
+rayon_trait(d, (0, 0), (f, -h * f / p))
+rayon_trait(d, (-pp, hp), (0, h), True); rayon_trait(d, (-pp, hp), (-p, h), True)
 objet(d, -p, h, 'A', 'B', dn1=(-2.4, -2.2))
 objet(d, -pp, hp, "A'", "B'", pointille=True)
 foyer(d, -f, 'F'); foyer(d, f, "F'", dy=3.0, dx=1.0)
-arc_pts(d, (f, 0), 9, PI - math.atan(h / f), PI)
-nom(d, (f - 10.0, 4.4), "α'")
+arc(d, (f, 0), 9, PI, PI - math.atan(h / f))
+nom(d, (f - 10.0, 4.4), "α'", couleur=kc.ORANGE)
 oeil(d, f + .8)
 d.save('O4_1_cor_img1', F)
 
@@ -151,10 +143,10 @@ f3, f4, x4, film = 100 * k, -37.5 * k, 75 * k, 150 * k
 axe(d, -12, film + 10)
 lentille(d, 0, 18, nom_='L_3', centre='O_3')
 lentille(d, x4, 12, conv=False, nom_='L_1 + L_2')
-ligne(d, (film, -13), (film, 13)); nom(d, (film, 13), '`pellicule`', 0, 2.8)
+composant(d, (film, -13), (film, 13)); nom(d, (film, 13), '`pellicule`', 0, 2.8)
 for y0 in (14.0, -14.0):
     pts = trajet(d, (-12, y0), 0.0, [(0, f3), (x4, f4)], film, (0, 1, 2))
-    ligne(d, pts[2], (f3, 0), True)
+    rayon_trait(d, pts[2], (f3, 0), True)
 foyer(d, f3, "F'_3 = F_2", dy=-5.6, dx=1.0)
 nom(d, (x4, 0), 'O_1 = O_2', -5.0, -7.0)
 foyer(d, 50 * k, "F'_2")
@@ -171,12 +163,12 @@ lentille(d, x2, 12, conv=False, nom_='L_2', centre='O_2')
 m = -.11
 for y0 in (14.52, 0.0, -9.0):
     pts = trajet(d, (-22, y0 - m * 22), m, [(0, f1), (x2, f2)], x2 + 24, (0, 2))
-    ligne(d, pts[2], (f1, m * f1), True)
+    rayon_trait(d, pts[2], (f1, m * f1), True)
 objet(d, f1, m * f1, "F'_1 = F_2", 'B_1', dn0=(5.0, 3.0), dn1=(-.6, -4.0))
-arc_pts(d, (0, 0), 20, math.atan(m), 0)
-nom(d, (22.5, -1.2), 'α')
-arc_pts(d, (x2, 0), 6, math.atan(4 * m), 0)
-nom(d, (x2 + 8.2, -1.6), "α'")
+arc(d, (0, 0), 20, 0, math.atan(m))
+nom(d, (22.5, -1.2), 'α', couleur=kc.ORANGE)
+arc(d, (x2, 0), 6, 0, math.atan(4 * m))
+nom(d, (x2 + 8.2, -1.6), "α'", couleur=kc.ORANGE)
 d.save('O4_5_cor_img1', F)
 
 # ------------------------------------------------------------- O4.6 : principe du téléobjectif
@@ -186,12 +178,12 @@ L = [(0, f1), (x2, f2)]
 axe(d, -16, film + 9)
 lentille(d, 0, 16, nom_='L_1', centre='O_1')
 lentille(d, x2, 9, conv=False, nom_='L_2', centre='O_2')
-ligne(d, (film, -15), (film, 8)); nom(d, (film, 8), '`plaque`', 0, 2.8)
+composant(d, (film, -15), (film, 8)); nom(d, (film, 8), '`plaque`', 0, 2.8)
 m = -.04
 trajet(d, (-14, 0 - m * 14), m, L, film, (0, 2))
 b = trajet(d, (-14, 12 - m * 14), m, L, film, (0, 1, 2))
-ligne(d, b[2], (f1, m * f1), True)
-ligne(d, (x2, m * x2 - .0), (f1, m * f1), True)
+rayon_trait(d, b[2], (f1, m * f1), True)
+rayon_trait(d, (x2, m * x2 - .0), (f1, m * f1), True)
 objet(d, f1, m * f1, 'A_1', 'B_1', dn0=(1.6, 3.0), dn1=(.8, -3.4))
 objet(d, film, m * f1 * 10, "A'", "B'", dn0=(2.8, -2.8), dn1=(2.8, -.6))
 d.save('O4_6_cor_img1', F)

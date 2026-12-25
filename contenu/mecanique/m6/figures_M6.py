@@ -115,6 +115,10 @@ def copie(nom, source):
     open(os.path.join(F, nom), 'w', encoding='utf-8', newline='\n').write(io)
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals())
+
+
 # M6.1 : pendule conique
 d = Dessin()
 H, R = 34.0, 20.0
@@ -166,7 +170,7 @@ d = Dessin()
 p, e = 14.0, 1.6
 axes(d, -26, 30, -30, 32, origine=False)
 lim = math.acos(-1 / e) - .42
-courbe(d, lambda t: (p * cos(t) / (1 + e * cos(t)), p * sin(t) / (1 + e * cos(t))), -lim, lim)
+courbe(d, lambda t: (p * cos(t) / (1 + e * cos(t)), p * sin(t) / (1 + e * cos(t))), -lim, lim, couleur='acier')
 t = 1.25
 M = (p * cos(t) / (1 + e * cos(t)), p * sin(t) / (1 + e * cos(t)))
 ligne(d, (0, 0), M, True); disque(d, M, 1.2); d.texte(M[0] + 2.2, -M[1] - .6, 'M', 'start')

@@ -119,12 +119,12 @@ def diode(c, vers_la_gauche):
 b = ''
 for x0, gauche, rep in ((2.0, True, '(a)'), (72.0, False, '(b)')):
     y = 9.0
-    b += node((x0 + 4.0, y)) + node((x0 + 56.0, y))
     b += lab(x0 + 2.6, y - 2.0, 'B', anchor='end') + lab(x0 + 57.4, y - 2.0, 'C', anchor='start')
     b += line((x0, y), (x0 + 6.0, y)) + hres(x0 + 6.0, x0 + 30.0, y)
     b += lab(x0 + 18.0, y - 3.0, 'r')
     b += line((x0 + 30.0, y), (x0 + 40.0, y)) + diode((x0 + 42.2, y), gauche) + line((x0 + 44.4, y), (x0 + 60.0, y))
     b += lab(x0 + 30.0, 19.0, rep, it=False)
+    b += terminal((x0 + 4.0, y)) + terminal((x0 + 56.0, y))    # bornes du dipôle
 save('E1_6_cor_img2', 136, 22, b, ICI)
 
 

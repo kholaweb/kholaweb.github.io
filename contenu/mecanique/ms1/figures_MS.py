@@ -10,10 +10,7 @@ atan, radians, atan2, acos = math.atan, math.radians, math.atan2, math.acos
 
 def angle(d, o, r, a0, a1, s, ecart=2.4):
     """Angle fléché, de a0 à a1 (radians), avec son nom."""
-    arc(d, o, r, min(a0, a1), max(a0, a1))
-    sens = 1 if a1 > a0 else -1
-    p0 = add(o, u(a1 - sens * .12), r)
-    fx(d, p0, add(o, u(a1), r))
+    arc(d, o, r, a0, a1)
     m = (a0 + a1) / 2
     nom(d, add(o, u(m), r + ecart), s)
 
@@ -87,7 +84,7 @@ def plateau_coupe(d):
 
 d = Dessin()
 plateau_coupe(d)
-fleche_nommee(d, (L * .55, -r), (L * .55 + 9, -r), 'u', 0, -3.2)
+fx(d, (L * .55, -r), (L * .55 + 9, -r)); nom_vecteur(d, (L * .55 + 9, -r), 'u', dy=-3.2)
 cote(d, (0, -2 * r - 10), (L, -2 * r - 10), 'ℓ', 'b')
 cote(d, (-L - 7, -r), (-L - 7, 0), 'r', 'g')
 d.save('MS1_2_enon_img1', F1)
@@ -97,8 +94,8 @@ plateau_coupe(d)
 for s, n in ((1, '1'), (-1, '2')):
     ligne(d, (0, -r), (s * L, 0), True)
     q = (s * L * .62, -r + r * .62)
-    fx(d, (0, -r), q)
-    nom(d, (s * L * .34, -r + r * .34), 'ω_' + n, -s * 1.4, 3.6)
+    vect(d, (0, -r), q)
+    nom_vecteur(d, (s * L * .34, -r + r * .34), 'ω_' + n, dx=-s * 1.4, dy=3.6)
 d.save('MS1_2_cor_img1', F1)
 
 # ------------------------------------------------------------- MS1.3
@@ -170,8 +167,8 @@ ligne(d, I, C, True)
 angle(d, I, 8.5, PI / 2, PI / 2 - t, 'θ', 2.6)
 er = (sin(t), cos(t))
 et = (cos(t), -sin(t))
-fleche_nommee(d, I, add(I, er, 7.0), 'N', 2.6, -1.2)
-fleche_nommee(d, I, add(I, et, -7.0), 'T', -2.6, 1.0)
+vect(d, I, add(I, er, 7.0)); nom_vecteur(d, add(I, er, 7.0), 'N', dx=2.6, dy=-1.2)
+vect(d, I, add(I, et, -7.0)); nom_vecteur(d, add(I, et, -7.0), 'T', dx=-2.6, dy=1.0)
 disque(d, I, .8); nom(d, I, 'I', 2.0, -3.4)
 disque(d, C, .8); nom(d, C, 'C', 3.0, .6)
 d.save('MS2_2_enon_img1', F2)
@@ -219,7 +216,7 @@ angle(d, C, 5.0, a_i, a_i - radians(70), 'θ', 2.6)
 for p, s, dx, dy in ((O, 'O', -2.8, -1.4), (C, 'C', .6, 3.2), (I, 'I', 1.8, -3.4)):
     disque(d, p, .8); nom(d, p, s, dx, dy)
 p0 = add(add(O, e, 46), n, -4.5)
-fx(d, p0, add(p0, e, 10)); nom(d, add(p0, e, 10), 'v_0', 1.0, -3.6)
+vect(d, p0, add(p0, e, 10), kc.PRUNE); nom_vecteur(d, add(p0, e, 10), 'v_0', dx=1.0, dy=-3.6)
 pesanteur(d, -12, 20)
 d.save('MS2_3_enon_img1', F2)
 

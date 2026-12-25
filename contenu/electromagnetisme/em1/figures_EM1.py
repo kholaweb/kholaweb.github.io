@@ -5,6 +5,8 @@ sys.path.insert(0, os.path.join(ICI, '..'))
 from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
                        cos, sin, pi, sqrt, COURBES, line)
 
+from outils_em import fond, arc_de, charge, PRUNE, ROSE   # noqa: E402
+
 F = os.path.join(ICI, 'figures')
 rad = math.radians
 
@@ -16,13 +18,13 @@ def polaire(r, a, c=(0, 0)):
 # ------------------------------------------------------------------ EM1.1
 def anneau(d):
     a, al = 22, 30
-    ellipse(d, (0, 0), a, a, al, 360 - al, epais=.6)
+    ellipse(d, (0, 0), a, a, al, 360 - al, couleur=PRUNE, epais=.6)
     ellipse(d, (0, 0), a, a, -al, al, pointille=True)
     axe(d, (-28, 0), (36, 0), 'x', 0, 4)
     axe(d, (0, 28), (0, -28), 'y', 2.6, 1.5)
     marque(d, (0, 0), 'O', -2.6, 4)
     d.fil((0, 0), polaire(a, al)); d.fil((0, 0), polaire(a, -al))
-    angle(d, (0, 0), 7, 0, al, 'α', 10.5); angle(d, (0, 0), 7, -al, 0, 'α', 10.5)
+    angle(d, (0, 0), 7, 0, al, 'α', 10.5); angle(d, (0, 0), 7, 0, -al, 'α', 10.5)
     d.texte(-19, 19, 'λ')
     return a
 
@@ -37,8 +39,9 @@ d.save('EM1_1_cor_img1', F)
 
 # ------------------------------------------------------------------ EM1.2 et EM1.6
 def demi_sphere(d, R=20):
-    ellipse(d, (0, 0), R, 4.5, 180, 360); ellipse(d, (0, 0), R, 4.5, 0, 180, pointille=True)
-    ellipse(d, (0, 0), R, R, 180, 360)
+    fond(d, arc_de((0, 0), R, R, 180, 360) + arc_de((0, 0), R, 4.5, 0, 180))
+    ellipse(d, (0, 0), R, 4.5, 180, 360, couleur=PRUNE); ellipse(d, (0, 0), R, 4.5, 0, 180, pointille=True)
+    ellipse(d, (0, 0), R, R, 180, 360, couleur=PRUNE)
     axe(d, (0, R + 8), (0, -36), 'z', 2.6, 2)
     marque(d, (0, 0), 'O', -3, -1.2)
     marque(d, (0, -24), 'M', -3, 1)
@@ -66,8 +69,8 @@ t = math.tan(rad(al))
 def cone(d, dS=False):
     x1, x2 = 22, 46
     for x in (x1, x2):
-        ellipse(d, (x, 0), 3.2, x * t)
-    courbe(d, [(x1, -x1 * t), (x2, -x2 * t)]); courbe(d, [(x1, x1 * t), (x2, x2 * t)])
+        ellipse(d, (x, 0), 3.2, x * t, couleur=PRUNE)
+    courbe(d, [(x1, -x1 * t), (x2, -x2 * t)], PRUNE); courbe(d, [(x1, x1 * t), (x2, x2 * t)], PRUNE)
     courbe(d, [(0, 0), (x1, -x1 * t)], pointille=True); courbe(d, [(0, 0), (x1, x1 * t)], pointille=True)
     axe(d, (-6, 0), (60, 0), 'x', 0, 4)
     marque(d, (0, 0), 'O', -1.5, 4.4)
@@ -82,7 +85,7 @@ d.save('EM1_3_enon_img1', F)
 d = Dessin(); cone(d)
 x = 35
 P = (x, -x * t)
-courbe(d, [(x - 3, -(x - 3) * t), (x + 3, -(x + 3) * t)], epais=1.0, couleur=COURBES[0])
+courbe(d, [(x - 3, -(x - 3) * t), (x + 3, -(x + 3) * t)], epais=1.0, couleur=ROSE)
 marque(d, P, 'P', 0, -2.6); d.fil((x, 0), P); d.texte(x + 2.2, -6, 'r')
 d.texte(x + 6, -(x + 6) * t - 2, '`d`S')
 nx, ny = -sin(rad(al)), -cos(rad(al))              # normale à la génératrice, vers le haut
@@ -96,7 +99,8 @@ d.save('EM1_3_cor_img1', F)
 
 # ------------------------------------------------------------------ EM1.4
 def disque(d):
-    ellipse(d, (0, 0), 9, 28)
+    fond(d, arc_de((0, 0), 9, 28))
+    ellipse(d, (0, 0), 9, 28, couleur=PRUNE)
     axe(d, (-13, 0), (56, 0), 'z', 0, 4)
     marque(d, (0, 0), 'O', -2.3, 4); marque(d, (36, 0), 'M', 0, 4.4)
     d.fil((0, 0), (0, -28)); d.texte(-2.8, -21.5, 'R'); d.texte(-11, -26, 'σ')
@@ -104,18 +108,18 @@ def disque(d):
 
 d = Dessin(); disque(d); d.save('EM1_4_enon_img1', F)
 d = Dessin(); disque(d)
-ellipse(d, (0, 0), 5.0, 15.5, couleur=COURBES[0]); ellipse(d, (0, 0), 5.9, 18.3, couleur=COURBES[0])
+ellipse(d, (0, 0), 5.0, 15.5, couleur=ROSE); ellipse(d, (0, 0), 5.9, 18.3, couleur=ROSE)
 d.fil((0, 0), (5 * cos(rad(52)), 15.5 * sin(rad(52)))); d.texte(3.6, 5.6, 'ρ')
 P = (5.45 * cos(rad(52)), -16.9 * sin(rad(52)))
 marque(d, P, 'P', 2.6, -2.0); d.fil(P, (36, 0), pointille=True)
 u = (36 - P[0], -P[1]); n = math.hypot(*u); u = (u[0] / n, u[1] / n)
 vec(d, (36, 0), (36 + u[0] * 14, u[1] * 14), 'd`E`', 3.4, 3.0)
-angle(d, (36, 0), 8, -21, 0, 'θ', 11)
+angle(d, (36, 0), 8, 0, -21, 'θ', 11)
 d.save('EM1_4_cor_img1', F)
 
 # ------------------------------------------------------------------ EM1.5
 def segment(d):
-    d.brut(line((0, -20), (0, 20), width=.8), (0, -20), (0, 20))
+    d.brut(line((0, -20), (0, 20), color=PRUNE, width=.8), (0, -20), (0, 20))
     marque(d, (0, -20), 'B', -3, 1); marque(d, (0, 20), 'A', -3, 1); marque(d, (0, 0), 'O', -3, -.8)
     axe(d, (0, 0), (48, 0), 'x', 0, 4)
     axe(d, (0, -20), (0, -28), 'y', 2.6, 1.5)
@@ -129,13 +133,13 @@ P = (0, -13)
 marque(d, P, 'P', -3, 1); d.fil(P, (30, 0), pointille=True)
 u = (30, 13); n = math.hypot(*u); u = (u[0] / n, u[1] / n)
 vec(d, (30, 0), (30 + u[0] * 13, u[1] * 13), 'd`E`', 3.6, 2.4)
-angle(d, (30, 0), 9, 180 - 23.4, 180, 'θ', 12)
+angle(d, (30, 0), 9, 180, 180 - 23.4, 'θ', 12)
 d.save('EM1_5_cor_img1', F)
 
 # ------------------------------------------------------------------ EM1.7
 d = Dessin()
 axe(d, (-28, 0), (34, 0), 'x', 0, 4)
-marque(d, (-14, 0), '`A` (-q)', 0, 4.6); marque(d, (14, 0), '`B` (+q)', 0, 4.6); marque(d, (0, 0), 'O', 0, 4.6)
+charge(d, (-14, 0), '`A` (-q)', 0, 4.6); charge(d, (14, 0), '`B` (+q)', 0, 4.6); marque(d, (0, 0), 'O', 0, 4.6)
 marque(d, (27, 0), 'M', 0, -2.4)
 d.save('EM1_7_enon_img1', F)
 

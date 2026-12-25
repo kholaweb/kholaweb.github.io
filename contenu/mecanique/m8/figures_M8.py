@@ -135,6 +135,12 @@ def hachures(d, x0, x1, y, sens=-1, pas=2.4):
         x += pas
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals(), trajectoires=True,
+        vecteurs=('a', 'g', 'F', 'R', 'T', 'N', 'P', 'ω', 'Ω'),
+        unitaires=('u', 'e', 'I', 'J', 'i', 'j'))
+
+
 # M8.1 : spirale dans le repère du plateau
 d = Dessin()
 courbe(d, lambda t: (3.2 * t * sin(t), 3.2 * t * cos(t)), 0, 2.4 * PI)
@@ -170,9 +176,9 @@ r = r0 * (cos(a) + sin(a)); M = add((0, 0), u(a), r)
 d.fleche(pt(0, 0), pt(*add((0, 0), u(a), 34))); nom(d, add((0, 0), u(a), 34), "x'", 2.6, .6, 'start')
 disque(d, M, 1.2); nom(d, M, 'M', -2.0, 2.2, 'end'); nom(d, (0, 0), 'O', -2.0, -3.2, 'end'); 
 vecteur(d, (0, 0), (13 * cos(a), 13 * sin(a)))
-nom(d, (13 * cos(a), 13 * sin(a)), "e'_x", -1.8, .8, 'end')
+nom_vecteur(d, (13 * cos(a), 13 * sin(a)), "e'_x", dx=-1.8, dy=.8, ancre='end')
 vecteur(d, (0, 0), (-11 * sin(a), 11 * cos(a)))
-nom(d, (-11 * sin(a), 11 * cos(a)), "e'_y", -1.4, .6, 'end')
+nom_vecteur(d, (-11 * sin(a), 11 * cos(a)), "e'_y", dx=-1.4, dy=.6, ancre='end')
 arc(d, (0, 0), 11, 0, a, 'ωt', 3.4)
 d.save('M8_3_cor_img1', F)
 
@@ -208,7 +214,7 @@ A = add((0, 0), u(a), R); ligne(d, (0, 0), A, True)
 disque(d, A, 1.4); nom(d, A, 'A', -4.2, -1.4, 'end'); nom(d, (0, 0), 'O', -2.0, -3.2, 'end')
 vecteur(d, A, (10 * cos(a), 10 * sin(a)), 'u_r', 'd')
 vecteur(d, A, (-10 * sin(a), 10 * cos(a)))
-nom(d, add(A, (-10 * sin(a), 10 * cos(a))), 'u_Φ', -1.0, 3.4, 'end')
+nom_vecteur(d, add(A, (-10 * sin(a), 10 * cos(a))), 'u_Φ', dx=-1.0, dy=3.4, ancre='end')
 arc(d, (0, 0), 9, 0, a, 'Φ', 2.8)
 d.save('M8_5_enon_img1', F)
 
@@ -227,9 +233,9 @@ ang = math.atan2(B[1], B[0])
 arc(d, (0, 0), 9, -2.455, ang, 'Ψ', 3.0)
 arc(d, B, 9, math.atan2(A[1] - B[1], A[0] - B[0]), PI + ang, 'θ', 2.6)
 eb = (B[0] / math.hypot(*B), B[1] / math.hypot(*B))
-vecteur(d, (0, 0), (15 * eb[0], 15 * eb[1])); nom(d, (15 * eb[0], 15 * eb[1]), "e'_x", -1.0, -3.4, 'end')
-vecteur(d, (0, 0), (10, 7)); nom(d, (10, 7), "e'_y", 1.6, 1.0, 'start')
-vecteur(d, (0, 0), (0, 13)); nom(d, (0, 13), 'e_z', -2.0, 0, 'end')
+vecteur(d, (0, 0), (15 * eb[0], 15 * eb[1])); nom_vecteur(d, (15 * eb[0], 15 * eb[1]), "e'_x", dx=-1.0, dy=-3.4, ancre='end')
+vecteur(d, (0, 0), (10, 7)); nom_vecteur(d, (10, 7), "e'_y", dx=1.6, dy=1.0, ancre='start')
+vecteur(d, (0, 0), (0, 13)); nom_vecteur(d, (0, 13), 'e_z', dx=-2.0, ancre='end')
 d.fleche(pt(10, 7), pt(26, 18.2)); nom(d, (26, 18.2), "y'", 2.2, 0, 'start')
 d.save('M8_6_enon_img1', F)
 
@@ -258,7 +264,7 @@ for s in (1, -1):
     nn = (s * n[0], s * n[1]); v = (s * (cos(al) * n[0] + sin(al) * er[0]), s * (cos(al) * n[1] + sin(al) * er[1]))
     ligne(d, E, add(E, nn, 15), True)
     vecteur(d, E, (15 * v[0], 15 * v[1]))
-    nom(d, add(E, v, 15), 'u', 1.4 * s, 2.4, 'start' if s > 0 else 'end')
+    nom_vecteur(d, add(E, v, 15), 'u', dx=1.4 * s, dy=2.4, ancre='start' if s > 0 else 'end')
     a0, a1 = math.atan2(nn[1], nn[0]), math.atan2(v[1], v[0])
     arc(d, E, 7, a0, a0 + al, 'α', 2.4)
 disque(d, (0, 0), 1.8); nom(d, (0, 0), 'O', -1.0, 4.0, 'end')
@@ -294,7 +300,7 @@ for q in ((0, 0), C, M):
     disque(d, q, .9)
 vecteur(d, (0, 0), (9 * cos(a1), 9 * sin(a1)), 'I', 'd'); vecteur(d, (0, 0), (-9 * sin(a1), 9 * cos(a1)), 'J', 'h')
 vecteur(d, C, (17 * cos(a2), 17 * sin(a2))); vecteur(d, C, (-15 * sin(a2), 15 * cos(a2)))
-nom(d, add(C, u(a2), 17), 'i', -2.2, .6, 'end'); nom(d, add(C, u(a2 + PI / 2), 15), 'j', -1.6, -2.6, 'end')
+nom_vecteur(d, add(C, u(a2), 17), 'i', dx=-2.2, dy=.6, ancre='end'); nom_vecteur(d, add(C, u(a2 + PI / 2), 15), 'j', dx=-1.6, dy=-2.6, ancre='end')
 nom(d, (0, 0), 'O', -2.0, -3.2, 'end'); nom(d, C, 'C', 2.2, -2.4, 'start'); nom(d, M, 'M', 2.6, 2.0, 'start')
 nom(d, add((0, 0), u(-2.3), 27), 'P_1'); nom(d, add(C, u(.6), 14), 'P_2', 0, 0, 'start')
 d.save('M8_10_enon_img1', F)

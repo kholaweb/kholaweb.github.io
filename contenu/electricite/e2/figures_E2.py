@@ -36,7 +36,8 @@ def reseau_22(etape):
             d.tension((17, 38), (17, 19), ('E_2', '2'), 'g'); d.res((17, 19), (17, 0), ('R', '2'), 'g')
         d.tension((38, 0), (17, 0), 'E_3', 'h'); d.res((38, 0), (58, 0), 'R')
         d.res((17, 38), (58, 38), 'R')
-        d.noeud((17, 0), 'A'); d.noeud((17, 38), 'D', 'b')
+        marquer = d.noeud if etape == 0 else d.point          # à l'étape 1, A et D ne sont plus des nœuds
+        marquer((17, 0), 'A'); marquer((17, 38), 'D', 'b')
         droite_22(d, 58, 74)
     elif etape == 2:
         d.tension((0, 38), (0, 19), 'E_2/2 - E_3', 'g'); d.res((0, 19), (0, 0), ('5R', '2'), 'g')
@@ -262,9 +263,9 @@ def echelle():
             d.res((a, 0), (b, 0), 'R'); d.res((a, 34), (b, 34), 'R', 'b')
     d.res((108, 0), (108, 34), "R'", 'd'); d.fleche((117, 29), (117, 5), 'u_n', 'd')
     for x, n in ((36, 'A_1'), (62, 'A_2'), (82, 'A_{n-1}'), (108, 'A_n')):
-        d.noeud((x, 0), n)
+        (d.noeud if x != 108 else d.point)((x, 0), n)
     for x, n in ((36, 'B_1'), (62, 'B_2'), (82, 'B_{n-1}'), (108, 'B_n')):
-        d.noeud((x, 34), n, 'bg' if x != 108 else 'bd')
+        (d.noeud if x != 108 else d.point)((x, 34), n, 'bg' if x != 108 else 'bd')
     d.noeud((10, 0)); d.noeud((10, 34))
     return d
 

@@ -91,6 +91,10 @@ def pesanteur(d, x, y, h=10):
     d.fleche(pt(x, y), pt(x, y - h)); d.texte(x + 1.4, -y + h / 2, 'g', 'start')
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals(), trajectoires=True)
+
+
 # M2.1 : pendule conique
 d = Dessin()
 L, al = 44.0, .5
@@ -141,8 +145,8 @@ M0 = (R * sin(eps), R * cos(eps)); M = (R * sin(th), R * cos(th))
 ligne(d, (0, 0), M0); ligne(d, (0, 0), M)
 disque(d, M0, .9); disque(d, M)
 d.texte(M0[0] + 1.4, -M0[1] - 2.2, 'M_o', 'start'); d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
-arc(d, (0, 0), 14, PI / 2 - eps, PI / 2, 'ε', 2.2)
-arc(d, (0, 0), 8, PI / 2 - th, PI / 2, 'θ', 2.4)
+arc(d, (0, 0), 14, PI / 2, PI / 2 - eps, 'ε', 2.2)
+arc(d, (0, 0), 8, PI / 2, PI / 2 - th, 'θ', 2.4)
 d.texte(-1.8, 1.4, 'O', 'end')
 d.save('M2_4_enon_img1', F)
 
@@ -154,8 +158,8 @@ xa = 1.9 * tau * v0 * cos(al)
 axes(d, -4, xa + 14, -16, 30, 'x', 'z')
 courbe(d, traj, 0, 3.4)
 ligne(d, (xa, -16), (xa, 28), True)
-vecteur(d, (0, 0), (10 * cos(al), 10 * sin(al)))
-d.texte(2.6, -9.6, 'v_o', 'end')
+vect(d, (0, 0), (10 * cos(al), 10 * sin(al)), kc.PRUNE)
+nom_vecteur(d, (2.6, 9.6), 'v_o', ancre='end')
 arc(d, (0, 0), 5, 0, al, 'α', 2.0)
 d.texte(xa, 19.6, 'x = 1/K_3' if False else '`1/`K_3', 'middle')
 d.save('M2_5_cor_img1', F)
@@ -184,7 +188,7 @@ M = (R * sin(th), -R * cos(th))
 ligne(d, (0, 0), M)
 vecteur(d, M, (10 * sin(th), -10 * cos(th)), 'u_r', 'd')
 vecteur(d, M, (10 * cos(th), 10 * sin(th)))
-d.texte(M[0] + 11 * cos(th) + 1.6, -(M[1] + 11 * sin(th)), 'u_θ', 'start')
+nom_vecteur(d, (M[0] + 11 * cos(th) + 1.6, M[1] + 11 * sin(th)), 'u_θ', ancre='start')
 disque(d, M); d.texte(M[0] + 2.6, -M[1] + .4, 'M', 'start')
 arc(d, (0, 0), 9, -PI / 2, -PI / 2 + th, 'θ', 2.2)
 ligne(d, (0, 0), (R * cos(.6), R * sin(.6))); d.texte(.55 * R * cos(.6), -.55 * R * sin(.6) - 1.6, 'R')
@@ -240,8 +244,8 @@ for e in (.9, -.9):
 d.fleche(pt(0, -10), pt(0, 24)); d.texte(1.4, -22, 'z', 'start')
 d.fleche(pt(0, 0), pt(34, 0)); d.texte(35, 3, 'y', 'start')
 d.fleche(pt(0, 0), pt(-16, -13)); d.texte(-17, 15, 'x', 'end')
-d.brut('<path class="s" d="M -5 -15.6 A 5 1.8 0 1 0 5 -15.6"/>', (-5, -17.4), (5, -13.8))
-d.fleche((4.4, -14.9), (5, -15.8)); d.texte(7.4, -14.6, 'ω', 'start')
+d.brut('<path class="s" style="stroke:%s" d="M -5 -15.6 A 5 1.8 0 1 0 5 -15.6"/>' % kc.ORIENT, (-5, -17.4), (5, -13.8))
+d.brut(kc.head((5, -15.8), (.55, -.83), kc.ORIENT), (4.4, -15.8), (5.6, -14.9)); d.texte(7.4, -14.6, 'ω', 'start', kc.ORIENT)
 B = (17 * u[0], 17 * u[1])
 for p0 in ((0, 0), B):
     ligne(d, p0, (p0[0] - 7 * n[0], p0[1] - 7 * n[1]), True)

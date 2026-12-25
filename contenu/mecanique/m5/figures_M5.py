@@ -133,6 +133,10 @@ def bloc_masse(d, x0, x1, y0, y1, nom=None):
         d.texte((x0 + x1) / 2, -(y0 + y1) / 2 + 1.1, nom)
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals())
+
+
 # M5.1 : machine sur sa suspension
 d = Dessin()
 hachures(d, -16, 18, 0, -1)

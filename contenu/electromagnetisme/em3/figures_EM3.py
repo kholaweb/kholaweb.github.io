@@ -3,7 +3,9 @@ import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..'))
 from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
-                       nom_vecteur, cos, sin, pi, COURBES, line)
+                       nom_vecteur, cos, sin, pi, COURBES, line, ACIER)
+
+from outils_em import fond, arc_de, charge, PRUNE, ROSE   # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 rad = math.radians
@@ -27,9 +29,10 @@ d.save('EM3_1_cor_img1', F)
 # EM3.2 : cylindre
 def cylindre(d):
     R, H = 14, 46
-    ellipse(d, (0, -H / 2), R, 3.5)
-    ellipse(d, (0, H / 2), R, 3.5, 180, 360); ellipse(d, (0, H / 2), R, 3.5, 0, 180, pointille=True)
-    droite(d, (-R, -H / 2), (-R, H / 2)); droite(d, (R, -H / 2), (R, H / 2))
+    fond(d, arc_de((0, -H / 2), R, 3.5, 0, 180) + arc_de((0, H / 2), R, 3.5, 180, 360))
+    ellipse(d, (0, -H / 2), R, 3.5, couleur=PRUNE)
+    ellipse(d, (0, H / 2), R, 3.5, 180, 360, couleur=PRUNE); ellipse(d, (0, H / 2), R, 3.5, 0, 180, pointille=True)
+    droite(d, (-R, -H / 2), (-R, H / 2), couleur=PRUNE); droite(d, (R, -H / 2), (R, H / 2), couleur=PRUNE)
     axe(d, (0, H / 2 + 7), (0, -H / 2 - 12), 'z', 2.6, 2)
     d.texte(R + 3, -H / 2 + 7, 'ρ')
 
@@ -39,8 +42,8 @@ d.fil((0, -23), (14, -23)); d.texte(7, -20.2, 'R')
 d.save('EM3_2_enon_img1', F)
 d = Dessin(); cylindre(d)
 r, h = 8, 11
-ellipse(d, (0, -h), r, 2.2, couleur=COURBES[0]); ellipse(d, (0, h), r, 2.2, couleur=COURBES[0])
-droite(d, (-r, -h), (-r, h), couleur=COURBES[0]); droite(d, (r, -h), (r, h), couleur=COURBES[0])
+ellipse(d, (0, -h), r, 2.2, couleur=ROSE); ellipse(d, (0, h), r, 2.2, couleur=ROSE)
+droite(d, (-r, -h), (-r, h), couleur=ROSE); droite(d, (r, -h), (r, h), couleur=ROSE)
 d.fil((0, -h), (r, -h)); d.texte(4.2, -h + 4.4, 'r')
 d.texte(-10.6, 1.2, 'h')
 vec(d, (r, 4), (r + 12, 4))
@@ -58,8 +61,9 @@ d.save('EM3_2_cor_img2', F)
 
 # EM3.3 et EM3.10 : couche plane
 def couche(d):
+    fond(d, [(-14, -20), (14, -20), (14, 18), (-14, 18)])
     for x in (-14, 14):
-        droite(d, (x, -20), (x, 18), epais=.45)
+        droite(d, (x, -20), (x, 18), couleur=PRUNE, epais=.45)
     axe(d, (-34, 0), (34, 0), 'x', 0, 4)
     axe(d, (0, 18), (0, -24), 'y', 2.6, 1.5)
     marque(d, (0, 0), 'O', -2.6, 4.2)
@@ -68,16 +72,18 @@ def couche(d):
 
 
 d = Dessin(); couche(d)
-marque(d, (-14, 0), '(q, m)', -7, -1.4)
-vec(d, (-14, 0), (-4, 0))
-nom_vecteur(d, -8.6, -2.0, 'v'); d.texte(-7.2, -1.4, '_0')
+charge(d, (-14, 0), '(q, m)', -7, -1.4)
+vec(d, (-14, 0), (-4, 0), couleur=PRUNE)
+nom_vecteur(d, -8.6, -2.0, 'v'); d.texte(-7.2, -1.4, '_0', 'middle', PRUNE)
 d.save('EM3_3_enon_img1', F)
 d = Dessin(); couche(d); d.save('EM3_10_enon_img1', F)
 
 # EM3.4 : plan percé
 d = Dessin()
-courbe(d, [(-34, 10), (22, 10), (34, -10), (-22, -10), (-34, 10)])
-ellipse(d, (0, 0), 12, 5)
+fond(d, [(-34, 10), (22, 10), (34, -10), (-22, -10)])
+fond(d, arc_de((0, 0), 12, 5), '#fff')
+courbe(d, [(-34, 10), (22, 10), (34, -10), (-22, -10), (-34, 10)], PRUNE)
+ellipse(d, (0, 0), 12, 5, couleur=PRUNE)
 axe(d, (0, 14), (0, -34), 'z', 2.6, 2)
 marque(d, (0, 0), 'O', -2.8, -1); marque(d, (0, -24), 'M', -3, 1)
 d.fil((0, 0), (12, 0)); d.texte(6, 4.0, 'R'); d.texte(-24, 4, 'σ')
@@ -86,9 +92,10 @@ d.save('EM3_4_enon_img1', F)
 
 # EM3.5 : cavité
 def cavite(d):
-    ellipse(d, (0, 0), 26, 26, epais=.4)
     O2 = (11 * cos(rad(35)), -11 * sin(rad(35)))
-    ellipse(d, O2, 10, 10, epais=.4)
+    fond(d, arc_de((0, 0), 26, 26)); fond(d, arc_de(O2, 10, 10), '#fff')
+    ellipse(d, (0, 0), 26, 26, couleur=PRUNE, epais=.4)
+    ellipse(d, O2, 10, 10, couleur=PRUNE, epais=.4)
     marque(d, (0, 0), 'O_1', 1.6, 4.4); marque(d, O2, 'O_2', 3.4, 2.8)
     d.fil((0, 0), O2)
     d.texte(-16, -6, 'ρ')
@@ -113,8 +120,9 @@ d.save('EM3_5_cor_img1', F)
 # EM3.6 : demi-sphère, point du plan diamétral
 def diametral(d, complet=False):
     R = 20
-    ellipse(d, (0, 0), R, 4.5, 180, 360); ellipse(d, (0, 0), R, 4.5, 0, 180, pointille=True)
-    ellipse(d, (0, 0), R, R, 180, 360, epais=.45)
+    fond(d, arc_de((0, 0), R, R, 180, 360) + arc_de((0, 0), R, 4.5, 0, 180))
+    ellipse(d, (0, 0), R, 4.5, 180, 360, couleur=PRUNE); ellipse(d, (0, 0), R, 4.5, 0, 180, pointille=True)
+    ellipse(d, (0, 0), R, R, 180, 360, couleur=PRUNE, epais=.45)
     if complet:
         ellipse(d, (0, 0), R, R, 0, 180, pointille=True)
     axe(d, (0, R + 6), (0, -R - 10), 'z', 2.6, 2)
@@ -127,9 +135,9 @@ d = Dessin(); diametral(d); d.save('EM3_6_enon_img1', F)
 d = Dessin(); diametral(d, True)
 d.texte(-22.4, -10, 'σ')
 vec(d, (10, 1.5), (10, -9))
-nom_vecteur(d, 13.6, -7, 'E'); d.texte(15.6, -6.4, '_1')
+nom_vecteur(d, 13.6, -7, 'E'); d.texte(15.6, -6.4, '_1', 'middle', ACIER)
 vec(d, (10, 1.5), (10, 12))
-nom_vecteur(d, 13.6, 11, 'E'); d.texte(15.6, 11.6, '_2')
+nom_vecteur(d, 13.6, 11, 'E'); d.texte(15.6, 11.6, '_2', 'middle', ACIER)
 d.save('EM3_6_cor_img1', F)
 
 # EM3.7 : champ pour k = 20/9
@@ -146,7 +154,7 @@ d.save('EM3_7_cor_img1', F)
 
 # EM3.8 : cerceau
 def cerceau(d, M=True):
-    ellipse(d, (0, 0), 6, 19, epais=.6)
+    ellipse(d, (0, 0), 6, 19, couleur=PRUNE, epais=.6)
     axe(d, (-12, 0), (56, 0), 'z', 0, 4)
     marque(d, (0, 0), 'O', -2.8, 4)
     d.fil((0, 0), (0, -19)); d.texte(-2.8, -9, 'R'); d.texte(-7, -19, 'λ')
@@ -157,21 +165,22 @@ def cerceau(d, M=True):
 d = Dessin(); cerceau(d); d.save('EM3_8_enon_img1', F)
 d = Dessin(); cerceau(d, False)
 x1, x2, r = 24, 40, 5.5
-ellipse(d, (x1, 0), 2.0, r, couleur=COURBES[0]); ellipse(d, (x2, 0), 2.0, r, couleur=COURBES[0])
-droite(d, (x1, -r), (x2, -r), couleur=COURBES[0]); droite(d, (x1, r), (x2, r), couleur=COURBES[0])
+ellipse(d, (x1, 0), 2.0, r, couleur=ROSE); ellipse(d, (x2, 0), 2.0, r, couleur=ROSE)
+droite(d, (x1, -r), (x2, -r), couleur=ROSE); droite(d, (x1, r), (x2, r), couleur=ROSE)
 d.texte(x1 - 1, -r - 2.2, 'z'); d.texte(x2 + 3, -r - 2.2, 'z+`d`z')
 d.fil((32, 0), (32, -r)); d.texte(34, -1.8, 'r')
 d.save('EM3_8_cor_img1', F)
 
 # EM3.9 : sphère creuse
 d = Dessin()
-ellipse(d, (0, 0), 24, 24, epais=.5); ellipse(d, (0, 0), 14, 14, epais=.5)
+fond(d, arc_de((0, 0), 24, 24)); fond(d, arc_de((0, 0), 14, 14), '#fff')
+ellipse(d, (0, 0), 24, 24, couleur=PRUNE, epais=.5); ellipse(d, (0, 0), 14, 14, couleur=PRUNE, epais=.5)
 marque(d, (0, 0), 'O', -2.6, -1)
 a1, a2 = rad(250), rad(310)
 d.fil((0, 0), (14 * cos(a1), -14 * sin(a1))); d.texte(-6.4, 8, 'αR')
 d.fil((0, 0), (24 * cos(a2), -24 * sin(a2))); d.texte(12.6, 13.6, 'R')
 M = (36 * cos(rad(28)), -36 * sin(rad(28)))
-vec(d, (0, 0), M); marque(d, M, 'M', 3, 0); d.texte(M[0] * .86 + 1.6, M[1] * .86 + 3.4, 'r')
+vec(d, (0, 0), M, couleur=ROSE); marque(d, M, 'M', 3, 0); d.texte(M[0] * .86 + 1.6, M[1] * .86 + 3.4, 'r')
 d.texte(-30, 1, '`(I)`'); d.texte(-19, 1, '`(II)`'); d.texte(-8, -2, '`(III)`'); d.texte(-9, -16.5, 'ρ')
 d.save('EM3_9_enon_img1', F)
 

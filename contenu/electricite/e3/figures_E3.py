@@ -277,7 +277,7 @@ def circuit311():
     d.courant((84, 24), (84, 34), 'i_3', 'd')
     for p in ((44, 0), (64, 0), (84, 0), (44, 36), (64, 36), (84, 36)):
         d.noeud(p)
-    d.borne((0, 0), 'A', 'hg'); d.noeud((0, 36), 'B', 'bg')
+    d.borne((0, 0), 'A', 'hg'); d.point((0, 36), 'B', 'bg')
     return d
 
 
@@ -303,7 +303,7 @@ def circuit312():
     d.fil((0, 32), (26, 32)); d.fil((38, 32), (60, 32))
     d.courant((0, 0), (8, 0), 'i', 'b')
     d.fleche((-6, 28), (-6, 4), 'u', 'g'); d.etiquette((0, 10), 'q_1', 'g', 2.0); d.etiquette((60, 10), 'q_2', 'g', 2.0)
-    d.noeud((0, 0), 'A', 'h'); d.noeud((60, 0), 'D', 'h'); d.noeud((0, 32), 'B', 'b'); d.noeud((60, 32), 'E', 'b')
+    d.point((0, 0), 'A', 'h'); d.point((60, 0), 'D', 'h'); d.point((0, 32), 'B', 'b'); d.point((60, 32), 'E', 'b')
     return d
 
 

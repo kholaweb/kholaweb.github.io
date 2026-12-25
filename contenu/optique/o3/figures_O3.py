@@ -8,22 +8,14 @@ exec(_source.split('# M9.1 : ascenseur')[0])
 F = os.path.join(ICI, 'figures')
 
 
-def rayon(d, p, q, t=.55, pointille=False):
-    m = (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
-    if pointille:
-        ligne(d, p, q, True)
-    else:
-        fx(d, p, m)
-        ligne(d, m, q)
-
 
 def miroir(d, x, h, cote, trou=0.0):
     """Miroir plan représentatif en x, demi-hauteur h ; cote = -1 si le centre est à gauche."""
     if trou:
-        ligne(d, (x, trou), (x, h)); ligne(d, (x, -h), (x, -trou))
+        composant(d, (x, trou), (x, h), .6); composant(d, (x, -h), (x, -trou), .6)
     else:
-        ligne(d, (x, -h), (x, h))
-    ligne(d, (x, h), (x + 2.6 * cote, h + 2.6)); ligne(d, (x, -h), (x + 2.6 * cote, -h - 2.6))
+        composant(d, (x, -h), (x, h), .6)
+    composant(d, (x, h), (x + 2.6 * cote, h + 2.6), .6); composant(d, (x, -h), (x + 2.6 * cote, -h - 2.6), .6)
 
 
 # ------------------------------------------------------------- O3.1 : télescope Cassegrain
@@ -37,7 +29,7 @@ y2 = H * (S2 - F1) / f1
 for s in (1, -1):
     rayon(d, (-28, s * H), (S1, s * H), .3)
     rayon(d, (S1, s * H), (S2, s * y2), .45)
-    ligne(d, (S2, s * y2), (F1, 0), True)
+    rayon_trait(d, (S2, s * y2), (F1, 0), True)
     rayon(d, (S2, s * y2), (S1, 0), .5)
 disque(d, (F1, 0), .6)
 nom(d, (F1, 0), 'F_1', -1.0, -3.4)
@@ -54,9 +46,9 @@ O, S2, S1 = (0, 0), (R2, 0), (R1, 0)
 ligne(d, (-14, 0), (R1 + 10, 0), True)
 for R, amin, amax in ((R1, .11, .34), (R2, 0.0, .30)):
     if amin:
-        arc_pts(d, O, R, amin, amax); arc_pts(d, O, R, -amax, -amin)
+        arc_pts(d, O, R, amin, amax, 'guide'); arc_pts(d, O, R, -amax, -amin, 'guide')
     else:
-        arc_pts(d, O, R, -amax, amax)
+        arc_pts(d, O, R, -amax, amax, 'guide')
 for s in (1, -1):
     ligne(d, O, (R1 * cos(.34), s * R1 * sin(.34)), True)
 disque(d, O, .7)
@@ -95,7 +87,7 @@ def figure(nom_fig, concave, images):
     for x in (C, Fo):
         ligne(d, (x, -ht), (x, ht), True)
     rayon(d, inc(g), p5, .2)
-    ligne(d, p5, inc(dr), True)
+    rayon_trait(d, p5, inc(dr), True)
     disque(d, p5, .7)
     pts = {'2': (X2, 0), '3': inc(C), '4': inc(Fo), '5': p5}
     nom(d, inc(g), '1', -2.2, -1.0)
@@ -114,11 +106,11 @@ def figure(nom_fig, concave, images):
               (C + 30 if concave else C + 4, K * ((C + 30 if concave else C + 4) - C)), True)
         if concave:
             rayon(d, p5, refl(-66), .8)
-            ligne(d, p5, refl(12), True)
+            rayon_trait(d, p5, refl(12), True)
             e = [("1′", (Fo, K * (Fo - C)), -3.4, 1.6), ("2′", (x2p, 0), 2.6, -2.8), ("3′", refl(C), -2.4, -2.6)]
         else:
             rayon(d, p5, refl(-34), .6)
-            ligne(d, p5, refl(C), True)
+            rayon_trait(d, p5, refl(C), True)
             e = [("1′", (Fo, K * (Fo - C)), 2.6, -2.8), ("2′", (x2p, 0), 2.4, 2.8), ("3′", refl(C), 2.8, -.6)]
         for n, p, dx, dy in e:
             disque(d, p, .9)

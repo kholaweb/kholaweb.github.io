@@ -100,15 +100,12 @@ def sinc(v):
 # ---------------------------------------------------------------- outils propres
 def boite(d, x0, y0, x1, y1):
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        ligne(d, p, q)
+        guide(d, p, q)
 
 
 def noir(d, x0, y0, x1, y1):
-    """Zone pleine (mercure, piston) rendue par des hachures serrées."""
-    boite(d, x0, y0, x1, y1)
-    n = int((x1 - x0) / .5)
-    for k in range(1, n):
-        ligne(d, (x0 + k * (x1 - x0) / n, y0), (x0 + k * (x1 - x0) / n, y1))
+    """Piston ou cale : solide."""
+    rect(d, x0, y0, x1, y1)
 
 
 def point(d, p, s, dx, dy):
@@ -120,12 +117,12 @@ def chemin_(d, f, ox, oy, sx, sy, x0, x1, fleche=None):
     graphe(d, f, ox, oy, sx, sy, min(x0, x1), max(x0, x1))
     if fleche is not None:
         pas = (x1 - x0) * .04
-        fx(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
+        fleche_courbe(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
 
 
 def segment(d, p, q):
     m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
-    fx(d, p, m); ligne(d, m, q)
+    fleche_courbe(d, p, m); transformation(d, m, q)
 
 
 
@@ -139,6 +136,12 @@ def spline(pts, n=60):
             out.append(tuple(.5 * (2 * b + (c - a) * t + (2 * a - 5 * b + 4 * c - e) * t * t + (3 * b - a - 3 * c + e) * t ** 3)
                              for a, b, c, e in zip(p0, p1, p2, p3)))
     return out + [pts[-1]]
+
+
+def flux(d, p, q):
+    """Transfert entre appareils : trait noir fléché."""
+    m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
+    fx(d, p, m); ligne(d, m, q)
 
 
 def axes_(d, xmax, ymax, nx, ny, o='O'):
@@ -194,15 +197,15 @@ sauve(d, 'T6_6_cor_img1')
 
 # ---------------------------------------------------------------- T6.7
 d = Dessin()
-boite(d, -44, 14, -30, 26); boite(d, -12, -26, 4, 28); boite(d, 24, 14, 40, 26); boite(d, 24, -24, 40, -12)
+rect(d, -44, 14, -30, 26); rect(d, -12, -26, 4, 28); rect(d, 24, 14, 40, 26); rect(d, 24, -24, 40, -12)
 nom(d, (-37, 19), '`Cp`', 0, 0); nom(d, (-4, 0), '`Et`', 0, 0); nom(d, (32, 19), '`Dt`', 0, 0); nom(d, (32, -19), '`Sp`', 0, 0)
-segment(d, (-60, 20), (-44, 20)); nom(d, (-54, 20), 'E_1', 0, 3.0)
-segment(d, (-30, 20), (-12, 20)); nom(d, (-21, 20), 'E_2', 0, 3.0)
-segment(d, (4, 20), (24, 20)); nom(d, (14, 20), 'E_3', 0, 3.0)
-segment(d, (32, 14), (32, -12)); nom(d, (32, 1), 'E_4', 4.6, -.8)
-segment(d, (24, -18), (4, -18)); nom(d, (14, -18), 'E_6', 0, 3.0)
-segment(d, (-12, -18), (-32, -18)); nom(d, (-22, -18), 'E_1', 0, 3.0)
-segment(d, (32, -24), (32, -38)); nom(d, (32, -31), 'E_5', 4.6, -.8)
+flux(d, (-60, 20), (-44, 20)); nom(d, (-54, 20), 'E_1', 0, 3.0)
+flux(d, (-30, 20), (-12, 20)); nom(d, (-21, 20), 'E_2', 0, 3.0)
+flux(d, (4, 20), (24, 20)); nom(d, (14, 20), 'E_3', 0, 3.0)
+flux(d, (32, 14), (32, -12)); nom(d, (32, 1), 'E_4', 4.6, -.8)
+flux(d, (24, -18), (4, -18)); nom(d, (14, -18), 'E_6', 0, 3.0)
+flux(d, (-12, -18), (-32, -18)); nom(d, (-22, -18), 'E_1', 0, 3.0)
+flux(d, (32, -24), (32, -38)); nom(d, (32, -31), 'E_5', 4.6, -.8)
 nom(d, (32, -42), '`diazote liquide`', 0, 0)
 sauve(d, 'T6_7_enon_img1')
 

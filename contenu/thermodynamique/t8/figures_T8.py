@@ -100,15 +100,17 @@ def sinc(v):
 # ---------------------------------------------------------------- outils propres
 def boite(d, x0, y0, x1, y1):
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        ligne(d, p, q)
+        guide(d, p, q)
 
 
 def noir(d, x0, y0, x1, y1):
-    """Zone pleine (mercure, piston) rendue par des hachures serrées."""
-    boite(d, x0, y0, x1, y1)
-    n = int((x1 - x0) / .5)
-    for k in range(1, n):
-        ligne(d, (x0 + k * (x1 - x0) / n, y0), (x0 + k * (x1 - x0) / n, y1))
+    """Piston ou cale : solide."""
+    rect(d, x0, y0, x1, y1)
+
+
+def resistance(d, x0, y0, x1, y1):
+    for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        ligne(d, p, q)
 
 
 def point(d, p, s, dx, dy):
@@ -120,34 +122,34 @@ def chemin_(d, f, ox, oy, sx, sy, x0, x1, fleche=None):
     graphe(d, f, ox, oy, sx, sy, min(x0, x1), max(x0, x1))
     if fleche is not None:
         pas = (x1 - x0) * .04
-        fx(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
+        fleche_courbe(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
 
 
 def segment(d, p, q):
     m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
-    fx(d, p, m); ligne(d, m, q)
+    fleche_courbe(d, p, m); transformation(d, m, q)
 
 
 
 # ---------------------------------------------------------------- T8.1
 d = Dessin()
 for s in (8, -8):
-    ligne(d, (-46, s), (40, s))
+    guide(d, (-46, s), (40, s))
 fx(d, (-48, 0), (46, 0)); nom(d, (46, 0), 'x', 1.6, -2.6)
-boite(d, -4, 15, 4, 29); ligne(d, (-4, 25), (4, 25)); ligne(d, (0, 25), (0, 33)); ligne(d, (-3, 33), (3, 33))
-ligne(d, (0, 15), (0, 0))
+boite(d, -4, 15, 4, 29); guide(d, (-4, 25), (4, 25)); guide(d, (0, 25), (0, 33)); guide(d, (-3, 33), (3, 33))
+guide(d, (0, 15), (0, 0))
 point(d, (0, 0), 'O', 2.4, -3.2); nom(d, (0, 0), 'S', 8.0, 21)
-fx(d, (16, 4), (28, 4)); nom(d, (28, 4), 'v', 2.6, -.8)
+vect(d, (16, 4), (28, 4), kc.PRUNE); nom_vecteur(d, (28, 4), 'v', 2.6, -.8)
 ligne(d, (-28, -8), (-28, 8), True); nom(d, (-28, -8), 'x', 0, -3.6)
 sauve(d, 'T8_1_enon_img1')
 
 # ---------------------------------------------------------------- T8.6
 d = Dessin()
-ligne(d, (0, -16), (0, 16))
+guide(d, (0, -16), (0, 16))
 for y in range(-16, 15, 3):
     ligne(d, (-3.5, y), (0, y + 2.6))
 for s in (5, -5):
-    ligne(d, (0, s), (60, s))
+    guide(d, (0, s), (60, s))
     ligne(d, (60, s), (68, s), True)
 fx(d, (-6, 0), (76, 0)); nom(d, (76, 0), 'x', 1.6, -2.6); nom(d, (0, 0), 'O', 2.4, -2.8)
 nom(d, (-4, 16), '`échangeur`', -8, 2.6); nom(d, (-3.5, 0), 'T_e', -5.5, -.8)
@@ -170,7 +172,7 @@ noms = ['`échange`', '`verre`', '`air`', '`verre`', '`échange`']
 x = -50.0
 disque(d, (x, 0), .8); nom(d, (x, 0), 'T_i', -4.0, -.8)
 for k, s in enumerate(noms):
-    ligne(d, (x, 0), (x + 4, 0)); boite(d, x + 4, -2.4, x + 16, 2.4); ligne(d, (x + 16, 0), (x + 20, 0))
+    ligne(d, (x, 0), (x + 4, 0)); resistance(d, x + 4, -2.4, x + 16, 2.4); ligne(d, (x + 16, 0), (x + 20, 0))
     nom(d, (x + 10, 0), s, 0, 5.0)
     x += 20
 disque(d, (x, 0), .8); nom(d, (x, 0), 'T_e', 4.2, -.8)
@@ -180,7 +182,7 @@ sauve(d, 'T8_8_cor_img1')
 d = Dessin()
 fx(d, (0, 0), (74, 0)); fx(d, (0, 0), (0, 48)); nom(d, (74, 0), 'x', 1.8, -2.6); nom(d, (0, 48), 'T `(°C)`', 0, 2.8)
 nom(d, (0, 0), 'O', -2.6, -2.8)
-ligne(d, (0, 40), (60, 0))
+transformation(d, (0, 40), (60, 0))
 ligne(d, (0, 20), (30, 20), True); ligne(d, (30, 20), (30, 0), True)
 disque(d, (30, 20), .8)
 nom(d, (0, 40), '100', -5.0, -.8); nom(d, (0, 20), '50', -4.2, -.8)

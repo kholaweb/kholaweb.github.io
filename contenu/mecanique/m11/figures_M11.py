@@ -57,7 +57,7 @@ for p in (A, B, C, D):
 disque(d, G, .9)
 nom(d, A, 'A', 0, 3.8); nom(d, B, 'B', -3.8, -.4, 'end'); nom(d, C, 'C', 0, -5.0); nom(d, D, 'D', 3.8, -.4, 'start')
 nom(d, G, 'G', 2.8, 2.0); nom(d, ((A[0] + B[0]) / 2, (A[1] + B[1]) / 2), 'l', -2.6, 1.0, 'end')
-arc_fleche(d, A, 9, PI * 1.30, PI * 1.66); nom(d, (A[0] + 9, A[1] - 7), 'ω', 1.6, 0, 'start')
+rotation(d, A, 9, PI * 1.30, PI * 1.66); nom(d, (A[0] + 9, A[1] - 7), 'ω', 1.6, 0, 'start', kc.ORIENT)
 fx(d, (-24, -8), (-10, -8)); fx(d, (-24, -8), (-24, 6)); nom(d, (-10, -8), 'x', 1.6, 0); nom(d, (-24, 6), 'y', -2.2, 0, 'end')
 nom(d, (-24, -8), 'O', -1.6, -3.0, 'end')
 d.save('M11_3_enon_img1', F)
@@ -108,7 +108,7 @@ def diffusion(nom_fichier, avec_axe):
     dev, b = .72, 13.0
     pts, r, phi, e, p = hyperbole(dev, b)
     vis = [(x, y) for x, y in pts if -46 <= x <= 50 and y <= 46]
-    trace(d, [(x, -y) for x, y in vis], 0)
+    trace(d, [(x, -y) for x, y in vis], 'acier')
     fx(d, (-48, 0), (58, 0)); fx(d, (0, -8), (0, 48)); nom(d, (58, 0), 'X', 0, -3.6); nom(d, (0, 48), 'Y', 2.6, -1.0, 'start')
     nom(d, (0, 0), 'O', 1.8, -3.6, 'start'); disque(d, (0, 0), 1.2)
     ligne(d, (0, b), (52, b), True)
@@ -116,7 +116,7 @@ def diffusion(nom_fichier, avec_axe):
     ligne(d, (0, 0), S, True)
     arc(d, (0, 0), 17, PI - dev, PI, 'D', 2.8)
     cote(d, (46, 0), (46, b), 'b', 'd')
-    fx(d, (38, b), (28, b)); nom(d, (32, b), 'v_o', 0, 3.6)
+    vect(d, (38, b), (28, b), kc.PRUNE); nom_vecteur(d, (32, b), 'v_o', dy=3.6)
     if avec_axe:
         rm = r(phi)
         T = (rm * cos(phi), rm * sin(phi))
@@ -136,7 +136,7 @@ d = Dessin()
 dev, b = .66, 11.0
 pts, r, phi, e, p = hyperbole(dev, b)
 vis = [(-x, y) for x, y in pts if -46 <= -x <= 46 and y <= 42]
-trace(d, [(x, -y) for x, y in vis], 0)
+trace(d, [(x, -y) for x, y in vis], 'acier')
 fx(d, (-48, 0), (56, 0)); fx(d, (0, -8), (0, 46)); nom(d, (56, 0), 'x', 0, -3.6); nom(d, (0, 46), 'y', -2.4, -1.0, 'end')
 nom(d, (0, 0), 'O', -1.8, -3.4, 'end'); disque(d, (0, 0), 1.2)
 ligne(d, (-48, b), (0, b), True)
@@ -150,7 +150,7 @@ arc(d, (0, 0), 8, 0, thM)
 nom(d, (10.8 * cos(1.02), 10.8 * sin(1.02)), 'θ')
 arc(d, (0, 0), 22, 0, dev, 'φ', 2.6)
 cote(d, (-40, 0), (-40, b), 'b', 'd')
-fx(d, (-32, b), (-22, b)); nom(d, (-28, b), 'v_o', 0, 3.6)
+vect(d, (-32, b), (-22, b), kc.PRUNE); nom_vecteur(d, (-28, b), 'v_o', dy=3.6)
 d.save('M11_9_enon_img1', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M11.png'))

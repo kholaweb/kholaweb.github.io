@@ -110,11 +110,15 @@ def arc_pts(d, o, r, a0, a1, couleur=None):
         trace(d, [(x, -y) for x, y in pts], couleur)
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals())
+
+
 # M3.1 : charge sur un plan incliné
 d = Dessin()
 al = .32
 A, B = (0, 0), (42 * cos(al), 42 * sin(al))
-ligne(d, A, (56 * cos(al), 56 * sin(al))); ligne(d, A, (54, 0))
+guide(d, A, (56 * cos(al), 56 * sin(al))); ligne(d, A, (54, 0))
 disque(d, A, 1.1); disque(d, B, 1.1)
 d.texte(-2.2, 1.0, 'A', 'end'); d.texte(B[0] + 1.2, -B[1] + 4.0, 'B', 'start')
 d.texte(-1.0, -3.2, 'q'); d.texte(B[0] - 1.8, -B[1] - 2.6, 'q')
@@ -127,7 +131,7 @@ d.save('M3_1_enon_img1', F)
 # M3.2 : guide hémicylindrique
 d = Dessin()
 R = 24.0
-arc_pts(d, (0, 0), R, PI, 2 * PI)
+arc_pts(d, (0, 0), R, PI, 2 * PI, 'guide')
 ligne(d, (-R, 0), (R, 0), True)
 disque(d, (R, 0)); d.texte(R + 2.4, -1.0, 'A', 'start')
 disque(d, (0, -R)); d.texte(0, R + 5.4, 'B')
@@ -198,7 +202,7 @@ d.save('M3_6_cor_img1', F)
 d = Dessin()
 a, th = 25.0, .8
 O, W, P = (0, 0), (0, a), (a * sin(th), -a * cos(th))
-arc_pts(d, O, a, PI, 2 * PI)
+arc_pts(d, O, a, PI, 2 * PI, 'guide')
 d.fleche(pt(-a - 6, 0), pt(a + 12, 0)); d.texte(a + 13, 3, 'y', 'start')
 d.fleche(pt(0, a), pt(0, -a - 11)); d.texte(-1.6, a + 11, 'x', 'end')
 ressort(d, W, P, 10, 1.6)
@@ -218,7 +222,7 @@ d.save('M3_7_enon_img1', F)
 d = Dessin()
 a, th, l0 = 30.0, .95, 20.0
 O, B, A, M = (0, 0), (a, 0), (a + l0, 0), (a * cos(th), -a * sin(th))
-arc_pts(d, O, a, -PI / 2, 0)
+arc_pts(d, O, a, -PI / 2, 0, 'guide')
 ligne(d, O, (a, 0), True); ligne(d, O, (0, -a - 4), True); ligne(d, O, M, True)
 ligne(d, B, A); ligne(d, B, M)
 ligne(d, (A[0], 4), (A[0], -4))
@@ -298,7 +302,7 @@ disque(d, M); d.texte(M[0] + 2.4, -M[1] + 2.0, 'M', 'start')
 ligne(d, (0, z), M, True)
 vecteur(d, M, (-11 * cos(al), 11 * sin(al)), 'N', 'h')
 vecteur(d, M, (0, -12), 'P', 'd')
-arc(d, (0, 0), 12, PI / 2 - al, PI / 2, 'α', 2.4)
+arc(d, (0, 0), 12, PI / 2, PI / 2 - al, 'α', 2.4)
 d.texte(-1.8, 1.4, 'O', 'end')
 d.save('M3_16_enon_img1', F)
 

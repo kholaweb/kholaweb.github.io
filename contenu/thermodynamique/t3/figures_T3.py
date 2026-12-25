@@ -100,15 +100,17 @@ def sinc(v):
 # ---------------------------------------------------------------- outils propres
 def boite(d, x0, y0, x1, y1):
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        ligne(d, p, q)
+        guide(d, p, q)
 
 
 def noir(d, x0, y0, x1, y1):
-    """Zone pleine (mercure, piston) rendue par des hachures serrées."""
-    boite(d, x0, y0, x1, y1)
-    n = int((x1 - x0) / .5)
-    for k in range(1, n):
-        ligne(d, (x0 + k * (x1 - x0) / n, y0), (x0 + k * (x1 - x0) / n, y1))
+    """Piston ou cale : solide."""
+    rect(d, x0, y0, x1, y1)
+
+
+def resistance(d, x0, y0, x1, y1):
+    for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+        ligne(d, p, q)
 
 
 def point(d, p, s, dx, dy):
@@ -120,19 +122,19 @@ def chemin_(d, f, ox, oy, sx, sy, x0, x1, fleche=None):
     graphe(d, f, ox, oy, sx, sy, min(x0, x1), max(x0, x1))
     if fleche is not None:
         pas = (x1 - x0) * .04
-        fx(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
+        fleche_courbe(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
 
 
 def segment(d, p, q):
     m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
-    fx(d, p, m); ligne(d, m, q)
+    fleche_courbe(d, p, m); transformation(d, m, q)
 
 
 # ---------------------------------------------------------------- T3.1
 d = Dessin()
 boite(d, -36, -16, 36, 16); boite(d, -34, -14, 34, 14)
 noir(d, 3, -14, 5, 14)
-boite(d, -26, -6, -22, 6)
+resistance(d, -26, -6, -22, 6)
 for s in (1, -1):
     ligne(d, (-24, 6 * s), (-24, 10 * s)); ligne(d, (-44, 10 * s), (-24, 10 * s))
 nom(d, (-9, -1), 'A', 0, 0); nom(d, (20, -1), 'B', 0, 0)
@@ -221,9 +223,9 @@ sauve(d, 'T3_8_cor_img1')
 
 # ---------------------------------------------------------------- T3.9
 d = Dessin()
-ligne(d, (-16, -20), (-16, 24)); ligne(d, (16, -20), (16, 24)); ligne(d, (-16, -20), (16, -20))
+guide(d, (-16, -20), (-16, 24)); guide(d, (16, -20), (16, 24)); guide(d, (-16, -20), (16, -20))
 noir(d, -16, 4, 16, 7)
-fx(d, (0, 24), (0, 7.4)); nom(d, (0, 24), 'F', 4.0, -4.0)
+vect(d, (0, 24), (0, 7.4)); nom_vecteur(d, (0, 24), 'F', 4.0, -4.0)
 nom(d, (-30, 14), 'P_0, T_0', 0, 0); nom(d, (0, -9), 'P, T', 0, 0)
 cote(d, (-21, -20), (-21, 4), 'h', 'g')
 sauve(d, 'T3_9_enon_img1')
@@ -254,9 +256,9 @@ sauve(d, 'T3_12_cor_img1')
 
 # ---------------------------------------------------------------- T3.13
 d = Dessin()
-ligne(d, (-38, 14), (14, 14)); ligne(d, (-38, -14), (14, -14)); ligne(d, (14, -14), (14, 14))
+guide(d, (-38, 14), (14, 14)); guide(d, (-38, -14), (14, -14)); guide(d, (14, -14), (14, 14))
 noir(d, -18, -14, -16, 14); ligne(d, (-34, 0), (-18, 0))
-boite(d, -2, -7, 2, 7)
+resistance(d, -2, -7, 2, 7)
 ligne(d, (0, 7), (0, 10)); ligne(d, (0, -7), (0, -10))
 ligne(d, (0, 10), (20, 10)); ligne(d, (27, 10), (32, 10)); ligne(d, (0, -10), (32, -10))
 ligne(d, (20, 10), (26, 14)); disque(d, (20, 10), .6); disque(d, (27, 10), .6)
@@ -267,14 +269,12 @@ sauve(d, 'T3_13_enon_img1')
 
 # ---------------------------------------------------------------- T3.14
 d = Dessin()
-for k in range(21):
-    r = 8 + .4 * k
-    arc_pts(d, (0, -16), r, PI, 2 * PI)
-    ligne(d, (-r, -16), (-r, -6)); ligne(d, (r, -16), (r, 6))
+demi = lambda r: [(r * math.cos(PI + PI * k / 60), -16 + r * math.sin(PI + PI * k / 60)) for k in range(61)]
+liquide(d, (-16, -6), *demi(16), (16, 6), (8, 6), *demi(8)[::-1], (-8, -6))
 for r in (8, 16):
-    arc_pts(d, (0, -16), r, PI, 2 * PI)
-    ligne(d, (-r, -16), (-r, 22)); ligne(d, (r, -16), (r, 22))
-ligne(d, (-16, 22), (-8, 22)); ligne(d, (8, 22), (16, 22))
+    arc_pts(d, (0, -16), r, PI, 2 * PI, 'guide')
+    guide(d, (-r, -16), (-r, 22)); guide(d, (r, -16), (r, 22))
+guide(d, (-16, 22), (-8, 22)); guide(d, (8, 22), (16, 22))
 ligne(d, (-22, 0), (-3, 0), True); ligne(d, (9, 0), (22, 0), True)
 cote(d, (0, -6), (0, 6), '2x', 'd')
 ligne(d, (-8, -6), (2, -6), True); ligne(d, (-2, 6), (8, 6), True)
@@ -308,8 +308,8 @@ sauve(d, 'T3_16_cor_img1')
 
 # ---------------------------------------------------------------- T3.17
 d = Dessin()
-ligne(d, (0, -14), (30, -14)); ligne(d, (30, -14), (30, 14)); ligne(d, (30, 14), (0, 14))
-ligne(d, (0, 14), (0, 3)); ligne(d, (0, -3), (0, -14))
+guide(d, (0, -14), (30, -14)); guide(d, (30, -14), (30, 14)); guide(d, (30, 14), (0, 14))
+guide(d, (0, 14), (0, 3)); guide(d, (0, -3), (0, -14))
 for p, q in (((-28, -10), (0, -10)), ((0, 10), (-28, 10)), ((-28, 10), (-28, -10))):
     ligne(d, p, q, True)
 ligne(d, (0, 3), (3, -1)); nom(d, (9, -5), '`vanne`', 0, 0)

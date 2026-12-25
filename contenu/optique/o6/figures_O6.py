@@ -10,11 +10,11 @@ F = os.path.join(ICI, 'figures')
 
 def lentille(d, x, h, conv=True, nom_=None, centre=None):
     if conv:
-        fx(d, (x, 0), (x, h)); fx(d, (x, 0), (x, -h))
+        composant_fleche(d, (x, 0), (x, h)); composant_fleche(d, (x, 0), (x, -h))
     else:
-        ligne(d, (x, -h), (x, h))
+        composant(d, (x, -h), (x, h))
         for s in (1, -1):
-            ligne(d, (x, s * h), (x - 1.6, s * (h + 1.8))); ligne(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
+            composant(d, (x, s * h), (x - 1.6, s * (h + 1.8))); composant(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
     if nom_:
         nom(d, (x, h), nom_, 0, 2.8 if conv else 3.6)
     if centre:
@@ -25,14 +25,6 @@ def axe(d, x0, x1):
     ligne(d, (x0, 0), (x1, 0))
     fx(d, (x1 - 6, 0), (x1, 0))
 
-
-def rayon(d, p, q, t=.55, pointille=False):
-    if pointille:
-        ligne(d, p, q, True)
-    else:
-        m = (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
-        fx(d, p, m)
-        ligne(d, m, q)
 
 
 def chemin(p, pente, lentilles, x_fin):
@@ -53,7 +45,7 @@ def trajet(d, p, pente, lentilles, x_fin, fleches=(0,)):
         if k in fleches:
             rayon(d, a, b)
         else:
-            ligne(d, a, b)
+            rayon_trait(d, a, b)
     return pts
 
 
@@ -62,13 +54,13 @@ def plaque(d, x, trous, h=20, nom_=None):
     """Plan opaque en x percé aux ordonnées « trous »."""
     bords = [-h] + [v for t in sorted(trous) for v in (t - .9, t + .9)] + [h]
     for y0, y1 in zip(bords[::2], bords[1::2]):
-        ligne(d, (x, y0), (x, y1))
+        composant(d, (x, y0), (x, y1))
     if nom_:
         nom(d, (x, h), nom_, 0, 3.0)
 
 
 def ecran(d, x, h=20, nom_='(E)'):
-    ligne(d, (x, -h), (x, h)); nom(d, (x, h), nom_, -4.6, -1.0)
+    composant(d, (x, -h), (x, h)); nom(d, (x, h), nom_, -4.6, -1.0)
 
 
 def repere_graphe(d, ox, oy, sx, sy, x0, x1, y0, y1, nx, ny, xt=(), yt=()):
@@ -140,14 +132,14 @@ d = Dessin()
 fx(d, (-30, 0), (44, 0)); nom(d, (44, 0), 'z', 2.6, 0)
 fx(d, (0, -22), (0, 28)); nom(d, (0, 28), 'x', 2.6, 0)
 for y0, y1 in ((-20, -12), (12, 20)):
-    ligne(d, (-.7, y0), (-.7, y1)); ligne(d, (.7, y0), (.7, y1))
+    composant(d, (-.7, y0), (-.7, y1)); composant(d, (.7, y0), (.7, y1))
 for y in (-8, 0, 8):
     rayon(d, (-28, y), (-2, y))
 pente = math.tan(math.radians(20))
 for y in (0, 7):
     rayon(d, (0, y), (34, y + 34 * pente))
 disque(d, (0, 7), .8); nom(d, (0, 7), 'M', -2.6, 3.4); nom(d, (0, 0), 'O', -2.6, -2.8)
-arc_pts(d, (0, 0), 15, 0, math.radians(20)); nom(d, (18.5, 2.8), 'θ')
+arc(d, (0, 0), 15, 0, math.radians(20)); nom(d, (18.5, 2.8), 'θ', couleur=kc.ORANGE)
 cote(d, (-32, -12), (-32, 12), 'l', 'g')
 sauve(d, 'O6_4_enon_img1')
 

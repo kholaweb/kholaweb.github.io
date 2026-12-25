@@ -119,6 +119,10 @@ def hachures(d, x0, x1, y, sens=1, pas=2.4):
         x += pas
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals())
+
+
 # M4.1 : deux ressorts en opposition
 d = Dessin()
 h = 30.0
@@ -231,7 +235,7 @@ d.texte((A[0] + B[0]) / 2 + 3, -(A[1] + B[1]) / 2 - 3.0, 'l', 'start')
 arc(d, O, 14, 0, th, 'θ', 2.4)
 pesanteur(d, B[0] + 12, B[1] + 6)
 vecteur(d, (0, 0), (9, 0), 'e_y', 'b'); vecteur(d, (0, 0), (0, 9), 'e_z', 'g')
-d.brut('<circle class="s" cx="0" cy="0" r="1.6"/>', (-1.6, -1.6), (1.6, 1.6)); d.texte(-4.6, -2.0, 'e_x', 'end')
+d.brut('<circle class="s" cx="0" cy="0" r="1.6"/>', (-1.6, -1.6), (1.6, 1.6)); nom_vecteur(d, (-4.6, 2.0), 'e_x', ancre='end')
 d.save('M4_5_enon_img1', F)
 
 # M4.6 : même dispositif que M3.9

@@ -129,7 +129,12 @@ def schema(dossier, nom, description, role, marge):
     s = re.sub(r'<style>.*?</style>', '', s, flags=re.S)
     s = s.replace('class="s d"', 'class="ks-s ks-d"').replace('class="s"', 'class="ks-s"').replace('class="n"', 'class="ks-n"')
     for fixe, theme in (('#000000', 'currentColor'), ('#000"', 'currentColor"'), ('#000;', 'currentColor;'),
-                        ('#222222', 'currentColor'), ('#A10808', 'var(--bordeaux)'), ('#fff', 'var(--papier)')):
+                        ('#222222', 'currentColor'), ('#A10808', 'var(--bordeaux)'), ('#fff', 'var(--papier)'),
+                        # couleurs de la charte (voir scripts/couleurs.py)
+                        ('#A10115', 'var(--bordeaux)'), ('#845867', 'var(--f-prune)'), ('#613942', 'var(--f-prune-fonce)'),
+                        ('#A8494F', 'var(--f-rose)'), ('#446B8C', 'var(--f-acier)'), ('#E25623', 'var(--f-orange)'),
+                        ('#FF0000', 'var(--f-rouge)'), ('#D6942B', 'var(--f-ocre)'), ('#800080', 'var(--f-violet)'),
+                        ('#EBDFDF', 'var(--fond-solide)'), ('#E6E0FF', 'var(--fond-astre)'), ('#F0EFEA', 'var(--fond-region)')):
         s = s.replace(fixe, theme)
     s = s.replace('<svg ', '<svg role="img" aria-label="%s" ' % html.escape(description.replace("'", '\u2019'), quote=True), 1)
     classes = 'schema schema-enonce' if role == 'enonce' else 'schema'
@@ -320,6 +325,9 @@ def composer(code):
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{code} {titre} — corrigé · KholaWeb</title>
 <meta name="author" content="Hubert de Haan — KholaWeb">

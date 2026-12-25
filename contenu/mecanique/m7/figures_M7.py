@@ -122,7 +122,11 @@ def conique(d, p, e, t0, t1, couleur=None, sens=1):
 
 
 def terre(d, r):
-    cercle(d, (0, 0), r); disque(d, (0, 0), .7); d.texte(-1.4, 3.6, 'O', 'end')
+    astre(d, (0, 0), r); disque(d, (0, 0), .7); d.texte(-1.4, 3.6, 'O', 'end')
+
+
+from couleurs import colorer   # noqa: E402
+colorer(globals(), trajectoires=True)
 
 
 # M7.1 : ellipse (excentricité exagérée)
@@ -142,7 +146,7 @@ d.save('M7_1_cor_img1', F)
 d = Dessin()
 r0, e = 12.0, 2.21
 p = r0 * (1 + e)
-cercle(d, (0, 0), r0)
+orbite(d, (0, 0), r0)
 lim = math.acos(-1 / e) - .55
 f = conique(d, p, e, -0.001, lim, 0)
 disque(d, (0, 0), .9); d.texte(-1.6, 3.6, 'O', 'end')
@@ -186,20 +190,18 @@ d.save('M7_3_enon_img1', F)
 # M7.5 : les deux stations
 d = Dessin()
 R = 24.0
-cercle(d, (0, 0), R); disque(d, (0, 0), .8); d.texte(-1.4, 3.6, 'O', 'end')
+orbite(d, (0, 0), R); disque(d, (0, 0), .8); d.texte(-1.4, 3.6, 'O', 'end')
 for t, nom in ((0.0, 'B'), (0.30, 'A')):
     q = (R * cos(t), R * sin(t)); disque(d, q, 1.2); d.texte(q[0] + 2.4, -q[1] + 1.0, nom, 'start')
 ligne(d, (0, 0), (R, 0), True)
 disque(d, (-R, 0), .8); d.texte(-R - 2.0, 1.2, 'P', 'end')
-arc_pts(d, (0, 0), R + 8, .55, 1.15)
-q = ((R + 8) * cos(1.15), (R + 8) * sin(1.15))
-d.fleche(pt((R + 8) * cos(1.10), (R + 8) * sin(1.10)), pt(*q))
+rotation(d, (0, 0), R + 8, .55, 1.15)
 d.save('M7_5_enon_img1', F)
 
 # M7.7 : orbite terrestre et comète parabolique
 d = Dessin()
 R = 20.0
-cercle(d, (0, 0), R)
+orbite(d, (0, 0), R)
 f = conique(d, R, 1.0, -2.25, 2.25, 0)
 disque(d, (0, 0), 1.6); d.texte(-2.4, 3.8, 'S', 'end')
 d.fleche(pt(-28, 0), pt(30, 0)); d.fleche(pt(0, -34), pt(0, 34))
@@ -215,7 +217,7 @@ d = Dessin()
 R = 3.2
 e, p = .9666, 1.18 * R
 f = conique(d, p, e, 0, 2 * PI, 0)
-cercle(d, (0, 0), R)
+orbite(d, (0, 0), R)
 disque(d, (0, 0), .9); d.texte(-4.4, 4.6, 'S', 'end')
 rP, rA = p / (1 + e), p / (1 - e)
 ligne(d, (-rA, 0), (rP, 0), True)
@@ -230,8 +232,9 @@ d = Dessin()
 k = 1.0 / 1000
 p, e = 11868 * k, .7201
 f = conique(d, p, e, 0, 2 * PI, 0, sens=-1)
-d.brut('<circle cx="0" cy="0" r="%.3f" fill="#bbb"/>' % (6400 * k))
 terre(d, 6400 * k)
+fond(d, kc.circle((0, 0), 8400 * k, color='none', fill='#fff'))
+fond(d, kc.circle((0, 0), 28000 * k, color='none', fill=kc.FOND_REGION))
 cercle(d, (0, 0), 8400 * k); cercle(d, (0, 0), 28000 * k)
 r = lambda t: p / (1 - e * cos(t))
 t1, t2 = math.acos((1 - p / (28000 * k)) / e), math.acos((1 - p / (8400 * k)) / e)

@@ -9,12 +9,6 @@ F = os.path.join(ICI, 'figures')
 rad = math.radians
 
 
-def rayon(d, p, q, t=.55):
-    """Portion de rayon de p à q, avec la flèche de son sens de parcours."""
-    m = (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
-    fx(d, p, m)
-    ligne(d, m, q)
-
 
 def coupe(p, a, q, b):
     """Intersection de la droite (p, direction a en radians) avec le segment [q, b]."""
@@ -26,9 +20,9 @@ def coupe(p, a, q, b):
     return (p[0] + t * ux, p[1] + t * uy)
 
 
-def angle_(d, o, r, a0, a1, lettre, ecart=1.9):
-    a0, a1 = min(a0, a1), max(a0, a1)
-    arc(d, o, r, rad(a0), rad(a1), lettre, ecart)
+def angle_(d, o, r, a0, a1, lettre, ecart=1.9, pointe=True):
+    """De la direction fixe a0 (normale) vers a1, en degrés."""
+    arc(d, o, r, rad(a0), rad(a1), lettre, ecart, pointe)
 
 
 def normale(d, p, a, l0=7.0, l1=7.0):
@@ -36,8 +30,7 @@ def normale(d, p, a, l0=7.0, l1=7.0):
 
 
 def polygone(d, *pts):
-    for p, q in zip(pts, pts[1:] + pts[:1]):
-        ligne(d, p, q)
+    solide(d, *pts)
 
 
 # ------------------------------------------------------------- O1.1 : prisme à 60°, réflexion totale
@@ -56,7 +49,7 @@ rayon(d, S, I); rayon(d, I, J); rayon(d, J, K, .3); rayon(d, K, R)
 normale(d, I, 0, 11, 11); normale(d, J, 60, 9, 9); normale(d, K, 90, 11, 11)
 angle_(d, I, 7.5, 180, 180 + i, 'i', 2.0)
 angle_(d, I, 8.5, 0, r, 'r', 1.9)
-angle_(d, J, 6.0, 195, 240, 'α', 2.0)
+angle_(d, J, 6.0, 240, 195, 'α', 2.0)
 angle_(d, J, 6.0, 240, 285, 'α', 2.0)
 angle_(d, K, 7.5, 90, 105, "r'", 2.4)
 angle_(d, K, 7.5, 270, 270 + i, "i'", 2.4)
@@ -85,15 +78,15 @@ def prisme(nom_fig, avec_D):
     normale(d, I, -30, 11, 13); normale(d, J, 30, 13, 11)
     angle_(d, I, 7.0, 150, 180 + di, 'i', 2.0)
     angle_(d, I, 6.0, -30, dj, 'r', 1.7)
-    angle_(d, J, 6.0, 180 + dj, 210, "r'", 2.2)
-    angle_(d, J, 7.0, 30 - i2, 30, "i'", 2.3)
-    angle_(d, A, 6.0, 240, 300, 'A', 2.6)
+    angle_(d, J, 6.0, 210, 180 + dj, "r'", 2.2)
+    angle_(d, J, 7.0, 30, 30 - i2, "i'", 2.3)
+    angle_(d, A, 6.0, 240, 300, 'A', 2.6, False)
     nom(d, I, 'I', -.4, 3.2); nom(d, J, "I'", -3.2, 1.8); nom(d, S, 'S', -2.0, -.8); nom(d, R, 'R', 2.0, -.8)
     if avec_D:
         P = coupe(I, rad(di), J, add(J, u(rad(30 - i2)), 1))
         ligne(d, I, add(P, u(rad(di)), 24), True)
         ligne(d, P, J, True)
-        angle_(d, P, 21.0, 30 - i2, di, 'D', 2.4)
+        angle_(d, P, 21.0, di, 30 - i2, 'D', 2.4)
     d.save(nom_fig, F)
 
 
@@ -138,7 +131,7 @@ K = coupe(J, rad(15), A, C)
 T = add(K, u(0), 13)
 rayon(d, I, J); rayon(d, J, K); rayon(d, K, T)
 normale(d, J, 90, 0, 11); normale(d, K, 45, 6, 9)
-angle_(d, K, 6.0, 0, 45, 'i_3', 2.6)
+angle_(d, K, 6.0, 45, 0, 'i_3', 2.6)
 angle_(d, I, 6.0, 135, 180, 'i_1', 2.6)
 angle_(d, I, 7.0, -45, -15, 'r_1', 2.8)
 angle_(d, J, 6.0, 90, 165, 'r_2', 2.8)
@@ -156,7 +149,7 @@ normale(d, J, 45, 10, 8); normale(d, K, -90, 11, 6)
 angle_(d, K, 8.0, -90, sortie, 'i_3', 2.8)
 angle_(d, I, 6.0, 135, 180, 'i_1', 2.6)
 angle_(d, I, 9.0, -45, -15, 'r_1', 2.6)
-angle_(d, J, 6.5, 165, 225, 'r_2', 2.8)
+angle_(d, J, 6.5, 225, 165, 'r_2', 2.8)
 nom(d, I, 'I', 1.0, 2.8); nom(d, J, 'J', 3.0, -.4); nom(d, K, 'K', -2.6, 2.0)
 d.save('O1_4_cor_img2', F)
 
@@ -177,7 +170,7 @@ Ro, n = 22.0, 1.333
 O = (0, 0)
 i = 52.0
 r = math.degrees(math.asin(sin(rad(i)) / n))
-cercle(d, O, Ro)
+cercle(d, O, Ro, plein=True)
 A = add(O, u(rad(180 - i)), Ro)
 d1 = -(i - r)
 B = add(A, u(rad(d1)), 2 * Ro * cos(rad(r)))

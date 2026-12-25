@@ -5,6 +5,8 @@ sys.path.insert(0, os.path.join(ICI, '..'))
 from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
                        nom_vecteur, arrow, cos, sin, pi, sqrt, COURBES)
 
+from outils_em import PRUNE, ROSE, ACIER   # noqa: E402
+
 F = os.path.join(ICI, 'figures')
 rad = math.radians
 ROUGE = COURBES[0]
@@ -33,14 +35,14 @@ def arc_oriente(d, c, r, a0, a1):
     fil(d, pts); sens(d, pts[29], pts[31])
 
 
-def borne(d, p, sortant=True):
+def borne(d, p, sortant=True, couleur=None):
     """Courant ou champ perpendiculaire à la figure : point (vers le lecteur) ou croix."""
-    ellipse(d, p, 1.5, 1.5)
+    ellipse(d, p, 1.5, 1.5, couleur=couleur)
     if sortant:
         marque(d, p)
     else:
         for s in (1, -1):
-            courbe(d, [(p[0] - 1.0, p[1] - s), (p[0] + 1.0, p[1] + s)])
+            courbe(d, [(p[0] - 1.0, p[1] - s), (p[0] + 1.0, p[1] + s)], couleur)
 
 
 # EM6.1 : un côté, puis la spire carrée
@@ -50,8 +52,8 @@ M, H, P = (36, 0), (0, 0), (0, -12)
 marque(d, M, 'M', 3, 1.2); marque(d, H, 'H', -3, 1.2); marque(d, P, 'P', -3, 1.2)
 d.fil(H, M, pointille=True); d.texte(15, 4, 'r'); d.fil(P, M)
 d.fil((0, 20), M, pointille=True); d.fil((0, -20), M, pointille=True)
-angle(d, M, 9, 180 - math.degrees(math.atan(12 / 36)), 180, 'α', 12.5)
-borne(d, (36, -8), False); nom_vecteur(d, 41, -8, 'B'); d.texte(43.2, -7.4, '_1')
+angle(d, M, 9, 180, 180 - math.degrees(math.atan(12 / 36)), 'α', 12.5)
+borne(d, (36, -8), False, ACIER); nom_vecteur(d, 41, -8, 'B'); d.texte(43.2, -7.4, '_1', 'middle', ACIER)
 d.save('EM6_1_cor_img1', F)
 
 
@@ -73,9 +75,9 @@ w = (u[1], -u[0]) if -u[0] < 0 else (-u[1], u[0])          # perpendiculaire à 
 if w[1] > 0:
     w = (-w[0], -w[1])
 B = (M[0] + 12 * w[0], M[1] + 12 * w[1])
-vec(d, M, B); nom_vecteur(d, B[0] - 3.6, B[1] + 1.0, 'B'); d.texte(B[0] - 1.4, B[1] + 1.6, '_1')
+vec(d, M, B); nom_vecteur(d, B[0] - 3.6, B[1] + 1.0, 'B'); d.texte(B[0] - 1.4, B[1] + 1.6, '_1', 'middle', ACIER)
 a0 = math.degrees(math.atan2(-w[1], w[0]))
-angle(d, M, 6, min(a0, 90), max(a0, 90), 'β', 8.8)
+angle(d, M, 6, 90, a0, 'β', 8.8)
 d.texte(proj(s + 4, 0, 0)[0], proj(s + 4, 0, 0)[1] + 1, 'a')
 d.texte(proj(-7.5, -s, 0)[0], proj(-7.5, -s, 0)[1] + 4.6, 'I')
 d.save('EM6_1_cor_img2', F)
@@ -111,7 +113,7 @@ Pt = (R * sin(rad(t)), -R * cos(rad(t)))
 marque(d, (0, 0), 'O', -3, 1.2)
 d.fil((0, 0), Pt); d.fil((0, Pt[1]), Pt, pointille=True)
 d.texte(Pt[0] / 2, Pt[1] - 1.6, 'r'); d.texte(Pt[0] / 2 + 1.6, Pt[1] / 2 + 3.4, 'a')
-angle(d, (0, 0), 6, 90 - t, 90, 'θ', 9)
+angle(d, (0, 0), 6, 90, 90 - t, 'θ', 9)
 d.texte(-R - 5, -12, 'I'); d.texte(R + 5, -12, 'I')
 d.save('EM6_3_cor_img1', F)
 
@@ -129,7 +131,7 @@ d = Dessin(); coude(d)
 P = (0, 16)
 marque(d, P, 'P', -3, 1); d.fil(P, (22, 0))
 angle(d, (22, 0), 7, 180, 180 + math.degrees(math.atan(16 / 22)), 'α', 10.4)
-borne(d, (28, 5.5), False); nom_vecteur(d, 33, 6.5, 'B')
+borne(d, (28, 5.5), False, ACIER); nom_vecteur(d, 33, 6.5, 'B')
 d.save('EM6_4_cor_img1', F)
 
 # EM6.5 : deux fils et un cercle
@@ -178,7 +180,7 @@ def circuit1(d, lettres=False):
 
 d = Dessin(); circuit1(d); d.save('EM6_7_enon_img1', F)
 d = Dessin(); circuit1(d, True); d.fil((0, 0), (-l, -l), pointille=True); d.fil((0, 0), (l, -l), pointille=True)
-borne(d, (-2, -8), False); nom_vecteur(d, 2.8, -7, 'B'); d.save('EM6_7_cor_img1', F)
+borne(d, (-2, -8), False, ACIER); nom_vecteur(d, 2.8, -7, 'B'); d.save('EM6_7_cor_img1', F)
 d = Dessin()
 r = 4 * l / pi
 fil(d, [(-r - l, 0), (-r, 0)]); sens(d, (-r - l, 0), (-r, 0))
@@ -221,7 +223,7 @@ marque(d, (zm, 0), 'M', 0, 4.6)
 d.fil((zm, 0), (z1, -h)); d.fil((zm, 0), (z2, -h))
 t1 = math.degrees(math.atan2(h, z1 - zm)); t2 = math.degrees(math.atan2(h, z2 - zm))
 angle(d, (zm, 0), 13, 0, t2, 'θ_2', 16.4)
-ellipse(d, (zm, 0), 6, 6, 0, t1); d.texte(zm - .5, -8.4, 'θ_1')
+angle(d, (zm, 0), 6, 0, t1, 'θ_1', 8.6)
 d.texte(z1, h + 9.5, 'z_1'); d.texte(z2, h + 9.5, 'z_2')
 d.texte(-6, -h / 2, 'a√2')
 d.save('EM6_8_cor_img1', F)
@@ -232,10 +234,10 @@ for z in range(5, 70, 10):
     borne(d, (z, -14.4)); borne(d, (z, 14.4), False)
 axe(d, (-6, 0), (82, 0), 'z', 0, 4)
 rect = [(20, -5), (50, -5), (50, -24), (20, -24)]
-courbe(d, rect + [rect[0]], couleur=ROUGE)
+courbe(d, rect + [rect[0]], couleur=ROSE)
 for a, b in ((rect[0], rect[1]), (rect[2], rect[3])):
     m = (a[0] + b[0]) / 2; u = 1 if b[0] > a[0] else -1
-    d.brut(arrow((m - 1.5 * u, a[1]), (m + 1.5 * u, a[1]), color=ROUGE, width=.3), (m, a[1]))
+    d.brut(arrow((m - 1.5 * u, a[1]), (m + 1.5 * u, a[1]), color=ROSE, width=.3), (m, a[1]))
 d.texte(35, -27, 'L')
 d.save('EM6_8_cor_img2', F)
 if __name__ == '__main__':

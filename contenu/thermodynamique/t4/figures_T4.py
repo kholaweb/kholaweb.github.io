@@ -100,15 +100,12 @@ def sinc(v):
 # ---------------------------------------------------------------- outils propres
 def boite(d, x0, y0, x1, y1):
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        ligne(d, p, q)
+        guide(d, p, q)
 
 
 def noir(d, x0, y0, x1, y1):
-    """Zone pleine (mercure, piston) rendue par des hachures serrées."""
-    boite(d, x0, y0, x1, y1)
-    n = int((x1 - x0) / .5)
-    for k in range(1, n):
-        ligne(d, (x0 + k * (x1 - x0) / n, y0), (x0 + k * (x1 - x0) / n, y1))
+    """Piston ou cale : solide."""
+    rect(d, x0, y0, x1, y1)
 
 
 def point(d, p, s, dx, dy):
@@ -120,19 +117,19 @@ def chemin_(d, f, ox, oy, sx, sy, x0, x1, fleche=None):
     graphe(d, f, ox, oy, sx, sy, min(x0, x1), max(x0, x1))
     if fleche is not None:
         pas = (x1 - x0) * .04
-        fx(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
+        fleche_courbe(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
 
 
 def segment(d, p, q):
     m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
-    fx(d, p, m); ligne(d, m, q)
+    fleche_courbe(d, p, m); transformation(d, m, q)
 
 
 # ---------------------------------------------------------------- T4.1
 d = Dessin()
 boite(d, -40, -14, -10, 14); boite(d, 10, -14, 40, 14)
 for s in (2, -2):
-    ligne(d, (-10, s), (-1.2, s)); ligne(d, (1.2, s), (10, s))
+    guide(d, (-10, s), (-1.2, s)); guide(d, (1.2, s), (10, s))
 ligne(d, (-3, -5), (3, 5)); ligne(d, (-3, 5), (3, -5)); ligne(d, (-3, 5), (3, 5)); ligne(d, (-3, -5), (3, -5))
 nom(d, (-25, -1), 'A', 0, 0); nom(d, (25, -1), 'B', 0, 0); nom(d, (0, 9), 'R', 0, 0)
 nom(d, (25, -9), '`vide`', 0, 0)
@@ -143,13 +140,8 @@ for n_, z1, z2 in (('T4_4_enon_img1', 'z', 'z_{.e}'), ('T4_5_enon_img1', 'z_{.i}
     d = Dessin()
     for p, q in (((-22, -28), (10, -28)), ((10, -28), (10, -8)), ((10, -8), (-2, -8)), ((-2, -8), (-2, 26)),
                  ((-10, 26), (-10, -8)), ((-10, -8), (-22, -8)), ((-22, -8), (-22, -28))):
-        ligne(d, p, q)
-    disque_h = (-6, 16)
-    cercle(d, disque_h, 4)
-    for k in range(-7, 8):
-        x = k * .5
-        y = math.sqrt(16 - x * x)
-        ligne(d, (-6 + x, 16 - y), (-6 + x, 16 + y))
+        guide(d, p, q)
+    cercle(d, (-6, 16), 4, plein=True)
     fx(d, (18, -28), (18, 32)); nom(d, (18, 32), 'z', 3.0, 0) if False else None
     ligne(d, (-2, 16), (18, 16), True); ligne(d, (-2, 6), (18, 6), True)
     nom(d, (18, 16), z1, 4.0, -1.0); nom(d, (18, 6), z2, 4.0, -1.0)
@@ -172,7 +164,7 @@ sauve(d, 'T4_8_cor_img1')
 
 # ---------------------------------------------------------------- T4.11
 d = Dessin()
-boite(d, -36, -13, 36, 13); ligne(d, (0, -13), (0, 13))
+boite(d, -36, -13, 36, 13); guide(d, (0, -13), (0, 13))
 nom(d, (-18, 5), 'G_1', 0, 0); nom(d, (-18, -5), 'n_1, V_1, T_1, P_1', 0, 0)
 nom(d, (18, 5), 'G_2', 0, 0); nom(d, (18, -5), 'n_2, V_2, T_2, P_2', 0, 0)
 sauve(d, 'T4_11_enon_img1')

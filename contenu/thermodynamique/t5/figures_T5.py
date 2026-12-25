@@ -100,15 +100,12 @@ def sinc(v):
 # ---------------------------------------------------------------- outils propres
 def boite(d, x0, y0, x1, y1):
     for p, q in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
-        ligne(d, p, q)
+        guide(d, p, q)
 
 
 def noir(d, x0, y0, x1, y1):
-    """Zone pleine (mercure, piston) rendue par des hachures serrées."""
-    boite(d, x0, y0, x1, y1)
-    n = int((x1 - x0) / .5)
-    for k in range(1, n):
-        ligne(d, (x0 + k * (x1 - x0) / n, y0), (x0 + k * (x1 - x0) / n, y1))
+    """Piston ou cale : solide."""
+    rect(d, x0, y0, x1, y1)
 
 
 def point(d, p, s, dx, dy):
@@ -120,13 +117,19 @@ def chemin_(d, f, ox, oy, sx, sy, x0, x1, fleche=None):
     graphe(d, f, ox, oy, sx, sy, min(x0, x1), max(x0, x1))
     if fleche is not None:
         pas = (x1 - x0) * .04
-        fx(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
+        fleche_courbe(d, (ox + sx * fleche, oy + sy * f(fleche)), (ox + sx * (fleche + pas), oy + sy * f(fleche + pas)))
 
 
 def segment(d, p, q):
     m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
-    fx(d, p, m); ligne(d, m, q)
+    fleche_courbe(d, p, m); transformation(d, m, q)
 
+
+
+def flux(d, p, q):
+    """Transfert entre appareils : trait noir fléché."""
+    m = (p[0] + .56 * (q[0] - p[0]), p[1] + .56 * (q[1] - p[1]))
+    fx(d, p, m); ligne(d, m, q)
 
 
 def courbe(d, p, q, fleche=True, sx=1.0):
@@ -138,7 +141,7 @@ def courbe(d, p, q, fleche=True, sx=1.0):
     trace(d, [pt(sx * v, y) for v, y in pts])
     if fleche:
         a, b = pts[150], pts[165]
-        fx(d, (sx * a[0], a[1]), (sx * b[0], b[1]))
+        fleche_courbe(d, (sx * a[0], a[1]), (sx * b[0], b[1]))
 
 
 def droit(d, p, q, sx=1.0):
@@ -232,7 +235,7 @@ cycle('T5_17_enon_img1', {'C': ((20, 40), -.6, 3.2), 'G': ((24.6, 40), 2.6, 2.4)
 
 # ---------------------------------------------------------------- T5.8
 d = Dessin()
-boite(d, -44, -8, -22, 8); boite(d, -9, -9, 9, 9); boite(d, 22, -8, 44, 8)
+rect(d, -44, -8, -22, 8); rect(d, -9, -9, 9, 9); rect(d, 22, -8, 44, 8)
 nom(d, (-33, 2), '`pièce`', 0, 0); nom(d, (-33, -3), 'T', 0, 0)
 nom(d, (0, -1), '`machine`', 0, 0)
 nom(d, (33, 2), '`air extérieur`', 0, 0); nom(d, (33, -3), 'T_{.ex}', 0, 0)
@@ -246,7 +249,7 @@ d = Dessin()
 fx(d, (-36, 0), (38, 0)); fx(d, (0, -38), (0, 38))
 nom(d, (38, 0), 'Q_2', 1.0, -3.2); nom(d, (0, 38), 'Q_1', 0, 2.8)
 a = 2.75
-ligne(d, (-12.5, 12.5 * a), (12.5, -12.5 * a))
+transformation(d, (-12.5, 12.5 * a), (12.5, -12.5 * a))
 u = (math.cos(math.radians(40)), math.sin(math.radians(40)))
 for k in range(-19, 20):
     x = k * .64
@@ -259,15 +262,15 @@ sauve(d, 'T5_13_cor_img1')
 
 # ---------------------------------------------------------------- T5.18
 d = Dessin()
-boite(d, -9, -6, 9, 6); boite(d, -42, -6, -24, 6); boite(d, 24, -6, 42, 6); boite(d, -10, -32, 10, -20)
+rect(d, -9, -6, 9, 6); rect(d, -42, -6, -24, 6); rect(d, 24, -6, 42, 6); rect(d, -10, -32, 10, -20)
 nom(d, (0, -1), '`ET`', 0, 0); nom(d, (-33, -1), '`Cp`', 0, 0); nom(d, (33, -1), '`T`', 0, 0); nom(d, (0, -27), '`L`', 0, 0)
 nom(d, (0, 20), '`atmosphère`', 0, 2.4)
-droit(d, (0, 20), (0, 6)); nom(d, (0, 13), 'E_1', 4.4, -.8)
-droit(d, (0, -6), (0, -20)); nom(d, (0, -13), 'E_2', 4.4, -.8)
-ligne(d, (-10, -26), (-33, -26)); droit(d, (-33, -26), (-33, -6)); nom(d, (-33, -16), 'E_3', -4.6, -.8)
-droit(d, (-24, 0), (-9, 0)); nom(d, (-16.5, 0), 'E_4', 0, 3.0)
-droit(d, (9, 0), (24, 0)); nom(d, (16.5, 0), 'E_5', 0, 3.0)
-droit(d, (33, -6), (33, -20)); nom(d, (33, -13), 'E_6', 4.4, -.8)
+flux(d, (0, 20), (0, 6)); nom(d, (0, 13), 'E_1', 4.4, -.8)
+flux(d, (0, -6), (0, -20)); nom(d, (0, -13), 'E_2', 4.4, -.8)
+ligne(d, (-10, -26), (-33, -26)); flux(d, (-33, -26), (-33, -6)); nom(d, (-33, -16), 'E_3', -4.6, -.8)
+flux(d, (-24, 0), (-9, 0)); nom(d, (-16.5, 0), 'E_4', 0, 3.0)
+flux(d, (9, 0), (24, 0)); nom(d, (16.5, 0), 'E_5', 0, 3.0)
+flux(d, (33, -6), (33, -20)); nom(d, (33, -13), 'E_6', 4.4, -.8)
 nom(d, (33, -23), '`atmosphère`', 0, -.6)
 sauve(d, 'T5_18_enon_img1')
 

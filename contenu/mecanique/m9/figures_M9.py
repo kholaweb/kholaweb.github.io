@@ -159,6 +159,10 @@ def pendule(d, O, th, l, nomM='M', r=1.6, fil=False):
     return M
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals())
+
+
 # M9.1 : ascenseur
 d = Dessin()
 rect(d, -16, -4, 20, 40)
@@ -167,7 +171,7 @@ nom(d, (0, 40), 'A', -1.6, 2.6, 'end')
 fx(d, (-30, -10), (32, -10)); fx(d, (-30, -10), (-30, 48)); nom(d, (-30, -10), 'O', -1.6, -3.2, 'end')
 nom(d, (32, -10), 'x', 0, -3.6); nom(d, (-30, 48), 'z', -2.2, -1.0, 'end')
 pesanteur(d, 28, 34, 10)
-fx(d, (28, 8), (28, 22)); nom(d, (28, 16), 'a', 2.4, 0, 'start')
+vect(d, (28, 8), (28, 22)); nom_vecteur(d, (28, 16), 'a', dx=2.4, ancre='start')
 d.save('M9_1_enon_img1', F)
 
 # M9.2 : sismographe, puis amplitude
@@ -179,8 +183,8 @@ ressort(d, (18, 46), (18, 24), 10, 1.8)
 rect(d, 13, 18, 23, 24)
 amortisseur(d, 18, 0, 18)
 fx(d, (23, 21), (34, 21)); d.texte(35.2, -20.2, '`index`', 'start')
-ligne(d, (8, 21), (13, 21), True); fx(d, (9, 0), (9, 21)); nom(d, (9, 10), 'y', -1.6, 0, 'end')
-fx(d, (30, -14), (30, 0)); nom(d, (30, -7), 'S(t)', 1.8, 0, 'start')
+ligne(d, (8, 21), (13, 21), True); longueur(d, (9, 0), (9, 21)); nom(d, (9, 10), 'y', -1.6, 0, 'end', kc.ORANGE)
+longueur(d, (30, -14), (30, 0)); nom(d, (30, -7), 'S(t)', 1.8, 0, 'start', kc.ORANGE)
 nom(d, (0, 0), 'O', -2.0, 1.6, 'end'); nom(d, (18, 46), 'A', 2.4, .6, 'start'); nom(d, (18, 0), 'B', 3.0, 2.2, 'start')
 d.save('M9_2_enon_img1', F)
 
@@ -198,37 +202,38 @@ d.save('M9_2_cor_img1', F)
 # M9.5 : tige inclinée tournant autour de la verticale
 d = Dessin()
 al = .66
-fx(d, (0, 0), (0, 40)); fx(d, (0, 0), (40 * sin(al), 40 * cos(al)))
+fx(d, (0, 0), (0, 40)); guide(d, (0, 0), (34 * sin(al), 34 * cos(al))); fx(d, (34 * sin(al), 34 * cos(al)), (40 * sin(al), 40 * cos(al)))
 nom(d, (0, 40), '`D`', -2.2, -1.0, 'end'); nom(d, (40 * sin(al), 40 * cos(al)), 'x', 2.2, -.6, 'start')
 M = (24 * sin(al), 24 * cos(al)); disque(d, M, 1.4); nom(d, M, 'M', 2.6, -1.2, 'start')
-arc(d, (0, 0), 10, PI / 2 - al, PI / 2, 'α', 3.0)
+arc(d, (0, 0), 10, PI / 2, PI / 2 - al, 'α', 3.0)
 nom(d, (0, 0), 'O', -2.0, -1.0, 'end')
-fx(d, (0, 2), (0, 14)); nom(d, (0, 10), 'ω', -2.4, 0, 'end')
+vect(d, (0, 2), (0, 14)); nom_vecteur(d, (0, 10), 'ω', dx=-2.4, ancre='end')
 pesanteur(d, 28, 14, 10)
 d.save('M9_5_enon_img1', F)
 
 # M9.7 : glaçon
 d = Dessin()
 R, r0 = 30.0, 16.0
-cercle(d, (0, 0), R)
+cercle(d, (0, 0), R, plein=True)
 disque(d, (0, 0), .8); disque(d, (r0, 0), 1.2)
 T = sqrt(R * R - r0 * r0)
-ligne(d, (0, 0), (r0, 0), True); vecteur(d, (r0, 0), (0, 12))
-courbe(d, lambda t: (r0, t), 0, T)
+ligne(d, (0, 0), (r0, 0), True); d.brut(kc.line(pt(r0, 0), pt(r0, T), color=kc.ACIER, width=kc.TC), pt(r0, 0), pt(r0, T))
+vect(d, (r0, 0), (r0, 12), kc.PRUNE)
 disque(d, (r0, T), 1.2); ligne(d, (0, 0), (r0, T), True)
 nom(d, (0, 0), 'O', -2.0, -3.2, 'end'); nom(d, (r0, 0), 'G_o', 1.0, -4.0, 'start'); nom(d, (r0, T), 'S', 1.6, 2.6, 'start')
-nom(d, (r0, 6), 'v_o', 1.8, 0, 'start'); nom(d, (r0 / 2, 0), 'r_o', 0, -3.6)
-arc_pts(d, (0, 0), R + 5, 1.9, 2.5)
-d.fleche(pt((R + 5) * cos(2.44), (R + 5) * sin(2.44)), pt((R + 5) * cos(2.5), (R + 5) * sin(2.5)))
-nom(d, ((R + 9) * cos(2.2), (R + 9) * sin(2.2)), 'ω')
+nom_vecteur(d, (r0, 6), 'v_o', dx=1.8, ancre='start'); nom(d, (r0 / 2, 0), 'r_o', 0, -3.6)
+rotation(d, (0, 0), R + 5, 1.9, 2.5)
+nom(d, ((R + 9) * cos(2.2), (R + 9) * sin(2.2)), 'ω', couleur=kc.ORIENT)
 d.save('M9_7_cor_img1', F)
 
 # M9.8 : tube tournant
 d = Dessin()
 a = .35
 er, n = u(a), (-sin(a), cos(a))
-for k in (1.8, -1.8):
-    ligne(d, add(add((0, 0), er, -26), n, k), add(add((0, 0), er, 26), n, k))
+coins = [pt(*add(add((0, 0), er, s), n, h)) for s, h in ((-26, 1.8), (26, 1.8), (26, -1.8), (-26, -1.8))]
+fond(d, kc.poly(coins, color='none', closed=True, fill=kc.FOND_SOLIDE))
+for e in (1.8, -1.8):
+    guide(d, add(add((0, 0), er, -26), n, e), add(add((0, 0), er, 26), n, e))
 fx(d, (-30, 0), (34, 0)); nom(d, (34, 0), 'x', 0, -3.6)
 M = add((0, 0), er, 14); disque(d, M, 1.5); disque(d, (0, 0), .8)
 nom(d, M, 'M', -1.0, 4.4); nom(d, (0, 0), 'O', -.6, 4.4, 'end')
@@ -272,9 +277,8 @@ ligne(d, C, M, True); ligne(d, (0, 0), M, True)
 disque(d, C, .8); disque(d, (0, 0), 1.0); disque(d, M, 1.4)
 nom(d, (0, 0), 'O', -2.0, -3.2, 'end'); nom(d, C, 'C', 0, -3.8); nom(d, M, 'M', 1.8, 2.6, 'start')
 arc(d, C, 7, 0, th, 'θ', 2.8)
-arc_pts(d, (0, 0), 9, -2.6, -.9)
-d.fleche(pt(9 * cos(-1.0), 9 * sin(-1.0)), pt(9 * cos(-.9), 9 * sin(-.9)))
-nom(d, (0, -13), 'ω')
+rotation(d, (0, 0), 9, -2.6, -.9)
+nom(d, (0, -13), 'ω', couleur=kc.ORIENT)
 d.save('M9_11_enon_img1', F)
 
 # M9.12 : cerceau vertical tournant
@@ -286,7 +290,7 @@ a = 1.0
 A = (R * cos(a), R * sin(a)); ligne(d, (0, 0), A, True); disque(d, A, 1.4)
 nom(d, A, 'A', 2.6, 1.8, 'start'); nom(d, (0, 0), 'O', -2.0, -3.2, 'end')
 arc(d, (0, 0), 9, 0, a, 'Φ', 2.8)
-fx(d, (0, 3), (0, 14)); nom(d, (0, 10), 'ω', -2.4, 0, 'end')
+vect(d, (0, 3), (0, 14)); nom_vecteur(d, (0, 10), 'ω', dx=-2.4, ancre='end')
 pesanteur(d, R + 12, R, 10)
 d.save('M9_12_enon_img1', F)
 
@@ -299,7 +303,7 @@ th = .8
 A = (R * sin(th), -R * cos(th)); ligne(d, (0, 0), A, True); disque(d, A, 1.5); disque(d, (0, 0), .8)
 nom(d, A, 'A', 2.2, -2.0, 'start'); nom(d, (0, 0), 'O', -2.0, 2.0, 'end'); nom(d, (0, -R), 'B', -2.0, -3.0, 'end'); nom(d, (0, R), 'H', -2.0, 2.6, 'end')
 arc(d, (0, 0), 9, -PI / 2, -PI / 2 + th, 'θ', 3.0)
-fx(d, (0, 3), (0, 13)); nom(d, (0, 9), 'Ω', 2.6, 0, 'start')
+vect(d, (0, 3), (0, 13)); nom_vecteur(d, (0, 9), 'Ω', dx=2.6, ancre='start')
 pesanteur(d, 30, 20, 10)
 d.save('M9_14_enon_img1', F)
 
@@ -320,8 +324,8 @@ fx(d, (0, 0), (30, 0)); nom(d, (30, 0), "x'", 0, -3.6)
 ressort(d, (0, 0), A, 11, 1.8); fx(d, A, (42 * sin(th), 42 * cos(th)))
 nom(d, (42 * sin(th), 42 * cos(th)), 'r', 2.2, -.6, 'start')
 disque(d, A, 1.6); nom(d, A, 'A', 3.0, -1.0, 'start'); nom(d, (0, 0), 'O', -2.0, -2.6, 'end')
-arc(d, (0, 0), 11, PI / 2 - th, PI / 2, 'θ_o', 3.2)
-fx(d, (0, 14), (0, 26)); nom(d, (0, 22), 'Ω', -2.4, 0, 'end')
+arc(d, (0, 0), 11, PI / 2, PI / 2 - th, 'θ_o', 3.2)
+vect(d, (0, 14), (0, 26)); nom_vecteur(d, (0, 22), 'Ω', dx=-2.4, ancre='end')
 pesanteur(d, 36, 16, 10)
 d.save('M9_16_enon_img1', F)
 
@@ -330,42 +334,43 @@ d = Dessin()
 fx(d, (0, 0), (0, 36)); fx(d, (0, 0), (44, 0)); fx(d, (0, 0), (-20, -16))
 nom(d, (0, 36), 'z', -2.4, -1.0, 'end'); nom(d, (44, 0), 'y', 0, -3.6); nom(d, (-20, -16), 'x', -1.6, -2.0, 'end')
 A = (26, 0); e = (-.62, .78)
-ligne(d, add(A, e, -8), add(A, e, 38))
+guide(d, add(A, e, -8), add(A, e, 38))
 P = add(A, e, 26); disque(d, A, .9); disque(d, P, 1.5)
-fx(d, A, add(A, e, 11)); nom(d, add(A, e, 11), 'u', 2.0, -.2, 'start')
+fx(d, A, add(A, e, 11)); nom_vecteur(d, add(A, e, 11), 'u', dx=2.0, dy=-.2, ancre='start', couleur='#000')
 ligne(d, A, add(A, (-1, -.8), 14), True)
-arc(d, A, 7, math.atan2(e[1], e[0]), math.atan2(-.8, -1) + 2 * PI, 'φ', 3.0)
+arc(d, A, 7, math.atan2(-.8, -1) + 2 * PI, math.atan2(e[1], e[0]), 'φ', 3.0)
 nom(d, A, 'A', 4.0, 1.8, 'start'); nom(d, P, 'P', 2.4, .6, 'start'); nom(d, (0, 0), 'O', -1.8, 1.8, 'end')
 nom(d, add(A, e, 38), '`(D)`', 2.0, 0, 'start'); nom(d, (9, 0), 'a', 0, 2.2)
-fx(d, (0, 14), (0, 24)); nom(d, (0, 20), 'ω', -2.4, 0, 'end')
+vect(d, (0, 14), (0, 24)); nom_vecteur(d, (0, 20), 'ω', dx=-2.4, ancre='end')
 d.save('M9_17_enon_img1', F)
 
 # M9.18 : wagon
 d = Dessin()
 rect(d, -26, 0, 26, 32)
 for x in (-18, 18):
-    cercle(d, (x, -5), 5)
+    cercle(d, (x, -5), 5, plein=True)
 fx(d, (-36, -10), (42, -10)); nom(d, (42, -10), 'R_o', 0, -3.8)
 pendule(d, (0, 32), .7, 22, fil=True)
 nom(d, (0, 32), 'O', -1.6, 2.4, 'end')
 pesanteur(d, -34, 30, 12)
-fx(d, (30, 18), (42, 18)); nom(d, (36, 18), 'a', 0, 3.0)
+vect(d, (30, 18), (42, 18)); nom_vecteur(d, (36, 18), 'a', dy=3.0)
 d.save('M9_18_enon_img1', F)
 
 # M9.19 : demi-sphère
 d = Dessin()
 R = 26.0
-cercle(d, (0, 0), R, 7.0)
+cercle(d, (0, 0), R, 7.0, plein=True)
 pts = [(R * cos(PI + PI * k / 90), R * sin(PI + PI * k / 90)) for k in range(91)]
+fond(d, kc.poly([pt(*p) for p in pts], color='none', closed=True, fill=kc.FOND_SOLIDE))
 for p_, q_ in zip(pts, pts[1:]):
-    ligne(d, p_, q_)
+    guide(d, p_, q_)
 fx(d, (0, 0), (0, 24)); fx(d, (0, 0), (38, 0)); fx(d, (0, 0), (-26, -18))
 nom(d, (0, 24), 'z_o', -2.6, -1.0, 'end'); nom(d, (38, 0), 'y_o', 0, -3.6); nom(d, (-26, -18), 'x_o', -1.6, -2.0, 'end')
 fx(d, (0, 0), (36, 13)); nom(d, (36, 13), 'y', 2.2, 0, 'start')
 fx(d, (0, 0), (-15, -24)); nom(d, (-15, -24), 'x', -1.6, -2.0, 'end')
 A = (R * cos(-.8), R * sin(-.8)); ligne(d, (0, 0), A, True); disque(d, A, 1.5)
 nom(d, A, 'A', 2.6, -1.2, 'start'); nom(d, (0, 0), 'O', -1.8, 2.2, 'end')
-fx(d, (0, 8), (0, 17)); nom(d, (0, 14), 'Ω', 2.6, 0, 'start')
+vect(d, (0, 8), (0, 17)); nom_vecteur(d, (0, 14), 'Ω', dx=2.6, ancre='start')
 pesanteur(d, 30, 22, 10)
 d.save('M9_19_enon_img1', F)
 
@@ -386,7 +391,7 @@ fx(d, (0, 4), (0, -46)); nom(d, (0, -46), 'x', -2.4, 1.0, 'end')
 disque(d, (0, 0), .8); nom(d, (0, 0), 'O', -2.0, .6, 'end')
 pendule(d, (0, -9), .5, 28, 'm')
 nom(d, (0, -9), "O'", -2.0, 0, 'end')
-fx(d, (5, 0), (5, -9)); nom(d, (5, -4.5), 'D_m `cos` ω_e t', 2.0, 0, 'start')
+longueur(d, (5, 0), (5, -9)); nom(d, (5, -4.5), 'D_m `cos` ω_e t', 2.0, 0, 'start', kc.ORANGE)
 pesanteur(d, 30, -18, 10)
 d.save('M9_20_enon_img1', F)
 
@@ -399,7 +404,7 @@ th = .75
 M = (a + a * sin(th), -a * cos(th)); ligne(d, C, M, True); ligne(d, C, (a, -a - 3), True); disque(d, M, 1.5); disque(d, C, .8)
 nom(d, M, 'M', 2.4, -1.6, 'start'); nom(d, C, 'C', 0, 3.0); nom(d, (0, 0), 'O', -2.0, 0, 'end')
 arc(d, C, 8, -PI / 2, -PI / 2 + th, 'θ', 3.0)
-fx(d, (0, 8), (0, 18)); nom(d, (0, 14), 'ω', -2.4, 0, 'end')
+vect(d, (0, 8), (0, 18)); nom_vecteur(d, (0, 14), 'ω', dx=-2.4, ancre='end')
 pesanteur(d, 2 * a + 8, a, 10)
 d.save('M9_21_enon_img1', F)
 
@@ -421,8 +426,8 @@ for lo, hi in ((0.0, 1.5), (-PI, -PI / 2 - .05)):
         else:
             lo = mi
     disque(d, (kx * lo, ky * math.tan(lo)), 1.0)
-nom(d, (kx * .2, ky * 3.2), 'η(1+`sin` θ)', 0, 0, 'start')
-nom(d, (kx * 1.36, ky * math.tan(1.36)), '`tan` θ', -2.0, .4, 'end')
+nom(d, (kx * .2, ky * 3.2), 'η(1+`sin` θ)', 0, 0, 'start', kc.COURBES[0])
+nom(d, (kx * 1.36, ky * math.tan(1.36)), '`tan` θ', -2.0, .4, 'end', kc.COURBES[1])
 d.save('M9_21_cor_img1', F)
 
 # M9.22 : point d'attache en translation
@@ -431,7 +436,7 @@ fx(d, (-18, 0), (38, 0)); fx(d, (-12, -34), (-12, 14)); nom(d, (38, 0), 'x', 0, 
 nom(d, (-12, 0), 'O', -1.8, -3.0, 'end')
 pendule(d, (8, 0), .55, 28, 'P', fil=True)
 nom(d, (8, 0), "O'", -.4, 3.4)
-fx(d, (18, 7), (30, 7)); nom(d, (24, 7), 'a', 0, 3.0)
+vect(d, (18, 7), (30, 7)); nom_vecteur(d, (24, 7), 'a', dy=3.0)
 pesanteur(d, 34, -10, 10)
 d.save('M9_22_enon_img1', F)
 

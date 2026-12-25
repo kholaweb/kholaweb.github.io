@@ -9,9 +9,7 @@ radians = math.radians
 
 
 def angle(d, o, r, a0, a1, s, ecart=2.4):
-    arc(d, o, r, min(a0, a1), max(a0, a1))
-    sens = 1 if a1 > a0 else -1
-    fx(d, add(o, u(a1 - sens * .12), r), add(o, u(a1), r))
+    arc(d, o, r, a0, a1)
     nom(d, add(o, u((a0 + a1) / 2), r + ecart), s)
 
 
@@ -46,7 +44,7 @@ for s in (1, -1):
     ligne(d, (40, s * H), (52, s * h))
     ligne(d, (52, s * h), (62, s * h))
 ligne(d, (-4, 0), (68, 0), True)
-fx(d, (6, 4.5), (22, 4.5)); nom(d, (14, 4.5), 'v_0', 0, 3.6)
+vect(d, (6, 4.5), (22, 4.5), kc.PRUNE); nom_vecteur(d, (14, 4.5), 'v_0', dy=3.6)
 cote(d, (4, -H), (4, H), '', 'g'); nom(d, (4, -5), 'S', 3.0, 0)
 cote(d, (66, -h), (66, h), 's', 'd')
 fx(d, (26, -H - 6), (38, -H - 6)); nom(d, (38, -H - 6), 'x', 2.6, .4)
@@ -81,8 +79,8 @@ ligne(d, O, (x0, y0), True)
 ligne(d, O, sortie, True)
 angle(d, O, 9, -PI / 2, -PI / 2 + th, 'θ', 3.0)
 nom(d, ((O[0] + sortie[0]) / 2, (O[1] + sortie[1]) / 2), 'r', 2.6, 1.4)
-fx(d, (-4, y0), (x0 - 4, y0)); nom(d, (8, y0), 'V', 0, 3.6)
-fx(d, (xd, 14), (xd + 14, 14)); nom(d, (xd + 14, 14), 'v', 2.6, .6)
+vect(d, (-4, y0), (x0 - 4, y0), kc.PRUNE); nom_vecteur(d, (8, y0), 'V', dy=3.6)
+vect(d, (xd, 14), (xd + 14, 14), kc.PRUNE); nom_vecteur(d, (xd + 14, 14), 'v', dx=2.6, dy=.6)
 fx(d, (-6, 0), (xd + 20, 0)); nom(d, (xd + 20, 0), 'x', 2.4, 0)
 d.save('MF7_3_enon_img1', F)
 
@@ -104,10 +102,10 @@ c = (x1, Rc)
 a0, a1 = -PI / 2 - .25, al - PI / 2 + .25
 for k in range(40):                               # la plaque, en trait épais
     barre(d, add(c, u(a0 + (a1 - a0) * k / 40), Rc + e), add(c, u(a0 + (a1 - a0) * (k + 1) / 40), Rc + e))
-fx(d, (-36, 0), (-24, 0)); nom(d, (-30, 0), 'v', 0, 4.0)
+vect(d, (-36, 0), (-24, 0), kc.PRUNE); nom_vecteur(d, (-30, 0), 'v', dy=4.0)
 pm = (c[0] + Rc * cos(al - PI / 2), c[1] + Rc * sin(al - PI / 2))
 q = add(pm, u(al), 14)
-fx(d, q, add(q, u(al), 10)); nom(d, add(q, u(al), 6), 'v′', -4.6, -.4)
+vect(d, q, add(q, u(al), 10), kc.PRUNE); nom_vecteur(d, add(q, u(al), 6), "v'", dx=-4.6, dy=-.4)
 # axes et angle : la direction de sortie coupe l'axe x
 xi = pm[0] - pm[1] / math.tan(al)
 ligne(d, (xi, 0), pm, True)
@@ -137,7 +135,7 @@ for k in range(8):                                # bouchon plein
     barre(d, P(a - w + k * 2 * w / 8, -b - .8), P(a - w + (k + 1) * 2 * w / 8, -b - .8))
     barre(d, P(a - w + k * 2 * w / 8, -b), P(a - w + (k + 1) * 2 * w / 8, -b))
 nom(d, P(a + w, -b + 4), 'T_2', -.5, -4.4)
-fx(d, P(a, b + 1.5), P(a, b + 12)); nom(d, P(a, b + 12), 'v', 2.4, .8)
+vect(d, P(a, b + 1.5), P(a, b + 12), kc.PRUNE); nom_vecteur(d, P(a, b + 12), 'v', dx=2.4, dy=.8)
 ligne(d, O, (0, -a - 10), True)
 angle(d, O, 17, -PI / 2, -PI / 2 - al, 'α', 3.0)
 G = P(c, 0)

@@ -22,13 +22,14 @@ def metal(d, x0, y0, x1, y1, face):
 
 
 def rentrant(d, p, r=2.0):
-    cercle(d, p, r)
+    d.brut(kc.circle(pt(*p), r, width=.25), pt(p[0] - r, p[1] - r), pt(p[0] + r, p[1] + r))
     k = r * .7
     ligne(d, (p[0] - k, p[1] - k), (p[0] + k, p[1] + k)); ligne(d, (p[0] - k, p[1] + k), (p[0] + k, p[1] - k))
 
 
 def sortant(d, p, r=2.0):
-    cercle(d, p, r); disque(d, p, .6)
+    d.brut(kc.circle(pt(*p), r, width=.25), pt(p[0] - r, p[1] - r), pt(p[0] + r, p[1] + r))
+    d.brut(kc.point(pt(*p), 1.2), pt(*p))
 
 
 # ------------------------------------------------------------- EM11.1
@@ -38,7 +39,7 @@ fx(d, (-8, 0), (64, 0)); nom(d, (64, 0), 'x', 2.4, 0)
 fx(d, (0, -10), (0, 40)); nom(d, (0, 40), 'z', 2.8, -.4)
 rentrant(d, (0, 0)); nom(d, (0, 0), 'y', -4.0, 3.6); nom(d, (0, 0), 'O', 3.4, 3.6)
 nom(d, (0, 26), 'a', -3.0, -3.4)
-fx(d, (20, 13), (38, 13)); nom(d, (38, 13), 'k', 2.8, .6)
+vect(d, (20, 13), (38, 13)); nom_vecteur(d, (38, 13), 'k', 2.8, .6, couleur=kc.VIEUX_ROSE)
 nom(d, (46, 26), 'conducteur parfait', 0, 8.0)
 d.save('EM11_1_enon_img1', F)
 
@@ -107,10 +108,8 @@ ligne(d, (-11, 0), (-9, 0)); nom(d, (-10, 0), '0', -3.2, 0)
 ligne(d, (-11, a), (-9, a)); nom(d, (-10, a), 'a', -3.2, 0)
 pts = [(0, 0), (pas, a), (2 * pas, 0), (3 * pas, a), (4 * pas, 0)]
 for p, q in zip(pts, pts[1:]):
-    ligne(d, p, q)
-    m = (p[0] + .62 * (q[0] - p[0]), p[1] + .62 * (q[1] - p[1]))
-    fx(d, p, m)
-nom(d, (.62 * pas, .62 * a), 'k', -3.0, 1.6)
+    rayon(d, p, q, .62)
+nom_vecteur(d, (.62 * pas, .62 * a), 'k', -3.0, 1.6, couleur=kc.VIEUX_ROSE)
 th = math.atan2(a, pas)
 ligne(d, (0, 0), (18, 0))
 arc(d, (0, 0), 9.0, 0, th); nom(d, add((0, 0), u(th / 2), 12.0), 'θ')
@@ -118,8 +117,8 @@ arc(d, (0, 0), 9.0, 0, th); nom(d, add((0, 0), u(th / 2), 12.0), 'θ')
 for base, sens in (((2 * pas + .35 * pas, .35 * a), 1), ((3 * pas + .45 * pas, .55 * a), -1)):
     bout = (base[0] - 11.0 * sin(th), base[1] + sens * 11.0 * cos(th))
     pied = (bout[0], base[1])
-    fx(d, base, bout); nom(d, bout, 'B', -2.0, sens * 2.2)
-    fx(d, base, pied); ligne(d, pied, bout, True); nom(d, pied, 'B_z', -3.4, -sens * .8)
+    vect(d, base, bout, kc.ACIER); nom_vecteur(d, bout, 'B', -2.0, sens * 2.2)
+    vect(d, base, pied, kc.ACIER); ligne(d, pied, bout, True); nom(d, pied, 'B_z', -3.4, -sens * .8, couleur=kc.ACIER)
 d.save('EM11_5_cor_img1', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_EM11.png'))

@@ -10,11 +10,11 @@ F = os.path.join(ICI, 'figures')
 
 def lentille(d, x, h, conv=True, nom_=None, centre=None):
     if conv:
-        fx(d, (x, 0), (x, h)); fx(d, (x, 0), (x, -h))
+        composant_fleche(d, (x, 0), (x, h)); composant_fleche(d, (x, 0), (x, -h))
     else:
-        ligne(d, (x, -h), (x, h))
+        composant(d, (x, -h), (x, h))
         for s in (1, -1):
-            ligne(d, (x, s * h), (x - 1.6, s * (h + 1.8))); ligne(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
+            composant(d, (x, s * h), (x - 1.6, s * (h + 1.8))); composant(d, (x, s * h), (x + 1.6, s * (h + 1.8)))
     if nom_:
         nom(d, (x, h), nom_, 0, 2.8 if conv else 3.6)
     if centre:
@@ -25,14 +25,6 @@ def axe(d, x0, x1):
     ligne(d, (x0, 0), (x1, 0))
     fx(d, (x1 - 6, 0), (x1, 0))
 
-
-def rayon(d, p, q, t=.55, pointille=False):
-    if pointille:
-        ligne(d, p, q, True)
-    else:
-        m = (p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1]))
-        fx(d, p, m)
-        ligne(d, m, q)
 
 
 def chemin(p, pente, lentilles, x_fin):
@@ -53,7 +45,7 @@ def trajet(d, p, pente, lentilles, x_fin, fleches=(0,)):
         if k in fleches:
             rayon(d, a, b)
         else:
-            ligne(d, a, b)
+            rayon_trait(d, a, b)
     return pts
 
 
@@ -62,13 +54,13 @@ def plaque(d, x, trous, h=20, nom_=None):
     """Plan opaque en x percé aux ordonnées « trous »."""
     bords = [-h] + [v for t in sorted(trous) for v in (t - .9, t + .9)] + [h]
     for y0, y1 in zip(bords[::2], bords[1::2]):
-        ligne(d, (x, y0), (x, y1))
+        composant(d, (x, y0), (x, y1))
     if nom_:
         nom(d, (x, h), nom_, 0, 3.0)
 
 
 def ecran(d, x, h=20, nom_='(E)'):
-    ligne(d, (x, -h), (x, h)); nom(d, (x, h), nom_, -4.6, -1.0)
+    composant(d, (x, -h), (x, h)); nom(d, (x, h), nom_, -4.6, -1.0)
 
 
 def repere_graphe(d, ox, oy, sx, sy, x0, x1, y0, y1, nx, ny, xt=(), yt=()):
@@ -125,7 +117,7 @@ def montage(d, n1, n2, lentille1, lentille2, second=False, a=10.0):
         rayon(d, (xS, 0), (xL, t)); rayon(d, (xL, t), (xP, t))
         y = t + pente * (xL2 - xP)
         rayon(d, (xP, t), (xL2, y)); rayon(d, (xL2, y), (xE, z), .5)
-    ligne(d, (xL2, 0), (xE, z), True)
+    rayon_trait(d, (xL2, 0), (xE, z), True)
     disque(d, (xS, 0), .8); nom(d, (xS, 0), 'S', -2.6, 2.4)
     nom(d, (xP, a / 2), n1, -2.8, 2.8); nom(d, (xP, -a / 2), n2, -2.8, -3.2)
     disque(d, (xE, z), .8); nom(d, (xE, z), 'M', 3.4, 0)
@@ -178,16 +170,17 @@ d = Dessin()
 ligne(d, (2, 0), (58, 0), True)
 plaque(d, 0, [9, -9], 20, '(P)'); ecran(d, 54, 20)
 for p in ((-40, 7), (-40, -7)):
-    ligne(d, p, (0, 0), True)
-ligne(d, (-40, -7), (-40, 7))
+    rayon_trait(d, p, (0, 0), True)
+verre(d, (-41.2, -7), (-41.2, 7), (-38.8, 7), (-38.8, -7))
+composant(d, (-40, -7), (-40, 7))
 rect_ = [(-41.2, -7), (-41.2, 7), (-38.8, 7), (-38.8, -7), (-41.2, -7)]
 for p, q in zip(rect_, rect_[1:]):
-    ligne(d, p, q)
+    composant(d, p, q)
 rayon(d, (-38.8, 0), (0, 9)); rayon(d, (-38.8, 0), (0, -9))
 rayon(d, (0, 9), (54, 13), .5); rayon(d, (0, -9), (54, 13), .5)
 nom(d, (-40, 7), 'S', 0, 4.0); cote(d, (-46, -7), (-46, 7), 'ΔS', 'g')
-arc_pts(d, (0, 0), 12, PI - math.atan(.175), PI + math.atan(.175))
-nom(d, (-16, -1.0), 'θ', 0, 0)
+arc(d, (0, 0), 12, PI - math.atan(.175), PI + math.atan(.175), pointe=False)
+nom(d, (-16, -1.0), 'θ', 0, 0, couleur=kc.ORANGE)
 nom(d, (0, 9), 'S_1', 3.4, 2.2); nom(d, (0, -9), 'S_2', 3.4, -2.6)
 disque(d, (54, 13), .8); nom(d, (54, 13), 'M', 3.4, 0)
 cote(d, (-40, -25), (0, -25), 'd', 'b'); cote(d, (0, -25), (54, -25), 'D', 'b')
@@ -233,7 +226,7 @@ sauve(d, 'O5_5_cor_img1')
 
 # ---------------------------------------------------------------- O5.6 : Michelson
 def miroir(d, p, q, dos=1):
-    ligne(d, p, q)
+    composant(d, p, q, .6)
     n = 14
     for k in range(n + 1):
         x, y = p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n
@@ -249,20 +242,20 @@ disque(d, (-40, 0), 2.2); nom(d, (-40, 0), 'S', 0, -5.6)
 rayon(d, (-37, 0), I, .5); rayon(d, I, (30, 0), .5)
 miroir(d, (30, -9), (30, 9), 1); nom(d, (30, -9), 'M_1', 2.0, -3.4); nom(d, (30, 0), 'O_1', -3.0, 3.0)
 rayon(d, I, (0, 28), .6); miroir(d, (-9, 28), (9, 28), 1); nom(d, (9, 28), 'M_2', 6.0, 0); nom(d, (0, 28), 'O_2', -4.0, -3.2)
-ligne(d, (-9, -9), (9, 9)); nom(d, (9, 9), 'Σ', 2.0, 2.0)
-ligne(d, (-8, -3), (3, 8)); nom(d, (3, 8), 'C', -1.6, 2.6)
+composant(d, (-9, -9), (9, 9)); nom(d, (9, 9), 'Σ', 2.0, 2.0)
+composant(d, (-8, -3), (3, 8)); nom(d, (3, 8), 'C', -1.6, 2.6)
 nom(d, I, 'I', 3.0, -3.0)
-ligne(d, I, (0, -40))
+rayon_trait(d, I, (0, -40))
 lentille(d, 0, 0, True) if False else None
-fx(d, (0, -20), (10, -20)); fx(d, (0, -20), (-10, -20)); nom(d, (10, -20), "L′", 4.0, 0)
-ligne(d, (-18, -40), (22, -40)); nom(d, (-18, -40), '(E)', -5.0, -.8)
+composant_fleche(d, (0, -20), (10, -20)); composant_fleche(d, (0, -20), (-10, -20)); nom(d, (10, -20), "L′", 4.0, 0)
+composant(d, (-18, -40), (22, -40)); nom(d, (-18, -40), '(E)', -5.0, -.8)
 disque(d, (13, -40), .8); nom(d, (13, -40), 'M', 0, -3.6); nom(d, (0, -40), 'O', 0, -3.6)
 cote(d, (0, -46), (13, -46), 'x', 'b')
 sauve(d, 'O5_6_enon_img1')
 
 d = Dessin()
 for m, x in zip((1, 2, 3), (8.2, 11.5, 14.1)):
-    cercle(d, (0, 0), x * 2)
+    orbite(d, (0, 0), x * 2)                # anneaux d'interférence
 disque(d, (0, 0), 1.0); nom(d, (0, 0), 'O', -2.8, -2.8)
 for x, ang, s in ((8.2, 90, '`8,2 mm`'), (11.5, 30, '`11,5 mm`'), (14.1, -40, '`14,1 mm`')):
     p = (2 * x * math.cos(math.radians(ang)), 2 * x * math.sin(math.radians(ang)))
@@ -280,7 +273,7 @@ A, S = (0, 0), (20, 0)
 ligne(d, (-30, 0), (71, 0), True)
 for s, n_ in ((1, 'M_1'), (-1, 'M_2')):
     q = (16 * math.cos(math.radians(44)), s * 16 * math.sin(math.radians(44)))
-    ligne(d, A, q)
+    composant(d, A, q, .6)
     for k in range(1, 9):
         x, y = q[0] * k / 8, q[1] * k / 8
         ligne(d, (x, y), (x - 2.2, y))
@@ -288,7 +281,7 @@ for s, n_ in ((1, 'M_1'), (-1, 'M_2')):
 S1, S2 = (-20, -4), (-20, 4)
 for P in (S1, S2):
     m = -P[1] / 20
-    ligne(d, P, A, True)
+    rayon_trait(d, P, A, True)
     rayon(d, A, (70, 70 * m), .6)
 ecran(d, 70, 22, '')
 for p, s, dx, dy in ((A, 'A', -1.0, -4.0), (S, 'S', 0, 2.0), (S1, 'S_1', -3.4, -2.6), (S2, 'S_2', -3.4, 1.0), ((70, 0), 'O', -3.0, -3.0)):
@@ -309,7 +302,7 @@ A = (-30, 0)
 for P, Pi in ((S1, I1), (S2, I2)):
     h = P[1] + (A[1] - P[1]) / (A[0] - P[0]) * (xC - P[0])
     y = h + (Pi[1] - h) / (Pi[0] - xC) * (xE - xC)
-    ligne(d, P, A, True); ligne(d, A, (xC, h)); rayon(d, (xC, h), Pi, .5); rayon(d, Pi, (xE, y), .6)
+    rayon_trait(d, P, A, True); rayon_trait(d, A, (xC, h)); rayon(d, (xC, h), Pi, .5); rayon(d, Pi, (xE, y), .6)
 for p, s, dx, dy in ((S1, 'S_1', -3.4, -2.6), (S2, 'S_2', -3.4, 1.0), (I1, "S′_1", -1.0, 3.0), (I2, "S′_2", -1.0, -4.2), (A, 'A', 0, -3.6), ((xC, 0), 'C', -3.0, -3.0), ((xE, 0), 'O', 3.0, -2.8)):
     disque(d, p, .9); nom(d, p, s, dx, dy)
 cote(d, (xC, -27), (xE, -27), 'X', 'b')

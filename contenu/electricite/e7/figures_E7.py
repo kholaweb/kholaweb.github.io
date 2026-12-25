@@ -2,7 +2,8 @@
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
-from schemas import Dessin, planche   # noqa: E402
+from schemas import Dessin, planche, VECT   # noqa: E402
+from couleurs import k as kc        # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 
@@ -19,14 +20,27 @@ def appareil(d, a, b, lettre, r=3.2):
 
 
 def arc(d, o, r, a0, a1, nom=None, dx=1.0, dy=0.0):
-    """Arc de centre o entre les angles a0 et a1 (radians, comptés vers le bas)."""
+    """Déphasage : de l'axe fixe a0 vers le vecteur d'angle a1, où se place la pointe
+    (radians, comptés vers le bas)."""
     p = (o[0] + r * math.cos(a0), o[1] + r * math.sin(a0))
     q = (o[0] + r * math.cos(a1), o[1] + r * math.sin(a1))
-    d.brut('<path class="s" d="M %.3f %.3f A %.3f %.3f 0 0 %d %.3f %.3f"/>'
-           % (p[0], p[1], r, r, 1 if a1 > a0 else 0, q[0], q[1]), p, q)
+    d.brut(kc.arc(o, r, -math.degrees(a0), -math.degrees(a1), color=kc.ORANGE, width=.25,
+                  fleche=r * abs(a1 - a0) > 2.6), p, q)
     if nom:
         m = (a0 + a1) / 2
-        d.texte(o[0] + (r + dx) * math.cos(m), o[1] + (r + dx) * math.sin(m) + 1.1 + dy, nom, 'start')
+        d.texte(o[0] + (r + dx) * math.cos(m), o[1] + (r + dx) * math.sin(m) + 1.1 + dy, nom, 'start', kc.ORANGE)
+
+
+def phaseur(d, a, b, nom=None, cote=None, couleur=None):
+    """Vecteur de Fresnel et son nom : intensités en vieux rose, tension de référence en noir."""
+    couleur = couleur or kc.VIEUX_ROSE
+    c, u, n, cote = d._repere(a, b, cote)
+    d.brut(kc.arrow(a, b, color=couleur, width=.3), a, b)
+    if nom is None:
+        return
+    vx, vy = VECT[cote]
+    y = c[1] + vy * 1.6 + (-.3 if vy < 0 else 2.5 if vy > 0 else 1.1)
+    d.texte(c[0] + vx * 1.6, y, nom, 'start' if vx > 0 else 'end' if vx < 0 else 'middle', couleur)
 
 
 # ------------------------------------------------------------------ E7.1
@@ -49,7 +63,8 @@ def installation(condensateur):
     d.tension((0, 40), (0, 0), 'u', 'g'); d.fil((0, 0), (44, 0)); d.fil((0, 40), (44, 40))
     d.res((44, 0), (44, 20), 'R', 'd'); d.bob((44, 20), (44, 40), 'L', 'd')
     d.courant((4, 0), (14, 0), 'i' if not condensateur else "i'", 'h')
-    d.noeud((28, 0), 'A', 'h'); d.noeud((28, 40), 'B', 'b')
+    marquer = d.noeud if condensateur else d.point            # nœuds seulement avec le condensateur
+    marquer((28, 0), 'A', 'h'); marquer((28, 40), 'B', 'b')
     if condensateur:
         d.cond((28, 0), (28, 40), 'C', 'g'); d.courant((28, 0), (28, 9), 'i_C', 'd')
         d.courant((30, 0), (44, 0), 'i_M', 'h')
@@ -69,11 +84,11 @@ o = (0, 0)
 m = (k * I * math.cos(phi), k * I * math.sin(phi))
 s = (k * I1 * math.cos(phi1), k * I1 * math.sin(phi1))
 d = Dessin()
-d.fleche(o, (44, 0), 'U', 'h'); d.fleche(o, m, 'I', 'g'); d.fleche(m, s, 'I_C', 'd'); d.fleche(o, s)
-d.texte(19.5, 14.0, "I'")
-arc(d, o, 10, 0, phi); d.texte(10.0, 9.4, 'φ')
+phaseur(d, o, (44, 0), 'U', 'h', '#000'); phaseur(d, o, m, 'I', 'g'); phaseur(d, m, s, 'I_C', 'd'); phaseur(d, o, s)
+d.texte(19.5, 14.0, "I'", 'middle', kc.VIEUX_ROSE)
+arc(d, o, 10, 0, phi); d.texte(10.0, 9.4, 'φ', 'middle', kc.ORANGE)
 arc(d, o, 18, 0, phi1, "φ'", 1.0, 0)
-d.noeud(o)
+d.point(o)
 d.save('E7_2_cor_img2', F)
 
 
@@ -99,10 +114,10 @@ i1, i2 = 1000 / 220, 2000 / (220 * .5)
 a = (k * i1, 0)
 b = (a[0] + k * i2 * .5, k * i2 * math.sin(math.pi / 3))
 d = Dessin()
-d.fleche(o, a, 'I_1', 'h'); d.fleche(a, b, 'I_2', 'd'); d.fleche(o, b, 'I', 'g')
+phaseur(d, o, a, 'I_1', 'h'); phaseur(d, a, b, 'I_2', 'd'); phaseur(d, o, b, 'I', 'g')
 d.fil((a[0], 0), (46, 0), pointille=True); d.texte(48, 1.1, 'U', 'start')
-arc(d, o, 5.5, 0, math.atan2(b[1], b[0])); d.texte(6.3, 3.4, 'φ', 'start')
-d.noeud(o)
+arc(d, o, 5.5, 0, math.atan2(b[1], b[0])); d.texte(6.3, 3.4, 'φ', 'start', kc.ORANGE)
+d.point(o)
 d.save('E7_3_cor_img1', F)
 
 
@@ -123,10 +138,10 @@ k = 1.3
 a = (k * i3, 0)
 b = (a[0] + k * i2 * c, k * i2 * math.sqrt(1 - c * c))
 d = Dessin()
-d.fleche(o, a, 'I_3', 'h'); d.fleche(a, b, 'I_2', 'd'); d.fleche(o, b, 'I_1', 'g')
+phaseur(d, o, a, 'I_3', 'h'); phaseur(d, a, b, 'I_2', 'd'); phaseur(d, o, b, 'I_1', 'g')
 d.fil((a[0], 0), (46, 0), pointille=True); d.texte(48, 1.1, 'U', 'start')
 arc(d, a, 7, 0, math.atan2(b[1], b[0] - a[0]), 'φ', 1.0, .6)
-d.noeud(o)
+d.point(o)
 d.save('E7_4_cor_img1', F)
 
 # ------------------------------------------------------------------ E7.5

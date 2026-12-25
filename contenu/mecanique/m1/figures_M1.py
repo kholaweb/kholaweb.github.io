@@ -56,6 +56,10 @@ def polaire(d, r, th, L=9.0, ortho=True, nom='M'):
     return M
 
 
+from couleurs import colorer   # noqa: E402
+colorer(globals(), trajectoires=True)
+
+
 # M1.1 : cardioïde
 a = 36.0
 card = lambda t: (a / 2 * (1 + cos(t)) * cos(t), a / 2 * (1 + cos(t)) * sin(t))
