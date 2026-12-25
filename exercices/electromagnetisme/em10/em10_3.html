@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EM10.3 Aimant suspendu au-dessus d’une spire — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="EM10.3 Aimant accroché à un ressort au-dessus d&#x27;une spire : force électromotrice, force magnétique, équations couplées et bilan de puissance.">
+<meta name="keywords" content="induction, couplage électromécanique, dipôle magnétique, potentiel vecteur, bilan de puissance, amortissement, exercice corrigé, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/electromagnetisme/em10/em10_3.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/electromagnetisme/em10/em10_3.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:15rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body class="avec-marge">
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">EM10 — Induction électromagnétique.</a>
+  <span class="sep">›</span>
+  EM10.3
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Électromagnétisme · EM10.3</p>
+  <h1>Aimant suspendu au-dessus d’une spire</h1>
+  <p class="chapeau">Un aimant oscille au bout d’un ressort au-dessus d’une spire : les équations électrique et mécanique couplées, et le bilan de puissance.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Un petit aimant, assimilé à un dipôle magnétique de moment \(\vec{\mathfrak M} = \mathfrak M\,\overrightarrow{u_z}\) et de masse <span class="lie">\(m\),</span> est accroché à l’extrémité d’un ressort idéal, vertical, de raideur <span class="lie">\(k\).</span> Il peut se déplacer le long de l’axe de révolution \((Oz)\) d’une spire circulaire métallique, horizontale, de centre \(O\) et de rayon <span class="lie">\(a\),</span> de résistance \(R\) et d’inductance <span class="lie">\(L\).</span> On note \(z\) la cote de l’aimant et \(\alpha\) le demi-angle au sommet du cône qui, de l’aimant, s’appuie sur la spire.</p>
+
+  <figure class="schema schema-enonce">
+<svg role="img" aria-label="Aimant suspendu à un ressort sur l’axe vertical d’une spire horizontale de rayon a ; z est la hauteur de l’aimant, alpha l’angle entre l’axe et la droite qui le joint à un point de la spire." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 51.12 79.05"><g transform="translate(22 66.8)"><line class="ks-s" x1="21" y1="-0" x2="20.949" y2="-0.419"/><line class="ks-s" x1="20.949" y1="-0.419" x2="20.796" y2="-0.835"/><line class="ks-s" x1="20.796" y1="-0.835" x2="20.541" y2="-1.247"/><line class="ks-s" x1="20.541" y1="-1.247" x2="20.186" y2="-1.654"/><line class="ks-s" x1="20.186" y1="-1.654" x2="19.734" y2="-2.052"/><line class="ks-s" x1="19.734" y1="-2.052" x2="19.184" y2="-2.44"/><line class="ks-s" x1="19.184" y1="-2.44" x2="18.542" y2="-2.817"/><line class="ks-s" x1="18.542" y1="-2.817" x2="17.809" y2="-3.18"/><line class="ks-s" x1="17.809" y1="-3.18" x2="16.989" y2="-3.527"/><line class="ks-s" x1="16.989" y1="-3.527" x2="16.087" y2="-3.857"/><line class="ks-s" x1="16.087" y1="-3.857" x2="15.106" y2="-4.168"/><line class="ks-s" x1="15.106" y1="-4.168" x2="14.052" y2="-4.459"/><line class="ks-s" x1="14.052" y1="-4.459" x2="12.929" y2="-4.728"/><line class="ks-s" x1="12.929" y1="-4.728" x2="11.743" y2="-4.974"/><line class="ks-s" x1="11.743" y1="-4.974" x2="10.5" y2="-5.196"/><line class="ks-s" x1="10.5" y1="-5.196" x2="9.206" y2="-5.393"/><line class="ks-s" x1="9.206" y1="-5.393" x2="7.867" y2="-5.563"/><line class="ks-s" x1="7.867" y1="-5.563" x2="6.489" y2="-5.706"/><line class="ks-s" x1="6.489" y1="-5.706" x2="5.08" y2="-5.822"/><line class="ks-s" x1="5.08" y1="-5.822" x2="3.647" y2="-5.909"/><line class="ks-s" x1="3.647" y1="-5.909" x2="2.195" y2="-5.967"/><line class="ks-s" x1="2.195" y1="-5.967" x2="0.733" y2="-5.996"/><line class="ks-s" x1="0.733" y1="-5.996" x2="-0.733" y2="-5.996"/><line class="ks-s" x1="-0.733" y1="-5.996" x2="-2.195" y2="-5.967"/><line class="ks-s" x1="-2.195" y1="-5.967" x2="-3.647" y2="-5.909"/><line class="ks-s" x1="-3.647" y1="-5.909" x2="-5.08" y2="-5.822"/><line class="ks-s" x1="-5.08" y1="-5.822" x2="-6.489" y2="-5.706"/><line class="ks-s" x1="-6.489" y1="-5.706" x2="-7.867" y2="-5.563"/><line class="ks-s" x1="-7.867" y1="-5.563" x2="-9.206" y2="-5.393"/><line class="ks-s" x1="-9.206" y1="-5.393" x2="-10.5" y2="-5.196"/><line class="ks-s" x1="-10.5" y1="-5.196" x2="-11.743" y2="-4.974"/><line class="ks-s" x1="-11.743" y1="-4.974" x2="-12.929" y2="-4.728"/><line class="ks-s" x1="-12.929" y1="-4.728" x2="-14.052" y2="-4.459"/><line class="ks-s" x1="-14.052" y1="-4.459" x2="-15.106" y2="-4.168"/><line class="ks-s" x1="-15.106" y1="-4.168" x2="-16.087" y2="-3.857"/><line class="ks-s" x1="-16.087" y1="-3.857" x2="-16.989" y2="-3.527"/><line class="ks-s" x1="-16.989" y1="-3.527" x2="-17.809" y2="-3.18"/><line class="ks-s" x1="-17.809" y1="-3.18" x2="-18.542" y2="-2.817"/><line class="ks-s" x1="-18.542" y1="-2.817" x2="-19.184" y2="-2.44"/><line class="ks-s" x1="-19.184" y1="-2.44" x2="-19.734" y2="-2.052"/><line class="ks-s" x1="-19.734" y1="-2.052" x2="-20.186" y2="-1.654"/><line class="ks-s" x1="-20.186" y1="-1.654" x2="-20.541" y2="-1.247"/><line class="ks-s" x1="-20.541" y1="-1.247" x2="-20.796" y2="-0.835"/><line class="ks-s" x1="-20.796" y1="-0.835" x2="-20.949" y2="-0.419"/><line class="ks-s" x1="-20.949" y1="-0.419" x2="-21" y2="-0"/><line class="ks-s" x1="-21" y1="-0" x2="-20.949" y2="0.419"/><line class="ks-s" x1="-20.949" y1="0.419" x2="-20.796" y2="0.835"/><line class="ks-s" x1="-20.796" y1="0.835" x2="-20.541" y2="1.247"/><line class="ks-s" x1="-20.541" y1="1.247" x2="-20.186" y2="1.654"/><line class="ks-s" x1="-20.186" y1="1.654" x2="-19.734" y2="2.052"/><line class="ks-s" x1="-19.734" y1="2.052" x2="-19.184" y2="2.44"/><line class="ks-s" x1="-19.184" y1="2.44" x2="-18.542" y2="2.817"/><line class="ks-s" x1="-18.542" y1="2.817" x2="-17.809" y2="3.18"/><line class="ks-s" x1="-17.809" y1="3.18" x2="-16.989" y2="3.527"/><line class="ks-s" x1="-16.989" y1="3.527" x2="-16.087" y2="3.857"/><line class="ks-s" x1="-16.087" y1="3.857" x2="-15.106" y2="4.168"/><line class="ks-s" x1="-15.106" y1="4.168" x2="-14.052" y2="4.459"/><line class="ks-s" x1="-14.052" y1="4.459" x2="-12.929" y2="4.728"/><line class="ks-s" x1="-12.929" y1="4.728" x2="-11.743" y2="4.974"/><line class="ks-s" x1="-11.743" y1="4.974" x2="-10.5" y2="5.196"/><line class="ks-s" x1="-10.5" y1="5.196" x2="-9.206" y2="5.393"/><line class="ks-s" x1="-9.206" y1="5.393" x2="-7.867" y2="5.563"/><line class="ks-s" x1="-7.867" y1="5.563" x2="-6.489" y2="5.706"/><line class="ks-s" x1="-6.489" y1="5.706" x2="-5.08" y2="5.822"/><line class="ks-s" x1="-5.08" y1="5.822" x2="-3.647" y2="5.909"/><line class="ks-s" x1="-3.647" y1="5.909" x2="-2.195" y2="5.967"/><line class="ks-s" x1="-2.195" y1="5.967" x2="-0.733" y2="5.996"/><line class="ks-s" x1="-0.733" y1="5.996" x2="0.733" y2="5.996"/><line class="ks-s" x1="0.733" y1="5.996" x2="2.195" y2="5.967"/><line class="ks-s" x1="2.195" y1="5.967" x2="3.647" y2="5.909"/><line class="ks-s" x1="3.647" y1="5.909" x2="5.08" y2="5.822"/><line class="ks-s" x1="5.08" y1="5.822" x2="6.489" y2="5.706"/><line class="ks-s" x1="6.489" y1="5.706" x2="7.867" y2="5.563"/><line class="ks-s" x1="7.867" y1="5.563" x2="9.206" y2="5.393"/><line class="ks-s" x1="9.206" y1="5.393" x2="10.5" y2="5.196"/><line class="ks-s" x1="10.5" y1="5.196" x2="11.743" y2="4.974"/><line class="ks-s" x1="11.743" y1="4.974" x2="12.929" y2="4.728"/><line class="ks-s" x1="12.929" y1="4.728" x2="14.052" y2="4.459"/><line class="ks-s" x1="14.052" y1="4.459" x2="15.106" y2="4.168"/><line class="ks-s" x1="15.106" y1="4.168" x2="16.087" y2="3.857"/><line class="ks-s" x1="16.087" y1="3.857" x2="16.989" y2="3.527"/><line class="ks-s" x1="16.989" y1="3.527" x2="17.809" y2="3.18"/><line class="ks-s" x1="17.809" y1="3.18" x2="18.542" y2="2.817"/><line class="ks-s" x1="18.542" y1="2.817" x2="19.184" y2="2.44"/><line class="ks-s" x1="19.184" y1="2.44" x2="19.734" y2="2.052"/><line class="ks-s" x1="19.734" y1="2.052" x2="20.186" y2="1.654"/><line class="ks-s" x1="20.186" y1="1.654" x2="20.541" y2="1.247"/><line class="ks-s" x1="20.541" y1="1.247" x2="20.796" y2="0.835"/><line class="ks-s" x1="20.796" y1="0.835" x2="20.949" y2="0.419"/><line class="ks-s" x1="20.949" y1="0.419" x2="21" y2="0"/><line class="ks-s" x1="4.788" y1="5.842" x2="7.83" y2="5.525"/><polygon fill="currentColor" points="9.511,5.349 7.926,6.449 7.733,4.6"/><g fill="currentColor"><path d="M331 143C331 153 323 153 316 153C303 153 303 151 299 136C291 107 264 11 206 11C198 11 184 12 184 39C184 65 197 98 210 135L274 306C284 335 286 343 286 362C286 417 248 442 211 442C117 442 83 293 83 288C83 278 93 278 98 278C111 278 112 280 116 294C125 327 151 420 209 420C220 420 231 415 231 392C231 368 220 339 213 320L183 237L146 138C132 100 128 89 128 69C128 30 152 -11 204 -11C298 -11 331 139 331 143ZM358 611C358 632 343 654 313 654C281 654 249 623 249 591C249 569 265 548 294 548C326 548 358 579 358 611Z" transform="translate(9.984 10.047) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-1.8" y1="-30.5" x2="1.8" y2="-30.5"/><line class="ks-s" x1="1.8" y1="-30.5" x2="1.8" y2="-43.5"/><line class="ks-s" x1="1.8" y1="-43.5" x2="-1.8" y2="-43.5"/><line class="ks-s" x1="-1.8" y1="-43.5" x2="-1.8" y2="-30.5"/><line class="ks-s" x1="0" y1="-31.5" x2="0" y2="-40.81"/><polygon fill="currentColor" points="0,-42.5 0.929,-40.81 -0.929,-40.81"/><line class="ks-s" x1="-9" y1="-64" x2="9" y2="-64"/><line class="ks-s" x1="-9" y1="-64" x2="-7.4" y2="-65.8"/><line class="ks-s" x1="-6.6" y1="-64" x2="-5" y2="-65.8"/><line class="ks-s" x1="-4.2" y1="-64" x2="-2.6" y2="-65.8"/><line class="ks-s" x1="-1.8" y1="-64" x2="-0.2" y2="-65.8"/><line class="ks-s" x1="0.6" y1="-64" x2="2.2" y2="-65.8"/><line class="ks-s" x1="3" y1="-64" x2="4.6" y2="-65.8"/><line class="ks-s" x1="5.4" y1="-64" x2="7" y2="-65.8"/><line class="ks-s" x1="0" y1="-64" x2="0" y2="-59.9"/><line class="ks-s" x1="0" y1="-59.9" x2="2.4" y2="-59.131"/><line class="ks-s" x1="2.4" y1="-59.131" x2="-2.4" y2="-57.594"/><line class="ks-s" x1="-2.4" y1="-57.594" x2="2.4" y2="-56.056"/><line class="ks-s" x1="2.4" y1="-56.056" x2="-2.4" y2="-54.519"/><line class="ks-s" x1="-2.4" y1="-54.519" x2="2.4" y2="-52.981"/><line class="ks-s" x1="2.4" y1="-52.981" x2="-2.4" y2="-51.444"/><line class="ks-s" x1="-2.4" y1="-51.444" x2="2.4" y2="-49.906"/><line class="ks-s" x1="2.4" y1="-49.906" x2="-2.4" y2="-48.369"/><line class="ks-s" x1="-2.4" y1="-48.369" x2="0" y2="-47.6"/><line class="ks-s" x1="0" y1="-47.6" x2="0" y2="-43.5"/><g fill="currentColor"><path d="M484 143C484 153 476 153 469 153C457 153 456 152 450 130C437 79 418 11 374 11C347 11 345 34 345 54C345 77 352 105 353 110C358 131 358 132 358 145C358 213 288 240 225 249C248 263 269 284 296 315C348 374 387 420 437 420C456 420 464 408 464 408C422 401 417 366 417 358C417 345 426 326 452 326C474 326 502 344 502 382C502 408 484 442 439 442C386 442 343 400 309 360C252 294 236 278 201 261L303 669C304 672 306 682 306 682C306 691 300 694 292 694C289 694 279 693 276 692L177 684C165 683 154 682 154 663C154 652 164 652 178 652C226 652 228 645 228 635C228 632 225 618 225 618L77 28C76 26 75 15 75 15C75 4 84 -11 103 -11C133 -11 140 17 142 26L193 229C230 224 294 203 294 145C294 138 294 134 291 120C287 103 287 96 287 86C287 14 334 -11 371 -11C415 -11 437 22 448 41C470 79 484 140 484 143Z" transform="translate(4.189 -52.9) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M1049 554V569C1035 564 1020 560 1004 560C994 560 983 562 975 569C964 580 959 597 954 612C947 633 938 658 927 671C915 684 897 692 879 692C835 692 797 669 762 644C734 625 708 603 686 577C678 600 667 621 650 639C633 655 609 660 586 660C543 660 504 641 469 617C450 605 435 587 421 569C419 566 417 563 414 561C405 583 394 604 381 620C351 657 308 691 262 691C176 691 103 629 79 605C51 577 28 547 28 507C28 469 46 445 69 417L100 374C106 366 113 357 113 347C113 332 108 320 98 308C85 292 67 276 49 266L64 255C96 271 133 292 155 317C173 337 187 360 187 389C187 399 180 416 174 427C164 444 145 467 134 481C119 498 96 531 96 564C96 573 104 596 117 607C136 622 156 630 195 630C242 630 286 594 313 556C340 519 352 460 353 408V367C353 310 349 254 336 198C329 163 319 120 293 94C275 76 258 61 241 48C227 61 201 83 186 92C173 100 159 106 144 106C122 106 104 92 88 78C64 55 44 28 27 0L38 -16C55 6 78 26 107 26C121 26 133 20 144 12C162 1 178 -12 192 -27L362 122C421 220 434 334 434 447C434 454 431 501 424 529C433 547 444 565 459 578C473 592 496 601 517 601C543 601 571 592 586 569C601 547 606 521 610 494C617 452 618 410 618 367C618 294 618 213 602 149C595 119 588 90 564 66C548 77 515 99 506 101C499 103 492 104 485 104C479 104 474 104 469 101C448 90 406 36 381 0L394 -14C406 0 414 9 427 16C434 21 444 21 453 21C472 21 504 -5 522 -22L645 128C686 225 709 330 709 436C709 467 701 515 695 546C711 572 723 584 745 603C764 620 795 628 820 628C832 628 843 625 852 617C862 610 872 580 879 559C885 541 895 511 900 506C907 499 915 491 922 490C891 463 864 433 842 399C833 357 826 314 826 271L827 99L884 -27L1028 82V101C1007 90 976 80 970 80C962 80 946 90 940 98C925 114 923 117 916 138C906 170 906 230 906 277C906 315 907 354 914 392C918 420 925 448 938 474C970 506 1008 533 1049 554Z" transform="translate(2.829 -35.9) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(6.53 -35.9) scale(0.003528 -0.003528)"/><path d="M842 143C842 153 834 153 827 153C814 153 814 151 810 136C802 109 775 11 717 11C696 11 695 26 695 40C695 65 705 91 713 115C733 168 774 280 774 338C774 422 716 442 669 442C599 442 549 398 519 354C511 423 459 442 414 442C354 442 305 409 271 363C264 412 230 442 187 442C151 442 131 419 115 389C96 349 83 288 83 288C83 278 93 278 98 278C111 278 112 279 117 301C135 371 154 420 185 420C211 420 211 391 211 380C211 364 208 345 204 329L129 29C127 23 126 18 126 15C126 4 134 -11 154 -11C166 -11 183 -4 190 15L230 175C235 197 241 218 246 240C259 289 259 291 271 312C300 362 343 420 412 420C458 420 458 369 458 354C458 327 451 298 449 289L384 29C382 23 381 18 381 15C381 4 389 -11 409 -11C421 -11 438 -4 445 15L485 175C490 197 496 218 501 240C514 289 514 291 526 312C555 362 598 420 667 420C713 420 713 369 713 354C713 292 669 173 655 133C642 99 639 90 639 69C639 25 667 -11 715 -11C808 -11 842 138 842 143Z" transform="translate(8.685 -35.9) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="0" y1="-30.5" x2="0" y2="0"/><line class="ks-s ks-d" x1="0" y1="-30" x2="-21" y2="-0"/><line class="ks-s ks-d" x1="0" y1="-0" x2="-21" y2="-0"/><circle cx="0.000" cy="-0.000" r="0.70" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(1.247 3.5) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M525 143C525 153 517 153 510 153C498 153 497 152 491 130C477 74 458 11 424 11C398 11 398 38 398 52C398 59 398 75 405 103L473 375C477 389 477 391 477 396C477 417 460 422 450 422C418 422 411 388 410 383C391 426 359 442 327 442C216 442 98 290 98 144C98 59 144 -11 219 -11C255 -11 299 10 339 59C350 10 387 -11 422 -11C459 -11 480 14 495 45C513 83 525 143 525 143ZM346 124C338 92 276 11 221 11C174 11 166 70 166 100C166 150 197 267 215 309C240 370 286 420 327 420C371 420 396 368 396 326C396 326 395 319 393 313Z" transform="translate(-11.401 -1.5) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M489 379C489 431 424 442 391 442C322 442 286 392 270 370C259 423 220 442 187 442C151 442 131 419 115 389C96 349 83 288 83 288C83 278 93 278 98 278C111 278 112 279 117 301C135 371 154 420 185 420C211 420 211 391 211 380C211 364 208 345 204 329L129 29C127 23 126 18 126 15C126 4 134 -11 154 -11C184 -11 191 18 193 26L258 288C259 291 304 420 390 420C395 420 423 420 443 406C408 395 405 363 405 358C405 345 414 326 440 326C458 326 489 340 489 379Z" transform="translate(-14.244 -14.9) scale(0.003528 -0.003528)"/></g><path class="ks-s" d="M -4.014 -24.265 A 7.000 7.000 0 0 0 0.000 -23.000"/><line class="ks-s" x1="-3.299" y1="-23.826" x2="-2.574" y2="-23.381"/><polygon fill="currentColor" points="-4.014,-24.265 -2.088,-24.173 -3.061,-22.589"/><g fill="currentColor"><path d="M602 383C602 383 601 393 590 393C580 393 580 390 575 372C557 309 524 233 477 174V236C477 393 384 442 310 442C173 442 41 299 41 158C41 65 101 -11 203 -11C266 -11 338 12 414 73C427 20 460 -11 505 -11C558 -11 589 44 589 60C589 67 583 70 577 70C570 70 567 67 564 60C546 11 508 11 508 11C477 11 477 89 477 113C477 134 477 136 487 148C581 266 602 383 602 383ZM410 99C322 22 245 11 205 11C145 11 115 56 115 120C115 169 141 277 173 328C220 401 274 420 309 420C408 420 408 289 408 211C408 174 408 116 410 99Z" transform="translate(-4.015 -19.744) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="25" y1="-15" x2="25" y2="-1.69"/><polygon fill="currentColor" points="25,0 24.07,-1.69 25.93,-1.69"/><line class="ks-s" x1="25" y1="-15" x2="25" y2="-28.31"/><polygon fill="currentColor" points="25,-30 25.93,-28.31 24.07,-28.31"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(26.679 -14) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <p>On donne la composante du champ sur l’axe d’une spire parcourue par un courant <span class="lie">\(i\),</span> vue sous le demi-angle <span class="lie">\(\alpha\),</span> et le potentiel vecteur d’un dipôle en un point repéré par \(\vec r\) à partir de lui :</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ B_z = \frac{\mu_0\,i}{2a}\,\sin^3\alpha \qquad \vec A = \frac{\mu_0}{4\pi}\,\vec{\mathfrak M} \wedge \frac{\vec r}{r^3} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered} B_z = \frac{\mu_0\,i}{2a}\,\sin^3\alpha\\[2pt] \vec A = \frac{\mu_0}{4\pi}\,\vec{\mathfrak M} \wedge \frac{\vec r}{r^3} \end{gathered} \]</div>
+  </div>
+
+  <ol class="questions">
+    <li>Faire une analyse qualitative des phénomènes.</li>
+    <li>Écrire les équations différentielles vérifiées par \(z\) et par l’intensité \(i\) du courant dans la spire, en fonction de la composante \(F_z\) de la force magnétique exercée sur l’aimant.</li>
+    <li>Déterminer, à l’aide du potentiel vecteur, la force électromotrice induite dans la spire en fonction de \(z\) et de <span class="lie">\(\dot z\).</span></li>
+    <li>Déterminer l’expression de la force exercée sur l’aimant.</li>
+    <li>Former, à partir des équations de la question 2, une équation dont les termes ont les dimensions d’une puissance. Commenter.</li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <h2>1. Analyse qualitative.</h2>
+
+  <p>Écarté de sa position d’équilibre, l’aimant oscille. Le flux de son champ à travers la spire varie, d’où une force électromotrice et un courant induit. Ce courant exerce sur l’aimant une force qui, d’après la loi de Lenz, s’oppose à son mouvement : les oscillations sont amorties, l’énergie étant dissipée par effet Joule dans la spire. L’aimant s’immobilise à la position d’équilibre qu’il aurait sans la spire, puisqu’au repos le courant induit est nul.</p>
+
+  <h2>2. Équations couplées.</h2>
+
+  <p>On oriente la spire positivement autour de <span class="lie">\(\overrightarrow{u_z}\),</span> et on note \(z_0\) la cote d’équilibre, où le ressort compense le poids. La relation fondamentale de la dynamique pour l’aimant s’écrit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ m\,\ddot z = -k\,(z - z_0) + F_z \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <p>La spire est le siège de la force électromotrice <span class="lie">\(e\),</span> due au champ de l’aimant, et de l’auto-induction :</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ e = R\,i + L\,\frac{\mathrm di}{\mathrm dt} \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <h2>3. Force électromotrice.</h2>
+
+  <p>Le flux du champ de l’aimant à travers la spire est la circulation de \(\vec A\) le long de la spire. En un point de celle-ci, <span class="lie">\(\vec r = a\,\overrightarrow{u_\rho} - z\,\overrightarrow{u_z}\),</span> et <span class="lie">\(\vec{\mathfrak M} \wedge \vec r = \mathfrak M a\,\overrightarrow{u_\varphi}\).</span> Avec <span class="lie">\(r^2 = a^2 + z^2\),</span></p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \Phi = 2\pi a\,A = \frac{\mu_0\,\mathfrak M\,a^2}{2\,(a^2 + z^2)^{3/2}} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+
+  <p>On en déduit <span class="lie">\(e = -\mathrm d\Phi/\mathrm dt\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ e = f(z)\,\dot z \qquad \text{avec } f(z) = \frac{3\mu_0\,\mathfrak M\,a^2 z}{2\,(a^2 + z^2)^{5/2}} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered} e = f(z)\,\dot z\\[2pt] \text{avec } f(z) = \frac{3\mu_0\,\mathfrak M\,a^2 z}{2\,(a^2 + z^2)^{5/2}} \end{gathered} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <h2>4. Force sur l’aimant.</h2>
+
+  <p>Un dipôle rigide de moment <span class="lie">\(\vec{\mathfrak M}\),</span> dans un champ <span class="lie">\(\vec B\),</span> subit la force <span class="lie">\(\overrightarrow{\mathrm{grad}}\,(\vec{\mathfrak M}\cdot\vec B)\).</span> Ici, sur l’axe, <span class="lie">\(F_z = \mathfrak M\,\mathrm dB_z/\mathrm dz\),</span> avec, puisque <span class="lie">\(\sin^2\alpha = a^2/(a^2 + z^2)\),</span> <span class="lie">\(B_z = \mu_0 i a^2/\left[2\,(a^2 + z^2)^{3/2}\right]\).</span> D’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ F_z = -f(z)\,i = -\frac{3\mu_0\,\mathfrak M\,i}{2a^2}\,\sin^4\alpha\cos\alpha \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  </div>
+
+  <h2>5. Bilan de puissance.</h2>
+
+  <p>On multiplie (1) par \(\dot z\) et (2) par <span class="lie">\(i\).</span> Comme <span class="lie">\(e\,i = f(z)\,\dot z\,i = -F_z\,\dot z\),</span> la somme des deux équations élimine le couplage :</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \frac{\mathrm d}{\mathrm dt}\left[\frac12 m\dot z^2 + \frac12 k\,(z - z_0)^2 + \frac12 L\,i^2\right] = -R\,i^2 \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned} \frac{\mathrm d}{\mathrm dt}\bigg[\frac12 m\dot z^2 + \frac12 k\,(z - z_0)^2 &\\ + \frac12 L\,i^2\bigg] &= -R\,i^2 \end{aligned} \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  </div>
+
+  <p>La somme de l’énergie cinétique de l’aimant, de son énergie potentielle (élastique et de pesanteur) et de l’énergie magnétique de la spire ne diminue que par effet Joule. La puissance \(-F_z\,\dot z\) cédée par l’aimant est intégralement reçue par le circuit : la conversion entre énergie mécanique et énergie électrique se fait sans perte.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="em10_2.html">← EM10.2<span class="titre-exo"> Aimant et bobine</span></a>
+    <a href="em10_4.html">EM10.4<span class="titre-exo"> Spires coulissantes</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

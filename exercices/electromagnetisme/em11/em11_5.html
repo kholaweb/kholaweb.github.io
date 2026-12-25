@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EM11.5 Guide d’ondes — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="EM11.5 Guide d&#x27;ondes rectangulaire : conditions aux limites, modes, pulsation de coupure, vitesses de phase et de groupe, champ magnétique et puissance transportée.">
+<meta name="keywords" content="guide d&#x27;ondes, mode TE, pulsation de coupure, vitesse de phase, vitesse de groupe, puissance transportée, exercice corrigé, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/electromagnetisme/em11/em11_5.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/electromagnetisme/em11/em11_5.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#electromagnetisme">EM11 — Ondes électromagnétiques.</a>
+  <span class="sep">›</span>
+  EM11.5
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Électromagnétisme · EM11.5</p>
+  <h1>Guide d’ondes</h1>
+  <p class="chapeau">Un tuyau métallique rectangulaire guide les ondes au-dessus d’une fréquence de coupure.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Un guide d’ondes est un cylindre métallique creux illimité, d’axe <span class="lie">\((Oz)\),</span> dont la section droite est le rectangle <span class="lie">\(0 \lt x \lt a\),</span> <span class="lie">\(0 \lt y \lt b\).</span> Son intérieur est rempli d’air, assimilé au vide. Les parois sont parfaitement conductrices : les champs \(\vec E\) et \(\vec B\) sont nuls dans le métal.</p>
+
+  <ol class="questions">
+    <li>Montrer que la composante tangentielle du champ électrique et la composante normale du champ magnétique doivent s’annuler sur les parois du guide.</li>
+  </ol>
+
+  <p>On cherche, en notation complexe, un champ électrique de la forme <span class="lie">\(\underline{\vec E} = A(x,y)\,e^{j(\omega t - k_g z)}\,\overrightarrow{u_y}\).</span></p>
+
+  <ol class="questions" style="counter-reset:q 1">
+    <li>Montrer que \(A\) ne dépend pas de <span class="lie">\(y\).</span> Écrire l’équation différentielle vérifiée par \(A(x)\) et montrer que nécessairement <span class="lie">\(k_g^2 \lt \omega^2/c^2\).</span> On pose <span class="lie">\(k_t^2 = \omega^2/c^2 - k_g^2\).</span> Établir les expressions possibles \(A_n(x)\) et la relation de dispersion <span class="lie">\(k_{g,n}(\omega)\),</span> en introduisant un entier <span class="lie">\(n\).</span> La solution associée est le mode <span class="lie">\(n\).</span></li>
+    <li>Faire apparaître une pulsation critique \(\omega_{n,c}\) et discuter la nature des ondes obtenues. Calculer la plus petite fréquence permettant de propager une onde dans un guide pour lequel <span class="lie">\(a = 2b = 5\ \mathrm{cm}\).</span> Pour <span class="lie">\(\omega > \omega_{n,c}\),</span> commenter l’expression du champ, à \(z\) fixé puis à \(x\) fixé. Calculer la vitesse de phase et la vitesse de groupe, et commenter, sachant que la relativité interdit la propagation d’une information à une vitesse supérieure à <span class="lie">\(c\).</span></li>
+    <li>Calculer le champ magnétique du mode \(n\) et vérifier qu’il satisfait aux conditions aux limites. Vérifier qu’il n’est pas transverse et interpréter graphiquement ce fait en décomposant le mode en deux ondes planes progressives.</li>
+    <li>On donne les intégrales sur une section du guide,</li>
+  </ol>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \iint \sin^2\frac{n\pi x}{a}\,\mathrm dx\,\mathrm dy = \iint \cos^2\frac{n\pi x}{a}\,\mathrm dx\,\mathrm dy = \frac{ab}{2} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered} \iint \sin^2\frac{n\pi x}{a}\,\mathrm dx\,\mathrm dy\\ = \iint \cos^2\frac{n\pi x}{a}\,\mathrm dx\,\mathrm dy = \frac{ab}{2} \end{gathered} \]</div>
+  </div>
+
+  <p>Calculer la moyenne temporelle \(\langle P\rangle\) de la puissance qui traverse une section du guide, vérifier qu’elle ne dépend pas de \(z\) et commenter.</p>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <h2>1. Conditions aux limites.</h2>
+
+  <p>La composante tangentielle de \(\vec E\) et la composante normale de \(\vec B\) sont continues à la traversée d’une surface. Les champs étant nuls dans le métal, ces composantes sont nulles sur les parois, du côté de l’air.</p>
+
+  <h2>2. Modes du guide.</h2>
+
+  <p>Dans le vide sans charge, <span class="lie">\(\mathrm{div}\,\vec E = 0\),</span> soit <span class="lie">\(\partial A/\partial y = 0\) :</span> \(A\) ne dépend que de <span class="lie">\(x\).</span> L’équation de d’Alembert donne alors</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ A'' + \left(\frac{\omega^2}{c^2} - k_g^2\right) A = 0 \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+
+  <p>Sur les parois \(x = 0\) et <span class="lie">\(x = a\),</span> le champ, porté par <span class="lie">\(\overrightarrow{u_y}\),</span> est tangentiel : <span class="lie">\(A(0) = A(a) = 0\).</span> Sur les parois \(y = 0\) et <span class="lie">\(y = b\),</span> il est normal et aucune condition ne s’impose. Si <span class="lie">\(k_g^2 \ge \omega^2/c^2\),</span> les solutions de (1), affines ou exponentielles, ne peuvent s’annuler en deux points sans être nulles. Donc <span class="lie">\(k_g^2 \lt \omega^2/c^2\),</span> et <span class="lie">\(A = C\cos k_t x + E_0\sin k_t x\).</span> Les conditions aux limites imposent \(C = 0\) et <span class="lie">\(k_t = n\pi/a\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ A_n(x) = E_0\,\sin\frac{n\pi x}{a} \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ k_{g,n}^2 = \frac{\omega^2}{c^2} - \frac{n^2\pi^2}{a^2} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <p>avec \(n\) entier strictement positif.</p>
+
+  <h2>3. Coupure, vitesses.</h2>
+
+  <p>On pose <span class="lie">\(\omega_{n,c} = n\pi c/a\).</span> Pour <span class="lie">\(\omega > \omega_{n,c}\),</span> \(k_{g,n}\) est réel et l’onde se propage. Pour <span class="lie">\(\omega \lt \omega_{n,c}\),</span> \(k_{g,n}\) est imaginaire : le champ décroît exponentiellement avec <span class="lie">\(z\),</span> sans se propager. Le guide est un filtre passe-haut. La plus petite fréquence propagée est celle de la coupure du mode <span class="lie">\(n = 1\),</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ f_{1,c} = \frac{c}{2a} = 3{,}0\ \mathrm{GHz} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <p>Pour <span class="lie">\(\omega > \omega_{n,c}\),</span> le champ réel s’écrit</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \vec E = E_0\,\sin\frac{n\pi x}{a}\,\cos(\omega t - k_g z)\,\overrightarrow{u_y} \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+
+  <p>À \(z\) fixé, c’est une onde stationnaire suivant <span class="lie">\(x\),</span> avec \(n\) ventres sur la largeur du guide. À \(x\) fixé, c’est une onde progressive suivant <span class="lie">\(z\).</span> Les vitesses de phase et de groupe sont</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ v_\varphi = \frac{c}{\sqrt{1 - \omega_{n,c}^2/\omega^2}} \qquad v_g = \frac{\mathrm d\omega}{\mathrm dk_g} = c\,\sqrt{1 - \frac{\omega_{n,c}^2}{\omega^2}} \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered} v_\varphi = \frac{c}{\sqrt{1 - \omega_{n,c}^2/\omega^2}}\\[2pt] v_g = \frac{\mathrm d\omega}{\mathrm dk_g} = c\,\sqrt{1 - \frac{\omega_{n,c}^2}{\omega^2}} \end{gathered} \]</div>
+    <span class="eq-num">(6)</span>
+  </div>
+  </div>
+
+  <p>La vitesse de phase dépasse \(c\) sans contredire la relativité : une onde monochromatique ne transporte aucune information. L’information voyage avec les paquets d’ondes, à la vitesse de groupe, inférieure à <span class="lie">\(c\).</span></p>
+
+  <h2>4. Champ magnétique.</h2>
+
+  <p>L’équation de Maxwell-Faraday, <span class="lie">\(\overrightarrow{\mathrm{rot}}\,\underline{\vec E} = -j\omega\,\underline{\vec B}\),</span> donne</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \underline B_x = -\frac{k_g E_0}{\omega}\,\sin\frac{n\pi x}{a}\,e^{j(\omega t - k_g z)} \qquad \underline B_z = \frac{j\,n\pi E_0}{a\,\omega}\,\cos\frac{n\pi x}{a}\,e^{j(\omega t - k_g z)} \]</div>
+    <span class="eq-num">(7)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered} \underline B_x = -\frac{k_g E_0}{\omega}\,\sin\frac{n\pi x}{a}\,e^{j(\omega t - k_g z)}\\[2pt] \underline B_z = \frac{j\,n\pi E_0}{a\,\omega}\,\cos\frac{n\pi x}{a}\,e^{j(\omega t - k_g z)} \end{gathered} \]</div>
+    <span class="eq-num">(7)</span>
+  </div>
+  </div>
+
+  <p>et <span class="lie">\(B_y = 0\).</span> La composante normale \(B_x\) s’annule en \(x = 0\) et <span class="lie">\(x = a\),</span> et \(B_y\) est nulle partout : les conditions aux limites sont vérifiées. La composante \(B_z\) n’est pas nulle : le mode n’est pas transverse pour <span class="lie">\(\vec B\).</span> En écrivant le sinus avec des exponentielles,</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \sin k_t x\;e^{j(\omega t - k_g z)} = \frac{1}{2j}\left[e^{j(\omega t + k_t x - k_g z)} - e^{j(\omega t - k_t x - k_g z)}\right] \]</div>
+    <span class="eq-num">(8)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned} \sin k_t x\;e^{j(\omega t - k_g z)} = \frac{1}{2j}\Big[ & e^{j(\omega t + k_t x - k_g z)}\\ &- e^{j(\omega t - k_t x - k_g z)}\Big] \end{aligned} \]</div>
+    <span class="eq-num">(8)</span>
+  </div>
+
+  <p>le mode apparaît comme la superposition de deux ondes planes progressives, de vecteurs d’onde \(\mp k_t\,\overrightarrow{u_x} + k_g\,\overrightarrow{u_z}\) et de norme <span class="lie">\(\omega/c\).</span> Elles font avec l’axe l’angle \(\theta\) tel que \(\cos\theta = c\,k_g/\omega\) et se réfléchissent alternativement sur les parois \(x = 0\) et <span class="lie">\(x = a\).</span> Le champ magnétique de chacune, perpendiculaire à son propre vecteur d’onde, a une composante suivant <span class="lie">\(z\).</span></p>
+
+  <figure class="schema" style="--l:39.1rem">
+<svg role="img" aria-label="Trajet en zigzag d’une onde plane entre les parois x = 0 et x = a du guide ; son vecteur d’onde fait l’angle thêta avec l’axe z. Sur un trajet montant et un trajet descendant, le champ magnétique B, perpendiculaire au vecteur d’onde, et sa composante suivant z." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 137.22 51.3"><g transform="translate(15.101 42.3)"><line class="ks-s" x1="104.8" y1="6" x2="108" y2="2.8"/><line class="ks-s" x1="101.6" y1="6" x2="107.6" y2="0"/><line class="ks-s" x1="98.4" y1="6" x2="104.4" y2="0"/><line class="ks-s" x1="95.2" y1="6" x2="101.2" y2="0"/><line class="ks-s" x1="92" y1="6" x2="98" y2="0"/><line class="ks-s" x1="88.8" y1="6" x2="94.8" y2="0"/><line class="ks-s" x1="85.6" y1="6" x2="91.6" y2="0"/><line class="ks-s" x1="82.4" y1="6" x2="88.4" y2="0"/><line class="ks-s" x1="79.2" y1="6" x2="85.2" y2="0"/><line class="ks-s" x1="76" y1="6" x2="82" y2="0"/><line class="ks-s" x1="72.8" y1="6" x2="78.8" y2="0"/><line class="ks-s" x1="69.6" y1="6" x2="75.6" y2="0"/><line class="ks-s" x1="66.4" y1="6" x2="72.4" y2="0"/><line class="ks-s" x1="63.2" y1="6" x2="69.2" y2="0"/><line class="ks-s" x1="60" y1="6" x2="66" y2="0"/><line class="ks-s" x1="56.8" y1="6" x2="62.8" y2="0"/><line class="ks-s" x1="53.6" y1="6" x2="59.6" y2="0"/><line class="ks-s" x1="50.4" y1="6" x2="56.4" y2="0"/><line class="ks-s" x1="47.2" y1="6" x2="53.2" y2="0"/><line class="ks-s" x1="44" y1="6" x2="50" y2="0"/><line class="ks-s" x1="40.8" y1="6" x2="46.8" y2="0"/><line class="ks-s" x1="37.6" y1="6" x2="43.6" y2="0"/><line class="ks-s" x1="34.4" y1="6" x2="40.4" y2="0"/><line class="ks-s" x1="31.2" y1="6" x2="37.2" y2="0"/><line class="ks-s" x1="28" y1="6" x2="34" y2="0"/><line class="ks-s" x1="24.8" y1="6" x2="30.8" y2="0"/><line class="ks-s" x1="21.6" y1="6" x2="27.6" y2="0"/><line class="ks-s" x1="18.4" y1="6" x2="24.4" y2="0"/><line class="ks-s" x1="15.2" y1="6" x2="21.2" y2="0"/><line class="ks-s" x1="12" y1="6" x2="18" y2="0"/><line class="ks-s" x1="8.8" y1="6" x2="14.8" y2="0"/><line class="ks-s" x1="5.6" y1="6" x2="11.6" y2="0"/><line class="ks-s" x1="2.4" y1="6" x2="8.4" y2="0"/><line class="ks-s" x1="-0.8" y1="6" x2="5.2" y2="0"/><line class="ks-s" x1="-4" y1="6" x2="2" y2="0"/><line class="ks-s" x1="-4" y1="2.8" x2="-1.2" y2="0"/><path d="M -4.000 0.000 L 108.000 0.000" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/><line class="ks-s" x1="104.8" y1="-28" x2="108" y2="-31.2"/><line class="ks-s" x1="101.6" y1="-28" x2="107.6" y2="-34"/><line class="ks-s" x1="98.4" y1="-28" x2="104.4" y2="-34"/><line class="ks-s" x1="95.2" y1="-28" x2="101.2" y2="-34"/><line class="ks-s" x1="92" y1="-28" x2="98" y2="-34"/><line class="ks-s" x1="88.8" y1="-28" x2="94.8" y2="-34"/><line class="ks-s" x1="85.6" y1="-28" x2="91.6" y2="-34"/><line class="ks-s" x1="82.4" y1="-28" x2="88.4" y2="-34"/><line class="ks-s" x1="79.2" y1="-28" x2="85.2" y2="-34"/><line class="ks-s" x1="76" y1="-28" x2="82" y2="-34"/><line class="ks-s" x1="72.8" y1="-28" x2="78.8" y2="-34"/><line class="ks-s" x1="69.6" y1="-28" x2="75.6" y2="-34"/><line class="ks-s" x1="66.4" y1="-28" x2="72.4" y2="-34"/><line class="ks-s" x1="63.2" y1="-28" x2="69.2" y2="-34"/><line class="ks-s" x1="60" y1="-28" x2="66" y2="-34"/><line class="ks-s" x1="56.8" y1="-28" x2="62.8" y2="-34"/><line class="ks-s" x1="53.6" y1="-28" x2="59.6" y2="-34"/><line class="ks-s" x1="50.4" y1="-28" x2="56.4" y2="-34"/><line class="ks-s" x1="47.2" y1="-28" x2="53.2" y2="-34"/><line class="ks-s" x1="44" y1="-28" x2="50" y2="-34"/><line class="ks-s" x1="40.8" y1="-28" x2="46.8" y2="-34"/><line class="ks-s" x1="37.6" y1="-28" x2="43.6" y2="-34"/><line class="ks-s" x1="34.4" y1="-28" x2="40.4" y2="-34"/><line class="ks-s" x1="31.2" y1="-28" x2="37.2" y2="-34"/><line class="ks-s" x1="28" y1="-28" x2="34" y2="-34"/><line class="ks-s" x1="24.8" y1="-28" x2="30.8" y2="-34"/><line class="ks-s" x1="21.6" y1="-28" x2="27.6" y2="-34"/><line class="ks-s" x1="18.4" y1="-28" x2="24.4" y2="-34"/><line class="ks-s" x1="15.2" y1="-28" x2="21.2" y2="-34"/><line class="ks-s" x1="12" y1="-28" x2="18" y2="-34"/><line class="ks-s" x1="8.8" y1="-28" x2="14.8" y2="-34"/><line class="ks-s" x1="5.6" y1="-28" x2="11.6" y2="-34"/><line class="ks-s" x1="2.4" y1="-28" x2="8.4" y2="-34"/><line class="ks-s" x1="-0.8" y1="-28" x2="5.2" y2="-34"/><line class="ks-s" x1="-4" y1="-28" x2="2" y2="-34"/><line class="ks-s" x1="-4" y1="-31.2" x2="-1.2" y2="-34"/><path d="M -4.000 -28.000 L 108.000 -28.000" fill="none" stroke="currentColor" stroke-width="0.9" stroke-linecap="round"/><line class="ks-s" x1="-4" y1="0" x2="116.31" y2="0"/><polygon fill="currentColor" points="118,0 116.31,0.929 116.31,-0.929"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(119.679 1.1) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-10" y1="8" x2="-10" y2="-38.31"/><polygon fill="currentColor" points="-10,-40 -9.07,-38.31 -10.93,-38.31"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(-8.018 -38.5) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-11" y1="0" x2="-9" y2="0"/><g fill="currentColor"><path d="M460 320C460 400 455 480 420 554C374 650 292 666 250 666C190 666 117 640 76 547C44 478 39 400 39 320C39 245 43 155 84 79C127 -2 200 -22 249 -22C303 -22 379 -1 423 94C455 163 460 241 460 320ZM377 332C377 257 377 189 366 125C351 30 294 0 249 0C210 0 151 25 133 121C122 181 122 273 122 332C122 396 122 462 130 516C149 635 224 644 249 644C282 644 348 626 367 527C377 471 377 395 377 332Z" transform="translate(-14.082 1.1) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-11" y1="-28" x2="-9" y2="-28"/><g fill="currentColor"><path d="M525 143C525 153 517 153 510 153C498 153 497 152 491 130C477 74 458 11 424 11C398 11 398 38 398 52C398 59 398 75 405 103L473 375C477 389 477 391 477 396C477 417 460 422 450 422C418 422 411 388 410 383C391 426 359 442 327 442C216 442 98 290 98 144C98 59 144 -11 219 -11C255 -11 299 10 339 59C350 10 387 -11 422 -11C459 -11 480 14 495 45C513 83 525 143 525 143ZM346 124C338 92 276 11 221 11C174 11 166 70 166 100C166 150 197 267 215 309C240 370 286 420 327 420C371 420 396 368 396 326C396 326 395 319 393 313Z" transform="translate(-14.101 -26.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="24" y2="-28"/><line class="ks-s" x1="0" y1="0" x2="13.78" y2="-16.077"/><polygon fill="currentColor" points="14.88,-17.36 14.486,-15.472 13.074,-16.682"/><line class="ks-s" x1="24" y1="-28" x2="48" y2="0"/><line class="ks-s" x1="24" y1="-28" x2="37.78" y2="-11.923"/><polygon fill="currentColor" points="38.88,-10.64 37.074,-11.318 38.486,-12.528"/><line class="ks-s" x1="48" y1="0" x2="72" y2="-28"/><line class="ks-s" x1="48" y1="0" x2="61.78" y2="-16.077"/><polygon fill="currentColor" points="62.88,-17.36 62.486,-15.472 61.074,-16.682"/><line class="ks-s" x1="72" y1="-28" x2="96" y2="0"/><line class="ks-s" x1="72" y1="-28" x2="85.78" y2="-11.923"/><polygon fill="currentColor" points="86.88,-10.64 85.074,-11.318 86.486,-12.528"/><g fill="currentColor"><path d="M484 143C484 153 476 153 469 153C457 153 456 152 450 130C437 79 418 11 374 11C347 11 345 34 345 54C345 77 352 105 353 110C358 131 358 132 358 145C358 213 288 240 225 249C248 263 269 284 296 315C348 374 387 420 437 420C456 420 464 408 464 408C422 401 417 366 417 358C417 345 426 326 452 326C474 326 502 344 502 382C502 408 484 442 439 442C386 442 343 400 309 360C252 294 236 278 201 261L303 669C304 672 306 682 306 682C306 691 300 694 292 694C289 694 279 693 276 692L177 684C165 683 154 682 154 663C154 652 164 652 178 652C226 652 228 645 228 635C228 632 225 618 225 618L77 28C76 26 75 15 75 15C75 4 84 -11 103 -11C133 -11 140 17 142 26L193 229C230 224 294 203 294 145C294 138 294 134 291 120C287 103 287 96 287 86C287 14 334 -11 371 -11C415 -11 437 22 448 41C470 79 484 140 484 143Z" transform="translate(11.069 -17.86) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="18" y2="0"/><path class="ks-s" d="M 9.000 -0.000 A 9.000 9.000 0 0 0 5.857 -6.833"/><g fill="currentColor"><path d="M455 500C455 566 437 705 335 705C196 705 42 423 42 194C42 100 71 -11 162 -11C303 -11 455 276 455 500ZM389 562C389 513 381 462 357 363H148C165 427 185 507 225 578C252 627 289 683 334 683C383 683 389 619 389 562ZM348 331C337 285 316 200 278 128C243 60 205 11 162 11C129 11 108 40 108 133C108 175 114 233 140 331Z" transform="translate(10.075 -3.914) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="56.4" y1="-9.8" x2="49.331" y2="-15.859"/><polygon fill="currentColor" points="48.048,-16.959 49.936,-16.565 48.726,-15.153"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(44.806 -18.059) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="56.4" y1="-9.8" x2="49.738" y2="-9.8"/><polygon fill="currentColor" points="48.048,-9.8 49.738,-10.729 49.738,-8.87"/><line class="ks-s ks-d" x1="48.048" y1="-9.8" x2="48.048" y2="-16.959"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(42.858 -7.9) scale(0.003528 -0.003528)"/><path d="M401 187H376C367 69 346 25 230 25H112L390 401C399 412 399 414 399 418C399 431 391 431 373 431H53L42 270H67C73 372 92 409 202 409H316L37 32C28 21 28 19 28 14C28 0 35 0 54 0H384Z" transform="translate(45.342 -7.194) scale(0.002469 -0.002469)"/></g><line class="ks-s" x1="82.8" y1="-15.4" x2="75.731" y2="-9.341"/><polygon fill="currentColor" points="74.448,-8.241 75.126,-10.047 76.336,-8.635"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(71.206 -4.941) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="82.8" y1="-15.4" x2="76.138" y2="-15.4"/><polygon fill="currentColor" points="74.448,-15.4 76.138,-16.33 76.138,-14.471"/><line class="ks-s ks-d" x1="74.448" y1="-15.4" x2="74.448" y2="-8.241"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(69.258 -15.1) scale(0.003528 -0.003528)"/><path d="M401 187H376C367 69 346 25 230 25H112L390 401C399 412 399 414 399 418C399 431 391 431 373 431H53L42 270H67C73 372 92 409 202 409H316L37 32C28 21 28 19 28 14C28 0 35 0 54 0H384Z" transform="translate(71.742 -14.394) scale(0.002469 -0.002469)"/></g></g></svg>
+  </figure>
+
+  <p>L’énergie avance suivant l’axe à la vitesse <span class="lie">\(c\cos\theta = v_g\),</span> tandis que la trace d’un plan d’onde sur l’axe avance à la vitesse <span class="lie">\(c/\cos\theta = v_\varphi\).</span></p>
+
+  <h2>5. Puissance transportée.</h2>
+
+  <p>La composante suivant \(z\) du vecteur de Poynting a pour moyenne</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \langle \Pi_z\rangle = -\frac{\mathrm{Re}(\underline E_y\,\underline B_x^*)}{2\mu_0} = \frac{k_g E_0^2}{2\mu_0\,\omega}\,\sin^2\frac{n\pi x}{a} \]</div>
+    <span class="eq-num">(9)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned} \langle \Pi_z\rangle &= -\frac{\mathrm{Re}(\underline E_y\,\underline B_x^*)}{2\mu_0}\\ &= \frac{k_g E_0^2}{2\mu_0\,\omega}\,\sin^2\frac{n\pi x}{a} \end{aligned} \]</div>
+    <span class="eq-num">(9)</span>
+  </div>
+
+  <p>d’où, en intégrant sur la section,</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \langle P\rangle = \frac{k_g\,E_0^2\,a b}{4\mu_0\,\omega} \]</div>
+    <span class="eq-num">(10)</span>
+  </div>
+  </div>
+
+  <p>Elle ne dépend pas de <span class="lie">\(z\) :</span> l’onde n’est pas atténuée. C’est la conséquence du modèle du conducteur parfait, dont les parois n’absorbent aucune énergie, le champ électrique tangentiel y étant nul.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="em11_4.html">← EM11.4<span class="titre-exo"> Modes TM</span></a>
+    <a href="em11_6.html">EM11.6<span class="titre-exo"> Ondes et plasma</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

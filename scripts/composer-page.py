@@ -228,7 +228,16 @@ def cible(voisin, discipline, chapitre):
 
 
 # titres abrégés de la navigation, quand le titre entier ne tient pas sur la ligne
-TITRES_COURTS = {'E2.4': 'Superposition des états', 'E2.16': 'Pont de Wheatstone',
+TITRES_COURTS = {'EM11.1': 'Onde entre deux plans', 'EM11.2': 'Onde stationnaire', 'EM11.3': 'Réflexion métallique',
+                 'EM11.4': 'Modes TM', 'EM11.6': 'Ondes et plasma', 'EM11.7': 'Dispersion plasma',
+                 'EM8.1': 'Champ d’une spire', 'EM10.1': 'Cadre et fil infini', 'EM10.2': 'Aimant et bobine',
+                 'EM10.3': 'Aimant suspendu', 'EM10.4': 'Spires coulissantes', 'EM10.5': 'Aimant retourné',
+                 'EM10.6': 'Spire supraconductrice', 'EM10.7': 'Spire carrée',
+                 'MF5.1': 'Plaque oscillante', 'MF5.2': 'Cylindre oscillant', 'MF7.2': 'Tuyau d’évacuation',
+                 'MF7.3': 'Chariot et jet', 'MF7.4': 'Déflexion d’un jet',
+                 'MS1.2': 'Plateau circulaire', 'MS1.3': 'Tiges articulées', 'MS1.4': 'Disque et losange',
+                 'MS2.2': 'Cylindre et arête', 'MS2.3': 'Tapis roulant', 'MS3.1': 'Deux barres', 'MS3.2': 'Cerceau lesté',
+                 'MS3.3': 'Volant sur un guide', 'E2.4': 'Superposition des états', 'E2.16': 'Pont de Wheatstone',
                  'E3.2': 'Facteur de qualité', 'E3.4': 'Circuit de Wien',
                  'E3.10': 'Réponse à un échelon', 'E4.6': 'Courants d’un circuit RLC', 'E4.8': 'Courant dans une maille', 'E3.12': 'Décharge dans un RLC',
                  'M1.3': 'Pourtour plan', 'M1.7': 'Point sur une parabole', 'M1.8': 'Spirale sur un cône',

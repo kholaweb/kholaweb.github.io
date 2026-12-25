@@ -1,0 +1,60 @@
+@meta
+titre: Retournement d'un aimant devant une spire
+chapeau: On retourne un aimant placé sur l'axe d'une spire : le courant induit selon la rapidité du retournement.
+description: EM10.5 Dipôle magnétique retourné sur l'axe d'une spire inductive : calcul direct du flux et courant induit en fonction du temps.
+motscles: induction, auto-inductance, dipôle magnétique, flux, circuit RL, régime transitoire, exercice corrigé, kholaweb
+marge: non
+
+@enonce
+
+Un dipôle magnétique de moment \(\vec{\mathfrak M} = \mathfrak M\,\overrightarrow{u_z}\) est placé en un point \(P\) de l'axe \((Oz)\) d'une spire \(S\), de centre \(O\), de rayon \(a\), de résistance \(R\) et d'auto-inductance \(L\). On pose \(\tau = L/R\) et \(d = PO\).
+
+@fig EM10_5_enon_img1.svg | Dipôle placé en P sur l'axe de la spire de centre O et de rayon a, à la distance d.
+
+On donne les composantes, en coordonnées sphériques de centre \(P\) et d'axe \(Pz\), du champ créé par le dipôle :
+
+@eq
+B_r = \frac{\mu_0}{4\pi}\,\frac{2\mathfrak M\cos\theta}{r^3} \qquad B_\theta = \frac{\mu_0}{4\pi}\,\frac{\mathfrak M\sin\theta}{r^3} \qquad B_\varphi = 0
+~~~
+\begin{gathered} B_r = \frac{\mu_0}{4\pi}\,\frac{2\mathfrak M\cos\theta}{r^3}\\[2pt] B_\theta = \frac{\mu_0}{4\pi}\,\frac{\mathfrak M\sin\theta}{r^3} \qquad B_\varphi = 0 \end{gathered}
+
+@q On note \(\Phi = K\,\mathfrak M\) le flux du champ du dipôle à travers la spire. Déterminer \(K\), en fonction de \(\mu_0\), \(a\) et \(d\), par un calcul direct du flux. On choisira avec attention la surface d'intégration qui s'appuie sur la spire.
+
+@q Initialement, \(\mathfrak M = \mathfrak M_0 > 0\) et il n'y a pas de courant. À partir de \(t = 0\), on retourne le dipôle de telle façon que \(\mathfrak M(t) = \mathfrak M_0\left(2e^{-t/\tau'} - 1\right)\). Déterminer le courant \(i(t)\) dans la spire. On posera \(\Phi_0 = K\,\mathfrak M_0\).
+
+@corrige
+
+@h2 1. Coefficient \(K\).
+
+Le flux ne dépend que du contour, pas de la surface choisie. On prend la calotte sphérique de centre \(P\) qui s'appuie sur la spire : son rayon est \(r = \sqrt{a^2 + d^2}\), et sa normale est \(\vec e_r\). Seule la composante \(B_r\) contribue. L'élément de surface est \(2\pi r^2\sin\theta\,\mathrm d\theta\), et \(\theta\) varie de \(0\) à \(\theta_0\), tel que \(\sin\theta_0 = a/r\) :
+
+@eq(1)
+\Phi = \int_0^{\theta_0} \frac{\mu_0\,\mathfrak M\cos\theta}{2\pi r^3}\,2\pi r^2\sin\theta\,\mathrm d\theta = \frac{\mu_0\,\mathfrak M}{2r}\,\sin^2\theta_0
+~~~
+\begin{aligned} \Phi &= \int_0^{\theta_0} \frac{\mu_0\,\mathfrak M\cos\theta}{2\pi r^3}\,2\pi r^2\sin\theta\,\mathrm d\theta\\ &= \frac{\mu_0\,\mathfrak M}{2r}\,\sin^2\theta_0 \end{aligned}
+
+d'où
+
+@res(2)
+K = \frac{\mu_0\,a^2}{2\,(a^2 + d^2)^{3/2}}
+
+@h2 2. Courant induit.
+
+On oriente la spire positivement autour de \(\overrightarrow{u_z}\). La force électromotrice due au dipôle est \(-K\,\mathrm d\mathfrak M/\mathrm dt\). L'équation de la spire, avec son auto-inductance, s'écrit
+
+@eq
+L\,\frac{\mathrm di}{\mathrm dt} + R\,i = -K\,\frac{\mathrm d\mathfrak M}{\mathrm dt}
+
+soit
+
+@eq(3)
+\frac{\mathrm di}{\mathrm dt} + \frac{i}{\tau} = \frac{2\Phi_0}{L\,\tau'}\,e^{-t/\tau'}
+
+La condition initiale est \(i(0) = 0\). Pour \(\tau' \ne \tau\), la somme d'une solution particulière, proportionnelle à \(e^{-t/\tau'}\), et de la solution générale de l'équation sans second membre, donne
+
+@res(4)
+i(t) = \frac{2\Phi_0}{R\,(\tau' - \tau)}\left(e^{-t/\tau'} - e^{-t/\tau}\right)
+
+Pour \(\tau' = \tau\), on obtient \(i(t) = \dfrac{2\Phi_0}{L\,\tau}\,t\,e^{-t/\tau}\). Dans tous les cas le courant est positif : il tend à maintenir le flux qui diminue.
+
+Deux cas extrêmes éclairent ce résultat. Pour un retournement très rapide, \(\tau' \ll \tau\), le courant monte presque aussitôt à \(2\Phi_0/L\), ce qui conserve le flux total, puis décroît avec la constante de temps \(\tau\). Pour un retournement très lent, \(\tau' \gg \tau\), l'auto-inductance n'intervient plus, sauf pendant les premiers instants, de l'ordre de \(\tau\) : \(i \approx (2\Phi_0/R\tau')\,e^{-t/\tau'}\). La charge totale qui traverse une section du fil, \(2\Phi_0/R\), est la même dans tous les cas.
