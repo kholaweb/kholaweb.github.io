@@ -63,14 +63,67 @@ nul('M1.5 v', sqrt(vx ** 2 + vy ** 2) - sqrt(2) * a * w * exp(q))
 nul('M1.5 s', D(sqrt(2) * a * (exp(q) - 1), t) - sqrt(2) * a * w * exp(q))
 pol = polaire(r, q)
 nul('M1.5 ar', pol[2]); nul('M1.5 aq', pol[3] - 2 * a * w ** 2 * exp(q))
-# M1.6
-r = b * exp(-t / tau)
-p = polaire(r, q)
-for nom, e, f in zip(('vr', 'vq', 'ar', 'aq'), p,
-                     (-r / tau, r * w, r * (1 / tau ** 2 - w ** 2), -2 * w * r / tau)):
-    nul('M1.6 ' + nom, e - f)
-nul('M1.6 cos', p[0] / sqrt(p[0] ** 2 + p[1] ** 2) - cos(pi - sp.atan(w * tau)))
-nul('M1.6 sin', p[1] / sqrt(p[0] ** 2 + p[1] ** 2) - sin(pi - sp.atan(w * tau)))
+# M1.6 (réécrit) : mobiles qui se poursuivent
+def _m1_6():
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+    from math import cos, sin, sqrt, exp, pi, log, atan, atan2
+    def proche(nom, a, b, tol=1e-6):
+        vrai(nom, abs(a - b) <= tol * max(1, abs(b)), '%r / %r' % (a, b))
+    def rk4(f, y, t1, n=4000):
+        h, t = t1 / n, 0.0
+        for _ in range(n):
+            k1 = f(t, y)
+            k2 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k1)])
+            k3 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k2)])
+            k4 = f(t + h, [u + h * k for u, k in zip(y, k3)])
+            y = [u + h / 6 * (a + 2 * b + 2 * c + d) for u, a, b, c, d in zip(y, k1, k2, k3, k4)]
+            t += h
+        return y
+    from verif_reseau import vrai
+    def poursuite(N, c, v, frac_t, n=20000):
+        T = c / (v * (1 - cos(2 * pi / N)))
+        r0 = c / (2 * sin(pi / N))
+        etat = []
+        for i in range(N):
+            etat += [r0 * cos(2 * pi * i / N), r0 * sin(2 * pi * i / N)]
+        def f(t, y):
+            out = []
+            for i in range(N):
+                j = (i + 1) % N
+                dx, dy = y[2 * j] - y[2 * i], y[2 * j + 1] - y[2 * i + 1]
+                d = math.hypot(dx, dy)
+                out += [v * dx / d, v * dy / d]
+            return out
+        return T, r0, rk4(f, etat, frac_t * T, n)
+    c, v = 2.0, 0.5
+    T, r0, y = poursuite(4, c, v, 0.9)
+    proche('M1.6 T', T, c / v)
+    r = math.hypot(y[0], y[1])
+    proche('M1.6 r(t)', r, (c - v * 0.9 * T) / sqrt(2), 1e-6)
+    th = math.atan2(y[1], y[0])
+    att = math.log(c / (c - v * 0.9 * T))
+    proche('M1.6 theta', (th - att + pi) % (2 * pi) - pi + 1, 1.0, 1e-6)
+    proche('M1.6 carré', math.hypot(y[2] - y[0], y[3] - y[1]), c - v * 0.9 * T, 1e-6)
+    # accélération : dérivées numériques de la trajectoire analytique
+    pos = lambda t: ((c - v * t) / sqrt(2) * cos(math.log(c / (c - v * t))), (c - v * t) / sqrt(2) * sin(math.log(c / (c - v * t))))
+    t_, h = 1.3, 1e-4
+    p0, pm, pp = pos(t_), pos(t_ - h), pos(t_ + h)
+    vit = [(pp[i] - pm[i]) / (2 * h) for i in (0, 1)]
+    acc = [(pp[i] - 2 * p0[i] + pm[i]) / h**2 for i in (0, 1)]
+    rr = math.hypot(*p0); ur = (p0[0] / rr, p0[1] / rr); ut = (-ur[1], ur[0])
+    proche('M1.6 v', math.hypot(*vit), v, 1e-5)
+    proche('M1.6 ar', acc[0] * ur[0] + acc[1] * ur[1], -v**2 / (2 * rr), 1e-4)
+    proche('M1.6 at', acc[0] * ut[0] + acc[1] * ut[1], -v**2 / (2 * rr), 1e-4)
+    proche('M1.6 a perp v', acc[0] * vit[0] + acc[1] * vit[1] + 1, 1.0, 1e-4)
+    for N in (3, 6):
+        T, r0, y = poursuite(N, c, v, 0.8)
+        proche('M1.6 N=%d' % N, math.hypot(y[0], y[1]), r0 * 0.2, 1e-5)
+    proche('M1.6 T3', c / (v * (1 - cos(2 * pi / 3))), 2 * c / (3 * v))
+    proche('M1.6 T6', c / (v * (1 - cos(pi / 3))), 2 * c / v)
+
+
+_m1_6()
 # M1.7
 q7 = 4 * sp.atan(exp(k * t / 2)) - pi
 r = a / cos(q7 / 2) ** 2

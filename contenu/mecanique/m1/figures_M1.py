@@ -146,8 +146,43 @@ def spirale(nom, f, t0, t1, th, vit=None, box=None, point='M'):
 
 
 spirale('M1_5_cor_img1', lambda t: 4 * exp(t), -5, 2.45, 1.15, box=(-42, 30, -14, 36))
-spirale('M1_6_cor_img1', lambda t: 30 * exp(-t / 1.8), 0, 9, 0.7, vit=(-1 / 1.8, 1.0), box=(-18, 38, -18, 30), point='A')
 spirale('M1_11_cor_img1', lambda t: 4 * exp(t), -5, 2.45, 1.15, box=(-42, 30, -14, 36))
+
+# M1.6 (réécrit) : quatre mobiles en poursuite
+r6 = 24.0
+S = [(r6, 0), (0, r6), (-r6, 0), (0, -r6)]
+d = Dessin()
+for i in range(4):
+    p, q = S[i], S[(i + 1) % 4]
+    d.fil(pt(*p), pt(*q), pointille=True)
+    v = (p[0] + .42 * (q[0] - p[0]), p[1] + .42 * (q[1] - p[1]))
+    vect(d, p, v, kc.PRUNE)
+    nom_vecteur(d, ((p[0] + v[0]) / 2 * 1.3, (p[1] + v[1]) / 2 * 1.3), 'v')
+for p, nom, dx, dy, anc in zip(S, ('A_1', 'A_2', 'A_3', 'A_4'), (2.4, 0, -2.4, 0), (-.6, 3.4, -.6, -4.2), ('start', 'middle', 'end', 'middle')):
+    disque(d, p); d.texte(p[0] + dx, -(p[1] + dy) + 1.0, nom, anc)
+d.fleche(pt(0, 0), pt(r6 + 14, 0)); d.texte(r6 + 15, 3.2, 'x', 'start')
+disque(d, (0, 0), .7); d.texte(-1.4, 3.6, 'O', 'end')
+d.save('M1_6_enon_img1', F)
+
+d = Dessin()
+r6, th0 = 30.0, .55
+S = [(r6 * cos(i * PI / 2), r6 * sin(i * PI / 2)) for i in range(4)]
+for i in range(4):
+    d.fil(pt(*S[i]), pt(*S[(i + 1) % 4]), pointille=True)
+for i in range(4):
+    courbe(d, lambda t: (r6 * exp(-t) * cos(t + i * PI / 2), r6 * exp(-t) * sin(t + i * PI / 2)), 0, 7, 900)
+M = [(r6 * exp(-th0) * cos(th0 + i * PI / 2), r6 * exp(-th0) * sin(th0 + i * PI / 2)) for i in range(4)]
+for i in range(4):
+    d.fil(pt(*M[i]), pt(*M[(i + 1) % 4]))
+    disque(d, M[i], .9); disque(d, S[i], .9)
+d.fil(pt(0, 0), pt(*M[0]), pointille=True)
+d.fleche(pt(0, 0), pt(r6 + 10, 0)); d.texte(r6 + 11, 3.2, 'x', 'start')
+arc(d, (0, 0), 8, 0, th0, 'θ', 2.2)
+d.texte(12.6, -11.4, 'A_1', 'middle')
+d.texte(-1.6, 3.6, 'O', 'end')
+d.save('M1_6_cor_img1', F)
+
+
 
 # M1.7 : parabole
 a = 11.0

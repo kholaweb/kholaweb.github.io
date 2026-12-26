@@ -150,32 +150,59 @@ arc(d, (0, 0), 8, PI / 2, PI / 2 - th, 'θ', 2.4)
 d.texte(-1.8, 1.4, 'O', 'end')
 d.save('M2_4_enon_img1', F)
 
-# M2.5 : tir avec frottement
-tau, v0, al, g = 1.0, 22.0, .95, 10.0
-traj = lambda t: (1.9 * tau * v0 * cos(al) * (1 - exp(-t / tau)), 1.9 * (tau * (v0 * sin(al) + g * tau) * (1 - exp(-t / tau)) - g * tau * t))
+# M2.5 (réécrit) : gouttelette lancée horizontalement, puis plan des vitesses
 d = Dessin()
-xa = 1.9 * tau * v0 * cos(al)
-axes(d, -4, xa + 14, -16, 30, 'x', 'z')
-courbe(d, traj, 0, 3.4)
-ligne(d, (xa, -16), (xa, 28), True)
-vect(d, (0, 0), (10 * cos(al), 10 * sin(al)), kc.PRUNE)
-nom_vecteur(d, (2.6, 9.6), 'v_o', ancre='end')
-arc(d, (0, 0), 5, 0, al, 'α', 2.0)
-d.texte(xa, 19.6, 'x = 1/K_3' if False else '`1/`K_3', 'middle')
+H8 = 34.0
+d.fleche(pt(-6, 0), pt(52, 0)); d.texte(53, 3, 'x', 'start')
+d.fleche(pt(0, 0), pt(0, H8 + 12)); d.texte(1.6, -H8 - 9, 'z', 'start')
+d.texte(-1.6, 3.6, 'O', 'end')
+courbe(d, lambda t: (13 * (1 - exp(-t)), H8 - 3.9 * (t - (1 - exp(-t)))), 0, 9.6)
+disque(d, (0, H8), 1.3); d.texte(-2.2, -H8 + 1.0, 'A', 'end')
+vect(d, (0, H8), (18, H8), kc.PRUNE)
+nom_vecteur(d, (16, H8 + 3.0), 'v_o', ancre='start')
+d.fleche(pt(-8, H8 / 2), pt(-8, H8)); d.fleche(pt(-8, H8 / 2), pt(-8, 0)); d.texte(-10, -H8 / 2 + 1, 'H', 'end')
+pesanteur(d, 40, H8)
+d.save('M2_5_enon_img1', F)
+
+d = Dessin()
+v0x, vl = 40.0, 22.0
+ligne(d, (v0x, 0), (0, -vl), True)
+vect(d, (0, 0), (v0x, 0), kc.PRUNE); nom_vecteur(d, (v0x / 2, 2.6), 'v_o')
+vect(d, (0, 0), (0, -vl), kc.PRUNE); nom_vecteur(d, (-4.4, -vl / 2), 'g'); d.texte(-1.2, vl / 2 + 1.1, 'τ', 'end')
+lam = .45
+vect(d, (0, 0), (v0x * lam, -vl * (1 - lam)), kc.VIEUX_ROSE); nom_vecteur(d, (v0x * lam / 2 + 1.0, -vl * (1 - lam) / 2 - 3.6), 'v')
+u5 = (-v0x / sqrt(v0x**2 + vl**2), -vl / sqrt(v0x**2 + vl**2))
+m5 = (v0x * .76, -vl * .24)
+d.fleche(pt(m5[0] - 3.5 * u5[0], m5[1] - 3.5 * u5[1]), pt(m5[0] + 3.5 * u5[0], m5[1] + 3.5 * u5[1]))
+disque(d, (0, 0), .7)
 d.save('M2_5_cor_img1', F)
 
-# M2.6 : force centrale amortie
+
+# M2.6 (réécrit) : dispositif, puis trajectoire et traversées de l'axe Oy
 d = Dessin()
-a = 28.0
-sp = lambda t: (a * exp(-t / 4.5) * cos(PI / 2 + t), a * exp(-t / 4.5) * sin(PI / 2 + t))
-axes(d, -26, 26, -20, 36)
-courbe(d, sp, 0, 8, 900)
-d.point(pt(0, a), 'P_o', 'hd', 1.4)
-P = sp(1.0)
+axes(d, -34, 30, -8, 34, 'x', 'y')
+disque(d, (0, 24)); d.texte(2.0, -26.4, 'P_o', 'start')
+vect(d, (0, 24), (-17, 24), kc.PRUNE); nom_vecteur(d, (-13, 27.2), 'v_o')
+P = (-21.0, 10.0)
 ligne(d, (0, 0), P, True)
-d.point(pt(*P), 'P', 'hg', 1.4)
-arc(d, (0, 0), 14, 0, PI / 2 + 1.0, 'θ', 2.2)
+disque(d, P); d.texte(P[0] - 1.6, -P[1] - 1.8, 'P', 'end')
+vect(d, P, (P[0] + 9.0, P[1] - 4.3)); nom_vecteur(d, (P[0] + 11.6, P[1] - 1.6), 'F')
+vect(d, P, (P[0] - 3.0, P[1] - 7.5), kc.PRUNE); nom_vecteur(d, (P[0] - 5.4, P[1] - 7.0), 'v')
+vect(d, P, (P[0] + 2.0, P[1] + 5.0)); nom_vecteur(d, (P[0] + 3.8, P[1] + 6.6), "F'")
+d.save('M2_6_enon_img1', F)
+
+d = Dessin()
+a6, A6, tau6 = 34.0, 24.0, 2.6
+tr = lambda t: (-A6 * exp(-t / (2 * tau6)) * sin(t), a6 * exp(-t / (2 * tau6)) * (cos(t) + sin(t) / (2 * tau6)))
+axes(d, -26, 24, -26, 42, 'x', 'y')
+courbe(d, tr, 0, 16, 900)
+vect(d, (0, a6), (-13, a6), kc.PRUNE); nom_vecteur(d, (-12, a6 + 3.2), 'v_o')
+for n, nom in ((0, 'P_o'), (1, 'y_1'), (2, 'y_2')):
+    q = tr(n * PI)
+    disque(d, q, 1.2 if n == 0 else .9)
+    d.texte(2.0, -q[1] - .4 if n != 1 else -q[1] + 3.2, nom, 'start')
 d.save('M2_6_cor_img1', F)
+
 
 # M2.7 : bille dans une gouttière circulaire, lancée depuis le bas
 d = Dessin()
@@ -271,9 +298,29 @@ d.texte(-L * u[0] - 1.0, L * u[1] - 2.6, 'T')
 pesanteur(d, 26, 20)
 d.save('M2_11_enon_img1', F)
 
-# M2.10 : même figure que M2.6
-d0 = open(os.path.join(F, 'M2_6_cor_img1.svg'), encoding='utf-8').read()
-open(os.path.join(F, 'M2_10_cor_img1.svg'), 'w', encoding='utf-8', newline='\n').write(d0)
+# M2.10 (réécrit) : centre tournant, puis courbe de résonance
+d = Dessin()
+a10, th_c, th_p, rp = 14.0, 1.25, .12, 33.0
+axes(d, -20, 42, -18, 26, 'x', 'y')
+cercle(d, (0, 0), a10)
+C10, P10 = (a10 * cos(th_c), a10 * sin(th_c)), (rp * cos(th_p), rp * sin(th_p))
+ligne(d, (0, 0), C10, True); ligne(d, (0, 0), P10, True)
+ressort(d, C10, P10, 9, 1.4)
+disque(d, C10, .9); d.texte(C10[0] - .6, -C10[1] - 2.4, 'C', 'middle')
+disque(d, P10); d.texte(P10[0] + 2.0, -P10[1] - 1.0, 'P', 'start')
+arc(d, (0, 0), 6, 0, th_c, 'ωt', 3.4)
+d.brut(kc.arc(pt(0, 0), a10, 100, 165, color=kc.ORIENT, width=.3, fleche=True), pt(-a10, 0), pt(0, a10))
+d.texte(-a10 * .84, -a10 * .84 - .2, 'ω', 'end', kc.ORIENT)
+d.save('M2_10_enon_img1', F)
+
+d = Dessin()
+g = d.graphe(0, 36, 24, 6)
+d.axes(g, 2.6, -.5, 5.9, 'ω/ω_{.o}', 'r/a')
+d.courbe(g, lambda x: 1 / sqrt((1 - x * x)**2 + x * x / 25), 0, 2.4, n=900)
+d.rappel(g, (0, 5), (1, 5)); d.rappel(g, (1, 5), (1, 0))
+d.repere(g, x=1, nom='1'); d.repere(g, y=5, nom='Q'); d.repere(g, y=1, nom='1')
+d.save('M2_10_cor_img1', F)
+
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M2.png'))
 print('figures écrites')

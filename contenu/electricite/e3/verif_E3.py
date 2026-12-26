@@ -72,17 +72,51 @@ i = lambda t: E / (2 * R) * (1 + exp(-t / tau) * (sin(t / tau) - cos(t / tau)))
 courbe('E3.5 i', lambda t: s(t)[1]['l'], i, dates(0, 6), E / R)
 vrai('E3.5 maximum', i(pi * tau / 2) > max(i(pi * tau / 2 - .05), i(pi * tau / 2 + .05)))
 
-# E3.6
-R1, R2, L, I0, E = 3.0, 2.0, 4.0, 1.5, 6.0
-s = transitoire([('J', 'o', '0', 'a', un(I0)), ('R', 'r1', 'a', '0', R1), ('R', 'r2', 'a', 'm', R2),
-                 ('L', 'l', 'm', '0', L, 0.0)], 5.0)
-tau = L / (R1 + R2)
-courbe('E3.6 i', lambda t: s(t)[1]['l'], lambda t: R1 * I0 / (R1 + R2) * (1 - exp(-t / tau)), dates(0, 5), I0)
-s = transitoire([('E', 'e', 'a', '0', un(E)), ('R', 'r1', 'a', '0', R1), ('R', 'r2', 'a', 'm', R2),
-                 ('L', 'l', 'm', '0', L, 0.0)], 6.0)
-courbe('E3.6 i source de tension', lambda t: s(t)[1]['l'],
-       lambda t: E / R2 * (1 - exp(-t * R2 / L)), dates(0, 6), E / R2)
+# E3.6 (réécrit) : établissement du courant dans un électroaimant
+def _e3_6():
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+    from math import cos, sin, sqrt, exp, pi, log, atan, atan2
+    def proche(nom, a, b, tol=1e-6):
+        vrai(nom, abs(a - b) <= tol * max(1, abs(b)), '%r / %r' % (a, b))
+    def rk4(f, y, t1, n=4000):
+        h, t = t1 / n, 0.0
+        for _ in range(n):
+            k1 = f(t, y)
+            k2 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k1)])
+            k3 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k2)])
+            k4 = f(t + h, [u + h * k for u, k in zip(y, k3)])
+            y = [u + h / 6 * (a + 2 * b + 2 * c + d) for u, a, b, c, d in zip(y, k1, k2, k3, k4)]
+            t += h
+        return y
+    from verif_reseau import vrai
+    import math as _m
+    L_, R2, I = 2.0, 10.0, 2.0
+    for R1, t95_att, u0_att, P_att in ((10.0, 0.30, 40.0, 80.0), (90.0, 0.060, 200.0, 44.4)):
+        tau = L_ / (R1 + R2); I0 = I * (R1 + R2) / R1
+        h = tau / 2000; i = 0.0
+        for n in range(int(round(3 * tau / h))):
+            f = lambda x: (R1 * (I0 - x) - R2 * x) / L_
+            k1 = f(i); k2 = f(i + h / 2 * k1); k3 = f(i + h / 2 * k2); k4 = f(i + h * k3)
+            i += h / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+        assert abs(i - I * (1 - _m.exp(-3))) < 1e-9
+        t95 = tau * _m.log(20)
+        assert abs(t95 - t95_att) / t95_att < 0.01, t95
+        assert abs(R1 * I0 - u0_att) < 1e-9 and abs((R1 + R2) * I * tau - L_ * I) < 1e-12
+        assert abs(R2 * I - R1 * (I0 - I)) < 1e-9
+        P = R2 * I * I0
+        assert abs(P - R2 * I**2 * (1 + R2 / R1)) < 1e-9 and abs(P - P_att) < 0.05, P
+        # coupure de la source
+        W1 = sum(R1 * (I * _m.exp(-(k + .5) * tau / 1000 / tau))**2 * tau / 1000 for k in range(20000))
+        assert abs(W1 - R1 / (R1 + R2) * L_ * I**2 / 2) < 1e-4
+    Rm = 300.0 / I - R2
+    assert Rm == 140.0
+    assert abs(L_ * _m.log(20) / (Rm + R2) - 0.040) < 1e-4
+    assert abs(R2 * I**2 * (1 + R2 / Rm) - 42.86) < 0.01
+    print('E3.6 réécrit : contrôles passés')
 
+
+_e3_6()
 # E3.7
 R, C, E, Re = 1.5, .8, 2.0, 1.0
 tau = R * C

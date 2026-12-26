@@ -1,52 +1,104 @@
 @meta
-titre: Lancement d'un projectile avec frottement
-chapeau: Un projectile soumis à une force de frottement proportionnelle à la vitesse. La trajectoire s'écrit à l'aide d'un logarithme et admet une asymptote verticale.
-description: M2.5 Tir avec frottement fluide linéaire : intégration des équations et équation de la trajectoire.
-motscles: dynamique, point matériel, projectile, frottement fluide, trajectoire, exercice corrigé, CPGE, kholaweb
+titre: Gouttelettes freinées par l’air
+chapeau: Lancée à un mètre par seconde, une gouttelette microscopique avance de moins de 5 mm, met d’une demi-minute à plus de huit minutes pour tomber de 1,5 m et se laisse emporter par le moindre courant d’air.
+description: M2.5 Projectile soumis au frottement de Stokes : temps caractéristique, vitesse limite, portée, durée de chute et dérive due au vent.
+motscles: dynamique, point matériel, frottement fluide, loi de Stokes, gouttelette, exercice corrigé, CPGE, kholaweb
 marge: non
 
 @enonce
 
-On lance un projectile ponctuel de masse \(m\) depuis un point \(O\), avec une vitesse initiale \(v_{\text{o}}\) faisant un angle \(\alpha\) avec l'axe horizontal \(Ox\). Il est soumis, en plus de son poids, à une force de frottement opposée à sa vitesse \(v\), de valeur \(F=hv\) avec \(h\gt 0\). On note \(g\) l'intensité de la pesanteur.
+Une gouttelette d’eau sphérique de rayon \(R\) et de masse volumique \(\rho=1{,}0\times10^{3}\;\mathrm{kg\,m^{-3}}\) est lancée horizontalement, à la vitesse \(v_{\mathrm{o}}\), d’un point \(A\) situé à la hauteur \(H\) au-dessus d’un point \(O\) du sol. Elle est soumise à son poids (\(g=9{,}81\;\mathrm{m\,s^{-2}}\)) et à la force de frottement de Stokes \(\vec F=-6\pi\eta R\,\vec v\), où \(\eta=1{,}8\times10^{-5}\;\mathrm{Pa\,s}\) est la viscosité de l’air. On néglige la poussée d’Archimède, et on admet la loi de Stokes pendant tout le mouvement. Le référentiel terrestre est supposé galiléen. L’axe \(Ox\) est horizontal, dans le sens du lancement, et l’axe \(Oz\) vertical ascendant.
 
-Montrer que la trajectoire du projectile, où \(z\) désigne l'altitude, peut se mettre sous la forme suivante, et déterminer les constantes \(K_1\), \(K_2\) et \(K_3\).
+@fig M2_5_enon_img1.svg | Gouttelette lancée horizontalement vers la droite du point A, à la hauteur H au-dessus du point O du sol.
 
-@eq z\left(x\right)=K_1x+K_2\ln\left(1-K_3x\right)
+@q Établir l’équation vérifiée par la vitesse \(\vec v\) et faire apparaître un temps caractéristique \(\tau\). Exprimer \(\tau\), puis le calculer pour \(R=5{,}0\;\mu\mathrm{m}\) et pour \(R=20\;\mu\mathrm{m}\).
+
+@q Déterminer \(\vec v\left(t\right)\) en fonction de \(\vec g\), \(\tau\) et de la vitesse initiale \(\vec v_{\mathrm{o}}\). Quelle courbe décrit l’extrémité du vecteur \(\vec v\), tracé à partir d’un point fixe ? Calculer la norme de la vitesse limite pour les deux rayons.
+
+@q Déterminer \(x\left(t\right)\) et \(z\left(t\right)\). Montrer que l’abscisse de la gouttelette reste inférieure à une valeur \(d\), que l’on calculera pour les deux rayons, avec \(v_{\mathrm{o}}=1{,}0\;\mathrm{m\,s^{-1}}\).
+
+@q On prend \(H=1{,}5\) m. Établir une expression approchée de la durée de chute \(t_{\mathrm{c}}\), justifier l’approximation et calculer \(t_{\mathrm{c}}\) pour les deux rayons.
+
+@q L’air est maintenant animé d’une vitesse horizontale uniforme \(\vec u=u\,\vec u_x\), et la force de frottement devient \(-6\pi\eta R\left(\vec v-\vec u\right)\). Déterminer \(x\left(t\right)\), puis l’abscisse du point où la gouttelette touche le sol. La calculer pour les deux rayons, avec \(u=0{,}50\;\mathrm{m\,s^{-1}}\) et les valeurs précédentes de \(v_{\mathrm{o}}\) et \(H\).
 
 @corrige
 
-Les équations sur les deux axes sont découplées. On les intègre séparément, puis on élimine le temps.
+La force de Stokes étant proportionnelle à la vitesse, la relation de Newton est une équation linéaire à coefficients constants. Elle s’intègre directement sous forme vectorielle, ce qui montre comment la vitesse passe de sa valeur initiale à sa valeur limite.
 
-@h2 1. Équations du mouvement.
+On compare ensuite le temps caractéristique à la durée de la chute, ce qui autorise des expressions approchées. Le vent ne modifie que l’équation horizontale.
 
-L'axe \(Oz\) est vertical ascendant. La relation fondamentale s'écrit \(m\overrightarrow{a}=m\overrightarrow{g}-h\overrightarrow{v}\). La vitesse initiale étant dans le plan \(xOz\), le mouvement reste dans ce plan. Avec \(\tau=m/h\), on a
+@h2 1. Temps caractéristique.
 
-@eq \begin{gathered}\ddot{x}+\frac{\dot{x}}{\tau}=0 \\[6pt] \ddot{z}+\frac{\dot{z}}{\tau}=-g\end{gathered}
+La relation de Newton, appliquée dans le référentiel terrestre à la gouttelette de masse \(m\), s’écrit
 
-@h2 2. Lois horaires.
+@eq m\,\frac{d\vec v}{dt}=m\,\vec g-6\pi\eta R\,\vec v
 
-Une première intégration, avec les conditions initiales, donne la vitesse
+soit, en divisant par \(m\),
 
-@eq \begin{gathered}\dot{x}=v_{\text{o}}\cos\alpha\;e^{-t/\tau} \\[6pt] \dot{z}=\left(v_{\text{o}}\sin\alpha+g\tau\right)e^{-t/\tau}-g\tau\end{gathered}
+@res(1) \frac{d\vec v}{dt}+\frac{\vec v}{\tau}=\vec g
 
-et une seconde la position,
+avec \(\tau=m/6\pi\eta R\). La masse vaut \(m=\dfrac{4}{3}\pi R^{3}\rho\), d’où
 
-@res(1) x=\tau v_{\text{o}}\cos\alpha\,\left(1-e^{-t/\tau}\right)
+@res(2) \tau=\frac{2\rho R^{2}}{9\eta}
 
-@res(2) z=\tau\left(v_{\text{o}}\sin\alpha+g\tau\right)\left(1-e^{-t/\tau}\right)-g\tau t
-~~~
-\begin{aligned}z={}&\tau\left(v_{\text{o}}\sin\alpha+g\tau\right)\left(1-e^{-t/\tau}\right)\\&-g\tau t\end{aligned}
+On obtient \(\tau=0{,}31\) ms pour \(R=5{,}0\;\mu\)m et \(\tau=4{,}9\) ms pour \(R=20\;\mu\)m.
 
-@h2 3. Trajectoire.
+@h2 2. Vitesse.
 
-La relation (1) donne
+La solution de l’équation (1) est la somme de la solution constante \(\vec g\,\tau\) et de la solution générale de l’équation sans second membre. Avec \(\vec v\left(0\right)=\vec v_{\mathrm{o}}\),
 
-@eq t=-\tau\ln\left(1-\frac{x}{\tau v_{\text{o}}\cos\alpha}\right)
+@res(3) \vec v=\vec g\,\tau+\left(\vec v_{\mathrm{o}}-\vec g\,\tau\right)\mathrm{e}^{-t/\tau}
 
-En reportant dans la relation (2), on obtient la forme annoncée, avec
+Le facteur \(\mathrm{e}^{-t/\tau}\) décroît de 1 à 0 : l’extrémité de \(\vec v\) parcourt le segment de droite qui joint les extrémités de \(\vec v_{\mathrm{o}}\) et de \(\vec g\,\tau\).
 
-@res(3) \begin{gathered}K_1=\frac{v_{\text{o}}\sin\alpha+g\tau}{v_{\text{o}}\cos\alpha} \\[6pt] K_2=g\tau^{2} \\[6pt] K_3=\frac{1}{\tau v_{\text{o}}\cos\alpha}\end{gathered}
+@fig M2_5_cor_img1.svg | Dans le plan des vitesses, le vecteur vo est horizontal et le vecteur g tau vertical descendant ; l’extrémité du vecteur vitesse parcourt le segment qui joint leurs extrémités.
 
-La trajectoire admet la droite verticale \(x=1/K_3\) pour asymptote : la portée horizontale du projectile reste inférieure à cette valeur.
+La vitesse limite est \(\vec g\,\tau\), verticale descendante, de norme \(g\tau\) : 3,0 mm/s pour le petit rayon et 4,8 cm/s pour le grand.
 
-@fig M2_5_cor_img1.svg | La trajectoire part de O sous l'angle alpha, monte puis redescend de plus en plus verticalement en s'approchant de la droite x égale 1 sur K3.
+@h2 3. Lois horaires.
+
+Les composantes de la relation (3) sont
+
+@eq \dot x=v_{\mathrm{o}}\,\mathrm{e}^{-t/\tau}
+
+@eq \dot z=-g\tau\left(1-\mathrm{e}^{-t/\tau}\right)
+
+On intègre avec \(x\left(0\right)=0\) et \(z\left(0\right)=H\) :
+
+@res(4) x=v_{\mathrm{o}}\tau\left(1-\mathrm{e}^{-t/\tau}\right)
+
+@res(5) z=H-g\tau t+g\tau^{2}\left(1-\mathrm{e}^{-t/\tau}\right)
+
+La parenthèse de la relation (4) reste inférieure à 1, donc \(x\lt d\) avec
+
+@res(6) d=v_{\mathrm{o}}\tau
+
+On trouve \(d=0{,}31\) mm et \(d=4{,}9\) mm : l’air arrête la gouttelette presque sur place.
+
+@h2 4. Durée de chute.
+
+La condition \(z\left(t_{\mathrm{c}}\right)=0\), divisée par \(g\tau\), s’écrit
+
+@eq t_{\mathrm{c}}=\frac{H}{g\tau}+\tau\left(1-\mathrm{e}^{-t_{\mathrm{c}}/\tau}\right)
+
+La parenthèse est positive, donc \(t_{\mathrm{c}}\) est supérieur à \(H/g\tau\), qui vaut au moins 31 s ici, soit plusieurs milliers de fois \(\tau\). L’exponentielle est alors négligeable devant 1 :
+
+@res(7) t_{\mathrm{c}}\simeq\frac{H}{g\tau}+\tau
+
+On obtient \(t_{\mathrm{c}}=495\) s, plus de huit minutes, pour le petit rayon, et \(t_{\mathrm{c}}=31\) s pour le grand. Sans frottement, la chute durerait 0,55 s.
+
+@h2 5. Effet du vent.
+
+La projection de la nouvelle relation de Newton sur \(Ox\) donne
+
+@eq \ddot x+\frac{\dot x}{\tau}=\frac{u}{\tau}
+
+La vitesse horizontale tend vers \(u\) : \(\dot x=u+\left(v_{\mathrm{o}}-u\right)\mathrm{e}^{-t/\tau}\). Une seconde intégration donne
+
+@res(8) x=ut+\left(v_{\mathrm{o}}-u\right)\tau\left(1-\mathrm{e}^{-t/\tau}\right)
+
+Le mouvement vertical est inchangé, donc la durée de chute aussi. Au sol, l’exponentielle est négligeable :
+
+@res(9) x_{\mathrm{c}}\simeq u\,t_{\mathrm{c}}+\left(v_{\mathrm{o}}-u\right)\tau
+
+L’application numérique donne \(x_{\mathrm{c}}=248\) m pour le petit rayon et \(x_{\mathrm{c}}=15{,}5\) m pour le grand. La vitesse de lancement ne compte pratiquement plus : ce sont le vent et la durée de la chute qui fixent le point d’arrivée.

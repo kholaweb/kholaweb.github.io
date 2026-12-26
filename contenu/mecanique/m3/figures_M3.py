@@ -234,25 +234,74 @@ cote(d, (a, 6), (A[0], 6), 'l_o', 'h')
 pesanteur(d, -6, -12)
 d.save('M3_9_enon_img1', F)
 
-# M3.10 : fil et centre répulsif
+# M3.10 (réécrit) : pendule électrostatique, puis énergie potentielle
 d = Dessin()
-a, b, th = 24.0, 42.0, .72
-O, P, B = (0, 0), (a * sin(th), -a * cos(th)), (0, -b)
-d.fleche(pt(-4, 0), pt(30, 0)); d.texte(31, 3, 'y', 'start')
-d.fleche(pt(0, 0), pt(0, -b - 10)); d.texte(1.6, b + 9, 'z', 'start')
-ligne(d, O, P); ligne(d, B, P, True)
-disque(d, P); disque(d, B, 1.0); disque(d, (0, -a), .7)
-d.texte(-1.8, -1.0, 'O', 'end'); d.texte(P[0] + 2.6, -P[1] + .6, 'P', 'start')
-d.texte(-2.0, b + 1.0, 'B', 'end'); d.texte(-2.0, a + 1.0, 'A', 'end')
-u = ((P[0] - B[0]), (P[1] - B[1])); n = sqrt(u[0] ** 2 + u[1] ** 2)
-vecteur(d, P, (11 * u[0] / n, 11 * u[1] / n), 'F', 'h')
-arc(d, O, 9, -PI / 2, -PI / 2 + th, 'θ', 2.4)
-pesanteur(d, 28, -14)
+a3, th3 = 38.0, .62
+Pm, A3 = (a3 * sin(th3), -a3 * cos(th3)), (0, -a3)
+ligne(d, (-6, 0), (6, 0))
+ligne(d, (0, 0), (0, -a3 - 8), True)
+ligne(d, (0, 0), Pm)
+ligne(d, A3, Pm, True)
+disque(d, Pm, 1.4); disque(d, A3, 1.4); disque(d, (0, 0), .6)
+d.texte(-1.6, -1.4, 'O', 'end'); d.texte(A3[0] - 2.4, -A3[1] + 1.0, 'A', 'end')
+d.texte(Pm[0] - .4, -Pm[1] - 2.8, 'P', 'start')
+u = (Pm[0] - A3[0], Pm[1] - A3[1]); n = sqrt(u[0]**2 + u[1]**2)
+vect(d, Pm, (Pm[0] + 12 * u[0] / n, Pm[1] + 12 * u[1] / n))
+nom_vecteur(d, (Pm[0] + 12 * u[0] / n + 2.2, Pm[1] + 12 * u[1] / n + 1.6), 'F')
+d.texte((Pm[0] + A3[0]) / 2 + .6, -(Pm[1] + A3[1]) / 2 + 4.2, 'r')
+d.texte(Pm[0] / 2 + 1.6, -Pm[1] / 2 - .4, 'a', 'start'); d.texte(-1.6, a3 / 2, 'a', 'end')
+arc(d, (0, 0), 11, -PI / 2, -PI / 2 + th3, 'θ', 2.4)
+pesanteur(d, 36, -8)
 d.save('M3_10_enon_img1', F)
 
-# M3.11 : même dispositif que M2.9
-open(os.path.join(F, 'M3_11_enon_img1.svg'), 'w', encoding='utf-8', newline='\n').write(
-    open(os.path.join(ICI, '..', 'm2', 'figures', 'M2_9_enon_img1.svg'), encoding='utf-8').read())
+d = Dessin()
+K3 = (2 * sin(PI / 12))**3
+f3 = lambda t: -cos(t) + K3 / (2 * sin(t / 2))
+g = d.graphe(0, 26, 24, 20)
+d.axes(g, 2.9, -.85, 1.2, 'θ', 'E_p')
+d.courbe(g, f3, .12, 2.55, n=900)
+d.rappel(g, (PI / 6, 0), (PI / 6, f3(PI / 6))); d.rappel(g, (0, f3(PI / 6)), (PI / 6, f3(PI / 6)))
+d.repere(g, x=PI / 6, nom='θ_e', cote='h')
+d.save('M3_10_cor_img1', F)
+
+
+# M3.11 (réécrit) : anneau et ressort, puis pesanteur apparente
+d = Dessin()
+R3, th = 24.0, .85
+cercle(d, (0, 0), R3)
+A, M = (-R3, 0), (R3 * cos(th), R3 * sin(th))
+ligne(d, (-R3, 0), (R3, 0), True)
+ressort(d, A, M)
+ligne(d, (0, 0), M, True)
+disque(d, A, .9); disque(d, (0, 0), .6); disque(d, M)
+d.texte(-R3 - 2.0, 1.0, 'A', 'end'); d.texte(1.0, 4.4, 'O', 'start')
+d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
+d.texte(M[0] / 2 + 1.8, -M[1] / 2 + 2.0, 'r', 'start')
+pesanteur(d, R3 + 10, R3)
+d.save('M3_11_enon_img1', F)
+
+d = Dessin()
+al = math.atan(.75 / .981)
+g0 = -PI / 2 - al
+phi = 1.15
+cercle(d, (0, 0), R3)
+ligne(d, (0, 0), (0, -R3 - 7), True)
+ligne(d, (R3 * cos(g0 + PI), R3 * sin(g0 + PI)), (R3 * cos(g0), R3 * sin(g0)), True)
+vect(d, (0, 0), (17 * cos(g0), 17 * sin(g0)))
+nom_vecteur(d, (19 * cos(g0) - 3.6, 19 * sin(g0) + 1.0), "g'")
+M = (R3 * cos(g0 + phi), R3 * sin(g0 + phi))
+ligne(d, (0, 0), M)
+disque(d, M); d.texte(M[0] + 1.6, -M[1] + 4.4, 'M', 'start')
+for s_ in (1, -1):
+    q = (R3 * cos(g0 + s_ * 2.054), R3 * sin(g0 + s_ * 2.054))
+    disque(d, q, .8)
+    d.texte(q[0] * 1.1, -q[1] * 1.1 + 1.0, 'N = `0`', 'start' if q[0] > 0 else 'end')
+disque(d, (-R3, 0), .9); d.texte(-R3 - 2.0, 1.0, 'A', 'end')
+disque(d, (0, 0), .6); d.texte(-1.2, -1.6, 'O', 'end')
+arc(d, (0, 0), 7, -PI / 2, g0, 'α', 2.2)
+arc(d, (0, 0), 11, g0, g0 + phi, 'φ', 2.4)
+d.save('M3_11_cor_img1', F)
+
 
 # M3.12 : r(t) dans l'état lié et dans l'état libre
 d = Dessin()

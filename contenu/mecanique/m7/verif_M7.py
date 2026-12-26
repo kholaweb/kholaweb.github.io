@@ -98,20 +98,63 @@ a = 76 ** (2 / 3)
 e = 1 - 0.6 / a
 v('a Halley', a, 17.94); v('e', e, 0.9666, 1e-4); v('p', 0.6 * (1 + e), 1.180, 1e-3)
 
-# M7.8
-R, h, H, T = 6400.0, 500.0, 36000.0, 86164.0
-rP, rA = R + h, R + H
-e = (rA - rP) / (rA + rP); p = 2 * rA * rP / (rA + rP); a = (rA + rP) / 2
-v('e', e, 0.7201, 1e-4); v('p', p, 11868, 1e-4); v('a', a, 24650)
-Th = T * (a / rA) ** 1.5
-v('Th', Th / 3600, 10.61)
-th2, th1 = acos((1 - p / 28000) / e), acos((1 - p / 8400) / e)
-v('theta1', th1 * 180 / pi, 125.0, 2e-3); v('theta2', th2 * 180 / pi, 36.9, 2e-3)
-N = 20000
-A = sum(0.5 * (p / (1 - e * cos(th2 + (k + .5) * (th1 - th2) / N))) ** 2 * (th1 - th2) / N for k in range(N))
-Ae = pi * p ** 2 / (1 - e * e) ** 1.5
-print('A = %.4g km2 ; Ae = %.4g km2 ; 2A/Ae = %.4f ; t0 = %.3f h' % (A, Ae, 2 * A / Ae, 2 * A / Ae * Th / 3600))
-v('A', A, 2.0e8, 3e-2)
-v('rho', 400e6 / Ae, 0.302, 3e-3)
+# M7.8 (réécrit) : vitesses, dérive en longitude, fraction du temps, relèvement du périgée
+def _m7_8():
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+    from math import cos, sin, sqrt, exp, pi, log, atan, atan2
+    def proche(nom, a, b, tol=1e-6):
+        vrai(nom, abs(a - b) <= tol * max(1, abs(b)), '%r / %r' % (a, b))
+    def rk4(f, y, t1, n=4000):
+        h, t = t1 / n, 0.0
+        for _ in range(n):
+            k1 = f(t, y)
+            k2 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k1)])
+            k3 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k2)])
+            k4 = f(t + h, [u + h * k for u, k in zip(y, k3)])
+            y = [u + h / 6 * (a + 2 * b + 2 * c + d) for u, a, b, c, d in zip(y, k1, k2, k3, k4)]
+            t += h
+        return y
+    def vrai(nom, cond, detail=''):
+        global ok, ko
+        if cond:
+            ok += 1
+        else:
+            ko += 1; print('ÉCHEC', nom, detail)
+    GM, RT, T_ = 3.99e14, 6.4e6, 86164.0
+    rP, rA = RT + 5.0e5, RT + 3.6e7
+    a_, e_ = (rP + rA) / 2, (rA - rP) / (rA + rP)
+    vP = sqrt(2 * GM * rA / (rP * (rP + rA))); vA = vP * rP / rA
+    proche('M7.8 énergie', vP**2 / 2 - GM / rP, vA**2 / 2 - GM / rA)
+    vrai('M7.8 vitesses', round(vP / 1e3, 2) == 9.97 and round(vA / 1e3, 2) == 1.62, (vP, vA))
+    C, Om = rP * vP, 2 * pi / T_
+    wP, wA = C / rP**2, C / rA**2
+    vrai('M7.8 wP > Om > wA', wP > Om > wA, (wP, Om, wA))
+    rs = sqrt(C / Om)
+    vrai('M7.8 r*', round(rs / 1e6, 1) == 30.7, rs)
+    vrai('M7.8 wA/Om', round(wA / Om, 2) == 0.52, wA / Om)
+    Th = 2 * pi * sqrt(a_**3 / GM)
+    vrai('M7.8 période', round(Th / 3600, 2) == 10.69, Th / 3600)
+    # fraction au-delà de r = a : intégration numérique de dt = r^2 dθ / C
+    p_ = a_ * (1 - e_**2)
+    n, tot, loin = 200000, 0.0, 0.0
+    for i in range(n):
+        th = 2 * pi * (i + .5) / n
+        r = p_ / (1 - e_ * cos(th))
+        dt = r * r / C * 2 * pi / n
+        tot += dt; loin += dt if r > a_ else 0
+    proche('M7.8 période intégrée', tot, Th, 1e-6)
+    proche('M7.8 fraction', loin / tot, 0.5 + e_ / pi, 1e-4)
+    vrai('M7.8 e et fraction', round(e_, 3) == 0.720 and round(0.5 + e_ / pi, 3) == 0.729, (e_, 0.5 + e_ / pi))
+    vrai('M7.8 durées', round((0.5 + e_ / pi) * Th / 3600, 1) == 7.8, (0.5 + e_ / pi) * Th / 3600)
+    rP2 = RT + 2.0e6
+    vA2 = sqrt(2 * GM * rP2 / (rA * (rA + rP2)))
+    vP2 = vA2 * rA / rP2
+    proche('M7.8 nouvel orbite : énergie', vP2**2 / 2 - GM / rP2, vA2**2 / 2 - GM / rA)
+    vrai('M7.8 delta v', round(vA2 - vA) == 141, vA2 - vA)
+
+
+_m7_8()
+
 
 print('%d contrôles réussis, %d échec(s)' % (ok, ko))

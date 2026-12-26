@@ -227,28 +227,40 @@ M = f(2.6); ligne(d, (0, 0), M, True); disque(d, M, .9); d.texte(M[0] - 1.6, -M[
 arc(d, (0, 0), 7.5, 0, 2.6, 'θ', 2.0)
 d.save('M7_7_cor_img2', F)
 
-# M7.8 : ellipse d'Hipparcos et ceinture de Van Allen (à l'échelle)
-d = Dessin()
+# M7.8 (réécrit) : vitesses aux extrémités, puis aire balayée du côté de l'apogée
 k = 1.0 / 1000
-p, e = 11868 * k, .7201
-f = conique(d, p, e, 0, 2 * PI, 0, sens=-1)
+e = .7201
+a8 = 24650 * k
+p8 = a8 * (1 - e * e)
+rP, rA, c8, b8 = a8 * (1 - e), a8 * (1 + e), a8 * e, a8 * sqrt(1 - e * e)
+
+d = Dessin()
+conique(d, p8, e, 0, 2 * PI, 0, sens=-1)
 terre(d, 6400 * k)
-fond(d, kc.circle((0, 0), 8400 * k, color='none', fill='#fff'))
-fond(d, kc.circle((0, 0), 28000 * k, color='none', fill=kc.FOND_REGION))
-cercle(d, (0, 0), 8400 * k); cercle(d, (0, 0), 28000 * k)
-r = lambda t: p / (1 - e * cos(t))
-t1, t2 = math.acos((1 - p / (28000 * k)) / e), math.acos((1 - p / (8400 * k)) / e)
-for t in (t1, t2):
-    q = (r(t) * cos(t), r(t) * sin(t)); ligne(d, (0, 0), q, True); disque(d, q, .8)
-for j in range(1, 14):
-    t = t1 + (t2 - t1) * j / 14
-    ligne(d, (0, 0), (r(t) * cos(t), r(t) * sin(t)))
-tm = (t1 + t2) / 2
-ligne(d, ((r(tm) - 3.0) * cos(tm), (r(tm) - 3.0) * sin(tm)), ((r(tm) + 3.0) * cos(tm), (r(tm) + 3.0) * sin(tm)))
-d.texte((r(tm) + 4.8) * cos(tm), -(r(tm) + 4.8) * sin(tm) + 1.0, 'A')
-disque(d, (r(0), 0), .9); d.texte(r(0) + 2.0, 1.2, '`apogée`', 'start')
-d.fleche(pt(0, 0), pt(r(0) - 2, 0))
+ligne(d, (-rP, 0), (rA, 0), True)
+disque(d, (rA, 0), .9); d.texte(rA - 2.6, -1.8, 'A')
+disque(d, (-rP, 0), .9); d.texte(-rP - 2.6, -1.4, 'P')
+vecteur(d, (rA, 0), (0, 8), 'v_A', 'd')
+vecteur(d, (-rP, 0), (0, -22), 'v_P', 'g')
+d.save('M7_8_enon_img1', F)
+
+d = Dessin()
+arc_loin = [(c8 + a8 * cos(u), b8 * sin(u)) for u in [-PI / 2 + PI * i / 90 for i in range(91)]]
+fond(d, kc.poly([pt(0, 0)] + [pt(*q) for q in arc_loin], color='none', closed=True, fill=kc.FOND_REGION))
+conique(d, p8, e, 0, 2 * PI, 0, sens=-1)
+terre(d, 6400 * k)
+ligne(d, (-rP, 0), (rA, 0), True)
+ligne(d, (c8, -b8), (c8, b8), True)
+ligne(d, (0, 0), (c8, b8)); ligne(d, (0, 0), (c8, -b8))
+for q in ((c8, b8), (c8, -b8), (rA, 0), (-rP, 0), (c8, 0)):
+    disque(d, q, .8)
+d.texte(c8, -b8 - 2.2, 'B'); d.texte(c8, b8 + 4.6, "B'")
+d.texte(rA + 2.4, 1.2, 'A'); d.texte(-rP - 2.6, 1.2, 'P')
+d.texte(c8 / 2 - 1.2, -b8 / 2 - 1.6, 'a', 'end')
+d.texte(c8 + 1.4, -b8 / 2 + 1.0, 'b', 'start')
+d.texte(c8 / 2 + 2.0, 4.2, 'ae')
 d.save('M7_8_cor_img1', F)
+
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M7.png'))
 print('figures écrites')

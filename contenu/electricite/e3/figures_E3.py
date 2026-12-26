@@ -142,37 +142,40 @@ d.rappel(g, (math.pi / 2, 0), (math.pi / 2, i35(math.pi / 2))); d.repere(g, x=ma
 d.save('E3_5_cor_img1', F)
 
 
-# ------------------------------------------------------------------ E3.6
-def circuit36(source='I'):
-    d = Dessin()
-    if source == 'I':
-        d.courant_source((0, 30), (0, 0), 'I_o', 'g')
-    else:
-        d.tension((0, 30), (0, 0), 'E', 'g')
-    d.res((16, 0), (16, 30), 'R_1', 'd'); d.fil((0, 0), (20, 0))
-    d.interrupteur((20, 0), (30, 0), ouvert=True, nom='K', cote='h')
-    d.res((30, 0), (52, 0), 'R_2'); d.courant((52, 0), (60, 0), 'i', 'h'); d.fil((52, 0), (60, 0))
-    d.bob((60, 0), (60, 30), 'L', 'd'); d.fil((60, 30), (0, 30))
-    d.noeud((16, 0)); d.noeud((16, 30))
-    return d
-
-
-circuit36().save('E3_6_enon_img1', F)
-circuit36('E').save('E3_6_cor_img2', F)
+# ------------------------------------------------------------------ E3.6 (réécrit)
+from schemas import COURBES   # noqa: E402
+d = Dessin()
+d.courant_source((0, 30), (0, 0), 'I_o', 'g')
+d.fil((0, 0), (28, 0))
+d.fleche((9, 26), (9, 4), 'u', 'd')
+d.res((22, 0), (22, 30), 'R_1', 'd', variable=True)
+d.interrupteur((28, 0), (38, 0), ouvert=True, nom='K', cote='h')
+d.res((42, 0), (64, 0), 'R_2'); d.fil((38, 0), (42, 0))
+d.courant((64, 0), (76, 0), 'i', 'h'); d.fil((64, 0), (76, 0))
+d.bob((76, 0), (76, 30), 'L', 'd'); d.fil((76, 30), (0, 30))
+d.noeud((22, 0)); d.noeud((22, 30))
+for p, q in (((40, -7), (84, -7)), ((84, -7), (84, 36)), ((84, 36), (40, 36)), ((40, 36), (40, -7))):
+    d.fil(p, q, pointille=True)
+d.texte(62, 40.5, '`électroaimant`')
+d.save('E3_6_enon_img1', F)
 
 d = Dessin()
-d.tension((0, 30), (0, 0), 'R_1 I_o', 'g'); d.res((0, 0), (22, 0), 'R_1'); d.res((22, 0), (44, 0), 'R_2')
-d.courant((44, 0), (54, 0), 'i', 'h'); d.fil((44, 0), (54, 0)); d.bob((54, 0), (54, 30), 'L', 'd')
-d.fil((54, 30), (0, 30))
+g = d.graphe(0, 26, 140, 18)
+d.axes(g, .44, -.1, 1.3, 't `(s)`', 'i/I')
+d.courbe(g, lambda x: 1 - exp(-x / .1), 0, .4, n=600)
+d.courbe(g, lambda x: 1 - exp(-x / .02), 0, .4, couleur=1, n=600)
+d.rappel(g, (0, 1), (.4, 1)); d.repere(g, y=1, nom='1'); d.repere(g, x=.1, nom='0,1'); d.repere(g, x=.3, nom='0,3')
+d.texte(g.X(.07), g.Y(1.08), 'R_1 = `90 Ω`', 'start', COURBES[1])
+d.texte(g.X(.14), g.Y(.55), 'R_1 = `10 Ω`', 'start', COURBES[0])
+g = d.graphe(88, 34, 140, .13)
+d.axes(g, .44, -12, 228, 't `(s)`', 'u `(V)`')
+d.courbe(g, lambda x: 20 + 20 * exp(-x / .1), 0, .4, n=600)
+d.courbe(g, lambda x: 20 + 180 * exp(-x / .02), 0, .4, couleur=1, n=600)
+d.repere(g, y=20, nom='20'); d.repere(g, y=40, nom='40'); d.repere(g, y=200, nom='200')
+d.repere(g, x=.1, nom='0,1'); d.repere(g, x=.3, nom='0,3')
+d.texte(g.X(.035), g.Y(110), 'R_1 = `90 Ω`', 'start', COURBES[1])
+d.texte(g.X(.12), g.Y(46), 'R_1 = `10 Ω`', 'start', COURBES[0])
 d.save('E3_6_cor_img1', F)
-
-d = Dessin()
-g = d.graphe(0, 24, 18, 18)
-d.axes(g, 5.3, -.1, 1.25, 't', 'i(t)')
-d.courbe(g, lambda x: 1 - exp(-x), 0, 5)
-d.rappel(g, (0, 1), (5, 1)); d.rappel(g, (0, 0), (1, 1)); d.rappel(g, (1, 1), (1, 0))
-d.repere(g, x=1, nom='τ'); d.repere(g, y=1, nom='i_∞')
-d.save('E3_6_cor_img3', F)
 
 
 # ------------------------------------------------------------------ E3.7

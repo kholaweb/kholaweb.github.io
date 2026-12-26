@@ -81,19 +81,88 @@ a_ = m * g / k
 Ep = lambda th: -m * g * a_ * sin(th) + 2 * k * a_ ** 2 * sin(th / 2) ** 2
 proche('M3.9 équilibre', d1(Ep, pi / 4), 0, 1e-8)
 proche('M3.9 pulsation', d2(Ep, pi / 4) / (m * a_ ** 2), sqrt(2) * k / m, 1e-4)
-# M3.10
-m, a_, b_, k = 0.2, 1.0, 1.8, 2.0
-lam = (k * b_ / (m * g)) ** (1 / 3)
-Ep = lambda th: -m * g * a_ * cos(th) + k / sqrt(a_ ** 2 + b_ ** 2 - 2 * a_ * b_ * cos(th))
-for th in (0.4, 2.0):
-    r = sqrt(a_ ** 2 + b_ ** 2 - 2 * a_ * b_ * cos(th))
-    proche('M3.10 équation %g' % th, -d1(Ep, th) / (m * a_ ** 2), g / a_ * sin(th) * (lam ** 3 / r ** 3 - 1), 1e-6)
-# M3.11
-m, r, k = 0.2, 0.5, 3.0
-Ep = lambda th: m * g * r * sin(th) + .5 * k * (2 * r * cos(th / 2)) ** 2
-te = math.atan(m * g / (k * r))
-proche('M3.11 équilibres', d1(Ep, te), 0); proche('M3.11 équilibre 2', d1(Ep, te + pi), 0)
-vrai('M3.11 stabilité', d2(Ep, te) < 0 < d2(Ep, te + pi))
+# M3.10 (réécrit) : pendule électrostatique
+def _m3_10():
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+    from math import cos, sin, sqrt, exp, pi, log, atan, atan2
+    def proche(nom, a, b, tol=1e-6):
+        vrai(nom, abs(a - b) <= tol * max(1, abs(b)), '%r / %r' % (a, b))
+    def rk4(f, y, t1, n=4000):
+        h, t = t1 / n, 0.0
+        for _ in range(n):
+            k1 = f(t, y)
+            k2 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k1)])
+            k3 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k2)])
+            k4 = f(t + h, [u + h * k for u, k in zip(y, k3)])
+            y = [u + h / 6 * (a + 2 * b + 2 * c + d) for u, a, b, c, d in zip(y, k1, k2, k3, k4)]
+            t += h
+        return y
+    from verif_reseau import vrai
+    import math as _m
+    m_, a_, g_ = 0.50e-3, 0.40, 9.81
+    def Ep(th, k): return -m_ * g_ * a_ * _m.cos(th) + k / (2 * a_ * _m.sin(th / 2))
+    th = _m.radians(30)
+    r_ = 2 * a_ * _m.sin(th / 2)
+    k_ = m_ * g_ * r_**3 / a_
+    q = _m.sqrt(k_ / 9.0e9)
+    assert abs(r_ - 0.207) < 5e-4 and abs(q - 1.10e-7) < 5e-10, (r_, q)
+    h = 1e-5
+    assert abs((Ep(th + h, k_) - Ep(th - h, k_)) / (2 * h)) < 1e-9
+    d2 = (Ep(th + h, k_) - 2 * Ep(th, k_) + Ep(th - h, k_)) / h**2
+    assert abs(d2 - 3 * m_ * g_ * a_ * _m.cos(th / 2)**2) / d2 < 1e-4
+    w = _m.sqrt(3 * g_ / a_) * _m.cos(th / 2)
+    assert abs(d2 / (m_ * a_**2) - w**2) / w**2 < 1e-4
+    assert abs(2 * _m.pi / w - 0.758) < 5e-4, 2 * _m.pi / w
+    frac = (_m.sin(_m.radians(10)) / _m.sin(_m.radians(15)))**1.5
+    assert abs(frac - 0.55) < 0.005, frac
+    assert k_ < 8 * m_ * g_ * a_**2
+    print('M3.10 réécrit : contrôles passés')
+
+
+_m3_10()
+# M3.11 (réécrit) : anneau, ressort et pesanteur apparente
+def _m3_11():
+    import math, os, sys
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
+    from math import cos, sin, sqrt, exp, pi, log, atan, atan2
+    def proche(nom, a, b, tol=1e-6):
+        vrai(nom, abs(a - b) <= tol * max(1, abs(b)), '%r / %r' % (a, b))
+    def rk4(f, y, t1, n=4000):
+        h, t = t1 / n, 0.0
+        for _ in range(n):
+            k1 = f(t, y)
+            k2 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k1)])
+            k3 = f(t + h / 2, [u + h / 2 * k for u, k in zip(y, k2)])
+            k4 = f(t + h, [u + h * k for u, k in zip(y, k3)])
+            y = [u + h / 6 * (a + 2 * b + 2 * c + d) for u, a, b, c, d in zip(y, k1, k2, k3, k4)]
+            t += h
+        return y
+    from verif_reseau import vrai
+    import math as _m
+    m_, r_, k_, g_ = 0.10, 0.25, 3.0, 9.81
+    gp = _m.hypot(g_, k_ * r_ / m_); al = _m.atan(k_ * r_ / (m_ * g_))
+    assert abs(gp - 12.35) < 0.005 and abs(_m.degrees(al) - 37.4) < 0.05, (gp, _m.degrees(al))
+    for th in (0.3, 2.0, -1.4):                      # th = angle (OB, OM), z vers le haut
+        M = (r_ * _m.cos(th), r_ * _m.sin(th))
+        F = (k_ * (-r_ - M[0]), k_ * (0 - M[1]) - m_ * g_)
+        G = (-m_ * gp * _m.sin(al), -m_ * gp * _m.cos(al))
+        assert abs(F[0] - (G[0] - k_ * M[0])) < 1e-12 and abs(F[1] - (G[1] - k_ * M[1])) < 1e-12
+    T_ = 2 * _m.pi * _m.sqrt(r_ / gp)
+    assert abs(T_ - 0.894) < 5e-4, T_
+    vm = 2 * _m.sqrt(gp * r_)
+    assert abs(vm - 3.51) < 0.005, vm
+    def N_(phi, v0): return k_ * r_ - m_ * v0**2 / r_ + 2 * m_ * gp - 3 * m_ * gp * _m.cos(phi)
+    for phi in (0.4, 2.5):
+        v2 = vm**2 - 2 * gp * r_ * (1 - _m.cos(phi))
+        assert abs(N_(phi, vm) - (k_ * r_ - m_ * gp * _m.cos(phi) - m_ * v2 / r_)) < 1e-12
+    c0 = (k_ * r_ - 2 * m_ * gp) / (3 * m_ * gp)
+    assert abs(N_(_m.acos(c0), vm)) < 1e-12 and abs(_m.degrees(_m.acos(c0)) - 117.7) < 0.05, _m.degrees(_m.acos(c0))
+    assert N_(0, vm) < 0 < N_(_m.pi, vm)
+    print('M3.11 réécrit : contrôles passés')
+
+
+_m3_11()
 # M3.12
 m, E, r0, v0 = 0.7, 0.9, 1.2, 0.4
 Kp = (E - .5 * m * v0 ** 2) * r0 ** 2
