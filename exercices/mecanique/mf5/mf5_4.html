@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MF5.4 Distribution d’eau potable — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="MF5.4 Château d’eau et canalisation : loi de Hagen-Poiseuille, résistance hydraulique, nombre de Reynolds, régime turbulent et débit réel.">
+<meta name="keywords" content="écoulement de Poiseuille, résistance hydraulique, nombre de Reynolds, régime turbulent, Blasius, château d’eau, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/mf5/mf5_4.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/mf5/mf5_4.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+  /* couleurs des figures (charte des livres), redéfinies en mode sombre */
+  --f-prune:#845867;--f-prune-fonce:#613942;--f-rose:#a8494f;--f-acier:#446b8c;
+  --f-orange:#e25623;--f-rouge:#ff0000;--f-ocre:#d6942b;--f-violet:#800080;
+  --fond-solide:#ebdfdf;--fond-astre:#e6e0ff;--fond-region:#f0efea;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+    --f-prune:#c394a3;--f-prune-fonce:#a97b88;--f-rose:#e07f85;--f-acier:#82b0d6;
+    --f-orange:#f5773f;--f-rouge:#ff6155;--f-ocre:#e5a84a;--f-violet:#d27ad2;
+    --fond-solide:#3a2a2f;--fond-astre:#27274a;--fond-region:#2a2721;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">MF5 — Viscosité d’un fluide.</a>
+  <span class="sep">›</span>
+  MF5.4
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · MF5.4</p>
+  <h1>Distribution d’eau potable</h1>
+  <p class="chapeau">La pression au pied d’un château d’eau est connue ; le débit au robinet, lui, dépend surtout du diamètre du tuyau et du régime d’écoulement.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Un château d’eau, dont la surface libre est à la hauteur <span class="lie">\(h=25\ \mathrm{m}\),</span> alimente un village. L’eau a une masse volumique \(\rho=1{,}0\times10^{3}\ \mathrm{kg\,m^{-3}}\) et une viscosité dynamique <span class="lie">\(\eta=1{,}0\times10^{-3}\ \mathrm{Pl}\).</span> On note \(P_0\) la pression atmosphérique et l’on prend <span class="lie">\(g=9{,}8\ \mathrm{m\,s^{-2}}\).</span></p>
+
+  <figure class="schema schema-enonce" style="--l:27.8rem">
+<svg role="img" aria-label="Château d’eau de hauteur h et conduite horizontale de longueur L partant de son pied." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 97.45 55.3"><g transform="translate(26.823 44)"><polyline class="ks-s" points="-12,-40 12,-40 12,-34 3,-28 -3,-28 -12,-34 -12,-40" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><polyline class="ks-s" points="-3,0 3,0 3,-28 -3,-28 -3,0" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><polyline class="ks-s" points="3,0 62,0 62,-2.4 3,-2.4 3,0" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><polyline class="ks-s" points="-12,-43 -12,-34 -3,-28 -3,0 62,0" style="stroke:currentColor;stroke-width:0.35"/><polyline class="ks-s" points="12,-43 12,-34 3,-28 3,-2.4 62,-2.4" style="stroke:currentColor;stroke-width:0.35"/><line class="ks-s" x1="-12" y1="-40" x2="12" y2="-40" style="stroke:var(--f-acier);stroke-width:0.3"/><line class="ks-s" x1="-16" y1="0" x2="-3" y2="0" style="stroke:currentColor;stroke-width:0.3"/><line class="ks-s" x1="-16" y1="2" x2="-14" y2="0" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="-13.4" y1="2" x2="-11.4" y2="0" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="-10.8" y1="2" x2="-8.8" y2="0" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="-8.2" y1="2" x2="-6.2" y2="0" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="-5.6" y1="2" x2="-3.6" y2="0" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="38" y1="-7" x2="45.31" y2="-7" style="stroke:currentColor;stroke-width:0.25"/><polygon fill="currentColor" points="47,-7 45.31,-6.071 45.31,-7.929"/><g fill="currentColor"><path d="M561 143C561 153 553 153 546 153C534 153 533 152 527 130C513 74 494 11 460 11C434 11 434 38 434 52C434 59 434 75 441 103L513 391C515 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 102C371 84 371 82 362 69C343 41 314 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C320 -11 354 19 378 49C396 -5 439 -11 458 -11C495 -11 516 14 531 45C549 83 561 143 561 143Z" transform="translate(41.505 -9.3) scale(0.003528 -0.003528)"/><path d="M401 187H376C367 69 346 25 230 25H112L390 401C399 412 399 414 399 418C399 431 391 431 373 431H53L42 270H67C73 372 92 409 202 409H316L37 32C28 21 28 19 28 14C28 0 35 0 54 0H384Z" transform="translate(43.399 -8.594) scale(0.002469 -0.002469)"/></g><line class="ks-s" x1="41.402" y1="-11.609" x2="43.122" y2="-11.609" style="stroke:currentColor;stroke-width:0.2"/><polygon fill="currentColor" points="44.002,-11.609 43.122,-11.139 43.122,-12.079"/><line class="ks-s ks-d" x1="12" y1="-40" x2="22" y2="-40"/><line class="ks-s" x1="17" y1="-20.5" x2="17" y2="-38.31" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="17,-40 17.93,-38.31 16.07,-38.31"/><line class="ks-s" x1="17" y1="-20.5" x2="17" y2="-2.69" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="17,-1 16.07,-2.69 17.93,-2.69"/><g fill="var(--f-orange)"><path d="M535 143C535 153 527 153 520 153C507 153 507 151 503 136C495 109 468 11 410 11C389 11 388 26 388 40C388 65 398 91 406 115C426 168 467 280 467 338C467 420 412 442 363 442C296 442 261 407 230 377L303 669C304 672 306 682 306 682C306 691 300 694 292 694C289 694 279 693 276 692L177 684C165 683 154 682 154 663C154 652 164 652 178 652C226 652 228 645 228 635C228 632 225 618 225 618L77 28C76 26 75 15 75 15C75 4 84 -11 103 -11C124 -11 137 6 140 17L183 190C188 212 194 233 199 255C208 291 209 293 227 325C247 357 290 420 360 420C404 420 406 375 406 354C406 292 362 173 348 133C335 99 332 90 332 69C332 25 360 -11 408 -11C501 -11 535 138 535 143Z" transform="translate(13.597 -18.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="32.5" y1="5" x2="60.31" y2="5" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="62,5 60.31,5.929 60.31,4.071"/><line class="ks-s" x1="32.5" y1="5" x2="4.69" y2="5" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="3,5 4.69,4.071 4.69,5.929"/><line class="ks-s ks-d" x1="3" y1="0" x2="3" y2="7"/><line class="ks-s ks-d" x1="62" y1="0" x2="62" y2="7"/><g fill="var(--f-orange)"><path d="M624 246C624 258 612 258 609 258C597 258 596 255 589 236C557 147 514 31 358 31H277C246 31 246 34 246 41C246 47 249 57 250 63L386 607C395 642 401 652 482 652H492C509 652 520 652 520 671C520 683 509 683 505 683C460 683 413 680 367 680C326 680 284 683 244 683C238 683 225 683 225 664C225 652 233 652 252 652C283 652 310 652 310 635C310 632 310 630 306 616L171 73C163 39 157 31 89 31C73 31 62 31 62 12C62 0 71 0 87 0H515C537 0 538 1 544 18L620 233Z" transform="translate(30.894 9.1) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-22" y1="-24" x2="-22" y2="-13.69" style="stroke:var(--f-prune);stroke-width:0.25"/><polygon fill="var(--f-prune)" points="-22,-12 -22.93,-13.69 -21.07,-13.69"/><g fill="var(--f-prune)"><path d="M374 -63 483 375C487 390 487 392 487 396C487 417 470 422 460 422C448 422 425 414 421 385C407 414 380 442 337 442C225 442 110 294 110 153C110 68 157 0 232 0C283 0 326 41 338 53L317 -31C305 -81 299 -102 271 -136C231 -183 191 -183 176 -183C163 -183 132 -183 105 -172C125 -164 137 -143 137 -126C137 -113 128 -94 102 -94C84 -94 53 -108 53 -147C53 -187 90 -205 174 -205C279 -205 355 -139 374 -63ZM358 132C350 100 289 22 234 22C180 22 178 98 178 109C178 157 208 274 229 321C254 375 298 420 337 420C397 420 406 336 406 328L403 314Z" transform="translate(-25.423 -16.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="-25.661" y1="-19.209" x2="-23.941" y2="-19.209" style="stroke:var(--f-prune);stroke-width:0.2"/><polygon fill="var(--f-prune)" points="-23.061,-19.209 -23.941,-18.739 -23.941,-19.679"/><line class="ks-s" x1="50" y1="-1.2" x2="58.31" y2="-1.2" style="stroke:var(--f-acier);stroke-width:0.25"/><polygon fill="var(--f-acier)" points="60,-1.2 58.31,-0.27 58.31,-2.13"/><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(5.756 -4.9) scale(0.003528 -0.003528)"/><path d="M415 119C415 129 407 131 402 131C393 131 391 125 389 117C354 14 264 14 254 14C204 14 164 44 141 81C111 129 111 195 111 231H390C412 231 415 231 415 252C415 351 361 448 236 448C120 448 28 345 28 220C28 86 133 -11 248 -11C370 -11 415 100 415 119ZM349 252H112C118 401 202 426 236 426C339 426 349 291 349 252Z" transform="translate(8.148 -4.194) scale(0.002469 -0.002469)"/></g><circle cx="5" cy="-1.2" r="0.5" fill="currentColor"/><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(66 -2.5) scale(0.003528 -0.003528)"/><path d="M460 320C460 400 455 480 420 554C374 650 292 666 250 666C190 666 117 640 76 547C44 478 39 400 39 320C39 245 43 155 84 79C127 -2 200 -22 249 -22C303 -22 379 -1 423 94C455 163 460 241 460 320ZM377 332C377 257 377 189 366 125C351 30 294 0 249 0C210 0 151 25 133 121C122 181 122 273 122 332C122 396 122 462 130 516C149 635 224 644 249 644C282 644 348 626 367 527C377 471 377 395 377 332Z" transform="translate(68.392 -1.794) scale(0.002469 -0.002469)"/></g></g></svg>
+  </figure>
+
+  <ol class="questions">
+    <li>Exprimer la pression \(P_{\mathrm{e}}\) au pied du château d’eau lorsque l’eau y est au repos, puis calculer la surpression <span class="lie">\(P_{\mathrm{e}}-P_0\).</span></li>
+  </ol>
+
+  <p>Une conduite cylindrique horizontale, de longueur \(L=100\ \mathrm{m}\) et de rayon <span class="lie">\(R\),</span> part du pied du château d’eau ; son autre extrémité est à l’air libre. On admet que l’écoulement ne modifie pas la pression \(P_{\mathrm{e}}\) à son entrée. On note \(\Delta P\) la différence de pression entre ses extrémités et l’on suppose d’abord l’écoulement laminaire et stationnaire, de champ de vitesse <span class="lie">\(\vec v=v(r)\,\vec u_z\).</span></p>
+
+  <ol class="questions" style="counter-reset:q 1">
+    <li>Déterminer \(v(r)\) en étudiant les forces exercées sur un cylindre de fluide de rayon \(r\) et de longueur <span class="lie">\(L\).</span></li>
+    <li>En déduire le débit volumique <span class="lie">\(D_v\),</span> la résistance hydraulique \(R_{\mathrm{h}}=\Delta P/D_v\) et la vitesse débitante <span class="lie">\(U\).</span> Calculer \(D_v\) et \(U\) pour une section <span class="lie">\(S=1{,}0\ \mathrm{cm^{2}}\).</span></li>
+    <li>Calculer le nombre de Reynolds de cet écoulement. Conclure.</li>
+    <li>Pour un écoulement turbulent dans une conduite lisse de diamètre <span class="lie">\(d\),</span> on utilise la relation empirique <span class="lie">\(\Delta P=\lambda\,(L/d)\,\rho U^{2}/2\),</span> avec le coefficient de Blasius <span class="lie">\(\lambda=0{,}316\,\mathrm{Re}^{-1/4}\).</span> Calculer la vitesse débitante, le débit et la durée de remplissage d’une baignoire de 150 L.</li>
+    <li>Dans certaines maisons anciennes, le remplissage d’une baignoire est très long : on dit qu’on « manque de pression ». Pour augmenter le débit, vaut-il mieux augmenter la différence de pression, en surélevant le réservoir, ou le diamètre de la canalisation ? Comparer l’effet d’un doublement de chacun.</li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>La loi de l’hydrostatique donne la pression d’entrée. Le bilan des forces sur un cylindre de fluide fournit le profil des vitesses, dont le domaine de validité se contrôle par le nombre de Reynolds.</p>
+
+  <h2>1. Pression au pied du château d’eau.</h2>
+
+  <p>L’eau étant pratiquement au repos, <span class="lie">\(P_{\mathrm{e}}=P_0+\rho gh\).</span> La surpression par rapport à l’atmosphère vaut</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ P_{\mathrm{e}}-P_0=\rho gh=2{,}5\ \mathrm{bar} \]</div>
+  </div>
+  </div>
+
+  <p>C’est aussi la différence de pression \(\Delta P\) entre les extrémités de la conduite.</p>
+
+  <h2>2. Profil des vitesses.</h2>
+
+  <p>L’écoulement étant stationnaire et \(v\) ne dépendant pas de <span class="lie">\(z\),</span> le cylindre de fluide de rayon \(r\) n’accélère pas. Les forces de pression sur ses deux bases et la force de viscosité sur sa surface latérale se compensent :</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \Delta P\,\pi r^{2}+\eta\,2\pi rL\,\frac{dv}{dr}=0 \]</div>
+  </div>
+
+  <p>soit <span class="lie">\(dv/dr=-\Delta P\,r/(2\eta L)\).</span> Le fluide visqueux a une vitesse nulle à la paroi, <span class="lie">\(v(R)=0\),</span> d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ v(r)=\frac{\Delta P}{4\eta L}\left(R^{2}-r^{2}\right) \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <figure class="schema" style="--l:23.6rem">
+<svg role="img" aria-label="Profil parabolique des vitesses dans la conduite et cylindre de fluide de rayon r." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 82.84 36.3"><g transform="translate(7 13)"><polyline class="ks-s" points="0,12 60,12 60,-12 0,-12 0,12" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><line class="ks-s" x1="0" y1="12" x2="60" y2="12" style="stroke:currentColor;stroke-width:0.45"/><line class="ks-s" x1="0" y1="-12" x2="60" y2="-12" style="stroke:currentColor;stroke-width:0.45"/><polyline class="ks-s" points="10,7 44,7 44,-7 10,-7 10,7" style="stroke:var(--f-prune);stroke-width:0.3;stroke-dasharray:0.3 0.9"/><line class="ks-s" x1="-6" y1="0" x2="70.31" y2="0"/><polygon fill="currentColor" points="72,0 70.31,0.929 70.31,-0.929"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(73.4 1.3) scale(0.003528 -0.003528)"/></g><polyline class="ks-s" points="48,12 48.852,11.6 49.676,11.2 50.47,10.8 51.236,10.4 51.972,10 52.68,9.6 53.359,9.2 54.009,8.8 54.63,8.4 55.222,8 55.786,7.6 56.32,7.2 56.826,6.8 57.302,6.4 57.75,6 58.169,5.6 58.559,5.2 58.92,4.8 59.252,4.4 59.556,4 59.83,3.6 60.076,3.2 60.292,2.8 60.48,2.4 60.639,2 60.769,1.6 60.87,1.2 60.942,0.8 60.986,0.4 61,-0 60.986,-0.4 60.942,-0.8 60.87,-1.2 60.769,-1.6 60.639,-2 60.48,-2.4 60.292,-2.8 60.076,-3.2 59.83,-3.6 59.556,-4 59.252,-4.4 58.92,-4.8 58.559,-5.2 58.169,-5.6 57.75,-6 57.302,-6.4 56.826,-6.8 56.32,-7.2 55.786,-7.6 55.222,-8 54.63,-8.4 54.009,-8.8 53.359,-9.2 52.68,-9.6 51.972,-10 51.236,-10.4 50.47,-10.8 49.676,-11.2 48.852,-11.6 48,-12" style="stroke:var(--f-rose);stroke-width:0.3"/><line class="ks-s" x1="48" y1="8" x2="53.532" y2="8" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="55.222,8 53.532,8.93 53.532,7.071"/><line class="ks-s" x1="48" y1="4" x2="57.866" y2="4" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="59.556,4 57.866,4.929 57.866,3.071"/><line class="ks-s" x1="48" y1="-4" x2="57.866" y2="-4" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="59.556,-4 57.866,-3.071 57.866,-4.929"/><line class="ks-s" x1="48" y1="-8" x2="53.532" y2="-8" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="55.222,-8 53.532,-7.071 53.532,-8.93"/><line class="ks-s" x1="48" y1="12" x2="48" y2="-12" style="stroke:currentColor;stroke-width:0.2"/><g fill="var(--f-rose)"><path d="M493 376C493 411 481 442 452 442C429 442 404 419 404 396C404 383 411 376 417 369C441 343 444 311 444 290C444 262 397 11 282 11C228 11 217 61 217 94C217 152 249 239 276 311C281 327 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C176 216 156 156 156 109C156 18 220 -11 279 -11C447 -11 493 350 493 376Z" transform="translate(62.4 -6.9) scale(0.003528 -0.003528)"/><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(64.023 -6.9) scale(0.003528 -0.003528)"/><path d="M489 379C489 431 424 442 391 442C322 442 286 392 270 370C259 423 220 442 187 442C151 442 131 419 115 389C96 349 83 288 83 288C83 278 93 278 98 278C111 278 112 279 117 301C135 371 154 420 185 420C211 420 211 391 211 380C211 364 208 345 204 329L129 29C127 23 126 18 126 15C126 4 134 -11 154 -11C184 -11 191 18 193 26L258 288C259 291 304 420 390 420C395 420 423 420 443 406C408 395 405 363 405 358C405 345 414 326 440 326C458 326 489 340 489 379Z" transform="translate(65.395 -6.9) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(66.884 -6.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="27" y1="-3.5" x2="27" y2="-5.31" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="27,-7 27.93,-5.31 26.07,-5.31"/><line class="ks-s" x1="27" y1="-3.5" x2="27" y2="-1.69" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="27,0 26.07,-1.69 27.93,-1.69"/><g fill="var(--f-orange)"><path d="M489 379C489 431 424 442 391 442C322 442 286 392 270 370C259 423 220 442 187 442C151 442 131 419 115 389C96 349 83 288 83 288C83 278 93 278 98 278C111 278 112 279 117 301C135 371 154 420 185 420C211 420 211 391 211 380C211 364 208 345 204 329L129 29C127 23 126 18 126 15C126 4 134 -11 154 -11C184 -11 191 18 193 26L258 288C259 291 304 420 390 420C395 420 423 420 443 406C408 395 405 363 405 358C405 345 414 326 440 326C458 326 489 340 489 379Z" transform="translate(23.911 -2.4) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="3" y1="-6" x2="3" y2="-10.31" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="3,-12 3.929,-10.31 2.071,-10.31"/><line class="ks-s" x1="3" y1="-6" x2="3" y2="-1.69" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="3,0 2.071,-1.69 3.929,-1.69"/><g fill="var(--f-orange)"><path d="M723 92C723 99 721 105 708 105C695 105 694 100 691 88C674 32 644 0 613 0C583 0 580 27 580 59C580 85 583 109 586 135C589 158 594 202 594 223C594 279 559 321 508 339C650 375 718 462 718 535C718 614 642 683 517 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 155 3 193 3C232 3 273 0 312 0C319 0 331 0 331 18C331 31 324 31 304 31C246 31 246 39 246 48C246 52 246 54 250 68L315 331H423C465 331 517 315 517 243C517 229 514 220 500 164C489 117 485 103 485 84C485 10 546 -22 609 -22C693 -22 723 84 723 92ZM628 558C628 552 624 459 570 405C540 376 490 353 422 353H321L386 616C393 646 401 648 408 650C415 652 447 652 466 652C530 652 628 652 628 558Z" transform="translate(-1.172 -4.9) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="10" y1="12" x2="10" y2="19"/><line class="ks-s ks-d" x1="44" y1="12" x2="44" y2="19"/><line class="ks-s" x1="27" y1="17" x2="42.31" y2="17" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="44,17 42.31,17.93 42.31,16.07"/><line class="ks-s" x1="27" y1="17" x2="11.69" y2="17" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="10,17 11.69,16.07 11.69,17.93"/><g fill="var(--f-orange)"><path d="M624 246C624 258 612 258 609 258C597 258 596 255 589 236C557 147 514 31 358 31H277C246 31 246 34 246 41C246 47 249 57 250 63L386 607C395 642 401 652 482 652H492C509 652 520 652 520 671C520 683 509 683 505 683C460 683 413 680 367 680C326 680 284 683 244 683C238 683 225 683 225 664C225 652 233 652 252 652C283 652 310 652 310 635C310 632 310 630 306 616L171 73C163 39 157 31 89 31C73 31 62 31 62 12C62 0 71 0 87 0H515C537 0 538 1 544 18L620 233Z" transform="translate(25.894 21.1) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <h2>3. Débit et résistance hydraulique.</h2>
+
+  <p>Le débit s’obtient en intégrant la vitesse sur la section :</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ D_v=\int_0^{R}v(r)\,2\pi r\,dr \]</div>
+  </div>
+
+  <p>d’où la loi de Hagen-Poiseuille</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ D_v=\frac{\pi R^{4}}{8\eta L}\,\Delta P \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <p>On en déduit</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ R_{\mathrm{h}}=\frac{8\eta L}{\pi R^{4}} \qquad U=\frac{D_v}{\pi R^{2}}=\frac{R^{2}\,\Delta P}{8\eta L} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}R_{\mathrm{h}}=\frac{8\eta L}{\pi R^{4}}\\ U=\frac{D_v}{\pi R^{2}}=\frac{R^{2}\,\Delta P}{8\eta L}\end{gathered} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <p>Pour <span class="lie">\(S=\pi R^{2}=1{,}0\ \mathrm{cm^{2}}\),</span> soit <span class="lie">\(R=5{,}6\ \mathrm{mm}\),</span> et <span class="lie">\(\Delta P=\rho gh\),</span></p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ D_v=9{,}7\times10^{-4}\ \mathrm{m^{3}\,s^{-1}} \qquad U=9{,}7\ \mathrm{m\,s^{-1}} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}D_v=9{,}7\times10^{-4}\ \mathrm{m^{3}\,s^{-1}}\\ U=9{,}7\ \mathrm{m\,s^{-1}}\end{gathered} \]</div>
+  </div>
+  </div>
+
+  <h2>4. Nombre de Reynolds.</h2>
+
+  <p>Avec le diamètre \(d=2R\) pour longueur caractéristique,</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \mathrm{Re}=\frac{\rho Ud}{\eta}=1{,}1\times10^{5} \]</div>
+  </div>
+  </div>
+
+  <p>Cette valeur dépasse très largement le seuil de la turbulence, voisin de 2 000. L’écoulement n’est pas laminaire : la loi de Hagen-Poiseuille ne s’applique pas et le débit précédent est très surestimé.</p>
+
+  <h2>5. Débit réel.</h2>
+
+  <p>En reportant l’expression de \(\lambda\) dans la relation donnée,</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \Delta P=0{,}158\,\rho^{3/4}\,\eta^{1/4}\,L\,d^{-5/4}\,U^{7/4} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}\Delta P=0{,}158\,\rho^{3/4}\,\eta^{1/4}\\ \times\,L\,d^{-5/4}\,U^{7/4}\end{gathered} \]</div>
+  </div>
+
+  <p>Avec <span class="lie">\(d=11{,}3\ \mathrm{mm}\),</span> on obtient</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ U=1{,}4\ \mathrm{m\,s^{-1}} \qquad D_v=1{,}4\times10^{-4}\ \mathrm{m^{3}\,s^{-1}} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}U=1{,}4\ \mathrm{m\,s^{-1}}\\ D_v=1{,}4\times10^{-4}\ \mathrm{m^{3}\,s^{-1}}\end{gathered} \]</div>
+  </div>
+  </div>
+
+  <p>Le nombre de Reynolds, <span class="lie">\(1{,}6\times10^{4}\),</span> est compris entre 2 000 et <span class="lie">\(10^{5}\),</span> domaine de la relation de Blasius. La baignoire se remplit en 18 minutes environ.</p>
+
+  <h2>6. Comment augmenter le débit.</h2>
+
+  <p>D’après la relation entre \(\Delta P\) et <span class="lie">\(U\),</span> le débit \(D_v=U\pi d^{2}/4\) varie comme \(d^{19/7}\,\Delta P^{4/7}\) en régime turbulent. Doubler la pression ne multiplie le débit que par 1,5, tandis que doubler le diamètre le multiplie par plus de 6. Il faut donc remplacer les canalisations par des tuyaux de plus grand diamètre, d’autant plus que les dépôts de calcaire ont, avec le temps, réduit leur section et rendu leur paroi rugueuse.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="mf5_2.html">← MF5.2<span class="titre-exo"> Cylindre oscillant</span></a>
+    <a href="mf5_9.html">MF5.9<span class="titre-exo"> Chute d’une bille dans un fluide très visqueux</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

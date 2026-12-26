@@ -1,0 +1,154 @@
+"""Schémas des exercices EM8.3, EM8.5 et EM8.7 (dipôle magnétique, électroaimant)."""
+import math, os, sys
+ICI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
+import schemas             # noqa: E402,F401  (chemin de kholor_svg)
+from couleurs import colorer  # noqa: E402
+
+F = os.path.join(ICI, 'figures')
+os.makedirs(F, exist_ok=True)
+colorer(globals())
+ACIER, PRUNE, ROSE, ORANGE = kc.ACIER, kc.PRUNE, kc.VIEUX_ROSE, kc.ORANGE
+pi = math.pi
+
+
+def pt(x, y):
+    return (x, -y)
+
+
+def courbe(d, pts, couleur='#000', largeur=.26, tirets=False):
+    c = [pt(*q) for q in pts]
+    d.brut(kc.poly(c, color=couleur, width=largeur, dots=tirets), *c)
+
+
+def trait(d, a, b, couleur='#000', largeur=.2):
+    d.brut(kc.line(pt(*a), pt(*b), color=couleur, width=largeur), pt(*a), pt(*b))
+
+
+def rappel(d, a, b):
+    d.fil(pt(*a), pt(*b), pointille=True)
+
+
+def axe(d, a, b):
+    d.fleche(pt(*a), pt(*b))
+
+
+def cote(d, a, b, couleur=ORANGE):
+    m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    vect(d, m, b, couleur)
+    vect(d, m, a, couleur)
+
+
+def arc(d, o, r, a0, a1, couleur=ORANGE, ry=None):
+    ry = r if ry is None else ry
+    pts = [(o[0] + r * math.cos(a), o[1] + ry * math.sin(a)) for a in [a0 + (a1 - a0) * i / 60 for i in range(61)]]
+    courbe(d, pts[:-2], couleur, .25)
+    vect(d, pts[-6], pts[-1], couleur)
+
+
+# ══ EM8.3 : électroaimant de levage ═════════════════════════════════════
+d = Dessin()
+solide(d, (-22, 0), (-22, 32), (22, 32), (22, 0), (12, 0), (12, 22), (-12, 22), (-12, 0))
+solide(d, (-22, -15), (22, -15), (22, -5), (-22, -5))
+courbe(d, [(-17, -10), (-17, 27), (17, 27), (17, -10), (-17, -10)], '#000', .18, True)
+for k in range(7):                                            # bobinage
+    x = -9 + 3 * k
+    trait(d, (x, 20.5), (x + 1.6, 33.5), '#000', .35)
+d.fil(pt(-9, 20.5), pt(-9, 18), pt(-30, 18))
+d.fil(pt(10.6, 33.5), pt(10.6, 39), pt(-30, 39))
+vect(d, (-28, 39), (-20, 39), '#000')
+nom(d, (-24, 39), 'I', 0, 2.8)
+nom(d, (16, 37), 'N `spires`', 0, 0, 'start')
+rappel(d, (22, 0), (29, 0))
+rappel(d, (22, -5), (29, -5))
+cote(d, (27, -5), (27, 0))
+nom(d, (27, -2.5), 'x', 2.2, 0, 'start', ORANGE)
+nom(d, (9, 10), 'ℓ_1', 0, 0)
+nom(d, (0, -10), 'ℓ_2', 0, 2.4)
+nom(d, (-17, 12), 'μ_{r1}', 8.0, 0)
+nom(d, (0, -15), 'μ_{r2}', -12, 2.4)
+d.save('EM8_3_enon_img1', F)
+
+# ══ EM8.5 : base tournante, vue de dessus ═══════════════════════════════
+d = Dessin()
+O = (0, 0)
+axe(d, (-6, 0), (32, 0))
+nom(d, (32, 0), 'x', 1.4, -.1, 'start')
+axe(d, (0, -6), (0, 30))
+nom(d, (0, 30), 'y', 2.0, 0, 'start')
+ang = math.radians(35)
+pol = lambda r, a: (r * math.cos(a), r * math.sin(a))
+vect(d, O, pol(26, ang), ACIER)
+nom_vecteur(d, pol(26, ang), 'B_1', 1.4, 1.2, 'start', ACIER)
+vect(d, O, pol(11, ang), '#000')
+nom_vecteur(d, pol(11, ang), 'u_X', 1.6, -2.2, 'start')
+vect(d, O, pol(11, ang + pi / 2), '#000')
+nom_vecteur(d, pol(11, ang + pi / 2), 'u_Y', -1.4, 1.0, 'end')
+arc(d, O, 19, 0, ang)
+nom(d, pol(19, ang / 2), 'ωt', 2.0, 0, 'start', ORANGE)
+d.brut(kc.ellipse(pt(-13, -10), 2.2, 2.2, color='#000', width=.25), pt(-15.2, -12.2), pt(-10.8, -7.8))
+disque(d, (-13, -10), .45)
+nom_vecteur(d, (-13, -10), 'B_0', -4.0, 0, 'end', ACIER)
+disque(d, O, .5)
+nom(d, O, 'O', -2.2, -3.0)
+d.save('EM8_5_enon_img1', F)
+
+# ══ EM8.5 : cône de précession ══════════════════════════════════════════
+d = Dessin()
+H, rx, ry = 30.0, 17.0, 5.0
+axe(d, (0, -4), (0, H + 16))
+nom(d, (0, H + 16), 'z', 2.0, 0, 'start')
+vect(d, (-24, 8), (-24, 26), ACIER)
+nom_vecteur(d, (-24, 26), 'B_0', 0, 3.0, 'middle', ACIER)
+courbe(d, [(rx * math.cos(a), H + ry * math.sin(a)) for a in [2 * pi * i / 200 for i in range(201)]], '#000', .2, True)
+a = math.radians(-35)
+P = (rx * math.cos(a), H + ry * math.sin(a))
+rappel(d, (0, 0), (-rx, H))
+vect(d, (0, 0), P, ROSE)
+nom_vecteur(d, P, 'μ', 2.4, -.5, 'start', ROSE)
+arc(d, (0, H), rx + 2.4, math.radians(-72), math.radians(-128), ORANGE, ry + 2.4)
+arc(d, (0, 0), 13, pi / 2, math.atan2(P[1], P[0]))
+nom(d, (4.0, 14.5), 'θ', 0, 0, 'middle', ORANGE)
+disque(d, (0, 0), .5)
+nom(d, (0, 0), 'O', -2.6, -.6)
+d.save('EM8_5_cor_img1', F)
+
+# ══ EM8.7 : les deux dipôles ════════════════════════════════════════════
+d = Dessin()
+O, M = (0, 0), (46, 0)
+rappel(d, O, M)
+vect(d, O, (7, 9), ROSE)
+nom_vecteur(d, (7, 9), 'm_1', 1.4, 1.0, 'start', ROSE)
+vect(d, M, (M[0] - 4, 11), ROSE)
+nom_vecteur(d, (M[0] - 4, 11), 'm_2', -1.4, 1.0, 'end', ROSE)
+vect(d, O, (10, 0), '#000')
+nom_vecteur(d, (6, 0), 'u_r', 0, -3.6)
+for p, t, dx in ((O, 'O', -2.6), (M, 'M', 2.8)):
+    disque(d, p, .6)
+    nom(d, p, t, dx, -.4)
+rappel(d, (0, 0), (0, -11))
+rappel(d, (46, 0), (46, -11))
+cote(d, (0, -9), (46, -9))
+nom(d, (23, -9), 'r', 0, -2.8, 'middle', ORANGE)
+d.save('EM8_7_enon_img1', F)
+
+d = Dessin()
+for y, sens in ((0, 'axe'), (-30, 'perp')):
+    O, M = (0, y), (46, y)
+    rappel(d, O, M)
+    for p, n, dx in ((O, '1', -3.0), (M, '2', 3.0)):
+        if sens == 'axe':
+            vect(d, (p[0] - 5, y + 5), (p[0] + 5, y + 5), ROSE)
+            nom_vecteur(d, (p[0], y + 5), 'm_' + n, 0, 3.2, 'middle', ROSE)
+        else:
+            vect(d, p, (p[0], y + 10), ROSE)
+            nom_vecteur(d, (p[0], y + 10), 'm_' + n, 0, 3.2, 'middle', ROSE)
+        disque(d, p, 1.3)
+    s = 1 if sens == 'axe' else -1          # attraction puis répulsion
+    vect(d, (0, y), (s * 11, y), PRUNE)
+    nom_vecteur(d, (s * 8, y), 'F_1', 0, -4.0, 'middle', PRUNE)
+    vect(d, (46, y), (46 - s * 11, y), PRUNE)
+    nom_vecteur(d, (46 - s * 8, y), 'F_2', 0, -4.0, 'middle', PRUNE)
+    nom(d, (23, y), '`attraction`' if sens == 'axe' else '`répulsion`', 0, 4.0)
+d.save('EM8_7_cor_img1', F)
+print('figures EM8 écrites')

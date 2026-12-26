@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MF5.11 Écoulement de Couette plan — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="MF5.11 Écoulement de Couette plan : forces de viscosité sur une particule de fluide, profil des vitesses et force d’entraînement.">
+<meta name="keywords" content="écoulement de Couette, viscosité dynamique, force de viscosité, particule de fluide, profil des vitesses, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/mf5/mf5_11.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/mf5/mf5_11.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+  /* couleurs des figures (charte des livres), redéfinies en mode sombre */
+  --f-prune:#845867;--f-prune-fonce:#613942;--f-rose:#a8494f;--f-acier:#446b8c;
+  --f-orange:#e25623;--f-rouge:#ff0000;--f-ocre:#d6942b;--f-violet:#800080;
+  --fond-solide:#ebdfdf;--fond-astre:#e6e0ff;--fond-region:#f0efea;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+    --f-prune:#c394a3;--f-prune-fonce:#a97b88;--f-rose:#e07f85;--f-acier:#82b0d6;
+    --f-orange:#f5773f;--f-rouge:#ff6155;--f-ocre:#e5a84a;--f-violet:#d27ad2;
+    --fond-solide:#3a2a2f;--fond-astre:#27274a;--fond-region:#2a2721;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">MF5 — Viscosité d’un fluide.</a>
+  <span class="sep">›</span>
+  MF5.11
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · MF5.11</p>
+  <h1>Écoulement de Couette plan</h1>
+  <p class="chapeau">Entre une plaque fixe et une plaque mobile, la viscosité met le fluide en mouvement : on cherche le profil de vitesse et la force d’entraînement.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Un liquide de masse volumique \(\rho\) et de viscosité dynamique \(\eta\) occupe l’espace compris entre deux plaques planes horizontales, distantes de <span class="lie">\(a\).</span> La plaque inférieure, dans le plan <span class="lie">\(x=0\),</span> est fixe dans le référentiel du laboratoire ; la plaque supérieure, dans le plan <span class="lie">\(x=a\),</span> a une vitesse constante <span class="lie">\(\vec v_0=v_0\,\vec u_z\).</span> L’écoulement est laminaire, incompressible et stationnaire. Les plaques étant très grandes, le champ des vitesses et la pression sont invariants par translation selon <span class="lie">\(Oy\),</span> et le champ des vitesses l’est aussi selon <span class="lie">\(Oz\).</span> Aucune différence de pression n’est imposée selon <span class="lie">\(Oz\).</span></p>
+
+  <figure class="schema schema-enonce" style="--l:26.1rem">
+<svg role="img" aria-label="Liquide entre une plaque fixe en x = 0 et une plaque mobile en x = a de vitesse v0 ; particule de fluide de côtés dx et dz ; pesanteur vers le bas." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.35 52.6"><g transform="translate(7.506 44.7)"><polyline class="ks-s" points="10,0 64,0 64,-28 10,-28 10,0" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><polyline class="ks-s" points="10,5 64,5 64,0 10,0 10,5" style="stroke:var(--fond-solide);stroke-width:0.01;fill:var(--fond-solide)"/><polyline class="ks-s" points="10,-28 64,-28 64,-33 10,-33 10,-28" style="stroke:var(--fond-solide);stroke-width:0.01;fill:var(--fond-solide)"/><line class="ks-s" x1="10" y1="0" x2="64" y2="0" style="stroke:currentColor;stroke-width:0.4"/><line class="ks-s" x1="10" y1="-28" x2="64" y2="-28" style="stroke:currentColor;stroke-width:0.4"/><line class="ks-s" x1="11" y1="3" x2="13" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="13.7" y1="3" x2="15.7" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="16.4" y1="3" x2="18.4" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="19.1" y1="3" x2="21.1" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="21.8" y1="3" x2="23.8" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="24.5" y1="3" x2="26.5" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="27.2" y1="3" x2="29.2" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="29.9" y1="3" x2="31.9" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="32.6" y1="3" x2="34.6" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="35.3" y1="3" x2="37.3" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="38" y1="3" x2="40" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="40.7" y1="3" x2="42.7" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="43.4" y1="3" x2="45.4" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="46.1" y1="3" x2="48.1" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="48.8" y1="3" x2="50.8" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="51.5" y1="3" x2="53.5" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="54.2" y1="3" x2="56.2" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="56.9" y1="3" x2="58.9" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="59.6" y1="3" x2="61.6" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="62.3" y1="3" x2="64.3" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="64" y1="-30.5" x2="74.31" y2="-30.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="76,-30.5 74.31,-29.57 74.31,-31.43"/><g fill="var(--f-rose)"><path d="M493 376C493 411 481 442 452 442C429 442 404 419 404 396C404 383 411 376 417 369C441 343 444 311 444 290C444 262 397 11 282 11C228 11 217 61 217 94C217 152 249 239 276 311C281 327 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C176 216 156 156 156 109C156 18 220 -11 279 -11C447 -11 493 350 493 376Z" transform="translate(77.6 -29) scale(0.003528 -0.003528)"/><path d="M460 320C460 400 455 480 420 554C374 650 292 666 250 666C190 666 117 640 76 547C44 478 39 400 39 320C39 245 43 155 84 79C127 -2 200 -22 249 -22C303 -22 379 -1 423 94C455 163 460 241 460 320ZM377 332C377 257 377 189 366 125C351 30 294 0 249 0C210 0 151 25 133 121C122 181 122 273 122 332C122 396 122 462 130 516C149 635 224 644 249 644C282 644 348 626 367 527C377 471 377 395 377 332Z" transform="translate(79.223 -28.294) scale(0.002469 -0.002469)"/></g><line class="ks-s" x1="77.361" y1="-31.309" x2="79.081" y2="-31.309" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="79.961,-31.309 79.081,-30.839 79.081,-31.779"/><line class="ks-s" x1="0" y1="0" x2="78.31" y2="0"/><polygon fill="currentColor" points="80,0 78.31,0.929 78.31,-0.929"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(81.4 1.3) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="0" y2="-40.31"/><polygon fill="currentColor" points="0,-42 0.929,-40.31 -0.929,-40.31"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(2 -40.9) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="0" y1="-28" x2="10" y2="-28"/><g fill="currentColor"><path d="M525 143C525 153 517 153 510 153C498 153 497 152 491 130C477 74 458 11 424 11C398 11 398 38 398 52C398 59 398 75 405 103L473 375C477 389 477 391 477 396C477 417 460 422 450 422C418 422 411 388 410 383C391 426 359 442 327 442C216 442 98 290 98 144C98 59 144 -11 219 -11C255 -11 299 10 339 59C350 10 387 -11 422 -11C459 -11 480 14 495 45C513 83 525 143 525 143ZM346 124C338 92 276 11 221 11C174 11 166 70 166 100C166 150 197 267 215 309C240 370 286 420 327 420C371 420 396 368 396 326C396 326 395 319 393 313Z" transform="translate(-4.003 -26.9) scale(0.003528 -0.003528)"/></g><ellipse class="ks-s" cx="0" cy="0" rx="2" ry="2" transform="translate(0 0) rotate(-0)" style="stroke:currentColor;stroke-width:0.25;fill:var(--papier)"/><circle cx="0" cy="0" r="0.45" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-6.506 -0.1) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M415 -3 513 391C514 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 100C369 71 329 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C313 -11 344 13 357 26C319 -139 245 -183 195 -183C147 -183 133 -145 133 -140C133 -140 134 -138 141 -137C172 -132 184 -105 184 -89C184 -68 168 -57 150 -57C138 -57 99 -63 99 -119C99 -171 140 -205 195 -205C299 -205 390 -102 415 -3Z" transform="translate(-0.857 5.7) scale(0.003528 -0.003528)"/></g><polyline class="ks-s" points="34,-12 41,-12 41,-18 34,-18 34,-12" style="stroke:currentColor;stroke-width:0.3"/><g fill="currentColor"><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(29.002 -13.9) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(30.963 -13.9) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(35.798 -7.9) scale(0.003528 -0.003528)"/><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(37.759 -7.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="56" y1="-22" x2="56" y2="-10.69" style="stroke:var(--f-prune);stroke-width:0.25"/><polygon fill="var(--f-prune)" points="56,-9 55.071,-10.69 56.929,-10.69"/><g fill="var(--f-prune)"><path d="M374 -63 483 375C487 390 487 392 487 396C487 417 470 422 460 422C448 422 425 414 421 385C407 414 380 442 337 442C225 442 110 294 110 153C110 68 157 0 232 0C283 0 326 41 338 53L317 -31C305 -81 299 -102 271 -136C231 -183 191 -183 176 -183C163 -183 132 -183 105 -172C125 -164 137 -143 137 -126C137 -113 128 -94 102 -94C84 -94 53 -108 53 -147C53 -187 90 -205 174 -205C279 -205 355 -139 374 -63ZM358 132C350 100 289 22 234 22C180 22 178 98 178 109C178 157 208 274 229 321C254 375 298 420 337 420C397 420 406 336 406 328L403 314Z" transform="translate(57.8 -14.4) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="57.561" y1="-16.709" x2="59.281" y2="-16.709" style="stroke:var(--f-prune);stroke-width:0.2"/><polygon fill="var(--f-prune)" points="60.161,-16.709 59.281,-16.239 59.281,-17.179"/><g fill="currentColor"><path d="M502 279C502 385 436 442 363 442C266 442 161 342 131 220L33 -173C30 -185 30 -189 30 -189C30 -204 41 -216 58 -216C79 -216 91 -198 93 -195C98 -186 130 -52 157 56C177 16 209 -11 256 -11C373 -11 502 130 502 279ZM430 322C430 267 401 155 374 106C341 43 293 11 255 11C185 11 169 91 169 100C169 104 174 124 177 137C205 249 215 285 237 325C280 398 330 420 361 420C398 420 430 391 430 322Z" transform="translate(19.134 -20.9) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(20.958 -20.9) scale(0.003528 -0.003528)"/><path d="M496 335C496 400 456 442 381 442C302 442 250 390 226 355C221 412 179 442 134 442C88 442 69 403 60 385C42 351 29 291 29 288C29 278 41 278 41 278C51 278 52 279 58 301C75 372 95 420 131 420C148 420 162 412 162 374C162 353 159 342 146 290L88 59C85 44 79 21 79 16C79 -2 93 -11 108 -11C120 -11 138 -3 145 17C146 19 158 66 164 91L186 181C192 203 198 225 203 248C205 254 213 287 214 293C217 302 248 358 282 385C304 401 335 420 378 420C421 420 432 386 432 350C432 345 432 327 422 287L308 -173C305 -185 305 -189 305 -189C305 -204 316 -216 333 -216C364 -216 371 -187 374 -176L488 277C493 295 496 308 496 335Z" transform="translate(23.113 -20.9) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <ol class="questions">
+    <li>Quelle est la forme du champ des vitesses <span class="lie">\(\vec v\) ?</span> En déduire l’accélération d’une particule de fluide.</li>
+    <li>Exprimer la résultante des forces de viscosité qui s’exercent sur une particule de fluide de volume <span class="lie">\(dx\,dy\,dz\).</span> Exprimer l’unité de \(\eta\) à l’aide des unités de base du SI, puis donner l’ordre de grandeur de \(\eta\) pour l’air et pour l’eau à température ambiante.</li>
+    <li>Déterminer le champ des vitesses et représenter son profil.</li>
+    <li>Déterminer la force par unité de surface qu’il faut exercer sur la plaque supérieure pour entretenir son mouvement, ainsi que la puissance fournie par unité de surface. Les calculer pour de la glycérine (<span class="lie">\(\eta=1{,}4\ \mathrm{Pl}\)),</span> avec \(a=1{,}0\ \mathrm{mm}\) et <span class="lie">\(v_0=0{,}10\ \mathrm{m\,s^{-1}}\).</span></li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>Les invariances fixent la forme du champ des vitesses. La relation fondamentale de la dynamique, appliquée à une particule de fluide, et l’adhérence du fluide aux plaques le déterminent ensuite.</p>
+
+  <h2>1. Forme du champ des vitesses.</h2>
+
+  <p>Les plaques entraînent le fluide selon <span class="lie">\(Oz\),</span> et l’écoulement laminaire reste parallèle aux plaques. Compte tenu des invariances,</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \vec v=v(x)\,\vec u_z \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <p>Ce champ vérifie <span class="lie">\(\mathrm{div}\,\vec v=0\).</span> L’accélération \(\partial\vec v/\partial t+\left(\vec v\cdot\overrightarrow{\mathrm{grad}}\right)\vec v\) est nulle : le régime est stationnaire et la vitesse ne varie pas le long de la trajectoire.</p>
+
+  <h2>2. Forces de viscosité.</h2>
+
+  <p>La particule subit, sur sa face située en <span class="lie">\(x+dx\),</span> la force \(\eta\,(dv/dx)(x+dx)\,dy\,dz\,\vec u_z\) et, sur sa face située en <span class="lie">\(x\),</span> la force <span class="lie">\(-\eta\,(dv/dx)(x)\,dy\,dz\,\vec u_z\).</span> Les autres faces ne subissent aucune force de viscosité. La résultante vaut</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \overrightarrow{dF}=\eta\,\frac{d^{2}v}{dx^{2}}\,dx\,dy\,dz\,\vec u_z \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <p>La viscosité dynamique s’exprime en pascals-secondes, soit en <span class="lie">\(\mathrm{kg\,m^{-1}\,s^{-1}}\),</span> unité aussi appelée poiseuille (Pl). La viscosité est voisine de \(2\times10^{-5}\ \mathrm{Pl}\) pour l’air, de \(10^{-3}\ \mathrm{Pl}\) pour l’eau et de \(1\ \mathrm{Pl}\) pour la glycérine.</p>
+
+  <h2>3. Champ des vitesses.</h2>
+
+  <p>La particule est soumise à son poids, vertical, aux forces de pression et aux forces de viscosité. Les projections sur \(Ox\) et sur \(Oz\) imposent à \(\partial p/\partial z\) d’être une constante, nulle puisqu’aucune différence de pression n’est imposée. La projection sur \(Oz\) de la relation fondamentale de la dynamique donne <span class="lie">\(\eta\,d^{2}v/dx^{2}=0\).</span> Le fluide adhère aux plaques : \(v(0)=0\) et <span class="lie">\(v(a)=v_0\).</span> Ainsi</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \vec v=v_0\,\frac xa\,\vec u_z \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <figure class="schema" style="--l:26.1rem">
+<svg role="img" aria-label="Profil linéaire des vitesses entre la plaque fixe et la plaque mobile." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.35 52.6"><g transform="translate(7.506 44.7)"><polyline class="ks-s" points="10,0 64,0 64,-28 10,-28 10,0" style="stroke:#D5E3F0;stroke-width:0.01;fill:#D5E3F0"/><polyline class="ks-s" points="10,5 64,5 64,0 10,0 10,5" style="stroke:var(--fond-solide);stroke-width:0.01;fill:var(--fond-solide)"/><polyline class="ks-s" points="10,-28 64,-28 64,-33 10,-33 10,-28" style="stroke:var(--fond-solide);stroke-width:0.01;fill:var(--fond-solide)"/><line class="ks-s" x1="10" y1="0" x2="64" y2="0" style="stroke:currentColor;stroke-width:0.4"/><line class="ks-s" x1="10" y1="-28" x2="64" y2="-28" style="stroke:currentColor;stroke-width:0.4"/><line class="ks-s" x1="11" y1="3" x2="13" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="13.7" y1="3" x2="15.7" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="16.4" y1="3" x2="18.4" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="19.1" y1="3" x2="21.1" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="21.8" y1="3" x2="23.8" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="24.5" y1="3" x2="26.5" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="27.2" y1="3" x2="29.2" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="29.9" y1="3" x2="31.9" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="32.6" y1="3" x2="34.6" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="35.3" y1="3" x2="37.3" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="38" y1="3" x2="40" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="40.7" y1="3" x2="42.7" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="43.4" y1="3" x2="45.4" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="46.1" y1="3" x2="48.1" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="48.8" y1="3" x2="50.8" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="51.5" y1="3" x2="53.5" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="54.2" y1="3" x2="56.2" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="56.9" y1="3" x2="58.9" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="59.6" y1="3" x2="61.6" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="62.3" y1="3" x2="64.3" y2="0.4" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="64" y1="-30.5" x2="74.31" y2="-30.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="76,-30.5 74.31,-29.57 74.31,-31.43"/><g fill="var(--f-rose)"><path d="M493 376C493 411 481 442 452 442C429 442 404 419 404 396C404 383 411 376 417 369C441 343 444 311 444 290C444 262 397 11 282 11C228 11 217 61 217 94C217 152 249 239 276 311C281 327 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C176 216 156 156 156 109C156 18 220 -11 279 -11C447 -11 493 350 493 376Z" transform="translate(77.6 -29) scale(0.003528 -0.003528)"/><path d="M460 320C460 400 455 480 420 554C374 650 292 666 250 666C190 666 117 640 76 547C44 478 39 400 39 320C39 245 43 155 84 79C127 -2 200 -22 249 -22C303 -22 379 -1 423 94C455 163 460 241 460 320ZM377 332C377 257 377 189 366 125C351 30 294 0 249 0C210 0 151 25 133 121C122 181 122 273 122 332C122 396 122 462 130 516C149 635 224 644 249 644C282 644 348 626 367 527C377 471 377 395 377 332Z" transform="translate(79.223 -28.294) scale(0.002469 -0.002469)"/></g><line class="ks-s" x1="77.361" y1="-31.309" x2="79.081" y2="-31.309" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="79.961,-31.309 79.081,-30.839 79.081,-31.779"/><line class="ks-s" x1="0" y1="0" x2="78.31" y2="0"/><polygon fill="currentColor" points="80,0 78.31,0.929 78.31,-0.929"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(81.4 1.3) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="0" y2="-40.31"/><polygon fill="currentColor" points="0,-42 0.929,-40.31 -0.929,-40.31"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(2 -40.9) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="0" y1="-28" x2="10" y2="-28"/><g fill="currentColor"><path d="M525 143C525 153 517 153 510 153C498 153 497 152 491 130C477 74 458 11 424 11C398 11 398 38 398 52C398 59 398 75 405 103L473 375C477 389 477 391 477 396C477 417 460 422 450 422C418 422 411 388 410 383C391 426 359 442 327 442C216 442 98 290 98 144C98 59 144 -11 219 -11C255 -11 299 10 339 59C350 10 387 -11 422 -11C459 -11 480 14 495 45C513 83 525 143 525 143ZM346 124C338 92 276 11 221 11C174 11 166 70 166 100C166 150 197 267 215 309C240 370 286 420 327 420C371 420 396 368 396 326C396 326 395 319 393 313Z" transform="translate(-4.003 -26.9) scale(0.003528 -0.003528)"/></g><ellipse class="ks-s" cx="0" cy="0" rx="2" ry="2" transform="translate(0 0) rotate(-0)" style="stroke:currentColor;stroke-width:0.25;fill:var(--papier)"/><circle cx="0" cy="0" r="0.45" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-6.506 -0.1) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M415 -3 513 391C514 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 100C369 71 329 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C313 -11 344 13 357 26C319 -139 245 -183 195 -183C147 -183 133 -145 133 -140C133 -140 134 -138 141 -137C172 -132 184 -105 184 -89C184 -68 168 -57 150 -57C138 -57 99 -63 99 -119C99 -171 140 -205 195 -205C299 -205 390 -102 415 -3Z" transform="translate(-0.857 5.7) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="24" y1="0" x2="24" y2="-28" style="stroke:currentColor;stroke-width:0.2"/><line class="ks-s" x1="24" y1="0" x2="54" y2="-28" style="stroke:var(--f-rose);stroke-width:0.35"/><line class="ks-s" x1="24" y1="-3.5" x2="26.06" y2="-3.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="27.75,-3.5 26.06,-2.571 26.06,-4.429"/><line class="ks-s" x1="24" y1="-7" x2="29.81" y2="-7" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="31.5,-7 29.81,-6.071 29.81,-7.929"/><line class="ks-s" x1="24" y1="-10.5" x2="33.56" y2="-10.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="35.25,-10.5 33.56,-9.57 33.56,-11.43"/><line class="ks-s" x1="24" y1="-14" x2="37.31" y2="-14" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="39,-14 37.31,-13.07 37.31,-14.93"/><line class="ks-s" x1="24" y1="-17.5" x2="41.06" y2="-17.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="42.75,-17.5 41.06,-16.57 41.06,-18.43"/><line class="ks-s" x1="24" y1="-21" x2="44.81" y2="-21" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="46.5,-21 44.81,-20.07 44.81,-21.93"/><line class="ks-s" x1="24" y1="-24.5" x2="48.56" y2="-24.5" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="50.25,-24.5 48.56,-23.57 48.56,-25.43"/><g fill="var(--f-rose)"><path d="M493 376C493 411 481 442 452 442C429 442 404 419 404 396C404 383 411 376 417 369C441 343 444 311 444 290C444 262 397 11 282 11C228 11 217 61 217 94C217 152 249 239 276 311C281 327 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C176 216 156 156 156 109C156 18 220 -11 279 -11C447 -11 493 350 493 376Z" transform="translate(42.6 -11.3) scale(0.003528 -0.003528)"/><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(44.223 -11.3) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(45.595 -11.3) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(47.232 -11.3) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <p>Selon <span class="lie">\(Ox\),</span> la pression vérifie la loi de l’hydrostatique, <span class="lie">\(\partial p/\partial x=-\rho g\).</span></p>
+
+  <h2>4. Force d’entraînement.</h2>
+
+  <p>Le fluide exerce sur une surface \(\Sigma\) de la plaque supérieure la force <span class="lie">\(-\eta\,(dv/dx)\,\Sigma\,\vec u_z\),</span> qui s’oppose au mouvement. Pour maintenir la vitesse constante, il faut exercer par unité de surface la force opposée,</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \tau=\eta\,\frac{v_0}{a} \qquad \mathcal P=\tau v_0=\eta\,\frac{v_0^{2}}{a} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}\tau=\eta\,\frac{v_0}{a}\\ \mathcal P=\tau v_0=\eta\,\frac{v_0^{2}}{a}\end{gathered} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <p>où \(\tau\) est la norme de cette force et \(\mathcal P\) la puissance fournie, l’une et l’autre par unité de surface. Numériquement,</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \tau=1{,}4\times10^{2}\ \mathrm{Pa} \qquad \mathcal P=14\ \mathrm{W\,m^{-2}} \]</div>
+  </div>
+  </div>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="mf5_10.html">← MF5.10<span class="titre-exo"> Vol d’un planeur</span></a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>
