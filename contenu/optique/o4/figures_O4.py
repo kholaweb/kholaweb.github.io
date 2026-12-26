@@ -64,8 +64,9 @@ def foyer(d, x, s, dy=-3.0, dx=0.0):
 
 
 def oeil(d, x):
-    ligne(d, (x, 0), (x + 5, 3.2)); ligne(d, (x, 0), (x + 5, -3.2))
-    arc_pts(d, (x - 1.2, 0), 5.0, -.55, .55)
+    """Œil placé à droite de la lentille, qu'il regarde : ouverture et cornée vers la gauche."""
+    ligne(d, (x + 5, 0), (x, 3.2)); ligne(d, (x + 5, 0), (x, -3.2))
+    arc_pts(d, (x + 6.2, 0), 5.0, PI - .55, PI + .55)
 
 
 # ------------------------------------------------------------- O4.1 : loupe
@@ -84,7 +85,7 @@ rayon_trait(d, (0, 0), (f, -h * f / p))
 rayon_trait(d, (-pp, hp), (0, h), True); rayon_trait(d, (-pp, hp), (-p, h), True)
 objet(d, -p, h, 'A', 'B', dn1=(-2.4, -2.2))
 objet(d, -pp, hp, "A'", "B'", pointille=True)
-foyer(d, -f, 'F'); foyer(d, f, "F'", dy=3.0, dx=1.0)
+foyer(d, -f, 'F'); foyer(d, f, "F'", dy=3.0, dx=-1.4)
 arc(d, (f, 0), 9, PI, PI - math.atan(h / f))
 nom(d, (f - 10.0, 4.4), "α'", couleur=kc.ORANGE)
 oeil(d, f + .8)
