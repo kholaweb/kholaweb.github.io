@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T4.18 Vaporisation dans le vide — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="T4.18 Eau introduite dans un réservoir vide thermostaté : masses de liquide et de vapeur, transfert thermique et entropie créée.">
+<meta name="keywords" content="changement d’état, vaporisation dans le vide, pression de vapeur saturante, enthalpie de vaporisation, entropie créée, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/thermodynamique/t4/t4_18.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/thermodynamique/t4/t4_18.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+  /* couleurs des figures (charte des livres), redéfinies en mode sombre */
+  --f-prune:#845867;--f-prune-fonce:#613942;--f-rose:#a8494f;--f-acier:#446b8c;
+  --f-orange:#e25623;--f-rouge:#ff0000;--f-ocre:#d6942b;--f-violet:#800080;
+  --fond-solide:#ebdfdf;--fond-astre:#e6e0ff;--fond-region:#f0efea;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+    --f-prune:#c394a3;--f-prune-fonce:#a97b88;--f-rose:#e07f85;--f-acier:#82b0d6;
+    --f-orange:#f5773f;--f-rouge:#ff6155;--f-ocre:#e5a84a;--f-violet:#d27ad2;
+    --fond-solide:#3a2a2f;--fond-astre:#27274a;--fond-region:#2a2721;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#thermodynamique">T4 — Second principe de la thermodynamique.</a>
+  <span class="sep">›</span>
+  T4.18
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Thermodynamique · T4.18</p>
+  <h1>Vaporisation dans le vide</h1>
+  <p class="chapeau">Deux grammes d’eau dans un réservoir vide : une partie se vaporise, et le bilan d’entropie dit pourquoi le processus ne peut pas se renverser.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Un réservoir de volume invariable <span class="lie">\(V_{\mathrm{o}}=5{,}0\ \mathrm{L}\),</span> initialement vide, reçoit une masse \(m=2{,}0\ \mathrm{g}\) d’eau liquide prise à la température \(T_{\mathrm{o}}=290\ \mathrm{K}\) et à la pression <span class="lie">\(P_{\mathrm{o}}=1{,}0\times10^{5}\ \mathrm{Pa}\).</span> Un thermostat porte ensuite le réservoir et son contenu à la température <span class="lie">\(T_1=350\ \mathrm{K}\).</span></p>
+
+  <p>Données : pression de vapeur saturante <span class="lie">\(P_{\mathrm{s}}(T_1)=0{,}46\times10^{5}\ \mathrm{Pa}\) ;</span> capacité thermique massique de l’eau liquide <span class="lie">\(c_{\mathrm{L}}=4{,}19\ \mathrm{kJ\,K^{-1}\,kg^{-1}}\) ;</span> enthalpie massique de vaporisation \(l_1=2\,300\ \mathrm{kJ\,kg^{-1}}\) à <span class="lie">\(T_1\) ;</span> masse molaire <span class="lie">\(M=18\ \mathrm{g\,mol^{-1}}\) ;</span> <span class="lie">\(R=8{,}31\ \mathrm{J\,K^{-1}\,mol^{-1}}\).</span> La vapeur est assimilée à un gaz parfait, et le volume du liquide est négligé devant <span class="lie">\(V_{\mathrm{o}}\).</span></p>
+
+  <ol class="questions">
+    <li>Déterminer l’état d’équilibre final : masse de vapeur \(m_{\mathrm{g}}\) et masse de liquide <span class="lie">\(m_{\mathrm{l}}\).</span></li>
+    <li>Calculer le transfert thermique \(Q\) reçu par l’eau.</li>
+    <li>Faire le bilan entropique : variation d’entropie \(\Delta S\) de l’eau, entropie échangée \(S_{\mathrm{e}}\) et entropie créée <span class="lie">\(S_{\mathrm{c}}\).</span></li>
+    <li>À partir de cet état, on porte le réservoir à la température <span class="lie">\(T_2=373\ \mathrm{K}\),</span> pour laquelle <span class="lie">\(P_{\mathrm{s}}(T_2)=1{,}0\times10^{5}\ \mathrm{Pa}\).</span> Déterminer l’état final et le transfert thermique \(Q'\) reçu par l’eau. On donne \(l_2=2\,240\ \mathrm{kJ\,kg^{-1}}\) à \(T_2\) et la capacité thermique molaire à volume constant de la vapeur, <span class="lie">\(C_{V}=21\ \mathrm{J\,K^{-1}\,mol^{-1}}\).</span></li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>Le volume du réservoir est fixe : aucune paroi ne se déplace, et l’eau ne reçoit aucun travail, même pendant la vaporisation dans le vide, au début. Le premier principe donne alors <span class="lie">\(Q=\Delta U\).</span></p>
+
+  <p>L’évolution réelle, brutale, n’est pas connue dans le détail. Comme l’énergie interne et l’entropie sont des fonctions d’état, on calcule leurs variations le long d’un chemin imaginaire reliant les deux états d’équilibre : chauffage du liquide, puis vaporisation sous la pression saturante.</p>
+
+  <h2>1. État d’équilibre à <span class="lie">\(T_1\).</span></h2>
+
+  <p>On suppose que liquide et vapeur coexistent. La pression vaut alors <span class="lie">\(P_{\mathrm{s}}(T_1)\),</span> et la vapeur occupe tout le volume <span class="lie">\(V_{\mathrm{o}}\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ m_{\mathrm{g}}=\frac{M\,P_{\mathrm{s}}(T_1)\,V_{\mathrm{o}}}{RT_1} \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <div class="eq une-ligne numerique">
+    <div class="eq-corps">\[ m_{\mathrm{g}}=\frac{0{,}018\times0{,}46\times10^{5}\times5{,}0\times10^{-3}}{8{,}31\times350}\ \mathrm{kg}=1{,}42\ \mathrm{g} \]</div>
+  </div>
+  <div class="eq coupee numerique">
+    <div class="eq-corps">\[ \begin{gathered}m_{\mathrm{g}}=\frac{18\times46\,000\times0{,}0050}{8{,}31\times350}\ \mathrm{g}\\ m_{\mathrm{g}}=1{,}42\ \mathrm{g}\end{gathered} \]</div>
+  </div>
+
+  <p>Cette masse est inférieure à <span class="lie">\(m\),</span> ce qui confirme la coexistence des deux phases. Il reste \(m_{\mathrm{l}}=m-m_{\mathrm{g}}=0{,}58\ \mathrm{g}\) de liquide, dont le volume, inférieur à <span class="lie">\(1\ \mathrm{mL}\),</span> est bien négligeable.</p>
+
+  <h2>2. Transfert thermique.</h2>
+
+  <p>Le chemin imaginaire comporte deux étapes.</p>
+
+  <p>On chauffe d’abord le liquide de \(T_{\mathrm{o}}\) à <span class="lie">\(T_1\).</span> Pour une phase condensée, <span class="lie">\(\Delta U_{\mathrm{a}}=mc_{\mathrm{L}}\left(T_1-T_{\mathrm{o}}\right)\).</span></p>
+
+  <p>On vaporise ensuite la masse \(m_{\mathrm{g}}\) à <span class="lie">\(T_1\),</span> sous la pression <span class="lie">\(P_{\mathrm{s}}(T_1)\).</span> L’enthalpie varie de <span class="lie">\(m_{\mathrm{g}}l_1\),</span> et <span class="lie">\(U=H-PV\).</span> Le terme \(PV\) du liquide étant négligeable, <span class="lie">\(\Delta\left(PV\right)=P_{\mathrm{s}}(T_1)V_{\mathrm{o}}\),</span> d’où</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \Delta U_{\mathrm{b}}=m_{\mathrm{g}}l_1-P_{\mathrm{s}}(T_1)V_{\mathrm{o}} \]</div>
+  </div>
+
+  <p>On additionne les deux variations et l’on remplace \(m_{\mathrm{g}}\) par son expression (1) :</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ Q=mc_{\mathrm{L}}\left(T_1-T_{\mathrm{o}}\right)+P_{\mathrm{s}}(T_1)V_{\mathrm{o}}\left(\frac{Ml_1}{RT_1}-1\right) \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}Q=mc_{\mathrm{L}}\left(T_1-T_{\mathrm{o}}\right)\\ +\,P_{\mathrm{s}}(T_1)V_{\mathrm{o}}\left(\frac{Ml_1}{RT_1}-1\right)\end{gathered} \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <div class="eq une-ligne numerique">
+    <div class="eq-corps">\[ \begin{gathered}Q=2{,}0\times10^{-3}\times4\,190\times60\\+\,46\,000\times0{,}0050\times\left(\frac{0{,}018\times2{,}30\times10^{6}}{8{,}31\times350}-1\right)\\Q=3{,}55\ \mathrm{kJ}\end{gathered} \]</div>
+  </div>
+  <div class="eq coupee numerique">
+    <div class="eq-corps">\[ \begin{gathered}Q=2{,}0\times10^{-3}\times4\,190\times60\\+\,46\,000\times0{,}0050\\\times\left(\frac{0{,}018\times2{,}30\times10^{6}}{8{,}31\times350}-1\right)\\Q=3{,}55\ \mathrm{kJ}\end{gathered} \]</div>
+  </div>
+
+  <h2>3. Bilan entropique.</h2>
+
+  <p>Le long du même chemin, l’entropie du liquide chauffé augmente de <span class="lie">\(mc_{\mathrm{L}}\ln\left(T_1/T_{\mathrm{o}}\right)\),</span> et la vaporisation réversible à \(T_1\) ajoute <span class="lie">\(m_{\mathrm{g}}l_1/T_1\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \Delta S=mc_{\mathrm{L}}\ln\frac{T_1}{T_{\mathrm{o}}}+\frac{m_{\mathrm{g}}l_1}{T_1} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <div class="eq numerique">
+    <div class="eq-corps">\[ \begin{gathered}\Delta S=2{,}0\times10^{-3}\times4\,190\times\ln\frac{350}{290}\\+\,\frac{1{,}42\times10^{-3}\times2{,}30\times10^{6}}{350}\\\Delta S=10{,}9\ \mathrm{J\,K^{-1}}\end{gathered} \]</div>
+  </div>
+
+  <p>L’eau reçoit \(Q\) d’un thermostat à la température <span class="lie">\(T_1\),</span> de sorte que</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ S_{\mathrm{e}}=\frac{Q}{T_1}=10{,}1\ \mathrm{J\,K^{-1}} \]</div>
+  </div>
+
+  <p>L’entropie créée est la différence <span class="lie">\(S_{\mathrm{c}}=\Delta S-S_{\mathrm{e}}\).</span> Sans y remplacer <span class="lie">\(m_{\mathrm{g}}\),</span> la relation (2) s’écrit <span class="lie">\(Q=mc_{\mathrm{L}}\left(T_1-T_{\mathrm{o}}\right)+m_{\mathrm{g}}l_1-P_{\mathrm{s}}(T_1)V_{\mathrm{o}}\).</span> En portant \(\Delta S\) et \(Q\) dans <span class="lie">\(S_{\mathrm{c}}\),</span> les termes en \(m_{\mathrm{g}}l_1/T_1\) s’éliminent :</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ S_{\mathrm{c}}=mc_{\mathrm{L}}\left(\ln\frac{T_1}{T_{\mathrm{o}}}-\frac{T_1-T_{\mathrm{o}}}{T_1}\right)+\frac{P_{\mathrm{s}}(T_1)V_{\mathrm{o}}}{T_1} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}S_{\mathrm{c}}=mc_{\mathrm{L}}\left(\ln\frac{T_1}{T_{\mathrm{o}}}-\frac{T_1-T_{\mathrm{o}}}{T_1}\right)\\ +\,\frac{P_{\mathrm{s}}(T_1)V_{\mathrm{o}}}{T_1}\end{gathered} \]</div>
+    <span class="eq-num">(4)</span>
+  </div>
+  </div>
+
+  <div class="eq numerique">
+    <div class="eq-corps">\[ \begin{gathered}S_{\mathrm{c}}=2{,}0\times10^{-3}\times4\,190\times\left(\ln\frac{350}{290}-\frac{60}{350}\right)\\+\,\frac{46\,000\times0{,}0050}{350}\\S_{\mathrm{c}}=0{,}80\ \mathrm{J\,K^{-1}}\end{gathered} \]</div>
+  </div>
+
+  <p>Le premier terme, <span class="lie">\(0{,}14\ \mathrm{J\,K^{-1}}\),</span> est dû au chauffage du liquide par un thermostat plus chaud que lui ; le second, <span class="lie">\(0{,}66\ \mathrm{J\,K^{-1}}\),</span> à la vaporisation dans le vide, qui se fait sans travail. Les deux sont positifs : l’évolution est irréversible.</p>
+
+  <h2>4. Chauffage jusqu’à <span class="lie">\(T_2\).</span></h2>
+
+  <p>On suppose que toute l’eau se vaporise. La pression serait</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ P_2=\frac{mRT_2}{MV_{\mathrm{o}}} \]</div>
+  </div>
+
+  <div class="eq numerique">
+    <div class="eq-corps">\[ \begin{gathered}P_2=\frac{2{,}0\times8{,}31\times373}{18\times5{,}0\times10^{-3}}\\P_2=0{,}69\times10^{5}\ \mathrm{Pa}\end{gathered} \]</div>
+  </div>
+
+  <p>Elle est inférieure à <span class="lie">\(P_{\mathrm{s}}(T_2)\) :</span> l’hypothèse est vérifiée, et toute l’eau est à l’état de vapeur sèche. Le volume restant fixe, <span class="lie">\(Q'=\Delta U\).</span></p>
+
+  <figure class="schema" style="--l:28.2rem">
+<svg role="img" aria-label="Diagramme de Clapeyron : l’état N, à V = Vo sur le palier à T1 ; le chemin imaginaire va de N au point B’ de vapeur saturante, puis de B’ à l’état E, de vapeur sèche à V = Vo et à la pression P2." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98.78 64.6"><g transform="translate(12.47 57.7)"><line class="ks-s" x1="0" y1="0" x2="82.31" y2="0"/><polygon fill="currentColor" points="84,0 82.31,0.929 82.31,-0.929"/><line class="ks-s" x1="0" y1="0" x2="0" y2="-54.31"/><polygon fill="currentColor" points="0,-56 0.929,-54.31 -0.929,-54.31"/><g fill="currentColor"><path d="M868 672C868 672 866 683 855 683C831 683 804 680 779 680C749 680 716 683 687 683C681 683 669 683 669 664C669 653 677 653 685 652C701 651 725 644 725 620C725 607 714 587 710 580L421 97L370 621C370 651 423 652 433 652C447 652 458 652 458 671C458 683 447 683 444 683C407 683 367 680 329 680C295 680 260 683 227 683C222 683 209 683 209 664C209 652 219 652 233 652C283 652 285 643 287 618L347 2C349 -17 350 -22 366 -22C378 -22 383 -21 394 -3L737 571C777 638 812 649 849 652C857 653 868 653 868 672Z" transform="translate(82.689 4.7) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(-4.792 -53.9) scale(0.003528 -0.003528)"/></g><polyline class="ks-s" points="10,-6 10.567,-8.833 11.133,-11.591 11.7,-14.262 12.267,-16.835 12.833,-19.298 13.4,-21.695 13.967,-24.138 14.533,-26.56 15.1,-28.887 15.667,-31.042 16.233,-32.95 16.8,-34.533 17.367,-35.798 17.933,-36.987 18.5,-38.114 19.067,-39.172 19.633,-40.154 20.2,-41.052 20.767,-41.859 21.333,-42.566 21.9,-43.167 22.467,-43.653 23.033,-44.018 23.6,-44.321 24.167,-44.61 24.733,-44.882 25.3,-45.133 25.867,-45.36 26.433,-45.558 27,-45.724 27.567,-45.854 28.133,-45.945 28.7,-45.993 29.267,-45.981 29.833,-45.824 30.4,-45.521 30.967,-45.091 31.533,-44.554 32.1,-43.927 32.667,-43.228 33.233,-42.477 33.8,-41.692 34.367,-40.891 34.933,-40.093 35.5,-39.186 36.067,-38.022 36.633,-36.674 37.2,-35.218 37.767,-33.729 38.333,-32.283 38.9,-30.955 39.467,-29.822 40.033,-28.958 40.6,-28.264 41.167,-27.622 41.733,-27.027 42.3,-26.476 42.867,-25.965 43.433,-25.491 44,-25.049 44.567,-24.637 45.133,-24.25 45.7,-23.886 46.267,-23.54 46.833,-23.216 47.4,-22.912 47.967,-22.627 48.533,-22.356 49.1,-22.1 49.667,-21.853 50.233,-21.615 50.8,-21.383 51.367,-21.155 51.933,-20.927 52.5,-20.7 53.067,-20.478 53.633,-20.261 54.2,-20.047 54.767,-19.838 55.333,-19.633 55.9,-19.432 56.467,-19.236 57.033,-19.043 57.6,-18.855 58.167,-18.67 58.733,-18.49 59.3,-18.313 59.867,-18.14 60.433,-17.971 61,-17.806 61.567,-17.644 62.133,-17.485 62.7,-17.33 63.267,-17.177 63.833,-17.028 64.4,-16.881 64.967,-16.737 65.533,-16.594 66.1,-16.455 66.667,-16.317 67.233,-16.181 67.8,-16.047 68.367,-15.914 68.933,-15.783 69.5,-15.653 70.067,-15.525 70.633,-15.397 71.2,-15.272 71.767,-15.148 72.333,-15.025 72.9,-14.904 73.467,-14.785 74.033,-14.668 74.6,-14.552 75.167,-14.439 75.733,-14.327 76.3,-14.217 76.867,-14.109 77.433,-14.004 78,-13.9" style="stroke:currentColor;stroke-width:0.3"/><line class="ks-s ks-d" x1="0" y1="-16" x2="12" y2="-16"/><line class="ks-s ks-d" x1="52" y1="0" x2="52" y2="-25"/><line class="ks-s ks-d" x1="68" y1="0" x2="68" y2="-16"/><line class="ks-s ks-d" x1="0" y1="-25" x2="52" y2="-25"/><path d="M 12.000 -16.000 L 68.000 -16.000" fill="none" stroke="var(--f-prune)" stroke-width="0.35"/><path d="M 68.000 -16.000 L 52.000 -25.000" fill="none" stroke="var(--f-prune)" stroke-width="0.35"/><line class="ks-s" x1="54" y1="-16" x2="59.31" y2="-16" style="stroke:var(--f-prune);stroke-width:0.35"/><polygon fill="var(--f-prune)" points="61,-16 59.31,-15.07 59.31,-16.93"/><line class="ks-s" x1="68" y1="-16" x2="61.473" y2="-19.671" style="stroke:var(--f-prune);stroke-width:0.35"/><polygon fill="var(--f-prune)" points="60,-20.5 61.929,-20.482 61.017,-18.861"/><circle cx="52" cy="-16" r="1.3" fill="var(--bordeaux)"/><g fill="currentColor"><path d="M852 670C852 678 848 683 839 683C808 683 775 680 743 680C711 680 677 683 646 683C641 683 628 683 628 664C628 653 637 652 646 652C698 650 706 630 706 609C706 600 704 593 702 585L592 146L405 666C399 682 398 683 377 683H252C236 683 225 683 225 664C225 652 233 652 252 652C259 652 313 652 313 644C313 644 313 641 310 631L178 101C164 46 127 33 81 31C73 31 62 30 62 12C62 3 68 0 75 0C105 0 139 3 170 3C202 3 237 0 268 0C274 0 286 0 286 18C286 30 279 31 267 31C210 33 208 59 208 74C208 77 208 83 212 99L341 614L556 17C561 2 562 0 576 0C587 0 591 1 596 20L736 584C752 648 808 651 837 652C840 652 852 653 852 670Z" transform="translate(48.089 -11.7) scale(0.003528 -0.003528)"/></g><circle cx="68" cy="-16" r="1.3" fill="var(--bordeaux)"/><g fill="currentColor"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(69.21 -16.5) scale(0.003528 -0.003528)"/><path d="M251 710C251 731 234 748 213 748C198 748 184 738 180 727L60 430H87L245 691C249 696 251 703 251 710Z" transform="translate(71.693 -16.5) scale(0.003528 -0.003528)"/></g><circle cx="52" cy="-25" r="1.3" fill="var(--bordeaux)"/><g fill="currentColor"><path d="M687 247C687 258 675 258 672 258C661 258 660 257 651 234C593 96 558 31 399 31H277C246 31 246 34 246 41C246 47 249 57 250 63L319 338H406C474 338 481 322 481 295C481 288 480 273 472 244C472 244 470 236 470 233C470 221 480 221 486 221C497 221 500 223 504 241L559 461C560 464 562 474 562 474C562 486 550 486 546 486C533 486 533 483 527 462C508 391 489 369 408 369H327L388 615C396 648 403 649 436 649H561C669 649 694 619 694 548C694 521 692 508 689 484C688 479 687 470 687 467C687 455 698 455 702 455C716 455 717 459 719 477L742 654C745 680 739 680 718 680H251C234 680 224 680 224 662C224 649 231 649 251 649C309 649 309 641 309 632C309 632 309 624 305 609L171 73C163 39 157 31 89 31C73 31 62 31 62 12C62 0 71 0 87 0H566C586 0 587 1 594 16L683 235C684 237 687 247 687 247Z" transform="translate(53.604 -25.5) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(-11.47 -14.9) scale(0.003528 -0.003528)"/><path d="M360 128C360 181 330 211 318 223C285 255 246 263 204 271C148 282 81 295 81 353C81 388 107 429 193 429C303 429 308 339 310 308C311 299 322 299 322 299C335 299 335 304 335 323V424C335 441 335 448 324 448C319 448 317 448 304 436C301 432 291 423 287 420C249 448 208 448 193 448C71 448 33 381 33 325C33 290 49 262 76 240C108 214 136 208 208 194C230 190 312 174 312 102C312 51 277 11 199 11C115 11 79 68 60 153C57 166 56 170 46 170C33 170 33 163 33 145V13C33 -4 33 -11 44 -11C49 -11 50 -10 69 9C71 11 71 13 89 32C133 -10 178 -11 199 -11C314 -11 360 56 360 128Z" transform="translate(-9.078 -14.194) scale(0.002469 -0.002469)"/><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(-8.105 -14.9) scale(0.003528 -0.003528)"/><path d="M775 473 805 652C806 656 806 661 806 665C806 677 797 677 781 677H268C248 677 245 677 239 659L180 480C175 467 175 463 175 463C175 452 187 452 190 452C194 452 198 452 201 455C203 457 204 458 214 484C261 625 289 646 418 646H452C475 646 475 642 475 635C475 628 473 619 471 613L337 76C328 41 319 31 231 31H215C198 31 187 31 187 12C187 0 199 0 204 0C255 0 308 3 359 3C411 3 465 0 516 0C525 0 537 0 537 20C537 31 527 31 512 31H497C481 31 450 33 447 33C419 36 414 40 414 54C414 57 414 59 418 73L552 611C559 641 567 643 575 644C583 646 610 646 627 646C731 646 754 632 754 570C754 558 754 539 744 480C742 469 742 465 742 465C742 452 752 452 757 452C770 452 772 455 775 473Z" transform="translate(-6.733 -14.9) scale(0.003528 -0.003528)"/><path d="M419 0V31H387C297 31 294 42 294 79V640C294 664 294 666 271 666C209 602 121 602 89 602V571C109 571 168 571 220 597V79C220 43 217 31 127 31H95V0C130 3 217 3 257 3C297 3 384 3 419 0Z" transform="translate(-4.207 -14.194) scale(0.002469 -0.002469)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(-2.972 -14.9) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M730 535C730 619 662 683 553 683H253C237 683 226 683 226 664C226 652 234 652 253 652C284 652 311 652 311 635C311 632 311 630 307 616L172 73C164 39 158 31 90 31C74 31 63 31 63 12C63 0 74 0 77 0C115 0 156 3 195 3C235 3 276 0 315 0C322 0 334 0 334 18C334 31 327 31 307 31C249 31 249 39 249 48C249 52 249 54 253 68L314 316H469C595 316 730 418 730 535ZM642 562C642 542 627 444 589 400C554 361 504 342 444 342H318L386 616C395 652 402 652 435 652H521C591 652 642 626 642 562Z" transform="translate(-5.227 -24.9) scale(0.003528 -0.003528)"/><path d="M449 174H424C419 144 412 100 402 85C395 77 329 77 307 77H127L233 180C389 318 449 372 449 472C449 586 359 666 237 666C124 666 50 574 50 485C50 429 100 429 103 429C120 429 155 441 155 482C155 508 137 534 102 534C94 534 92 534 89 533C112 598 166 635 224 635C315 635 358 554 358 472C358 392 308 313 253 251L61 37C50 26 50 24 50 0H421Z" transform="translate(-2.835 -24.194) scale(0.002469 -0.002469)"/></g><g fill="currentColor"><path d="M868 672C868 672 866 683 855 683C831 683 804 680 779 680C749 680 716 683 687 683C681 683 669 683 669 664C669 653 677 653 685 652C701 651 725 644 725 620C725 607 714 587 710 580L421 97L370 621C370 651 423 652 433 652C447 652 458 652 458 671C458 683 447 683 444 683C407 683 367 680 329 680C295 680 260 683 227 683C222 683 209 683 209 664C209 652 219 652 233 652C283 652 285 643 287 618L347 2C349 -17 350 -22 366 -22C378 -22 383 -21 394 -3L737 571C777 638 812 649 849 652C857 653 868 653 868 672Z" transform="translate(50.072 4.7) scale(0.003528 -0.003528)"/><path d="M471 214C471 342 371 448 250 448C125 448 28 339 28 214C28 85 132 -11 249 -11C370 -11 471 87 471 214ZM388 222C388 186 388 132 366 88C344 43 300 14 250 14C207 14 163 35 136 81C111 125 111 186 111 222C111 261 111 315 135 359C162 405 209 426 249 426C293 426 336 404 362 361C388 318 388 260 388 222Z" transform="translate(52.693 5.406) scale(0.002469 -0.002469)"/></g><g fill="currentColor"><path d="M868 672C868 672 866 683 855 683C831 683 804 680 779 680C749 680 716 683 687 683C681 683 669 683 669 664C669 653 677 653 685 652C701 651 725 644 725 620C725 607 714 587 710 580L421 97L370 621C370 651 423 652 433 652C447 652 458 652 458 671C458 683 447 683 444 683C407 683 367 680 329 680C295 680 260 683 227 683C222 683 209 683 209 664C209 652 219 652 233 652C283 652 285 643 287 618L347 2C349 -17 350 -22 366 -22C378 -22 383 -21 394 -3L737 571C777 638 812 649 849 652C857 653 868 653 868 672Z" transform="translate(66.141 4.7) scale(0.003528 -0.003528)"/><path d="M251 710C251 731 234 748 213 748C198 748 184 738 180 727L60 430H87L245 691C249 696 251 703 251 710Z" transform="translate(68.762 4.7) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <p>Depuis l’état précédent (point <span class="lie">\(N\)),</span> on imagine d’abord de vaporiser le liquide restant à <span class="lie">\(T_1\),</span> en laissant le volume croître jusqu’à \(V'\) (point <span class="lie">\(B'\)),</span> puis d’amener la vapeur à \(T_2\) et au volume \(V_{\mathrm{o}}\) (point <span class="lie">\(E\)).</span></p>
+
+  <p>Sur <span class="lie">\(NB'\),</span> <span class="lie">\(\Delta H=m_{\mathrm{l}}l_1\),</span> et l’équation des gaz parfaits donne <span class="lie">\(P_{\mathrm{s}}(T_1)\left(V'-V_{\mathrm{o}}\right)=m_{\mathrm{l}}RT_1/M\),</span> d’où <span class="lie">\(\Delta U=\Delta H-\Delta\left(PV\right)=m_{\mathrm{l}}\left(l_1-RT_1/M\right)\).</span> Sur <span class="lie">\(B'E\),</span> l’énergie interne d’un gaz parfait ne dépend que de la température. Ainsi</p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ Q'=m_{\mathrm{l}}\left(l_1-\frac{RT_1}{M}\right)+\frac mMC_{V}\left(T_2-T_1\right) \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}Q'=m_{\mathrm{l}}\left(l_1-\frac{RT_1}{M}\right)\\ +\,\frac mMC_{V}\left(T_2-T_1\right)\end{gathered} \]</div>
+    <span class="eq-num">(5)</span>
+  </div>
+  </div>
+
+  <div class="eq une-ligne numerique">
+    <div class="eq-corps">\[ \begin{gathered}Q'=0{,}58\times10^{-3}\times\left(2{,}30\times10^{6}-\frac{8{,}31\times350}{0{,}018}\right)\\+\,\frac{2{,}0}{18}\times21\times23\\Q'=1{,}29\ \mathrm{kJ}\end{gathered} \]</div>
+  </div>
+  <div class="eq coupee numerique">
+    <div class="eq-corps">\[ \begin{gathered}Q'=0{,}58\times10^{-3}\\\times\left(2{,}30\times10^{6}-\frac{8{,}31\times350}{0{,}018}\right)\\+\,\frac{2{,}0}{18}\times21\times23\\Q'=1{,}29\ \mathrm{kJ}\end{gathered} \]</div>
+  </div>
+
+  <p>On retrouve ce résultat par un autre chemin, où l’eau est ramenée à l’état liquide, chauffée jusqu’à \(T_2\) puis entièrement vaporisée. Ce chemin donne</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ Q'=mc_{\mathrm{L}}\left(T_2-T_1\right)+m\left(l_2-\frac{RT_2}{M}\right)-m_{\mathrm{g}}\left(l_1-\frac{RT_1}{M}\right) \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}Q'=mc_{\mathrm{L}}\left(T_2-T_1\right)\\+\,m\left(l_2-\frac{RT_2}{M}\right)\\-\,m_{\mathrm{g}}\left(l_1-\frac{RT_1}{M}\right)\end{gathered} \]</div>
+  </div>
+
+  <p>soit <span class="lie">\(Q'=1{,}28\ \mathrm{kJ}\),</span> aux arrondis des données près.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="t4_12.html">← T4.12<span class="titre-exo"> Variables S, P</span></a>
+    <a href="t4_20.html">T4.20<span class="titre-exo"> Bilan entropique d’une vaporisation lue sur les diagrammes</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

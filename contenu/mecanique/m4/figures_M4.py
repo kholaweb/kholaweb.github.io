@@ -163,62 +163,96 @@ d.texte(15.4, -5.0, 'η', 'start')
 pesanteur(d, 24, 30)
 d.save('M4_3_enon_img1', F)
 
-# M4.4 : microscope et sa modélisation
+# M4.4 : pointe d'un microscope à force atomique (surface en z = 0)
 d = Dessin()
-hachures(d, 0, 34, 0, -1); hachures(d, 58, 86, 0, -1)
-pts = [(3 + 24 * k / 40, 34 - 8 * (k / 40) ** 2) for k in range(41)]
-for p, q in zip(pts, pts[1:]):
-    ligne(d, p, q)
-ligne(d, (3, 31), (3, 37))
-ligne(d, (27, 26), (24.6, 25.6)); ligne(d, (24.6, 25.6), (26, 20)); ligne(d, (26, 20), (27, 26))
-d.texte(17, -38.5, '`levier`', 'middle'); d.texte(31, -22, '`pointe`', 'start')
-d.fleche(pt(26, 0), pt(26, 20)); d.texte(28, -9, 'z', 'start')
-hachures(d, 70, 82, 36, 1)
-ressort(d, (76, 36), (76, 20), 8, 1.6); disque(d, (76, 20), 1.4)
-d.texte(79, -29, 'k', 'start'); d.texte(79, -19, 'm', 'start')
-d.fleche(pt(76, 0), pt(76, 18.6)); d.texte(78, -9, 'z', 'start')
-d.fleche(pt(64, 0), pt(64, 36)); d.texte(62, -18, 'd', 'end'); ligne(d, (63, 36), (70, 36), True)
-d.fleche(pt(40, 18), pt(52, 18))
+hachures(d, -20, 14, 0, -1)
+hachures(d, -6, 6, 42, 1)
+ressort(d, (0, 42), (0, 14), 9, 1.8)
+disque(d, (0, 14), 1.6)
+d.texte(3.6, -13.0, 'm', 'start'); d.texte(3.6, -30, 'k', 'start')
+ligne(d, (-18, 24), (6, 24), True)
+d.texte(7.4, -23.0, '`cote de repos`', 'start')
+cote(d, (-9, 0), (-9, 14), 'z', 'g'); cote(d, (-16, 0), (-16, 24), 'd', 'g')
+d.fleche(pt(30, 0), pt(30, 36)); d.texte(31.4, -34, 'z', 'start')
+d.fleche(pt(30, 4), pt(30, 12), 'u_z', 'd')
 d.save('M4_4_enon_img1', F)
 
-# M4.4 : U(z) et F(z), z en 1e-10 m
-u = lambda z: 100 / z ** 7 - 10 / z
-f = lambda z: 700 / z ** 8 - 10 / z ** 2
-sx = 10.0
-for nom, fn, sy, ym, yM, lab in (('M4_4_cor_img1', u, 5.0, -27, 32, 'U'), ('M4_4_cor_img2', f, 14.0, -23, 34, 'F')):
-    d = Dessin()
-    axes(d, -3, 78, ym, yM, 'z', lab, origine=False)
-    z0 = 1.3
-    while fn(z0) * sy > yM - 3:
-        z0 += .001
-    courbe(d, lambda z: (sx * z, sy * fn(z)), z0, 7.5)
-    d.texte(-1.6, -1.4, 'O', 'end')
-    for z in (1, 2, 3, 4, 5, 6, 7):
-        ligne(d, (sx * z, -.7), (sx * z, .7))
-    for z in (4, 6):
-        d.texte(sx * z, -2.0, '`%d`' % z)
-    zm, vm = (2.03, -4.22) if fn is u else (2.56, -1.146)
-    ligne(d, (sx * zm, 0), (sx * zm, sy * vm), True); ligne(d, (0, sy * vm), (sx * zm, sy * vm), True)
-    d.texte(sx * zm, -2.0, 'z_m' if fn is u else 'z_1')
-    d.texte(-1.6, -sy * vm + 1.0, '`−4,2`' if fn is u else '`−1,15`', 'end')
-    d.save(nom, F)
 
-# M4.4 : détermination graphique, droite k(z - d)
+def brisee(d, pts, couleur):
+    d.brut(kc.poly([pt(*q) for q in pts], color=couleur, width=.35), *[pt(*q) for q in pts])
+
+
+def tirets(d, pts, couleur, pas=1.6):
+    """Tirets de longueur constante le long de la courbe."""
+    fin = [pts[0]]
+    for p, q in zip(pts, pts[1:]):
+        n = 1 + int(math.hypot(q[0] - p[0], q[1] - p[1]) / .1)
+        fin += [(p[0] + (q[0] - p[0]) * k_ / n, p[1] + (q[1] - p[1]) * k_ / n) for k_ in range(1, n + 1)]
+    L, seg = 0.0, [fin[0]]
+    for p, q in zip(fin, fin[1:]):
+        L += math.hypot(q[0] - p[0], q[1] - p[1])
+        if int(L / pas) % 2 == 0:
+            seg.append(q)
+        else:
+            if len(seg) > 1:
+                brisee(d, seg, couleur)
+            seg = [q]
+    if len(seg) > 1:
+        brisee(d, seg, couleur)
+
+
+def pointe(d, p, q, couleur):
+    d.brut(kc.arrow(pt(*p), pt(*q), color=couleur, width=.35), pt(*p), pt(*q))
+
+
+# cote de repos en fonction de la cote d'équilibre, en unités de z_c
 d = Dessin()
-sy, dd, k = 14.0, .8, 1.0
-axes(d, -3, 58, -23, 48, 'z', 'F', origine=True)
-z0 = 1.6
-while f(z0) * sy > 45:
-    z0 += .001
-courbe(d, lambda z: (sx * z, sy * f(z)), z0, 5.4)
-courbe(d, lambda z: (sx * z, sy * k * (z - dd)), .2, 4.0, couleur=1)
-lo, hi = 1.6, 2.5
-for _ in range(60):
-    mi = (lo + hi) / 2
-    lo, hi = (mi, hi) if f(mi) > k * (mi - dd) else (lo, mi)
-ligne(d, (sx * lo, 0), (sx * lo, sy * f(lo)), True); d.point(pt(sx * lo, sy * f(lo)), None)
-d.texte(sx * lo, 4.6, 'z_o'); d.texte(sx * dd, 4.6, 'd')
-d.texte(sx * 4.0 + 1.5, -sy * k * (4.0 - dd) + 1.0, 'k(z − d)', 'start')
+sx, sy = 17.0, 10.0
+g = lambda x: (sx * x, sy * (x + .5 / x ** 2))
+axes(d, -3, 58, -3, 41, 'z_{.e}', 'd')
+brisee(d, [g(1 + 2.1 * k_ / 80) for k_ in range(81)], COURBES[0])
+tirets(d, [g(.40 + .60 * k_ / 33) for k_ in range(34)], COURBES[0])
+ligne(d, (sx, 0), (sx, 1.5 * sy), True); ligne(d, (0, 1.5 * sy), (sx, 1.5 * sy), True)
+disque(d, (sx, 1.5 * sy), .7)
+d.texte(sx, 4.4, 'z_{.c}'); d.texte(-1.4, -1.5 * sy + 1.0, 'd_{.c}', 'end')
+d.texte(9.6, -31, '`instable`', 'start', COURBES[0]); d.texte(40, -20, '`stable`', 'start', COURBES[0])
+d.save('M4_4_cor_img1', F)
+
+# énergie potentielle, z en unités de z_c, énergie en unités de k z_c²
+d = Dessin()
+sx, sy, a_ = 24.0, 26.0, .36
+E = lambda x, dd: (sx * x, sy * (.5 * (x - dd) ** 2 - .5 / x))
+axes(d, -3, 66, -30, 22, 'z', 'E_{.p}', origine=False)
+brisee(d, [E(a_ + (2.5 - a_) * k_ / 150, 1.8) for k_ in range(151)], COURBES[0])
+brisee(d, [E(a_ + (2.35 - a_) * k_ / 150, 1.2) for k_ in range(151)], COURBES[1])
+ligne(d, (sx * a_, -29), (sx * a_, 4), True)
+d.texte(sx * a_, -5.6, 'a')
+ligne(d, (sx, -.8), (sx, .8)); d.texte(sx, -2.2, 'z_{.c}')
+for x in (.664, 1.612):
+    disque(d, E(x, 1.8), .7)
+d.texte(sx * 2.2, 9.4, 'd > d_{.c}', 'middle', COURBES[0])
+q = E(2.35, 1.2); d.texte(q[0] + 1.4, -q[1] + 1.0, 'd < d_{.c}', 'start', COURBES[1])
+d.save('M4_4_cor_img2', F)
+
+# déflexion en fonction de la cote de repos, à l'aller et au retour (sans échelle)
+d = Dessin()
+sx, sy, a_ = 12.0, 8.0, .35
+dr = a_ + .5 / a_ ** 2
+libre = lambda x: (sx * (x + .5 / x ** 2), sy * .5 / x ** 2)
+axes(d, -3, 68, -3, 40, 'd', 'δ')
+aller, retour = COURBES[0], COURBES[1]
+brisee(d, [libre(1 + 4.4 * k_ / 100) for k_ in range(101)], aller)
+brisee(d, [(sx * a_, 0), (sx * 1.5, sy * (1.5 - a_))], aller)
+brisee(d, [(sx * 1.5, sy * (1.5 - a_)), (sx * dr, sy * (dr - a_))], retour)
+tirets(d, [(sx * 1.5, sy * (.5 + (1.5 - a_ - .5) * k_ / 5)) for k_ in range(6)], aller)
+tirets(d, [(sx * dr, sy * (.02 + (dr - a_ - .02) * k_ / 27)) for k_ in range(28)], retour)
+p, q = libre(2.6), libre(2.0)
+pointe(d, (p[0] + 1, p[1] + 1.6), (q[0] + 2, q[1] + 1.9), aller)
+pointe(d, (sx * 2.2, sy * (2.2 - a_) + 2.4), (sx * 2.8, sy * (2.8 - a_) + 2.4), retour)
+ligne(d, (sx * 1.5, 0), (sx * 1.5, sy * .5), True); ligne(d, (sx * dr, -.8), (sx * dr, .8))
+d.texte(sx * 1.5, 4.4, 'd_{.c}'); d.texte(sx * dr, 4.4, 'd_{.r}'); d.texte(sx * a_, 4.4, 'a')
+q = libre(2.3); d.texte(q[0] + 2, -q[1] - 5.2, '`aller`', 'start', aller)
+d.texte(sx * 2.3 - 2, -sy * (2.3 - a_) - 4.6, '`retour`', 'end', retour)
 d.save('M4_4_cor_img3', F)
 
 # M4.5 : gravimètre

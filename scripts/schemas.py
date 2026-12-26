@@ -54,7 +54,7 @@ def morceaux(s):
                 if pos == 'sup' and 'α' <= d <= 'ω':      # exposant : lettres de formule
                     ajouter(chr(0x1D6FC + ord(d) - ord('α')), 'r', pos)
                     continue
-                italique = not romain and d.isalpha() and (points or d in 'nkxj' or pos == 'sup')
+                italique = not romain and d.isalpha() and (points or d in 'nkxyzj' or pos == 'sup')
                 ajouter(d, 'i' if italique else 'r', pos)
             continue
         if 'α' <= c <= 'ω':                           # grecques en italique mathématique
