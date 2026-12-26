@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM1.3 Corde vibrante conductrice — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="OM1.3 Corde métallique parcourue par un courant sinusoïdal dans un champ magnétique : équation d’onde avec second membre, régime forcé, résonance.">
+<meta name="keywords" content="ondes mécaniques, corde vibrante, force de Laplace, équation de d’Alembert, régime forcé, résonance, onde stationnaire, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/om1/om1_3.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/om1/om1_3.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+  /* couleurs des figures (charte des livres), redéfinies en mode sombre */
+  --f-prune:#845867;--f-prune-fonce:#613942;--f-rose:#a8494f;--f-acier:#446b8c;
+  --f-orange:#e25623;--f-rouge:#ff0000;--f-ocre:#d6942b;--f-violet:#800080;
+  --fond-solide:#ebdfdf;--fond-astre:#e6e0ff;--fond-region:#f0efea;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+    --f-prune:#c394a3;--f-prune-fonce:#a97b88;--f-rose:#e07f85;--f-acier:#82b0d6;
+    --f-orange:#f5773f;--f-rouge:#ff6155;--f-ocre:#e5a84a;--f-violet:#d27ad2;
+    --fond-solide:#3a2a2f;--fond-astre:#27274a;--fond-region:#2a2721;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">OM1 — Cordes vibrantes.</a>
+  <span class="sep">›</span>
+  OM1.3
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · OM1.3</p>
+  <h1>Corde vibrante conductrice</h1>
+  <p class="chapeau">Un courant alternatif et un champ magnétique : la force de Laplace met la corde en vibration forcée.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Une corde métallique de longueur <span class="lie">\(L\),</span> de masse linéique <span class="lie">\(\mu\),</span> est tendue avec la tension \(T\) et fixée en ses deux extrémités, d’abscisses \(x=0\) et <span class="lie">\(x=L\),</span> sur l’axe <span class="lie">\(Ox\).</span> Le point situé au repos à l’abscisse \(x\) se déplace de \(z(x,t)\) suivant <span class="lie">\(\overrightarrow{u}_z\),</span> avec <span class="lie">\(\left|\partial z/\partial x\right|\ll1\).</span> On néglige la pesanteur et tout amortissement.</p>
+
+  <p>La corde est parcourue par un courant d’intensité <span class="lie">\(i(t)=i_0\cos\omega t\),</span> comptée positivement dans le sens des \(x\) croissants, et plongée dans le champ magnétique permanent <span class="lie">\(\overrightarrow{B}(x)=B_0\sin\left(\pi x/L\right)\overrightarrow{u}_y\).</span> La force de Laplace qui s’exerce sur un élément de longueur \(\mathrm{d}\overrightarrow{l}\) est <span class="lie">\(\mathrm{d}\overrightarrow{f}=i\,\mathrm{d}\overrightarrow{l}\wedge\overrightarrow{B}\).</span> On néglige le champ électromagnétique induit par le mouvement de la corde.</p>
+
+  <figure class="schema schema-enonce" style="--l:26.3rem">
+<svg role="img" aria-label="Corde tendue entre x = 0 et x = L, parcourue par le courant i ; le champ magnétique, perpendiculaire à la figure, est nul aux extrémités et maximal au milieu." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92.04 37"><g transform="translate(5 18.1)"><polygon class="ks-s" points="70,7 74,7 74,-7 70,-7" style="stroke:none;fill:var(--fond-solide)"/><polygon class="ks-s" points="-4,7 0,7 0,-7 -4,-7" style="stroke:none;fill:var(--fond-solide)"/><polygon class="ks-s" points="-4,7 0,7 0,-7 -4,-7" style="stroke:var(--f-prune);stroke-width:0.6"/><polygon class="ks-s" points="70,7 74,7 74,-7 70,-7" style="stroke:var(--f-prune);stroke-width:0.6"/><polyline class="ks-s" points="0,-0 0.35,-0.094 0.7,-0.188 1.05,-0.283 1.4,-0.377 1.75,-0.471 2.1,-0.565 2.45,-0.658 2.8,-0.752 3.15,-0.845 3.5,-0.939 3.85,-1.032 4.2,-1.124 4.55,-1.217 4.9,-1.309 5.25,-1.401 5.6,-1.492 5.95,-1.583 6.3,-1.674 6.65,-1.764 7,-1.854 7.35,-1.944 7.7,-2.032 8.05,-2.121 8.4,-2.209 8.75,-2.296 9.1,-2.383 9.45,-2.469 9.8,-2.555 10.15,-2.64 10.5,-2.724 10.85,-2.808 11.2,-2.891 11.55,-2.973 11.9,-3.054 12.25,-3.135 12.6,-3.215 12.95,-3.294 13.3,-3.373 13.65,-3.45 14,-3.527 14.35,-3.603 14.7,-3.677 15.05,-3.751 15.4,-3.825 15.75,-3.897 16.1,-3.968 16.45,-4.038 16.8,-4.107 17.15,-4.175 17.5,-4.243 17.85,-4.309 18.2,-4.374 18.55,-4.438 18.9,-4.501 19.25,-4.562 19.6,-4.623 19.95,-4.683 20.3,-4.741 20.65,-4.798 21,-4.854 21.35,-4.909 21.7,-4.962 22.05,-5.015 22.4,-5.066 22.75,-5.116 23.1,-5.164 23.45,-5.212 23.8,-5.258 24.15,-5.303 24.5,-5.346 24.85,-5.388 25.2,-5.429 25.55,-5.468 25.9,-5.507 26.25,-5.543 26.6,-5.579 26.95,-5.613 27.3,-5.645 27.65,-5.677 28,-5.706 28.35,-5.735 28.7,-5.762 29.05,-5.787 29.4,-5.811 29.75,-5.834 30.1,-5.856 30.45,-5.875 30.8,-5.894 31.15,-5.911 31.5,-5.926 31.85,-5.94 32.2,-5.953 32.55,-5.964 32.9,-5.973 33.25,-5.982 33.6,-5.988 33.95,-5.993 34.3,-5.997 34.65,-5.999 35,-6 35.35,-5.999 35.7,-5.997 36.05,-5.993 36.4,-5.988 36.75,-5.982 37.1,-5.973 37.45,-5.964 37.8,-5.953 38.15,-5.94 38.5,-5.926 38.85,-5.911 39.2,-5.894 39.55,-5.875 39.9,-5.856 40.25,-5.834 40.6,-5.811 40.95,-5.787 41.3,-5.762 41.65,-5.735 42,-5.706 42.35,-5.677 42.7,-5.645 43.05,-5.613 43.4,-5.579 43.75,-5.543 44.1,-5.507 44.45,-5.468 44.8,-5.429 45.15,-5.388 45.5,-5.346 45.85,-5.303 46.2,-5.258 46.55,-5.212 46.9,-5.164 47.25,-5.116 47.6,-5.066 47.95,-5.015 48.3,-4.962 48.65,-4.909 49,-4.854 49.35,-4.798 49.7,-4.741 50.05,-4.683 50.4,-4.623 50.75,-4.562 51.1,-4.501 51.45,-4.438 51.8,-4.374 52.15,-4.309 52.5,-4.243 52.85,-4.175 53.2,-4.107 53.55,-4.038 53.9,-3.968 54.25,-3.897 54.6,-3.825 54.95,-3.751 55.3,-3.677 55.65,-3.603 56,-3.527 56.35,-3.45 56.7,-3.373 57.05,-3.294 57.4,-3.215 57.75,-3.135 58.1,-3.054 58.45,-2.973 58.8,-2.891 59.15,-2.808 59.5,-2.724 59.85,-2.64 60.2,-2.555 60.55,-2.469 60.9,-2.383 61.25,-2.296 61.6,-2.209 61.95,-2.121 62.3,-2.032 62.65,-1.944 63,-1.854 63.35,-1.764 63.7,-1.674 64.05,-1.583 64.4,-1.492 64.75,-1.401 65.1,-1.309 65.45,-1.217 65.8,-1.124 66.15,-1.032 66.5,-0.939 66.85,-0.845 67.2,-0.752 67.55,-0.658 67.9,-0.565 68.25,-0.471 68.6,-0.377 68.95,-0.283 69.3,-0.188 69.65,-0.094 70,-0" style="stroke:var(--f-prune);stroke-width:0.5"/><circle class="ks-s" cx="8.75" cy="9" r="1.112" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="7.964" y1="9.786" x2="9.536" y2="8.214" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="7.964" y1="8.214" x2="9.536" y2="9.786" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="17.5" cy="9" r="1.631" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="16.347" y1="10.153" x2="18.653" y2="7.847" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="16.347" y1="7.847" x2="18.653" y2="10.153" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="26.25" cy="9" r="1.978" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="24.851" y1="10.399" x2="27.649" y2="7.601" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="24.851" y1="7.601" x2="27.649" y2="10.399" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="35" cy="9" r="2.1" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="33.515" y1="10.485" x2="36.485" y2="7.515" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="33.515" y1="7.515" x2="36.485" y2="10.485" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="43.75" cy="9" r="1.978" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="42.351" y1="10.399" x2="45.149" y2="7.601" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="42.351" y1="7.601" x2="45.149" y2="10.399" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="52.5" cy="9" r="1.631" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="51.347" y1="10.153" x2="53.653" y2="7.847" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="51.347" y1="7.847" x2="53.653" y2="10.153" style="stroke:var(--f-acier);stroke-width:0.22"/><circle class="ks-s" cx="61.25" cy="9" r="1.112" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="60.464" y1="9.786" x2="62.036" y2="8.214" style="stroke:var(--f-acier);stroke-width:0.22"/><line class="ks-s" x1="60.464" y1="8.214" x2="62.036" y2="9.786" style="stroke:var(--f-acier);stroke-width:0.22"/><g fill="var(--f-acier)"><path d="M677 219C677 302 610 348 538 357C660 384 734 470 734 547C734 619 675 683 566 683H255C239 683 228 683 228 664C228 652 236 652 255 652C286 652 313 652 313 635C313 632 313 630 309 616L174 73C166 39 160 31 92 31C76 31 65 31 65 12C65 0 74 0 90 0H420C562 0 677 115 677 219ZM646 553C646 468 569 366 455 366H323L385 616C394 652 401 652 434 652H552C636 652 646 584 646 553ZM588 232C588 135 508 31 398 31H274C243 31 243 34 243 41C243 47 246 57 247 63L317 344H489C582 344 588 258 588 232Z" transform="translate(1.358 10.1) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="1.408" y1="6.941" x2="3.412" y2="6.941" style="stroke:var(--f-acier);stroke-width:0.2"/><polygon fill="var(--f-acier)" points="4.292,6.941 3.412,7.411 3.412,6.471"/><line class="ks-s" x1="0" y1="0" x2="81.31" y2="0"/><polygon fill="currentColor" points="83,0 81.31,0.929 81.31,-0.929"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(84.4 1.2) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="0" x2="0" y2="-14.31"/><polygon fill="currentColor" points="0,-16 0.929,-14.31 -0.929,-14.31"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(1.279 -14.3) scale(0.003528 -0.003528)"/></g><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(-3.353 -0.9) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="70" y1="7" x2="70" y2="13"/><g fill="currentColor"><path d="M624 246C624 258 612 258 609 258C597 258 596 255 589 236C557 147 514 31 358 31H277C246 31 246 34 246 41C246 47 249 57 250 63L386 607C395 642 401 652 482 652H492C509 652 520 652 520 671C520 683 509 683 505 683C460 683 413 680 367 680C326 680 284 683 244 683C238 683 225 683 225 664C225 652 233 652 252 652C283 652 310 652 310 635C310 632 310 630 306 616L171 73C163 39 157 31 89 31C73 31 62 31 62 12C62 0 71 0 87 0H515C537 0 538 1 544 18L620 233Z" transform="translate(68.894 16.7) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="17" y1="-7.546" x2="24.329" y2="-8.663" style="stroke:currentColor;stroke-width:0.25"/><polygon fill="currentColor" points="26,-8.917 24.469,-7.744 24.189,-9.582"/><g fill="currentColor"><path d="M331 143C331 153 323 153 316 153C303 153 303 151 299 136C291 107 264 11 206 11C198 11 184 12 184 39C184 65 197 98 210 135L274 306C284 335 286 343 286 362C286 417 248 442 211 442C117 442 83 293 83 288C83 278 93 278 98 278C111 278 112 280 116 294C125 327 151 420 209 420C220 420 231 415 231 392C231 368 220 339 213 320L183 237L146 138C132 100 128 89 128 69C128 30 152 -11 204 -11C298 -11 331 139 331 143ZM358 611C358 632 343 654 313 654C281 654 249 623 249 591C249 569 265 548 294 548C326 548 358 579 358 611Z" transform="translate(20.458 -10.154) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <ol class="questions">
+    <li>Établir l’équation du mouvement de la corde sous la forme</li>
+  </ol>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \frac{\partial^2 z}{\partial t^2}-c^{2}\,\frac{\partial^2 z}{\partial x^2}=\frac{i_0B_0}{\mu}\,\cos\omega t\,\sin\frac{\pi x}{L} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned}\frac{\partial^2 z}{\partial t^2}&-c^{2}\,\frac{\partial^2 z}{\partial x^2}\\&=\frac{i_0B_0}{\mu}\,\cos\omega t\,\sin\frac{\pi x}{L}\end{aligned} \]</div>
+  </div>
+
+  <p>où \(c\) est une constante à exprimer en fonction des données.</p>
+
+  <ol class="questions" style="counter-reset:q 1">
+    <li>On cherche, en régime sinusoïdal forcé, une solution de la forme <span class="lie">\(z(x,t)=z_0\sin\left(\pi x/L+\psi\right)\cos(\omega t+\varphi)\),</span> où \(z_0\) est compté algébriquement et <span class="lie">\(0\le\psi\lt\pi\).</span> Expliquer pourquoi le second membre de l’équation conduit à chercher cette dépendance en \(x\) et en <span class="lie">\(t\),</span> puis déterminer \(\psi\) à partir des conditions aux extrémités.</li>
+    <li>Déterminer \(z_0\) et <span class="lie">\(\varphi\),</span> ce dernier étant pris dans l’intervalle <span class="lie">\(]-\pi/2,\pi/2]\).</span> Comment évolue \(|z_0|\) lorsque \(\omega\) tend vers <span class="lie">\(\pi c/L\) ?</span> Les hypothèses du modèle restent-elles alors vérifiées ?</li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>La force de Laplace s’ajoute aux deux tensions dans le bilan des forces sur un élément de corde : l’équation d’onde acquiert un second membre.</p>
+
+  <p>Ce second membre impose la forme de la solution en régime forcé. On reporte cette forme dans l’équation, les conditions aux extrémités fixant la dépendance en <span class="lie">\(x\).</span></p>
+
+  <h2>1. Équation du mouvement.</h2>
+
+  <p>L’élément compris entre \(x\) et <span class="lie">\(x+\mathrm{d}x\),</span> de masse <span class="lie">\(\mu\,\mathrm{d}x\),</span> est soumis aux tensions exercées par le reste de la corde et à la force de Laplace. La pente \(\partial z/\partial x\) étant petite, on a <span class="lie">\(\mathrm{d}\overrightarrow{l}\simeq\mathrm{d}x\,\overrightarrow{u}_x\),</span> d’où</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \mathrm{d}\overrightarrow{f}=i\,B_0\sin\frac{\pi x}{L}\,\mathrm{d}x\,\overrightarrow{u}_z \]</div>
+  </div>
+
+  <p>La composante de la force suivant <span class="lie">\(Ox\),</span> égale à <span class="lie">\(-i\,B\,(\partial z/\partial x)\,\mathrm{d}x\),</span> est du second ordre : la pente est petite, comme l’action du courant qui la produit.</p>
+
+  <figure class="schema" style="--l:20.8rem">
+<svg role="img" aria-label="Élément de corde soumis aux deux tensions, tangentes à la corde, et à la force de Laplace df dirigée suivant l’axe vertical." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 73.04 53.47"><g transform="translate(1 37.171)"><polyline class="ks-s" points="10,-7.957 10.2,-8.094 10.4,-8.23 10.6,-8.367 10.8,-8.502 11,-8.638 11.2,-8.774 11.4,-8.909 11.6,-9.044 11.8,-9.178 12,-9.313 12.2,-9.447 12.4,-9.581 12.6,-9.715 12.8,-9.848 13,-9.981 13.2,-10.114 13.4,-10.246 13.6,-10.378 13.8,-10.51 14,-10.642 14.2,-10.773 14.4,-10.904 14.6,-11.035 14.8,-11.166 15,-11.296 15.2,-11.426 15.4,-11.555 15.6,-11.684 15.8,-11.813 16,-11.942 16.2,-12.07 16.4,-12.198 16.6,-12.325 16.8,-12.453 17,-12.58 17.2,-12.706 17.4,-12.832 17.6,-12.958 17.8,-13.084 18,-13.209 18.2,-13.334 18.4,-13.458 18.6,-13.582 18.8,-13.706 19,-13.829 19.2,-13.952 19.4,-14.075 19.6,-14.197 19.8,-14.319 20,-14.44 20.2,-14.561 20.4,-14.682 20.6,-14.802 20.8,-14.922 21,-15.042 21.2,-15.161 21.4,-15.28 21.6,-15.398 21.8,-15.516 22,-15.634 22.2,-15.751 22.4,-15.867 22.6,-15.984 22.8,-16.099 23,-16.215 23.2,-16.33 23.4,-16.444 23.6,-16.559 23.8,-16.672 24,-16.786 24.2,-16.898 24.4,-17.011 24.6,-17.123 24.8,-17.234 25,-17.345 25.2,-17.456 25.4,-17.566 25.6,-17.676 25.8,-17.785 26,-17.894 26.2,-18.002 26.4,-18.11 26.6,-18.217 26.8,-18.324 27,-18.43 27.2,-18.536 27.4,-18.642 27.6,-18.747 27.8,-18.851 28,-18.955 28.2,-19.059 28.4,-19.162 28.6,-19.264 28.8,-19.366 29,-19.468 29.2,-19.569 29.4,-19.67 29.6,-19.77 29.8,-19.869 30,-19.968 30.2,-20.067 30.4,-20.165 30.6,-20.262 30.8,-20.359 31,-20.455 31.2,-20.551 31.4,-20.647 31.6,-20.741 31.8,-20.836 32,-20.929 32.2,-21.023 32.4,-21.115 32.6,-21.208 32.8,-21.299 33,-21.39 33.2,-21.481 33.4,-21.571 33.6,-21.66 33.8,-21.749 34,-21.837 34.2,-21.925 34.4,-22.012 34.6,-22.099 34.8,-22.185 35,-22.271 35.2,-22.355 35.4,-22.44 35.6,-22.524 35.8,-22.607 36,-22.69 36.2,-22.772 36.4,-22.853 36.6,-22.934 36.8,-23.014 37,-23.094 37.2,-23.173 37.4,-23.252 37.6,-23.33 37.8,-23.407 38,-23.484 38.2,-23.56 38.4,-23.636 38.6,-23.711 38.8,-23.785 39,-23.859 39.2,-23.932 39.4,-24.005 39.6,-24.077 39.8,-24.148 40,-24.219 40.2,-24.289 40.4,-24.359 40.6,-24.428 40.8,-24.496 41,-24.564 41.2,-24.631 41.4,-24.697 41.6,-24.763 41.8,-24.828 42,-24.893 42.2,-24.957 42.4,-25.02 42.6,-25.083 42.8,-25.145 43,-25.206 43.2,-25.267 43.4,-25.327 43.6,-25.387 43.8,-25.446 44,-25.504 44.2,-25.561 44.4,-25.618 44.6,-25.675 44.8,-25.73 45,-25.785 45.2,-25.84 45.4,-25.893 45.6,-25.946 45.8,-25.999 46,-26.05 46.2,-26.102 46.4,-26.152 46.6,-26.202 46.8,-26.251 47,-26.299 47.2,-26.347 47.4,-26.394 47.6,-26.441 47.8,-26.487 48,-26.532 48.2,-26.576 48.4,-26.62 48.6,-26.663 48.8,-26.706 49,-26.747 49.2,-26.789 49.4,-26.829 49.6,-26.869 49.8,-26.908 50,-26.946" style="stroke:var(--f-prune);stroke-width:0.3"/><polyline class="ks-s" points="20,-14.44 20.1,-14.501 20.2,-14.561 20.3,-14.622 20.4,-14.682 20.5,-14.742 20.6,-14.802 20.7,-14.863 20.8,-14.922 20.9,-14.982 21,-15.042 21.1,-15.102 21.2,-15.161 21.3,-15.22 21.4,-15.28 21.5,-15.339 21.6,-15.398 21.7,-15.457 21.8,-15.516 21.9,-15.575 22,-15.634 22.1,-15.692 22.2,-15.751 22.3,-15.809 22.4,-15.867 22.5,-15.926 22.6,-15.984 22.7,-16.042 22.8,-16.099 22.9,-16.157 23,-16.215 23.1,-16.272 23.2,-16.33 23.3,-16.387 23.4,-16.444 23.5,-16.502 23.6,-16.559 23.7,-16.615 23.8,-16.672 23.9,-16.729 24,-16.786 24.1,-16.842 24.2,-16.898 24.3,-16.955 24.4,-17.011 24.5,-17.067 24.6,-17.123 24.7,-17.179 24.8,-17.234 24.9,-17.29 25,-17.345 25.1,-17.401 25.2,-17.456 25.3,-17.511 25.4,-17.566 25.5,-17.621 25.6,-17.676 25.7,-17.73 25.8,-17.785 25.9,-17.839 26,-17.894 26.1,-17.948 26.2,-18.002 26.3,-18.056 26.4,-18.11 26.5,-18.164 26.6,-18.217 26.7,-18.271 26.8,-18.324 26.9,-18.377 27,-18.43 27.1,-18.484 27.2,-18.536 27.3,-18.589 27.4,-18.642 27.5,-18.694 27.6,-18.747 27.7,-18.799 27.8,-18.851 27.9,-18.903 28,-18.955 28.1,-19.007 28.2,-19.059 28.3,-19.11 28.4,-19.162 28.5,-19.213 28.6,-19.264 28.7,-19.315 28.8,-19.366 28.9,-19.417 29,-19.468 29.1,-19.519 29.2,-19.569 29.3,-19.619 29.4,-19.67 29.5,-19.72 29.6,-19.77 29.7,-19.819 29.8,-19.869 29.9,-19.919 30,-19.968 30.1,-20.017 30.2,-20.067 30.3,-20.116 30.4,-20.165 30.5,-20.213 30.6,-20.262 30.7,-20.311 30.8,-20.359 30.9,-20.407 31,-20.455 31.1,-20.503 31.2,-20.551 31.3,-20.599 31.4,-20.647 31.5,-20.694 31.6,-20.741 31.7,-20.789 31.8,-20.836 31.9,-20.883 32,-20.929 32.1,-20.976 32.2,-21.023 32.3,-21.069 32.4,-21.115 32.5,-21.162 32.6,-21.208 32.7,-21.253 32.8,-21.299 32.9,-21.345 33,-21.39 33.1,-21.436 33.2,-21.481 33.3,-21.526 33.4,-21.571 33.5,-21.616 33.6,-21.66 33.7,-21.705 33.8,-21.749 33.9,-21.793 34,-21.837 34.1,-21.881 34.2,-21.925 34.3,-21.969 34.4,-22.012 34.5,-22.056 34.6,-22.099 34.7,-22.142 34.8,-22.185 34.9,-22.228 35,-22.271 35.1,-22.313 35.2,-22.355 35.3,-22.398 35.4,-22.44 35.5,-22.482 35.6,-22.524 35.7,-22.565 35.8,-22.607 35.9,-22.648 36,-22.69 36.1,-22.731 36.2,-22.772 36.3,-22.812 36.4,-22.853 36.5,-22.894 36.6,-22.934 36.7,-22.974 36.8,-23.014 36.9,-23.054 37,-23.094 37.1,-23.134 37.2,-23.173 37.3,-23.213 37.4,-23.252 37.5,-23.291 37.6,-23.33 37.7,-23.369 37.8,-23.407 37.9,-23.446 38,-23.484 38.1,-23.522 38.2,-23.56 38.3,-23.598 38.4,-23.636 38.5,-23.673 38.6,-23.711 38.7,-23.748 38.8,-23.785 38.9,-23.822 39,-23.859 39.1,-23.896 39.2,-23.932 39.3,-23.969 39.4,-24.005 39.5,-24.041 39.6,-24.077 39.7,-24.113 39.8,-24.148 39.9,-24.184 40,-24.219" style="stroke:var(--f-prune);stroke-width:0.7"/><line class="ks-s" x1="20" y1="-14.44" x2="9.474" y2="-8.057" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="8.029,-7.181 8.992,-8.852 9.956,-7.262"/><line class="ks-s" x1="40" y1="-24.219" x2="51.61" y2="-28.31" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="53.204,-28.871 51.919,-27.433 51.302,-29.186"/><circle cx="20" cy="-14.44" r="0.6" fill="currentColor"/><circle cx="40" cy="-24.219" r="0.6" fill="currentColor"/><g fill="var(--f-rose)"><path d="M721 250C721 270 702 270 688 270H89C75 270 56 270 56 250C56 230 75 230 90 230H687C702 230 721 230 721 250Z" transform="translate(3.457 -1.681) scale(0.003528 -0.003528)"/></g><g fill="var(--f-rose)"><path d="M775 473 805 652C806 656 806 661 806 665C806 677 797 677 781 677H268C248 677 245 677 239 659L180 480C175 467 175 463 175 463C175 452 187 452 190 452C194 452 198 452 201 455C203 457 204 458 214 484C261 625 289 646 418 646H452C475 646 475 642 475 635C475 628 473 619 471 613L337 76C328 41 319 31 231 31H215C198 31 187 31 187 12C187 0 199 0 204 0C255 0 308 3 359 3C411 3 465 0 516 0C525 0 537 0 537 20C537 31 527 31 512 31H497C481 31 450 33 447 33C419 36 414 40 414 54C414 57 414 59 418 73L552 611C559 641 567 643 575 644C583 646 610 646 627 646C731 646 754 632 754 570C754 558 754 539 744 480C742 469 742 465 742 465C742 452 752 452 757 452C770 452 772 455 775 473Z" transform="translate(5.966 -1.681) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="6.016" y1="-4.819" x2="8.062" y2="-4.819" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="8.942,-4.819 8.062,-4.349 8.062,-5.289"/><g fill="var(--f-rose)"><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(8.829 -1.681) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(10.201 -1.681) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(11.838 -1.681) scale(0.003528 -0.003528)"/><path d="M356 143C356 153 348 153 341 153C329 153 329 152 321 134C303 86 263 11 206 11C179 11 179 36 179 52C179 59 179 75 186 103L260 400H345C362 400 373 400 373 419C373 431 364 431 348 431H268L305 579C309 593 309 595 309 600C309 621 292 626 282 626C257 626 247 605 243 590L204 431H119C102 431 91 431 91 412C91 400 100 400 116 400H196L124 113C123 109 119 93 119 79C119 29 152 -11 204 -11C305 -11 356 138 356 143Z" transform="translate(13.994 -1.681) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(15.165 -1.681) scale(0.003528 -0.003528)"/></g><g fill="var(--f-rose)"><path d="M775 473 805 652C806 656 806 661 806 665C806 677 797 677 781 677H268C248 677 245 677 239 659L180 480C175 467 175 463 175 463C175 452 187 452 190 452C194 452 198 452 201 455C203 457 204 458 214 484C261 625 289 646 418 646H452C475 646 475 642 475 635C475 628 473 619 471 613L337 76C328 41 319 31 231 31H215C198 31 187 31 187 12C187 0 199 0 204 0C255 0 308 3 359 3C411 3 465 0 516 0C525 0 537 0 537 20C537 31 527 31 512 31H497C481 31 450 33 447 33C419 36 414 40 414 54C414 57 414 59 418 73L552 611C559 641 567 643 575 644C583 646 610 646 627 646C731 646 754 632 754 570C754 558 754 539 744 480C742 469 742 465 742 465C742 452 752 452 757 452C770 452 772 455 775 473Z" transform="translate(47.341 -31.771) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="47.391" y1="-34.91" x2="49.437" y2="-34.91" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="50.317,-34.91 49.437,-34.44 49.437,-35.38"/><g fill="var(--f-rose)"><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(50.204 -31.771) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(51.577 -31.771) scale(0.003528 -0.003528)"/><path d="M721 250C721 270 702 270 688 270H409V550C409 564 409 583 389 583C369 583 369 564 369 550V270H89C75 270 56 270 56 250C56 230 75 230 89 230H369V-50C369 -64 369 -83 389 -83C409 -83 409 -64 409 -50V230H688C702 230 721 230 721 250Z" transform="translate(53.214 -31.771) scale(0.003528 -0.003528)"/><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(55.958 -31.771) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(57.92 -31.771) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(59.557 -31.771) scale(0.003528 -0.003528)"/><path d="M356 143C356 153 348 153 341 153C329 153 329 152 321 134C303 86 263 11 206 11C179 11 179 36 179 52C179 59 179 75 186 103L260 400H345C362 400 373 400 373 419C373 431 364 431 348 431H268L305 579C309 593 309 595 309 600C309 621 292 626 282 626C257 626 247 605 243 590L204 431H119C102 431 91 431 91 412C91 400 100 400 116 400H196L124 113C123 109 119 93 119 79C119 29 152 -11 204 -11C305 -11 356 138 356 143Z" transform="translate(61.712 -31.771) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(62.883 -31.771) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="20" y1="-14.44" x2="30" y2="-14.44" style="stroke:currentColor;stroke-width:0.16"/><path class="ks-s" d="M 26 -14.44 A 6 6 0 0 0 25.793 -16.003" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="25.13,-17.552 26.65,-16.363 24.941,-15.632"/><g fill="var(--f-orange)"><path d="M602 383C602 383 601 393 590 393C580 393 580 390 575 372C557 309 524 233 477 174V236C477 393 384 442 310 442C173 442 41 299 41 158C41 65 101 -11 203 -11C266 -11 338 12 414 73C427 20 460 -11 505 -11C558 -11 589 44 589 60C589 67 583 70 577 70C570 70 567 67 564 60C546 11 508 11 508 11C477 11 477 89 477 113C477 134 477 136 487 148C581 266 602 383 602 383ZM410 99C322 22 245 11 205 11C145 11 115 56 115 120C115 169 141 277 173 328C220 401 274 420 309 420C408 420 408 289 408 211C408 174 408 116 410 99Z" transform="translate(23 -9.94) scale(0.003528 -0.003528)"/><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(25.258 -9.94) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(26.63 -9.94) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(28.267 -9.94) scale(0.003528 -0.003528)"/><path d="M356 143C356 153 348 153 341 153C329 153 329 152 321 134C303 86 263 11 206 11C179 11 179 36 179 52C179 59 179 75 186 103L260 400H345C362 400 373 400 373 419C373 431 364 431 348 431H268L305 579C309 593 309 595 309 600C309 621 292 626 282 626C257 626 247 605 243 590L204 431H119C102 431 91 431 91 412C91 400 100 400 116 400H196L124 113C123 109 119 93 119 79C119 29 152 -11 204 -11C305 -11 356 138 356 143Z" transform="translate(30.422 -9.94) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(31.594 -9.94) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="40" y1="-24.219" x2="53" y2="-24.219" style="stroke:currentColor;stroke-width:0.16"/><path class="ks-s" d="M 49 -24.219 A 9 9 0 0 0 48.898 -25.573" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="48.489,-27.21 49.8,-25.796 47.996,-25.345"/><g fill="var(--f-orange)"><path d="M602 383C602 383 601 393 590 393C580 393 580 390 575 372C557 309 524 233 477 174V236C477 393 384 442 310 442C173 442 41 299 41 158C41 65 101 -11 203 -11C266 -11 338 12 414 73C427 20 460 -11 505 -11C558 -11 589 44 589 60C589 67 583 70 577 70C570 70 567 67 564 60C546 11 508 11 508 11C477 11 477 89 477 113C477 134 477 136 487 148C581 266 602 383 602 383ZM410 99C322 22 245 11 205 11C145 11 115 56 115 120C115 169 141 277 173 328C220 401 274 420 309 420C408 420 408 289 408 211C408 174 408 116 410 99Z" transform="translate(54 -24.019) scale(0.003528 -0.003528)"/><path d="M331 -240C331 -237 331 -235 314 -218C189 -92 157 97 157 250C157 424 195 598 318 723C331 735 331 737 331 740C331 747 327 750 321 750C311 750 221 682 162 555C111 445 99 334 99 250C99 172 110 51 165 -62C225 -185 311 -250 321 -250C327 -250 331 -247 331 -240Z" transform="translate(56.258 -24.019) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(57.63 -24.019) scale(0.003528 -0.003528)"/><path d="M721 250C721 270 702 270 688 270H409V550C409 564 409 583 389 583C369 583 369 564 369 550V270H89C75 270 56 270 56 250C56 230 75 230 89 230H369V-50C369 -64 369 -83 389 -83C409 -83 409 -64 409 -50V230H688C702 230 721 230 721 250Z" transform="translate(59.267 -24.019) scale(0.003528 -0.003528)"/><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(62.012 -24.019) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(63.973 -24.019) scale(0.003528 -0.003528)"/><path d="M203 1C203 65 179 106 139 106C104 106 86 79 86 53C86 27 103 0 139 0C154 0 168 6 179 16C181 -63 153 -124 109 -171C103 -177 102 -178 102 -182C102 -189 107 -193 112 -193C124 -193 203 -114 203 1Z" transform="translate(65.61 -24.019) scale(0.003528 -0.003528)"/><path d="M356 143C356 153 348 153 341 153C329 153 329 152 321 134C303 86 263 11 206 11C179 11 179 36 179 52C179 59 179 75 186 103L260 400H345C362 400 373 400 373 419C373 431 364 431 348 431H268L305 579C309 593 309 595 309 600C309 621 292 626 282 626C257 626 247 605 243 590L204 431H119C102 431 91 431 91 412C91 400 100 400 116 400H196L124 113C123 109 119 93 119 79C119 29 152 -11 204 -11C305 -11 356 138 356 143Z" transform="translate(67.765 -24.019) scale(0.003528 -0.003528)"/><path d="M289 250C289 328 278 449 223 562C163 685 77 750 67 750C61 750 57 746 57 740C57 737 57 735 76 717C174 618 231 459 231 250C231 79 194 -97 70 -223C57 -235 57 -237 57 -240C57 -246 61 -250 67 -250C77 -250 167 -182 226 -55C277 55 289 166 289 250Z" transform="translate(68.937 -24.019) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="30" y1="-19.968" x2="30" y2="-29.278" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="30,-30.968 30.93,-29.278 29.07,-29.278"/><circle cx="30" cy="-19.968" r="0.45" fill="currentColor"/><g fill="var(--f-rose)"><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(24.819 -27.868) scale(0.003528 -0.003528)"/></g><g fill="var(--f-rose)"><path d="M452 639C452 682 411 705 370 705C272 705 247 575 240 541L219 431H153C137 431 126 431 126 411C126 400 136 400 151 400H213L140 27C128 -35 118 -76 112 -97C104 -131 91 -183 55 -183C45 -183 26 -180 15 -165C45 -160 59 -136 59 -116C59 -94 41 -84 25 -84C0 -84 -25 -104 -25 -139C-25 -184 18 -205 55 -205C159 -205 200 5 207 41L277 400H359C376 400 386 400 386 418C386 431 378 431 361 431H283L315 593C323 630 334 683 370 683C378 683 399 681 412 665C382 660 368 636 368 616C368 594 386 584 402 584C427 584 452 604 452 639Z" transform="translate(27.058 -27.868) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="26.55" y1="-31.105" x2="28.27" y2="-31.105" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="29.15,-31.105 28.27,-30.635 28.27,-31.575"/><line class="ks-s" x1="0" y1="10" x2="66.31" y2="10"/><polygon fill="currentColor" points="68,10 66.31,10.93 66.31,9.07"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(69.4 11.2) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="0" y1="10" x2="0" y2="-28.31"/><polygon fill="currentColor" points="0,-30 0.929,-28.31 -0.929,-28.31"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(1.279 -28.3) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="20" y1="-14.44" x2="20" y2="10"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(19.182 14.1) scale(0.003528 -0.003528)"/></g><line class="ks-s ks-d" x1="40" y1="-24.219" x2="40" y2="10"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(36.01 14.1) scale(0.003528 -0.003528)"/><path d="M721 250C721 270 702 270 688 270H409V550C409 564 409 583 389 583C369 583 369 564 369 550V270H89C75 270 56 270 56 250C56 230 75 230 89 230H369V-50C369 -64 369 -83 389 -83C409 -83 409 -64 409 -50V230H688C702 230 721 230 721 250Z" transform="translate(37.647 14.1) scale(0.003528 -0.003528)"/><path d="M527 0V31C457 31 449 38 449 87V694L305 683V652C375 652 383 645 383 596V380C354 416 311 442 257 442C139 442 34 344 34 215C34 88 132 -11 246 -11C310 -11 355 23 380 55V-11ZM380 118C380 100 380 98 369 81C339 33 294 11 251 11C206 11 170 37 146 75C120 116 117 173 117 214C117 251 119 311 148 356C169 387 207 420 261 420C296 420 338 405 369 360C380 343 380 341 380 323Z" transform="translate(40.392 14.1) scale(0.003528 -0.003528)"/><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(42.353 14.1) scale(0.003528 -0.003528)"/></g></g></svg>
+  </figure>
+
+  <p>Dans le référentiel terrestre, supposé galiléen, le théorème de la résultante cinétique s’écrit</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \mu\,\mathrm{d}x\,\frac{\partial^2 z}{\partial t^2}\,\overrightarrow{u}_z=\overrightarrow{T}(x+\mathrm{d}x,t)-\overrightarrow{T}(x,t)+\mathrm{d}\overrightarrow{f} \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned}\mu\,\mathrm{d}x\,\frac{\partial^2 z}{\partial t^2}\,\overrightarrow{u}_z&=\overrightarrow{T}(x+\mathrm{d}x,t)\\&\quad-\overrightarrow{T}(x,t)+\mathrm{d}\overrightarrow{f}\end{aligned} \]</div>
+  </div>
+
+  <p>L’angle \(\alpha\simeq\partial z/\partial x\) de la tangente avec l’axe \(Ox\) étant petit, la projection sur \(Ox\) montre que la tension est uniforme ; l’allongement de la corde étant du second ordre, la tension garde sa valeur de repos <span class="lie">\(T\).</span> La projection sur \(Oz\) s’écrit</p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \mu\,\mathrm{d}x\,\frac{\partial^2 z}{\partial t^2}=T\,\bigl(\alpha(x+\mathrm{d}x,t)-\alpha(x,t)\bigr)+i(t)\,B_0\sin\frac{\pi x}{L}\,\mathrm{d}x \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned}\mu\,\mathrm{d}x\,\frac{\partial^2 z}{\partial t^2}&=T\,\bigl(\alpha(x+\mathrm{d}x,t)-\alpha(x,t)\bigr)\\&\quad+i(t)\,B_0\sin\frac{\pi x}{L}\,\mathrm{d}x\end{aligned} \]</div>
+  </div>
+
+  <p>Avec <span class="lie">\(\alpha(x+\mathrm{d}x,t)-\alpha(x,t)=(\partial^{2}z/\partial x^{2})\,\mathrm{d}x\),</span> la division par \(\mathrm{d}x\) donne</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \mu\,\frac{\partial^2 z}{\partial t^2}=T\,\frac{\partial^2 z}{\partial x^2}+i(t)\,B_0\sin\frac{\pi x}{L} \]</div>
+  </div>
+
+  <p>En divisant par <span class="lie">\(\mu\),</span> on obtient l’équation demandée, avec</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ c=\sqrt{\frac{T}{\mu}} \]</div>
+    <span class="eq-num">(1)</span>
+  </div>
+  </div>
+
+  <h2>2. Forme de la solution.</h2>
+
+  <p>L’équation est linéaire. En régime forcé, la corde oscille à la pulsation \(\omega\) de l’excitation. La dépendance en \(x\) du second membre, <span class="lie">\(\sin(\pi x/L)\),</span> se conserve par une double dérivation : une solution de même période spatiale peut donc vérifier l’équation. La corde étant fixée, \(z(0,t)=0\) et \(z(L,t)=0\) à toute date, ce qui impose <span class="lie">\(\sin\psi=0\).</span> Comme <span class="lie">\(0\le\psi\lt\pi\),</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \psi=0 \]</div>
+    <span class="eq-num">(2)</span>
+  </div>
+  </div>
+
+  <h2>3. Amplitude et résonance.</h2>
+
+  <p>En reportant \(z=z_0\sin(\pi x/L)\cos(\omega t+\varphi)\) dans l’équation, puis en simplifiant par <span class="lie">\(\sin(\pi x/L)\),</span></p>
+
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ z_0\left(\frac{\pi^{2}c^{2}}{L^{2}}-\omega^{2}\right)\cos(\omega t+\varphi)=\frac{i_0B_0}{\mu}\,\cos\omega t \]</div>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{aligned}&z_0\left(\frac{\pi^{2}c^{2}}{L^{2}}-\omega^{2}\right)\cos(\omega t+\varphi)\\&\qquad=\frac{i_0B_0}{\mu}\,\cos\omega t\end{aligned} \]</div>
+  </div>
+
+  <p>Cette égalité doit avoir lieu à toute date. À la date <span class="lie">\(t=\pi/(2\omega)\),</span> le second membre est nul, d’où, pour <span class="lie">\(\omega\neq\pi c/L\),</span> <span class="lie">\(\sin\varphi=0\),</span> soit \(\varphi=0\) dans l’intervalle imposé. À la date <span class="lie">\(t=0\),</span> on en tire ensuite <span class="lie">\(z_0\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq une-ligne">
+    <div class="eq-corps">\[ \varphi=0 \qquad z_0=\frac{i_0B_0}{\mu\left(\pi^{2}c^{2}/L^{2}-\omega^{2}\right)} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  <div class="eq coupee">
+    <div class="eq-corps">\[ \begin{gathered}\varphi=0\\ z_0=\frac{i_0B_0}{\mu\left(\pi^{2}c^{2}/L^{2}-\omega^{2}\right)}\end{gathered} \]</div>
+    <span class="eq-num">(3)</span>
+  </div>
+  </div>
+
+  <p>Si \(i_0\) et \(B_0\) sont positifs, la corde suit l’excitation en phase pour <span class="lie">\(\omega\lt\pi c/L\),</span> et en opposition de phase pour <span class="lie">\(\omega\gt\pi c/L\),</span> où \(z_0\) est négatif. Lorsque \(\omega\) tend vers 0, \(z_0\) tend vers <span class="lie">\(i_0B_0L^{2}/(\pi^{2}T)\),</span> déplacement du milieu de la corde que donnerait un courant continu d’intensité <span class="lie">\(i_0\).</span></p>
+
+  <p>Quand \(\omega\) tend vers <span class="lie">\(\pi c/L\),</span> pulsation du premier mode propre de la corde fixée à ses deux extrémités, \(|z_0|\) diverge : il y a résonance. La modélisation cesse alors d’être valable. La condition \(\left|\partial z/\partial x\right|\ll1\) n’est plus vérifiée et la tension varie avec l’allongement de la corde. De plus, les frottements, que l’on a négligés, limitent l’amplitude.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="om1_2.html">← OM1.2<span class="titre-exo"> Absorption d’une onde</span></a>
+    <a href="om1_4.html">OM1.4<span class="titre-exo"> Instruments à cordes</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>
