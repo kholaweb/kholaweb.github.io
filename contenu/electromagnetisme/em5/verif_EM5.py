@@ -23,13 +23,35 @@ def rk(f, s, T, n=4000):
     return s
 
 
-# 5.1 : les deux pulsations (racines exactes et approchées)
-w0, W = 50.0, 1.0
-w1 = (W + sqrt(W * W + 4 * w0 * w0)) / 2
-v('1 w1', w1, w0 + W / 2, 1e-4)
-T = 2 * pi / w1
-x, z, vx, vz = rk(lambda s: [s[2], s[3], -w0 ** 2 * s[0] - W * s[3], -w0 ** 2 * s[1] + W * s[2]], [1, 0, 0, w1], T)
-v('1 mode x', x, cos(w1 * T)); v('1 mode z', z, sin(w1 * T))
+# 5.1 : oscillateur de Lorentz dans un champ magnétique, électron (q = -e)
+w0, wc = 50.0, 3.0
+wL = wc / 2
+wp = sqrt(w0 * w0 + wL * wL)
+O1, O2 = wp - wL, -(wp + wL)
+for O in (O1, O2):
+    v('1 solution circulaire', -O * O - wc * O + w0 * w0, 0.0, 1e-9)
+
+
+def f51(s):
+    x, z, vx, vz = s
+    # m a = -k OM - e v ∧ B, B = B e_y : e_x∧e_y = e_z, e_z∧e_y = -e_x
+    return [vx, vz, -w0 * w0 * x + wc * vz, -w0 * w0 * z - wc * vx]
+
+
+for T in (.1, .7, 2.0):
+    x, z, vx, vz = rk(f51, [1.0, 0.0, 0.0, 0.0], T, 20000)
+    xa = cos(wL * T) * cos(wp * T) + wL / wp * sin(wL * T) * sin(wp * T)
+    za = -sin(wL * T) * cos(wp * T) + wL / wp * cos(wL * T) * sin(wp * T)
+    v('1 x(t)', x, xa, 1e-5); v('1 z(t)', z, za, 1e-5)
+    v('1 énergie conservée', (vx * vx + vz * vz + w0 * w0 * (x * x + z * z)) / (w0 * w0), 1.0, 1e-6)
+eem, B, lam0, cel = 1.76e11, 1.0, 500e-9, 3.0e8
+wL = eem * B / 2
+df = wL / (2 * pi)
+v('1 Δf = 14 GHz', df / 1e10, 1.40, 3e-3)
+v('1 Δλ = 0,012 nm', lam0 ** 2 * df / cel * 1e9, .01167, 3e-3)
+v('1 quart de tour 18 ps', pi / 2 / wL * 1e12, 17.85, 3e-3)
+v('1 nombre d\'oscillations', cel / lam0 * pi / 2 / wL / 1e4, 1.071, 3e-3)
+
 # 5.2 et 5.4
 v0, tau, w = 1.3, .7, 4.0
 f = lambda s: [s[2], s[3], -s[2] / tau + w * s[3], -s[3] / tau - w * s[2]]

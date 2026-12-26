@@ -203,43 +203,73 @@ d.save('E3_7_cor_img1', F)
 
 
 # ------------------------------------------------------------------ E3.8 et E3.9
-def circuit38(i1=False, etiq_u=True):
+def circuit38(t0=False):
     d = Dessin()
-    d.tension((0, 30), (0, 0), 'E', 'g')
-    d.interrupteur((0, 0), (12, 0), ouvert=True, nom='K', cote='h')
-    d.courant((12, 0), (22, 0), 'i', 'h'); d.cond((12, 0), (36, 0), 'C', 'h'); d.res((36, 0), (36, 30), 'R', 'g')
-    d.fil((36, 0), (54, 0)); d.bob((54, 0), (54, 30), 'L', 'g'); d.fil((0, 30), (54, 30))
-    if etiq_u:
-        d.fil((54, 0), (64, 0)); d.fil((54, 30), (64, 30)); d.fleche((63, 27), (63, 3), 'u', 'd')
-    if i1:
-        d.courant((54, 0), (54, 9), 'i_1', 'd')
-    d.noeud((36, 0)); d.noeud((36, 30))
+    d.tension((0, 30), (0, 0), 'E' if t0 else 'e(t)', 'g')
+    if t0:
+        d.fil((0, 0), (36, 0)); d.courant((0, 0), (14, 0), 'i', 'h')
+    else:
+        d.fil((0, 0), (10, 0)); d.courant((0, 0), (10, 0), 'i', 'h'); d.cond((10, 0), (36, 0), 'C', 'h')
+    d.res((36, 0), (36, 30), 'R', 'g')
+    d.fil((0, 30), (36, 30))
+    if t0:
+        d.fleche((45, 27), (45, 3), 'u', 'd')
+    else:
+        d.fil((36, 0), (54, 0)); d.bob((54, 0), (54, 30), 'L', 'g'); d.fil((36, 30), (54, 30))
+        d.fleche((63, 27), (63, 3), 'u', 'd')
+        d.noeud((36, 0)); d.noeud((36, 30))
     return d
 
 
 circuit38().save('E3_8_enon_img1', F)
-circuit38().save('E3_9_enon_img1', F)
-circuit38(i1=True).save('E3_9_cor_img1', F)
+circuit38(t0=True).save('E3_8_cor_img1', F)
 
-tau, w0 = 1.0, 4.0
-Om = sqrt(w0**2 - 1 / (4 * tau**2))
-u38 = lambda t: exp(-t / 2) * (cos(Om * t) - sin(Om * t) / (2 * Om))
+# oscillogramme de u après un front montant : R = 4,7 kΩ, L = 10 mH, C = 10 nF, E = 5 V
+lam = 1 / (2 * 4700 * 10e-9)
+wd = sqrt(1 / (10e-3 * 10e-9) - lam**2)
+u38 = lambda x: 5 * exp(-lam * x * 1e-4) * (cos(wd * x * 1e-4) - lam / wd * sin(wd * x * 1e-4))
 d = Dessin()
-g = d.graphe(0, 26, 13, 20)
-d.axes(g, 7.6, -1.15, 1.25, 't', 'u(t)')
-d.courbe(g, u38, 0, 7.2, n=700)
-d.courbe(g, lambda t: exp(-t / 2) * sqrt(1 + 1 / (4 * Om**2)), 0, 7.2, couleur=1)
-d.courbe(g, lambda t: -exp(-t / 2) * sqrt(1 + 1 / (4 * Om**2)), 0, 7.2, couleur=1)
-d.repere(g, y=1, nom='E')
-d.save('E3_8_cor_img1', F)
+g = d.graphe(0, 30, 26, 5)
+d.axes(g, 3.4, -3.4, 5.8, 't `(µs)`', 'u `(V)`')
+d.courbe(g, u38, 0, 3.25, n=600)
+for x, y, nx, ny in ((.61, 2.61, '61', '2,61'), (1.24, 1.33, '124', '1,33')):
+    d.rappel(g, (x, 0), (x, y)); d.rappel(g, (0, y), (x, y))
+    d.repere(g, x=x, nom=nx); d.repere(g, y=y, nom=ny)
+d.repere(g, y=5, nom='5,00')
+d.save('E3_8_enon_img2', F)
 
-i39 = lambda t: exp(-t / 2) * (cos(Om * t) + (w0**2 - .5) / Om * sin(Om * t))
+# E3.9 : la même association, dessinée avec R et L entre deux nœuds A et B
 d = Dessin()
-g = d.graphe(0, 40, 13, 9)
-d.axes(g, 7.6, -3.6, 4.2, 't', 'i(t)')
-d.courbe(g, i39, 0, 7.2, n=700)
-d.repere(g, y=1, nom=('E', 'R'))
+d.tension((0, 34), (0, 0), 'E', 'g')
+d.interrupteur((0, 0), (14, 0), ouvert=True, nom='K', cote='h')
+d.fil((14, 0), (22, 0)); d.courant((14, 0), (22, 0), 'i', 'h')
+d.res((22, 0), (52, 0), 'R', 'h')
+d.fil((22, 0), (22, 14)); d.bob((22, 14), (52, 14), 'L', 'b'); d.fil((52, 14), (52, 0))
+d.fil((52, 0), (64, 0)); d.cond((64, 0), (64, 34), 'C', 'd'); d.fil((64, 34), (0, 34))
+d.noeud((22, 0), 'A', 'h'); d.noeud((52, 0), 'B', 'h')
+d.save('E3_9_enon_img1', F)
+
+# courant appelé, pour Q = 10 : unité de temps 1/ω_o, unité de courant E/R
+Q = 10.0
+W = sqrt(1 - 1 / (4 * Q * Q))
+i39 = lambda x: exp(-x / (2 * Q)) * (cos(W * x) + (1 - 1 / (2 * Q * Q)) * Q / W * sin(W * x))
+d = Dessin()
+g = d.graphe(0, 30, 4.2, 2.2)
+d.axes(g, 20.5, -11, 12, 't', 'i(t)')
+d.courbe(g, i39, 0, 19.5, n=900)
+d.rappel(g, (0, i39(1.47)), (1.47, i39(1.47))); d.repere(g, y=i39(1.47), nom='I_{.m}'); d.repere(g, y=1, nom=('E', 'R'))
 d.save('E3_9_cor_img2', F)
+
+# courant appelé au régime critique : unité de temps 1/ω_o, unité de courant E/R
+ic = lambda x: (1 - x / 2) * exp(-x)
+d = Dessin()
+g = d.graphe(0, 26, 9, 22)
+d.axes(g, 7.4, -.25, 1.2, 't', 'i(t)')
+d.courbe(g, ic, 0, 7.0, n=500)
+d.repere(g, x=2, nom='2/ω_o'); d.repere(g, y=1, nom=('E', 'R'))
+d.rappel(g, (3, 0), (3, ic(3)))
+d.repere(g, x=3, nom='3/ω_o')
+d.save('E3_9_cor_img1', F)
 
 # ------------------------------------------------------------------ E3.10
 d = Dessin()

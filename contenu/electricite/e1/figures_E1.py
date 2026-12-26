@@ -175,18 +175,42 @@ save('E1_8_cor_graphe1', 118, 66, courbe_e1_8(), ICI)
 
 
 # ------------------------------------------------------------------ E1.9
-def e1_9():
-    xg, xd, yh, yb, xs, xr = 16.0, 76.0, 14.0, 34.0, 32.0, 56.0
-    b = line((xg, yh), (xg, yb)) + line((xd, yh), (xd, yb))
-    for y in (yh, yb):
-        b += line((xg, y), (xs - CR, y)) + vsource((xs, y), vertical=False) + hres(xs + CR, xd, y)
-    b += arrow((xs + 4.5, yh - 5.4), (xs - 4.5, yh - 5.4)) + lab(xs, yh - 7.0, 'e')
-    b += arrow((xs + 4.5, yb + 5.4), (xs - 4.5, yb + 5.4)) + lab(xs, yb + 9.6, 'e′')
-    xrr = (xs + CR + xd) / 2
-    b += lab(xrr, yh - 3.0, 'r') + lab(xrr, yb - 3.0, 'r′')
-    b += fleche((xg, (yh + yb) / 2 - 2.5), (xg, (yh + yb) / 2 + 2.5)) + lab(xg - 2.4, (yh + yb) / 2 + 1.2, 'i', anchor='end')
-    return b
+# schémas.py (et non kholor_svg) : le moteur, le tambour et la charge
+import importlib.util as _u                                        # noqa: E402
+_spec = _u.spec_from_file_location('schemas', os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                                          '..', '..', '..', 'scripts', 'schemas.py'))
+_sch = _u.module_from_spec(_spec); _spec.loader.exec_module(_sch)
 
 
-save('E1_9_cor_img1', 84, 48, e1_9(), ICI)
+def rond(d, x, y, r):
+    d.brut('<circle class="s" cx="%.3f" cy="%.3f" r="%.2f" fill="none"/>' % (x, y, r), (x - r, y - r), (x + r, y + r))
+
+
+d = _sch.Dessin()
+d.tension((0, 36), (0, 18), 'e', 'g'); d.res((0, 18), (0, 0), 'r', 'g')
+d.courant((14, 0), (26, 0), 'i', 'h'); d.fil((0, 0), (44, 0)); d.res((44, 0), (44, 18), 'r′', 'g')
+d.fil((44, 18), (44, 21)); rond(d, 44, 25.5, 4.5); d.texte(44, 27.0, '`M`'); d.fil((44, 30), (44, 36))
+d.fil((0, 36), (44, 36))
+d.fleche((37.5, 30), (37.5, 21), 'e′', 'g')
+# arbre du moteur, tambour, fil et charge
+d.brut(line((48.5, 25.5), (61, 25.5), dashed=True), (48.5, 25.5))
+rond(d, 65, 25.5, 4.0); d.point((65, 25.5))
+d.fil((69, 25.5), (69, 40))
+d.brut('<rect class="s" x="65.000" y="40.000" width="8.000" height="7.000" fill="none"/>', (65, 40), (73, 47))
+d.texte(75.0, 45.0, 'm', 'start')
+d.fleche((76, 38), (76, 29), 'v', 'd')
+d.save('E1_9_enon_img1', ICI)
+
+# vitesse et puissance utile en fonction de la charge, rapportées à leurs maximums
+d = _sch.Dessin()
+g_ = d.graphe(0, 40, 56, 32)
+d.axes(g_, 1.16, -.08, 1.18, 'm / m_{.max}', None)
+d.courbe(g_, lambda x: 1 - x, 0, 1, couleur=0)
+d.courbe(g_, lambda x: 4 * x * (1 - x), 0, 1, couleur=1, n=600)
+d.rappel(g_, (.5, 0), (.5, 1)); d.rappel(g_, (0, 1), (.5, 1))
+d.repere(g_, x=.5, nom='0,5'); d.repere(g_, x=1, nom='1'); d.repere(g_, y=1, nom='1')
+d.texte(g_.X(.05), g_.Y(1.10), 'v / v_{.o}', 'start', _sch.COURBES[0])
+d.texte(g_.X(.74), g_.Y(.86), 'P′ / P′_{.max}', 'start', _sch.COURBES[1])
+d.save('E1_9_cor_img1', ICI)
+
 print('figures écrites dans', ICI)

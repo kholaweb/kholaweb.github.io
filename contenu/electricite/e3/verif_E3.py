@@ -92,16 +92,55 @@ s = transitoire([('E', 'e', 'in', '0', un(E)), ('R', 'a', 'in', 'p', Re), ('R', 
 courbe('E3.7 Vs', lambda t: s(t)[0]['o'], lambda t: E * (1 - exp(-t / tau) / 2), dates(0, 6), E)
 
 # E3.8 et E3.9
-R, C, L, E = 3.0, .5, .9, 4.0
+R, C, L, E = 4700.0, 10e-9, 10e-3, 5.0
+lam, w0 = 1 / (2 * R * C), 1 / sqrt(L * C)
+Om = sqrt(w0**2 - lam**2)
+Tp = 2 * pi / Om
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('C', 'c', 'p', 'a', C, 0.0), ('R', 'r', 'a', '0', R),
+                 ('L', 'l', 'a', '0', L, 0.0)], 6 * Tp, pas=300000)
+u38 = lambda t: E * exp(-lam * t) * (cos(Om * t) - lam / Om * sin(Om * t))
+courbe('E3.8 u', lambda t: s(t)[0]['a'], u38, dates(0, 5 * Tp), E)
+for t1, u1 in ((61e-6, 2.61), (124e-6, 1.33)):
+    vrai('E3.8 maximum relevé %g µs' % (t1 * 1e6), abs(u38(t1) - u1) < .01 and u38(t1) > u38(t1 - 2e-6) and u38(t1) > u38(t1 + 2e-6), u38(t1))
+T, delta = 63e-6, log(2.61 / 1.33)
+vrai('E3.8 delta = T/2RC', abs(Tp / (2 * R * C) - log(u38(61.047e-6) / u38(124.237e-6))) < 1e-4)
+vrai('E3.8 δ = 0,674', abs(delta - .674) < 5e-4, delta)
+Ci = T / (2 * R * delta)
+Li = T**2 / (Ci * (4 * pi**2 + delta**2))
+vrai('E3.8 C = 9,9 nF', abs(Ci * 1e9 - 9.94) < .01, Ci)
+vrai('E3.8 L = 10 mH', abs(Li * 1e3 - 10.0) < .01, Li)
+vrai('E3.8 R critique 500 Ω', abs(.5 * sqrt(L / C) - 500) < 1e-9)
+vrai('E3.8 durée au centième 433 µs', abs(2 * R * C * log(100) * 1e6 - 432.9) < .1)
+vrai('E3.8 énergie CE²/2 = 125 nJ', abs(C * E * E / 2 - 125e-9) < 1e-15)
+# énergie dissipée : intégrale de u²/R
+W_J = sum(u38((k + .5) * 2e-8)**2 / R * 2e-8 for k in range(100000))
+vrai('E3.8 énergie dissipée', abs(W_J / (C * E * E / 2) - 1) < 1e-3, W_J)
+
+R, C, L, E = 100.0, 100e-6, 10e-3, 12.0
 tau, w0 = R * C, 1 / sqrt(L * C)
+Q = R * sqrt(C / L)
 Om = sqrt(w0**2 - 1 / (4 * tau**2))
 s = transitoire([('E', 'e', 'p', '0', un(E)), ('C', 'c', 'p', 'a', C, 0.0), ('R', 'r', 'a', '0', R),
-                 ('L', 'l', 'a', '0', L, 0.0)], 10.0, pas=400000)
-courbe('E3.8 u', lambda t: s(t)[0]['a'],
-       lambda t: E * exp(-t / (2 * tau)) * (cos(Om * t) - sin(Om * t) / (2 * tau * Om)), dates(0, 10), E)
-courbe('E3.9 i', lambda t: s(t)[1]['c'],
-       lambda t: E / R * exp(-t / (2 * tau)) * (cos(Om * t) + tau / Om * (w0**2 - 1 / (2 * tau**2)) * sin(Om * t)),
-       dates(.01, 10), E / R)
+                 ('L', 'l', 'a', '0', L, 0.0)], .12, pas=400000)
+i39 = lambda t: E / R * exp(-t / (2 * tau)) * (cos(Om * t) + tau / Om * (w0**2 - 1 / (2 * tau**2)) * sin(Om * t))
+courbe('E3.9 i', lambda t: s(t)[1]['c'], i39, dates(.0005, .03), 1.2)
+vrai('E3.9 Q = 10', abs(Q - 10) < 1e-12)
+vrai('E3.9 pente initiale', abs((i39(1e-8) - i39(0)) / 1e-8 - E / L * (1 - 1 / Q**2)) < 1.0)
+im = max(i39(k * 1e-6) for k in range(1, 4000))
+vrai('E3.9 maximum voisin de 1,1 A', abs(im - 1.11) < .01, im)
+vrai('E3.9 estimation sans amortissement 1,2 A', abs(E * sqrt(C / L) - 1.2) < 1e-9)
+vrai('E3.9 quart de période 1,6 ms', abs(pi / 2 / w0 * 1e3 - 1.57) < .01)
+# régime critique
+Rc = .5 * sqrt(L / C)
+s = transitoire([('E', 'e', 'p', '0', un(E)), ('C', 'c', 'p', 'a', C, 0.0), ('R', 'r', 'a', '0', Rc),
+                 ('L', 'l', 'a', '0', L, 0.0)], .01, pas=200000)
+ic = lambda t: E / Rc * (1 - w0 * t / 2) * exp(-w0 * t)
+courbe('E3.9 i critique', lambda t: s(t)[1]['c'], ic, dates(.00005, .008), E / Rc)
+vrai('E3.9 changement de signe à 2/ω0', abs(ic(2 / w0)) < 1e-12)
+vrai('E3.9 minimum en 3/ω0', ic(3 / w0) < ic(2.9 / w0) and ic(3 / w0) < ic(3.1 / w0))
+vrai('E3.9 minimum -E e^-3/2R = -60 mA', abs(ic(3 / w0) + E * exp(-3) / (2 * Rc)) < 1e-12 and abs(ic(3 / w0) * 1e3 + 59.7) < .1)
+q = sum(i39((k + .5) * 2e-6) * 2e-6 for k in range(100000))
+vrai('E3.9 charge totale CE', abs(q / (C * E) - 1) < 2e-3, q)
 
 # E3.10
 R, Rp, C, E = 2.0, 3.0, .7, 5.0

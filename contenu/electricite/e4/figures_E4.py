@@ -2,7 +2,7 @@
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
-from schemas import Dessin, planche, line, COURBES   # noqa: E402
+from schemas import Dessin, planche, line, arrow, COURBES   # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 
@@ -35,50 +35,44 @@ d.save('E4_3_enon_img1', F)
 
 
 # ------------------------------------------------------------------ E4.4
-def circuit44(avec_r):
-    d = Dessin()
-    d.tension((0, 30), (0, 0), 'e(t)', 'g')
-    if avec_r:
-        d.bob((0, 0), (26, 0), 'L'); d.res((26, 0), (48, 0), 'R')
-    else:
-        d.bob((0, 0), (48, 0), 'L')
-    d.cond((48, 0), (48, 30), 'C', 'g'); d.fil((0, 30), (48, 30))
-    d.fil((48, 0), (58, 0)); d.fil((48, 30), (58, 30)); d.fleche((57, 27), (57, 3), 'u(t)', 'd')
-    d.noeud((48, 0)); d.noeud((48, 30))
-    return d
+def voltmetre(d, x, y0, y1):
+    ym = (y0 + y1) / 2
+    d.fil((x, y0), (x, ym - 3.6)); d.fil((x, ym + 3.6), (x, y1))
+    d.brut('<circle class="s" cx="%.3f" cy="%.3f" r="3.6" fill="none"/>' % (x, ym), (x - 3.6, ym - 3.6), (x + 3.6, ym + 3.6))
+    d.texte(x, ym + 1.4, '`V`')
 
-
-circuit44(False).save('E4_4_enon_img1', F)
-circuit44(True).save('E4_4_enon_img2', F)
 
 d = Dessin()
-g = d.graphe(0, 40, 22, 8)
-d.axes(g, 2.9, -.1, 4.6, 'x', 'U_m/E_m')
-d.courbe(g, lambda x: 1 / abs(1 - x * x), 0, .877); d.courbe(g, lambda x: 1 / abs(1 - x * x), 1.118, 2.7)
-d.rappel(g, (1, 0), (1, 4.4)); d.repere(g, x=1, nom='1'); d.repere(g, y=1, nom='1')
-g = d.graphe(94, 40, 22, 18 / math.pi)
-d.axes(g, 2.9, -math.pi * 1.35, .9, 'x', 'φ')
-d.courbe(g, lambda x: 0.0, 0, 1); d.courbe(g, lambda x: -math.pi, 1, 2.7)
-d.rappel(g, (1, 0), (1, -math.pi)); d.rappel(g, (0, -math.pi), (1, -math.pi))
-d.repere(g, x=1, nom='1', cote='h'); d.repere(g, y=-math.pi, nom='-π')
+d.tension((0, 30), (0, 0), 'e(t)', 'g')
+d.res((0, 0), (24, 0), 'R', 'h'); d.bob((24, 0), (48, 0), 'L', 'h'); d.fil((48, 0), (52, 0))
+d.cond((52, 0), (52, 30), 'C', 'g'); d.fil((0, 30), (52, 30))
+d.brut(arrow((47, 19), (57, 11), color='#000', width=.25), (47, 19), (57, 11))
+d.fil((52, 0), (66, 0)); d.fil((52, 30), (66, 30)); voltmetre(d, 66, 0, 30)
+d.noeud((52, 0)); d.noeud((52, 30))
+d.brut(line((2, -7), (46, -7), dashed=True), (2, -7)); d.brut(line((2, 7), (46, 7), dashed=True), (46, 7))
+d.brut(line((2, -7), (2, 7), dashed=True), (2, 7)); d.brut(line((46, -7), (46, 7), dashed=True), (46, 7))
+d.texte(24, -9, '`bobine`')
+d.save('E4_4_enon_img1', F)
+
+# amplitude aux bornes de C en fonction de la capacité (C en unités de C_r), Q = 8 pour la lisibilité
+q_ = 8.0
+um = lambda c: math.sqrt(1 + q_ * q_) / math.sqrt(1 + (q_ * (c - 1))**2)
+d = Dessin()
+g = d.graphe(0, 48, 44, 4.9)
+d.axes(g, 2.05, -.4, 9.4, 'C', 'U_{.m}')
+d.courbe(g, um, 0, 1.95, n=900)
+h_ = math.sqrt(1 + q_ * q_) / math.sqrt(2)
+d.rappel(g, (0, um(1)), (1, um(1))); d.rappel(g, (0, h_), (1 + 1 / q_, h_))
+for x_ in (1 - 1 / q_, 1 + 1 / q_):
+    d.rappel(g, (x_, 0), (x_, h_))
+d.rappel(g, (1, 0), (1, um(1)))
+d.repere(g, x=1, nom='C_{.r}')
+d.texte(g.X(0) - 1.6, g.Y(um(1)) + 1.2, 'U_{.max}', 'end')
+d.texte(g.X(0) - 1.6, g.Y(h_) + 1.2, 'U_{.max}` /√2`', 'end')
+d.fleche((g.X(1 - 1 / q_), g.Y(0) + 6.0), (g.X(1 + 1 / q_), g.Y(0) + 6.0))
+d.fleche((g.X(1 + 1 / q_), g.Y(0) + 6.0), (g.X(1 - 1 / q_), g.Y(0) + 6.0))
+d.texte(g.X(1), g.Y(0) + 10.6, '`Δ`C')
 d.save('E4_4_cor_img1', F)
-
-
-def gain(q):
-    return lambda x: 1 / math.sqrt((1 - x * x)**2 + (x / q)**2)
-
-
-d = Dessin()
-g = d.graphe(0, 82, 36, 17)
-d.axes(g, 2.9, -.1, 4.6, 'x', 'U_m/E_m')
-for k, q in enumerate((4.0, 2.0, 1 / math.sqrt(2), .4)):
-    d.courbe(g, gain(q), 0, 2.7, couleur=k, n=900)
-d.repere(g, x=1, nom='1'); d.repere(g, y=1, nom='1')
-for k, nom in enumerate(('Q = `4`', 'Q = `2`', 'Q = `1/√2`', 'Q = `0,4`')):
-    x, y = g.X(1.75), g.Y(4.1) + 4.8 * k
-    d.brut(line((x, y), (x + 5.5, y), color=COURBES[k]), (x, y - 1), (x + 5.5, y + 1))
-    d.texte(x + 7, y + 1.1, nom, 'start')
-d.save('E4_4_cor_img2', F)
 
 # ------------------------------------------------------------------ E4.5
 d = Dessin()

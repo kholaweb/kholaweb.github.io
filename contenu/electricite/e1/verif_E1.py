@@ -113,18 +113,25 @@ vrai('i croissante sur [4, 10]', all(diff(ires.subs(num), x).subs(x, 4 + 0.1 * k
 
 # ------------------------------------------------------------ E1.9
 print('E1.9')
-e, ep, r, rp = symbols('e ep r rp', positive=True)
-PJ = rp * e**2 / (r + rp)**2
-controle('dPJ/dr\'', diff(PJ, rp) - (r - rp) * e**2 / (r + rp)**3)
-controle('PJ max = e^2/4r', PJ.subs(rp, r) - e**2 / (4 * r))
-eta = rp / (r + rp)
-controle('eta(r) = 1/2', eta.subs(rp, r) - Rational(1, 2))
-vrai('eta -> 1 quand r\' grand', limit(eta, rp, oo) == 1)
-i = (e - ep) / (r + rp)
-P, Pp = e * i, ep * i
-controle('rendement P\'/P = e\'/e', Pp / P - ep / e)
-controle('dP\'/de\'', diff(Pp, ep) - (e - 2 * ep) / (r + rp))
-controle('P\' max = e^2/4(r+r\')', Pp.subs(ep, e / 2) - e**2 / (4 * (r + rp)))
+e, R, K, m, gr, P0 = symbols('e R K m g P0', positive=True)
+im = m * gr / K
+vm = (e - R * im) / K
+controle('puissance : e\' i = m g v', (e - R * im) * im - m * gr * vm)
+mmax = e * K / (R * gr)
+controle('masse maximale : v = 0', vm.subs(m, mmax))
+Pm = m * gr * vm
+controle('P max en mmax/2', diff(Pm, m).subs(m, mmax / 2))
+controle('P max = e^2/4R', Pm.subs(m, mmax / 2) - e**2 / (4 * R))
+controle('rendement à P max', (K * vm / e).subs(m, mmax / 2) - Rational(1, 2))
+x = symbols('x', positive=True)
+ii = solve(R * x**2 - e * x + P0, x)
+controle('somme des deux rendements = 1', sum((e - R * a) / e for a in ii) - 1)
+num = {e: 12, R: 2, K: 6, gr: Rational(981, 100)}
+vrai('m_max = 3,67 kg', abs(float(mmax.subs(num)) - 3.67) < .005)
+vrai('P max = 18 W', (e**2 / (4 * R)).subs(num) == 18)
+vrai('16 W : 2 A et 4 A', sorted(solve(2 * x**2 - 12 * x + 16, x)) == [2, 4])
+vrai('16 W : masses 1,22 et 2,45 kg', abs(6 * 2 / 9.81 - 1.223) < .002 and abs(6 * 4 / 9.81 - 2.446) < .002)
+vrai('16 W : vitesses 1,33 et 0,67 m/s', abs((12 - 2 * 2) / 6 - 1.333) < .001 and abs((12 - 2 * 4) / 6 - .667) < .001)
 
 print('\n%d échec(s)' % echecs)
 sys.exit(1 if echecs else 0)

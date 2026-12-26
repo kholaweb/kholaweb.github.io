@@ -76,30 +76,28 @@ for R1, R2 in ((100.0, 20.0), (20.0, 100.0)):
 r0 = math.sqrt(L / C)
 vrai('E4.3 cas R1 = R2 = racine', all(abs(courant43(r0, r0, L, C, w) - 1 / r0) < 1e-9 for w in (1.0, 100.0, 1e4)))
 
-# E4.4
-L, C, E = .1, 1e-5, 2.0
-w0 = 1 / math.sqrt(L * C)
-for x in (.4, 1.7):
-    w = x * w0
-    V, _ = resoudre([('P', 'A', yL(L, w)), ('A', '0', yC(C, w))], [('P', '0', E)])
-    proche('E4.4 LC', V['A'], E / (1 - x**2))
-for Q in (.6, 1.5, 5.0):
-    R = L * w0 / Q
+# E4.4 : bobine (L, R) et condensateur variable
+f, E, Cr, dC = 1.0e6, 0.10, 100e-12, 2.5e-12
+w = 2 * math.pi * f
+Q = 2 * Cr / dC
+L = Q**2 / (1 + Q**2) / (Cr * w**2)
+R = L * w / Q
 
-    def amp(x):
-        w = x * w0
-        V, _ = resoudre([('P', 'M', yL(L, w)), ('M', 'A', yR(R)), ('A', '0', yC(C, w))], [('P', '0', E)])
-        return V['A']
 
-    proche('E4.4 RLC', amp(1.3), E / (1 - 1.3**2 + 1j * 1.3 / Q))
-    xs = np.linspace(.001, 3, 30000)
-    a = [abs(amp(x)) for x in xs[::10]]
-    if Q > 1 / math.sqrt(2):
-        xr = math.sqrt(1 - 1 / (2 * Q**2))
-        proche('E4.4 amplitude à la résonance', abs(amp(xr)), Q * E / math.sqrt(1 - 1 / (4 * Q**2)))
-        vrai('E4.4 maximum en xr', abs(amp(xr)) >= max(a) - 1e-9)
-    else:
-        vrai('E4.4 pas de résonance', all(y2 <= y1 + 1e-12 for y1, y2 in zip(a, a[1:])))
+def amp(c):
+    V, _ = resoudre([('P', 'M', yR(R)), ('M', 'A', yL(L, w)), ('A', '0', yC(c, w))], [('P', '0', E)])
+    return abs(V['A'])
+
+
+proche('E4.4 capacité de résonance', L / (R**2 + (L * w)**2), Cr)
+proche('E4.4 maximum', amp(Cr), E * math.sqrt(1 + Q**2))
+vrai('E4.4 maximum local', amp(Cr) > max(amp(Cr * 1.001), amp(Cr * .999)))
+for s_ in (-1, 1):
+    proche('E4.4 bords de la bande', amp(Cr * (1 + s_ / Q)), amp(Cr) / math.sqrt(2))
+proche('E4.4 Q', Q, 80.0)
+proche('E4.4 L en µH', L * 1e6, 253.3, 1e-3)
+proche('E4.4 R', R, 19.9, 2e-3)
+proche('E4.4 U max', amp(Cr), 8.0, 2e-3)
 
 # E4.5
 R, w, E = 50.0, 1000.0, 7.0

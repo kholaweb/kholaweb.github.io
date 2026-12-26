@@ -27,6 +27,46 @@ def sortant(d, p, nom='B', dx=4.4, dy=1.0):
     nom_vecteur(d, p[0] + dx, p[1] + dy, nom)
 
 
+# EM5.1 : électron élastiquement lié dans un champ magnétique
+d = Dessin()
+axe(d, (-4, 0), (36, 0), 'x', 1.6, 1.0); axe(d, (0, 4), (0, -28), 'z', 0, -1.2)
+d.texte(-1.6, 3.6, 'O', 'end')
+M_ = (24.0, -16.0)
+n_ = 12
+L_ = math.hypot(*M_)
+u_, w_ = (M_[0] / L_, M_[1] / L_), (-M_[1] / L_, M_[0] / L_)
+pts_ = [(0, 0), (3 * u_[0], 3 * u_[1])]
+for k_ in range(n_):
+    t_ = 3 + (L_ - 6) * (k_ + .5) / n_
+    pts_.append((t_ * u_[0] + (1.5 if k_ % 2 else -1.5) * w_[0], t_ * u_[1] + (1.5 if k_ % 2 else -1.5) * w_[1]))
+pts_ += [((L_ - 3) * u_[0], (L_ - 3) * u_[1]), M_]
+courbe(d, pts_)
+marque(d, (0, 0)); d.brut(point(M_, color=PRUNE), M_); d.texte(M_[0] + 2.4, M_[1] - 1.0, 'M', 'start')
+ellipse(d, (-12, -20), 1.9, 1.9, couleur=ACIER)
+courbe(d, [(-13.3, -21.3), (-10.7, -18.7)], ACIER); courbe(d, [(-13.3, -18.7), (-10.7, -21.3)], ACIER)
+nom_vecteur(d, -7.4, -20, 'B')
+d.save('EM5_1_enon_img1', F)
+
+# mouvement issu du repos : u = e^{-jω_L t} (cos ω't + j ω_L/ω' sin ω't), ω_L/ω_o = 0,08
+d = Dessin()
+r_ = 24.0
+axe(d, (-28, 0), (30, 0), 'x', 1.6, 1.0); axe(d, (0, 28), (0, -28), 'z', 0, -1.2)
+al_ = .08
+wp_ = sqrt(1 + al_**2)
+
+
+def rosette(t):
+    re = cos(al_ * t) * cos(wp_ * t) + al_ / wp_ * sin(al_ * t) * sin(wp_ * t)
+    im = -sin(al_ * t) * cos(wp_ * t) + al_ / wp_ * cos(al_ * t) * sin(wp_ * t)
+    return (r_ * re, -r_ * im)
+
+
+pts_ = [rosette(k_ * (pi / 2 / al_) / 900) for k_ in range(901)]
+courbe(d, pts_, ACIER)
+fleche(d, pts_, 22); fleche(d, pts_, 62)
+d.brut(point((r_, 0), color=PRUNE), (r_, 0)); d.texte(r_, 4.2, 'M_{.o}')
+d.save('EM5_1_cor_img1', F)
+
 # EM5.2 et EM5.4 : spirale logarithmique
 def spirale(d, nom_champ=True, nom_centre='`M`_{Ω}'):
     s, wt = 90.0, 4.0

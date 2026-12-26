@@ -275,19 +275,36 @@ d.texte(16, -14, '`interdit`', 'middle'); d.texte(-16, 17, '`interdit`', 'middle
 d.texte(21, 18, '`permis`', 'middle'); d.texte(-21, -16, '`permis`', 'middle')
 d.save('M3_13_cor_img1', F)
 
-# M3.15 : cercle et ressort accroché au sommet (x vertical descendant)
+# M3.15 : perle sur un cercle vertical, rappelée vers le sommet par un ressort
 d = Dessin()
-a, th = 24.0, .85
+a, th = 24.0, 1.15
 O, A, M = (0, 0), (0, a), (a * sin(th), -a * cos(th))
 cercle(d, O, a)
-d.fleche(pt(-a - 6, 0), pt(a + 12, 0)); d.texte(a + 13, 3, 'y', 'start')
-d.fleche(pt(0, a), pt(0, -a - 11)); d.texte(-1.6, a + 11, 'x', 'end')
-ressort(d, A, M, 10, 1.6); ligne(d, O, M, True)
-disque(d, A, .9); disque(d, M)
-d.texte(0, -a - 2.6, 'A'); d.texte(-1.6, -1.4, 'O', 'end'); d.texte(M[0] + 2.4, -M[1] + 2.0, 'M', 'start')
-arc(d, O, 9, -PI / 2, -PI / 2 + th, 'θ', 2.4)
-pesanteur(d, a + 10, 20)
+ligne(d, (0, -a - 8), (0, a + 8), True)
+ressort(d, A, M, 9, 1.8); ligne(d, O, M)
+disque(d, A, .9); disque(d, M, 1.5); disque(d, O, .7)
+d.texte(2.0, -a - 3.0, 'A', 'start'); d.texte(-1.8, -.4, 'O', 'end')
+d.texte(M[0] + 3.0, -M[1] + 1.4, 'M', 'start')
+arc(d, O, 10, -PI / 2, -PI / 2 + th, 'θ', 2.6)
+d.fleche(pt(-a - 9, 8), pt(-a - 9, -10), 'g', 'd')
 d.save('M3_15_enon_img1', F)
+
+# positions d'équilibre en fonction de la masse : cos(θ/2) = 1/(2 - m/m_c)
+d = Dessin()
+sx, sy = 30.0, 11.0
+axes(d, -3, 68, -29, 31, 'm', 'θ', origine=False)
+br = lambda x: 2 * math.acos(1 / (2 - x))
+courbe(d, lambda x: (sx * x, sy * br(x)), 0, 1.0, couleur=0)
+courbe(d, lambda x: (sx * x, -sy * br(x)), 0, 1.0, couleur=0)
+courbe(d, lambda x: (sx * x, 0), 1.0, 2.0, couleur=0)
+ligne(d, (2 * sx, -1), (2 * sx, 1)); d.texte(2 * sx, 4.6, '`2`m_{.c}', 'middle')
+for k_ in range(10):
+    trace(d, [(sx * (.1 * k_), 0), (sx * (.1 * k_ + .06), 0)], couleur=1)
+ligne(d, (sx, -1), (sx, 1)); d.texte(sx + 1.0, 4.6, 'm_{.c}', 'start')
+d.texte(-1.4, -sy * br(0) + 1.0, '2π/3', 'end'); d.texte(-1.4, sy * br(0) + 1.0, '−2π/3', 'end')
+d.texte(14, -24, '`stable`', 'start', COURBES[0]); d.texte(38, -2.4, '`stable`', 'start', COURBES[0])
+d.texte(6, 5.6, '`instable`', 'start', COURBES[1])
+d.save('M3_15_cor_img1', F)
 
 # M3.16 : cône
 d = Dessin()

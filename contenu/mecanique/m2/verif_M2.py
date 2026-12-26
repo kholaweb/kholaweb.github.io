@@ -64,11 +64,24 @@ X, Y = rk4(lambda t, y: [y[2], y[3], (-K * y[0] - b * y[2]) / m_, (-K * y[1] - b
            [0, a_, -a_ * om, -a_ * b / (2 * m_)], 1.5)[:2]
 r = a_ * exp(-b * 1.5 / (2 * m_))
 proche('M2.6 x', X, r * cos(pi / 2 + om * 1.5)); proche('M2.6 y', Y, r * sin(pi / 2 + om * 1.5))
-# M2.7
-b, th0 = 2.5, 0.05
+# M2.7 : bille lancée depuis le bas d'une gouttière, frottement fluide
+b, v0 = 8.0, 0.50
 Rc = 4 * g / b ** 2
-th = rk4(lambda t, y: [y[1], -b * y[1] - g / Rc * y[0]], [th0, 0], 1.3)[0]
-proche('M2.7 critique', th, th0 * (1 + b * 1.3 / 2) * exp(-b * 1.3 / 2))
+T = 2 / b
+th, om = rk4(lambda t, y: [y[1], -b * y[1] - g / Rc * y[0]], [0, v0 / Rc], T)[:2]
+proche('M2.7 loi critique', th, v0 / Rc * T * exp(-b * T / 2))
+proche('M2.7 angle maximal', th, b * v0 / (2 * g * math.e))
+proche('M2.7 maximum', om, 0.0)
+proche('M2.7 énergie restante', g * Rc * th ** 2 / 2, v0 ** 2 / 2 * exp(-2))
+R = Rc / 2
+T = 2 * pi / b
+th, om = rk4(lambda t, y: [y[1], -b * y[1] - g / R * y[0]], [0, v0 / R], T)[:2]
+proche('M2.7 retour en O', th, 0.0)
+proche('M2.7 vitesse au retour', R * om, -v0 * exp(-pi))
+proche('M2.7 numérique Rc', 4 * g / b ** 2, 0.613, 1e-3)
+proche('M2.7 numérique angle', b * v0 / (2 * g * math.e), 0.0750)
+proche('M2.7 numérique date', 2 / b, 0.25)
+proche('M2.7 numérique arc', v0 * 2 / b / math.e, 0.0460, 1e-3)
 # M2.8
 V = 20.0; H = V * V / (2 * g)
 for y in (5.0, 18.0, 33.0):

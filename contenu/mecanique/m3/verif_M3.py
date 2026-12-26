@@ -107,15 +107,33 @@ m, P, vl = 900.0, 60e3, 40.0
 beta = P / (m * vl ** 3)
 x = integre(lambda v: m * v * v / (P - beta * m * v ** 3), 0, vl / 2)
 proche('M3.14 x', x, 42.7, 2e-3); proche('M3.14 beta', beta, 1.04e-3, 3e-3)
-# M3.15
-m, a_, k = 0.3, 0.5, 20.0
-g_ = 0.2 * k * a_ / m
-l0 = 0.8 * a_
-Ep = lambda th: -m * g_ * a_ * cos(th) + .5 * k * (2 * a_ * cos(th / 2) - l0) ** 2
-te = 2 * pi / 3
-proche('M3.15 équilibre', d1(Ep, te), 0, 1e-8)
-proche('M3.15 pulsation', d2(Ep, te) / (m * a_ ** 2), 0.6 * k / m, 1e-4)
-vrai('M3.15 origine instable', d2(Ep, 0) < 0)
+# M3.15 : perle sur un cercle, ressort de longueur à vide a, masse variable
+a_, k = 0.30, 20.0
+mc = k * a_ / (2 * g)
+Ep = lambda th, m: .5 * k * (2 * a_ * cos(th / 2) - a_) ** 2 - m * g * a_ * cos(th)
+for x in (.3, .5, .8):
+    m = x * mc
+    te = 2 * math.acos(1 / (2 - x))
+    proche('M3.15 équilibre m/mc=%g' % x, d1(lambda t: Ep(t, m), te), 0, 1e-7)
+    vrai('M3.15 stabilité latérale', d2(lambda t: Ep(t, m), te) > 0)
+    vrai('M3.15 origine instable', d2(lambda t: Ep(t, m), 0) < 0)
+for x in (1.2, 2.0, 5.0):
+    m = x * mc
+    w2 = d2(lambda t: Ep(t, m), 0) / (m * a_ ** 2)
+    proche('M3.15 pulsation en bas m/mc=%g' % x, w2, g / a_ * (1 - 1 / x), 1e-4)
+    T = 2 * pi / sqrt(w2)
+    proche('M3.15 masse déduite de T', mc / (1 - 4 * pi ** 2 * a_ / (g * T * T)), m, 1e-4)
+    vrai('M3.15 pas d\'autre équilibre', all(d1(lambda t: Ep(t, m), t) > 0 for t in (.2 * n for n in range(1, 15))))
+m = mc / 2
+te = 2 * math.acos(2 / 3)
+proche('M3.15 w² = 5g/3a', d2(lambda t: Ep(t, m), te) / (m * a_ ** 2), 5 * g / (3 * a_), 1e-4)
+proche('M3.15 barrière = ka²/6', Ep(0, m) - Ep(te, m), k * a_ ** 2 / 6, 1e-9)
+proche('M3.15 vitesse minimale', sqrt(2 * (Ep(0, m) - Ep(te, m)) / m), 2 * sqrt(g * a_ / 3), 1e-9)
+proche('M3.15 numérique mc', mc, .3058, 1e-3)
+T1 = 2 * pi * sqrt(3 * a_ / (5 * g))
+proche('M3.15 numérique période latérale', T1, .851, 1e-3)
+proche('M3.15 numérique vitesse', 2 * sqrt(g * a_ / 3), 1.981, 1e-3)
+
 # M3.16
 a_, al, lam = 0.5, 0.6, 1.6
 l0 = 1 / sqrt(math.tan(al)); w0 = sqrt(g / a_)
