@@ -131,27 +131,39 @@ def diffusion(nom_fichier, avec_axe):
 diffusion('M11_6_enon_img1', False)
 diffusion('M11_6_cor_img1', True)
 
-# M11.9 : Rutherford, particule venue de la gauche
-d = Dessin()
-dev, b = .66, 11.0
+# M11.9 : la loi de Rutherford (particule venue de la gauche, repartant à l'angle φ)
+dev, b = 1.15, 10.0
 pts, r, phi, e, p = hyperbole(dev, b)
-vis = [(-x, y) for x, y in pts if -46 <= -x <= 46 and y <= 42]
-trace(d, [(x, -y) for x, y in vis], 'acier')
-fx(d, (-48, 0), (56, 0)); fx(d, (0, -8), (0, 46)); nom(d, (56, 0), 'x', 0, -3.6); nom(d, (0, 46), 'y', -2.4, -1.0, 'end')
-nom(d, (0, 0), 'O', -1.8, -3.4, 'end'); disque(d, (0, 0), 1.2)
-ligne(d, (-48, b), (0, b), True)
-ligne(d, (0, 0), (50 * cos(dev), 50 * sin(dev)), True)
-thM = 1.36
-# angle compté depuis +x : la branche est l'image de la précédente par x -> -x
-rM = r(PI - thM)
-M = (rM * cos(thM), rM * sin(thM))
-fx(d, (0, 0), M); disque(d, M, 1.2); nom(d, M, 'M', 2.4, -1.4, 'start'); nom(d, (M[0] * .72, M[1] * .72), 'r', 2.2, -.6, 'start')
-arc(d, (0, 0), 8, 0, thM)
-nom(d, (10.8 * cos(1.02), 10.8 * sin(1.02)), 'θ')
-arc(d, (0, 0), 22, 0, dev, 'φ', 2.6)
-cote(d, (-40, 0), (-40, b), 'b', 'd')
-vect(d, (-32, b), (-22, b), kc.PRUNE); nom_vecteur(d, (-28, b), 'v_o', dy=3.6)
+vis = [(-x, y) for x, y in pts if -46 <= -x <= 40 and y <= 44]
+
+
+def fond(d):
+    trace(d, [(x, -y) for x, y in vis], 'acier')
+    fx(d, (-48, 0), (48, 0)); nom(d, (48, 0), 'x', 0, -3.6)
+    disque(d, (0, 0), 1.2); nom(d, (0, 0), 'O', 1.2, -3.8, 'start')
+    ligne(d, (-48, b), (6, b), True)
+    vect(d, (-36, b), (-25, b), kc.PRUNE); nom_vecteur(d, (-31, b), 'v_o', dy=3.6)
+
+
+d = Dessin()
+fond(d)
+cote(d, (-41, 0), (-41, b), 'b', 'd')
+ligne(d, (0, 0), (44 * cos(dev), 44 * sin(dev)), True)
+arc(d, (0, 0), 13, 0, dev, 'φ', 2.6)
 d.save('M11_9_enon_img1', F)
+
+d = Dessin()
+fond(d)
+axe_ = (PI + dev) / 2
+ligne(d, (0, 0), (40 * cos(axe_), 40 * sin(axe_)), True)
+nom(d, (40 * cos(axe_), 40 * sin(axe_)), 'Δ', -1.6, 2.2)
+# point M de la branche, avant le point le plus proche
+M = min(vis, key=lambda q: abs(math.atan2(q[1], q[0]) - (axe_ + .42)))
+psiM = math.atan2(M[1], M[0])
+fx(d, (0, 0), M); disque(d, M, 1.2); nom(d, M, 'M', -2.6, 1.8)
+nom(d, (M[0] * .66, M[1] * .66), 'r', -2.4, -.8)
+arc(d, (0, 0), 14, axe_, psiM, 'ψ', 2.8)
+d.save('M11_9_cor_img1', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M11.png'))
 print('figures écrites')

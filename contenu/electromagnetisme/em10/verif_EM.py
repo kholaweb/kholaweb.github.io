@@ -92,4 +92,41 @@ v('10.8 T', 2*pi/w, 2*pi/sqrt(k/m - (a*a*B*B/(2*m*R))**2))
 N, S, l0, k = 500, 2e-4, 1.0, 25.0
 l = l0 - 1e-3; i = l*sqrt(2*k*1e-3/(mu*N*N*S))
 v('10.9 F nulle', k*(l-l0) + mu*N*N*S/(2*l*l)*i*i, 0); v('10.9 i', i, 28.2, 2e-3)
+# EM10.7 : champ à symétrie de révolution
+B0, d_, a_, R_, m_, v0_ = .5, .05, .02, 2e-3, 5e-3, .05
+Br = lambda r, z: B0 * r * z / d_ ** 2
+Bz = lambda r, z: B0 * (r * r / 2 - z * z) / d_ ** 2
+r_, z_ = .07, .013
+v('10.7 div', (der(lambda r: r * Br(r, z_), r_) / r_) + der(lambda z: Bz(r_, z), z_), 0, 1e-6)
+v('10.7 rot', der(lambda z: Br(r_, z), z_) - der(lambda r: Bz(r, z_), r_), 0, 1e-6)
+def flux(X, Y, n=200):
+    h = a_ / n
+    return sum(Bz(math.hypot(X - a_/2 + (i+.5)*h, Y - a_/2 + (j+.5)*h), 0) for i in range(n) for j in range(n)) * h * h
+X, Y = .06, .03
+v('10.7 flux', flux(X, Y), a_ ** 2 * B0 / (2 * d_ ** 2) * (X*X + Y*Y + a_ ** 2 / 6), 1e-4)
+k_ = a_ ** 4 * B0 ** 2 / (R_ * d_ ** 4)
+v('10.7 k', k_, 3.2)
+rm = (3 * m_ * v0_ / k_) ** (1/3)
+v('10.7 rm', rm, .06165, 1e-3)
+v('10.7 champ en rm', abs(Bz(rm, 0)), .380, 1e-2)
+# résultante des forces de Laplace sur les quatre côtés (courant direct autour de e_z, i = 1)
+N_ = 400
+ys = [-a_/2 + (j+.5)*a_/N_ for j in range(N_)]
+Fx = sum(Bz(math.hypot(X+a_/2, Y+t), 0) - Bz(math.hypot(X-a_/2, Y+t), 0) for t in ys) * a_/N_
+Fy = sum(Bz(math.hypot(X+t, Y+a_/2), 0) - Bz(math.hypot(X+t, Y-a_/2), 0) for t in ys) * a_/N_
+v('10.7 Fx', Fx, a_**2*B0*X/d_**2, 1e-5); v('10.7 Fy', Fy, a_**2*B0*Y/d_**2, 1e-5)
+# lancement depuis O : intégration de l'équation du mouvement
+r, w, dt = 0.0, v0_, 2e-6
+while w > 1e-6:
+    w -= k_ * r * r * w / m_ * dt; r += w * dt
+v('10.7 distance d’arrêt', r, rm, 2e-4)
+# lancement perpendiculaire : comportement aux grands instants (grandeurs réduites m = k = C = 1)
+r, w, t, dt = 1.0, 0.0, 0.0, 1e-3
+while t < 4000:
+    def F(r, w): return 1 / r ** 3 - r * r * w
+    k1r, k1w = w, F(r, w)
+    k2r, k2w = w + dt/2*k1w, F(r + dt/2*k1r, w + dt/2*k1w)
+    r += dt * k2r; w += dt * k2w; t += dt
+    dt = min(.02, 1e-3 + t * 1e-5) if r ** 2 * dt < .5 else dt
+v('10.7 loi en t^(1/6)', r, (6 * t) ** (1/6), 2e-2)
 print('%d controles reussis, %d echecs' % (ok, ko))

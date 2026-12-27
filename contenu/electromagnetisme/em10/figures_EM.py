@@ -1,4 +1,4 @@
-"""Schémas des exercices EM8.1 et EM10.1 à EM10.9 (EM10.7 n'en a pas, comme l'original)."""
+"""Schémas des exercices EM8.1 et EM10.1 à EM10.9 ."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -231,6 +231,24 @@ nom(d, (31, -21), 'générateur', 0, 0)
 ligne(d, (43, -21), (L, -21)); ligne(d, (L, -21), (L, 0))
 fx(d, (14, -21), (9, -21)); nom(d, (12, -21), 'i', 0, -3.6)
 d.save('EM10_9_enon_img1', F)
+
+# EM10.7 : spire carrée dans un champ à symétrie de révolution (vue de dessus)
+d = Dessin()
+fx(d, (-6, 0), (50, 0)); nom(d, (50, 0), 'x', 0, -3.6)
+fx(d, (0, -6), (0, 40)); nom(d, (0, 40), 'y', -2.6, -.6)
+nom(d, (0, 0), 'O', -2.4, -3.4)
+for R_ in (11.0, 20.0, 27.0):
+    ellipse(d, (0, 0), R_, R_, -.12, PI / 2 + .12, True)
+th, rM = .62, 34.0
+M = (rM * cos(th), rM * sin(th))
+ligne(d, (0, 0), M); disque(d, M, .9); nom(d, M, 'M', 2.6, -2.2)
+nom(d, (M[0] * .43, M[1] * .43), 'r', -.6, 2.6)
+for (xa, ya), (xb, yb) in (((-4.5, -4.5), (4.5, -4.5)), ((4.5, -4.5), (4.5, 4.5)),
+                           ((4.5, 4.5), (-4.5, 4.5)), ((-4.5, 4.5), (-4.5, -4.5))):
+    composant(d, (M[0] + xa, M[1] + ya), (M[0] + xb, M[1] + yb))
+arc(d, (0, 0), 7.5, 0, th)
+nom(d, (10.2 * cos(th / 2), 10.2 * sin(th / 2)), 'θ', couleur=kc.ORANGE)
+d.save('EM10_7_enon_img1', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_EM10.png'))
 planche(F8, os.path.join(os.environ.get('TEMP', ICI), 'planche_EM8.png'))

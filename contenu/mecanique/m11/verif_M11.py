@@ -159,4 +159,24 @@ verifie('fréquence', y[0], 1e-4, 1e-4)
 # Depuis la distance Terre-Soleil (GM du Soleil, unités SI), en jours
 verifie('65 jours', round(pi * sqrt(1.496e11 ** 3 / (8 * 1.327e20)) / 86400), 65)
 
+# M11.9 : la loi de Rutherford
+d0 = 2 * 79 * 1.44 / 5.0                      # fm
+verifie('M11.9 distance minimale', d0, 45.504, 1e-4)
+for phi_ in (.4, 1.2, 2.5):
+    k_, m_, v_ = 1.7, 2.0, 1.3
+    b_ = k_ / (m_ * v_ * v_ * tan(phi_ / 2))
+    psi0 = (pi - phi_) / 2
+    N = 4000
+    I = sum(cos(-psi0 + 2 * psi0 * (i + .5) / N) for i in range(N)) * 2 * psi0 / N
+    verifie('M11.9 intégrale de la force', k_ / (b_ * v_) * I, 2 * m_ * v_ * sin(phi_ / 2), 1e-6)
+    dpx, dpy = m_ * v_ * (cos(phi_) - 1), m_ * v_ * sin(phi_)
+    verifie('M11.9 norme', sqrt(dpx ** 2 + dpy ** 2), 2 * m_ * v_ * sin(phi_ / 2))
+    verifie('M11.9 direction', math.atan2(dpy, dpx), (pi + phi_) / 2)
+sig = pi * (d0 / 2) ** 2 * 1e-30
+verifie('M11.9 section (1e-27)', sig / 1e-27, 1.626, 1e-3)
+f_ = 5.9e28 * 0.40e-6 * sig
+verifie('M11.9 fraction (1e-5)', f_ / 1e-5, 3.838, 1e-3)
+assert 25500 < 1 / f_ < 26500
+verifie('M11.9 rapport 60/90', tan(pi / 4) ** 2 / tan(pi / 6) ** 2, 3)
+
 print('%d contrôles réussis, %d échec(s)' % (ok, ko))
