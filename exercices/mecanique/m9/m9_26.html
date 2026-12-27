@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- free.fr sert aussi le site, sans chiffrement, à l'adresse hdehaan.free.fr :
+     ces visites passent à l'adresse https. -->
+<script>if (location.hostname === 'hdehaan.free.fr') location.replace('https://hdehaan.pages-perso.free.fr' + location.pathname + location.search + location.hash);</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M9.26 Sphère sur un plan incliné — corrigé · KholaWeb</title>
+<meta name="author" content="Hubert de Haan — KholaWeb">
+<meta name="description" content="M9.26 Sphère pleine sur un plan incliné : condition de roulement sans glissement, vitesse de rotation par deux méthodes, régime glissant et énergie dissipée.">
+<meta name="keywords" content="mécanique, solide, roulement sans glissement, frottement, moment d’inertie, théorème du moment cinétique, énergie, exercice corrigé, CPGE, kholaweb">
+<meta name="color-scheme" content="light dark">
+
+<!-- Pas de cache : la page affichée doit toujours être celle du serveur. -->
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<link rel="canonical" href="https://www.kholaweb.com/exercices/mecanique/m9/m9_26.html">
+
+<!-- Page composée par scripts/composer-page.py depuis contenu/mecanique/m9/m9_26.txt : modifier la
+     source ou scripts/gabarit/page.css, puis recomposer. -->
+
+<!-- KaTeX — rendu des formules côté client -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.0/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body,{
+    delimiters:[
+      {left:'\\[',right:'\\]',display:true},
+      {left:'\\(',right:'\\)',display:false}
+    ],
+    throwOnError:false
+  });"></script>
+
+<style>
+:root{
+  --encre:#181614;
+  --gris:#5f5b55;
+  --gris-clair:#8c8781;
+  --filet:#e2ded7;
+  --papier:#ffffff;
+  --bordeaux:#a10115;
+  --ivoire:#f6f1e7;
+  --ivoire-filet:#e0d6c3;
+  --ivoire-texte:#4a463f;
+  --ivoire-sourd:#8d8471;
+  --ivoire-fond2:#fbf8f2;
+  --bandeau-fond:rgba(255,255,255,.94);
+  --sans:ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+  --mesure:74rem;
+  --colonne:50rem;
+  /* largeur du schema de l'énoncé, seul réglage de sa mise en marge ;
+     choisie pour que les capitales du dessin aient la hauteur de celles
+     du texte, soit 11 px pour un corps de 15 */
+  --figure:16rem;
+  /* couleurs des figures (charte des livres), redéfinies en mode sombre */
+  --f-prune:#845867;--f-prune-fonce:#613942;--f-rose:#a8494f;--f-acier:#446b8c;
+  --f-orange:#e25623;--f-rouge:#ff0000;--f-ocre:#d6942b;--f-violet:#800080;
+  --fond-solide:#ebdfdf;--fond-astre:#e6e0ff;--fond-region:#f0efea;
+}
+
+/* ---------- mode sombre ---------- */
+@media (prefers-color-scheme:dark){
+  :root{
+    --encre:#f0ede7;
+    --gris:#a29c94;
+    --gris-clair:#79736c;
+    --filet:#2e2b26;
+    --papier:#13110e;
+    --bordeaux:#e0616e;
+    --ivoire:#1c1913;
+    --ivoire-filet:#332e25;
+    --ivoire-texte:#c0b9ab;
+    --ivoire-sourd:#9c9384;
+    --ivoire-fond2:#221e17;
+    --bandeau-fond:rgba(19,17,14,.94);
+    --f-prune:#c394a3;--f-prune-fonce:#a97b88;--f-rose:#e07f85;--f-acier:#82b0d6;
+    --f-orange:#f5773f;--f-rouge:#ff6155;--f-ocre:#e5a84a;--f-violet:#d27ad2;
+    --fond-solide:#3a2a2f;--fond-astre:#27274a;--fond-region:#2a2721;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--papier);color:var(--encre);
+  font-family:var(--sans);font-size:15px;line-height:1.45;
+}
+a{color:inherit}
+.enveloppe{max-width:var(--mesure);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- en-tête ---------- */
+.bandeau{position:sticky;top:0;z-index:20;background:var(--bandeau-fond);
+  backdrop-filter:saturate(140%) blur(6px);border-bottom:1px solid var(--filet)}
+.bandeau .enveloppe{display:flex;align-items:baseline;gap:1.75rem;
+  height:60px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.bandeau .enveloppe::-webkit-scrollbar{display:none}
+.marque{font-weight:650;letter-spacing:-.015em;font-size:1.0625rem;text-decoration:none;white-space:nowrap}
+.marque em{font-style:normal;color:var(--bordeaux)}
+.menu{display:flex;align-items:baseline;gap:1.25rem;font-size:.8125rem;
+  color:var(--gris);white-space:nowrap}
+.menu a{text-decoration:none}
+.menu a:hover{color:var(--bordeaux)}
+.menu .vers-kholor{color:var(--bordeaux);font-family:var(--serif);font-size:.9375rem;letter-spacing:.01em}
+
+/* ---------- colonne de lecture ---------- */
+.colonne{max-width:var(--colonne);margin:0 auto;padding:0 1.5rem}
+
+/* ---------- fil d'ariane ---------- */
+/* les marges latérales reprennent celles de .colonne : les règles qui suivent
+   redéfinissent le raccourci padding, il faut donc les répéter */
+.ariane{padding:1.5rem 1.5rem 0;font-size:.8125rem;color:var(--gris-clair)}
+.ariane a{text-decoration:none}
+.ariane a:hover{color:var(--bordeaux)}
+.ariane .sep{padding:0 .45rem;color:var(--filet)}
+
+/* ---------- titre de l'exercice ---------- */
+.entete{padding:1.75rem 1.5rem 2.5rem;border-bottom:1px solid var(--filet)}
+.surtitre{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1rem}
+.entete h1{font-family:var(--serif);font-weight:400;font-size:clamp(1.55rem,3.4vw,2.05rem);
+  line-height:1.15;letter-spacing:-.01em;margin:0 0 .85rem}
+.entete .chapeau{font-family:var(--serif);font-size:1.0625rem;line-height:1.55;
+  color:var(--gris);max-width:54ch;margin:0}
+
+/* ---------- corps ---------- */
+.partie{padding:3rem 1.5rem 1rem}
+.partie + .partie{border-top:1px solid var(--filet)}
+.titre-partie{font-size:.6875rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gris-clair);margin:0 0 1.75rem}
+
+/* Le corrigé ne se découvre qu'au clic. Là où le surtitre de l'énoncé s'efface,
+   ce mot-ci porte l'appel : il faut le voir pour savoir qu'on peut l'ouvrir. */
+.corrige > summary{display:flex;align-items:baseline;gap:.9rem;cursor:pointer;
+  list-style:none;font-family:var(--serif);font-size:1.35rem;color:var(--bordeaux);
+  background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.85rem 1.15rem}
+.corrige > summary::-webkit-details-marker{display:none}
+.corrige > summary:hover{background:var(--ivoire)}
+.corrige > summary:focus-visible{outline:2px solid var(--bordeaux);outline-offset:3px}
+.corrige .appel{margin-left:auto;font-family:var(--sans);font-size:.6875rem;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--gris-clair)}
+.corrige .appel::after{content:"Afficher"}
+.corrige[open] .appel::after{content:"Masquer"}
+.corrige .chevron{align-self:center;width:.45rem;height:.45rem;
+  border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg);transition:transform .15s}
+.corrige[open] .chevron{transform:rotate(-135deg)}
+.corrige[open] > summary{margin-bottom:2.25rem}
+.partie h2{font-size:1.15rem;font-weight:650;letter-spacing:-.01em;margin:2rem 0 .8rem}
+.partie h2:first-of-type{margin-top:0}
+/* dans un titre en sans-serif gras, les grandeurs en KaTeX paraissent trop
+   grandes au facteur commun : on les ramène sous la taille du titre */
+.partie h2 .katex{font-size:.95em}
+.partie p{margin:0 0 .85rem;max-width:60ch}
+.partie .large{max-width:none}
+
+/* Texte justifié, césure comprise : sans elle, la justification creuse des
+   lézardes dans une colonne étroite. lang="fr" donne les coupures françaises. */
+.entete .chapeau,
+.partie p:not(.ligne-formule),
+.questions li,
+.kholor p{text-align:justify;hyphens:auto}
+
+/* Questions de l'énoncé. Les retraits sont ceux du document : la numérotation y
+   est définie avec left=720 et hanging=360 twips, soit le numéro à 1,5 rem de la
+   marge et le texte à 3 rem. */
+.questions{list-style:none;counter-reset:q;margin:1.5rem 0;padding:0 0 0 1.5rem}
+.questions li{counter-increment:q;position:relative;padding:0 0 .8rem 1.5rem;max-width:68ch}
+.questions li:last-child{padding-bottom:0}
+.questions li::before{content:counter(q) ".";position:absolute;left:0;top:0;
+  font-weight:650;font-size:.875rem;color:var(--bordeaux)}
+.questions li > p{margin:.5rem 0 0}
+
+/* Formule dans le fil du texte : retrait de 360 twips dans le document, soit
+   1,5 rem. Sous une question, le document la met à 720 twips, c'est-à-dire au
+   niveau du texte de la question — donc sans retrait supplémentaire. */
+.partie .ligne-formule{padding-left:1.5rem;max-width:none;text-align:left}
+.questions .ligne-formule{padding-left:0}
+
+/* KaTeX rend les formules à 1.21em par défaut, ce qui les fait dominer la
+   typographie sans empattement du texte : on rapproche les deux tailles */
+.katex{font-size:1.1em}
+
+/* KaTeX compose ses blocs en inline-block : une coupure de ligne peut alors se
+   glisser entre une formule et la ponctuation qui la suit, et rejeter une
+   virgule en tête de ligne. Le span les tient ensemble. */
+.lie{white-space:nowrap}
+
+/* Une équation trop large défile dans son cadre, et le lecteur y perd le début
+   de la ligne. KaTeX ne sachant pas couper les lignes de lui-même, les formules
+   qui débordent sont écrites deux fois — d'un seul tenant et coupée — et l'on
+   montre celle qui convient à la largeur. La coupure suit l'usage de l'imprimé :
+   avant le signe de relation quand la formule enchaîne des pas de calcul, la
+   grandeur répétée à chaque ligne ; avant le dernier facteur d'un produit trop
+   long, la suite ouverte par un signe de multiplication.
+   Seuil relevé : au-delà de 780 px de fenêtre, la forme d'un seul tenant tient
+   dans le cadre. On coupe à 800 px, avec une marge — téléphones et tablettes en
+   portrait jusqu'à 768 px reçoivent la forme coupée, les iPad de 810 et 834 px
+   la forme d'origine, qui y tient. */
+.eq.coupee{display:none}
+@media (max-width:800px){
+  .eq.une-ligne{display:none}
+  .eq.coupee{display:grid}
+}
+
+/* équations — disposition du document d'origine : la formule est décalée
+   d'une tabulation vers la droite, le numéro est repoussé à la marge */
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:.5rem 1rem;margin:1.05rem 0}
+/* la tabulation par défaut du document vaut 708 twips, soit 1,25 cm */
+.eq-corps{overflow-x:auto;overflow-y:hidden;padding:.15rem .1rem .15rem 2.95rem}
+.eq-corps .katex-display,
+.eq-corps .katex-display > .katex{text-align:left}
+.eq-num{font-size:.8125rem;color:var(--gris-clair);white-space:nowrap;font-variant-numeric:tabular-nums}
+.eq .katex-display{margin:.35rem 0}
+
+/* résultat encadré */
+.encadre{background:var(--ivoire-fond2);border:1px solid var(--ivoire-filet);
+  border-left:3px solid var(--bordeaux);padding:.7rem 1.1rem;margin:1.25rem 0}
+.encadre .eq{margin:0}
+.encadre .eq-num{color:var(--ivoire-sourd)}
+
+/* application numérique */
+.numerique{color:var(--gris)}
+
+/* ---------- navigation de fin ---------- */
+/* Navigation entre exercices : une seule ligne. Le chapitre, que le fil
+   d'ariane nomme déjà en tête de page, cède la place ; sous 640 px les titres
+   s'effacent à leur tour et il ne reste que les codes. */
+.suite{display:flex;flex-wrap:nowrap;gap:1.5rem;justify-content:space-between;
+  align-items:baseline;padding:2.5rem 0 0;margin-top:2rem;border-top:1px solid var(--filet);
+  font-size:.9375rem}
+.suite a{text-decoration:none;color:var(--bordeaux);
+  border-bottom:1px solid currentColor;padding-bottom:1px;
+  min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.suite a:only-child{margin-left:auto}
+
+/* ---------- bande Kholor ---------- */
+.kholor{background:var(--ivoire);color:var(--encre);padding:3.25rem 0;margin-top:3.5rem;
+  border-top:1px solid var(--ivoire-filet);border-bottom:1px solid var(--ivoire-filet)}
+.kholor .surtitre{color:var(--ivoire-sourd)}
+.kholor h2{font-family:var(--serif);font-weight:400;font-size:1.5rem;line-height:1.2;margin:0 0 .6rem}
+.kholor p{font-family:var(--serif);font-size:1.0625rem;line-height:1.7;
+  color:var(--ivoire-texte);max-width:56ch;margin:0 0 1.1rem}
+.lire{font-family:var(--serif);font-size:1.0625rem;color:var(--bordeaux);text-decoration:none;
+  border-bottom:1px solid currentColor;padding-bottom:1px}
+
+/* ---------- pied ---------- */
+.pied{padding:2rem 0 3rem;font-size:.8125rem;color:var(--gris-clair)}
+.pied a{text-decoration:none}
+.pied a:hover{color:var(--bordeaux)}
+
+@media (max-width:640px){
+  .partie{padding-top:2.25rem}
+  .suite .titre-exo{display:none}
+  .entete{padding-bottom:2rem}
+  .eq{grid-template-columns:minmax(0,1fr);gap:.25rem}
+  .eq-num{justify-self:end}
+  /* un peu plus de place pour les formules ; les plus larges défilent
+     horizontalement à l'intérieur de leur cadre */
+  .eq .katex-display{font-size:.94em}
+  .encadre{padding:.8rem .65rem}
+  .eq-corps{padding-left:1.1rem}
+}
+/* Au-delà de 1150 px, la figure de l'énoncé sort dans la marge de droite, où le
+   blanc ne servait à rien : l'énoncé et son schéma tiennent alors d'un seul
+   tenant à l'écran, au lieu qu'il faille défiler de l'un à l'autre. Le cadre
+   s'élargit de la sortie de la figure et cette largeur nouvelle va au padding de
+   droite — le texte garde exactement sa largeur, et le corrigé sa géométrie,
+   numéros d'équation compris. Élargir la colonne elle-même les éloignait de
+   leurs formules ; borner le bloc de texte faisait défiler les équations larges.
+   La règle ne vaut que pour les pages portant un schéma dans l'énoncé, d'où la
+   classe sur le corps : sans figure, la marge resterait vide et les filets
+   courraient dans le blanc. */
+@media (min-width:1150px){
+  /* Un seul réglage par page : --figure, la largeur du schéma. Le cadre, le
+     padding de droite et la sortie dans la marge s'en déduisent, de sorte que
+     le texte garde sa largeur au pixel près, que l'ensemble reste centré, et
+     que l'écart entre le texte et la figure ne bouge pas.
+     La largeur se choisit pour que les capitales du dessin aient la hauteur de
+     celles du texte : au-delà, le schéma écrase la page — mesuré sur E1.4, dont
+     l'export CorelDRAW est à une autre échelle que les autres. */
+  .avec-marge .colonne{max-width:calc(40rem + var(--figure))}
+  /* .ariane, .entete et .partie redéfinissent le raccourci padding : il faut
+     leur répéter celui de droite, sans quoi elles l'écrasent */
+  .avec-marge .ariane,
+  .avec-marge .entete,
+  .avec-marge .partie,
+  .avec-marge .kholor .colonne,
+  .avec-marge .pied .colonne{padding-right:calc(var(--figure) - 8.5rem)}
+  /* la section doit contenir son flottant, sans quoi la figure déborde sur la
+     partie suivante et le filet de séparation la coupe en deux */
+  .avec-marge .partie{display:flow-root}
+  .avec-marge .schema-enonce{float:right;width:var(--figure);padding-left:0;
+    margin:.2rem calc(10rem - var(--figure)) 1.2rem 2.5rem}
+  .avec-marge .schema-enonce svg{max-width:100%}
+  .avec-marge .suite{clear:both}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- schémas de circuit ----------
+   Redessinés en SVG plutôt que repris des images du document, qui sont en
+   noir sur blanc et de 215 pixels de large. Le tracé suit currentColor : le
+   schéma passe donc au mode sombre avec le reste de la page. */
+.schema{margin:1.4rem 0 1.6rem;padding-left:1.5rem}
+.schema svg{display:block;width:100%;height:auto;max-width:22rem;
+  color:var(--encre);overflow:visible}
+.schema .fil{fill:none;stroke:currentColor;stroke-width:1.6;
+  stroke-linecap:square}
+.schema .boite{fill:var(--papier);stroke:currentColor;stroke-width:1.6}
+.schema .pointe{fill:currentColor}
+/* Les schemas de cette page viennent de CorelDRAW et portent leurs propres
+   tailles de texte, exprimees dans les unites de leur viewBox. Ne rien imposer
+   ici : un font-size en pixels les rendrait minuscules. */
+.schema .noeud{fill:currentColor}
+/* la figure garde la même taille qu'elle soit en marge ou sous le texte :
+   sans cela elle grossissait en dessous du seuil */
+.schema-enonce svg{max-width:var(--figure)}
+.schema figcaption{font-size:.8125rem;color:var(--gris-clair);
+  margin-top:.5rem;font-style:normal}
+
+/* ---------- ajouts du composeur (schemas traces avec kholor_svg) ---------- */
+/* largeur d'un schema : --l, choisie pour que ses capitales aient la hauteur
+   de celles du texte */
+.schema svg{max-width:var(--l,22rem)}
+.avec-marge .schema-enonce svg{max-width:100%}
+.ks-s{stroke:currentColor;stroke-width:.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.ks-n{fill:var(--bordeaux)}
+.ks-d{stroke-dasharray:1 .8}
+.partie h2.q{font-size:1.15rem}
+@media (max-width:640px){ .schema{padding-left:0} }
+.remarque strong{color:var(--bordeaux);font-style:italic}
+.remarque em em{font-style:normal}
+</style>
+
+<link rel="stylesheet" href="../../../css/protection.css">
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="enveloppe">
+    <a class="marque" href="../../../index.htm">Khola<em>Web</em></a>
+    <nav class="menu">
+      <a href="../../../index.htm#electricite">Électricité</a>
+      <a href="../../../index.htm#electromagnetisme">Électromagnétisme</a>
+      <a href="../../../index.htm#electronique">Électronique</a>
+      <a href="../../../index.htm#mecanique">Mécanique</a>
+      <a href="../../../index.htm#optique">Optique</a>
+      <a href="../../../index.htm#thermodynamique">Thermodynamique</a>
+      <a class="vers-kholor" href="../../../index.htm#kholor">Kholor</a>
+    </nav>
+  </div>
+</header>
+
+<nav class="ariane colonne" aria-label="Fil d’ariane">
+  <a href="../../../index.htm">Accueil</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">Mécanique</a>
+  <span class="sep">›</span>
+  <a href="../../../index.htm#mecanique">M9 — Dynamique du point matériel dans un référentiel non galiléen.</a>
+  <span class="sep">›</span>
+  M9.26
+</nav>
+
+<div class="entete colonne">
+  <p class="surtitre">Mécanique · M9.26</p>
+  <h1>Sphère sur un plan incliné</h1>
+  <p class="chapeau">Une bille roule-t-elle ou glisse-t-elle en descendant ? Cela dépend de la pente et du frottement, et l’énergie dit le reste.</p>
+</div>
+
+<!-- ══════════════ ÉNONCÉ ══════════════ -->
+<section class="partie colonne">
+  <p class="titre-partie">Énoncé</p>
+
+  <p>Une sphère homogène de centre <span class="lie">\(G\),</span> de masse <span class="lie">\(m\),</span> de rayon \(R\) et de moment d’inertie \(J=\tfrac25 mR^{2}\) par rapport à un axe passant par <span class="lie">\(G\),</span> est posée sur un plan qui fait l’angle \(\alpha\) avec l’horizontale. Le repère \(\left(O,\vec u_x,\vec u_y,\vec u_z\right)\) est lié au plan : \(\vec u_x\) suit la ligne de plus grande pente vers le bas, \(\vec u_y\) est perpendiculaire au plan et dirigé vers lui, et <span class="lie">\(\vec u_z=\vec u_x\wedge\vec u_y\).</span> On note \(x\) l’abscisse de \(G\) et \(\vec\Omega=\omega\,\vec u_z\) le vecteur rotation de la sphère. Le coefficient de frottement entre la sphère et le plan est <span class="lie">\(f\),</span> le même à l’arrêt et en glissement. À <span class="lie">\(t=0\),</span> <span class="lie">\(x=0\),</span> \(\dot x=0\) et <span class="lie">\(\omega=0\).</span> Le référentiel terrestre est supposé galiléen.</p>
+
+  <figure class="schema schema-enonce" style="--l:22.6rem">
+<svg role="img" aria-label="La sphère sur le plan incliné de l’angle α par rapport à l’horizontale, avec l’axe x vers le bas de la pente, l’axe y vers le plan et l’axe z entrant." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 79.24 44"><g transform="translate(7 43)"><polygon class="ks-s" points="0,-28.543 63.916,-0 0,0" style="stroke:none;fill:var(--fond-solide)"/><polygon class="ks-s" points="0,-28.543 63.916,-0 0,0" style="stroke:var(--f-prune);stroke-width:0.6"/><line class="ks-s" x1="-6" y1="0" x2="69.916" y2="0"/><path class="ks-s" d="M 48.916 -0 A 15 15 0 0 1 49.619 -4.538" style="stroke:var(--f-orange);stroke-width:0.25"/><polygon fill="var(--f-orange)" points="50.22,-6.116 50.487,-4.206 48.75,-4.868"/><g fill="var(--f-orange)"><path d="M602 383C602 383 601 393 590 393C580 393 580 390 575 372C557 309 524 233 477 174V236C477 393 384 442 310 442C173 442 41 299 41 158C41 65 101 -11 203 -11C266 -11 338 12 414 73C427 20 460 -11 505 -11C558 -11 589 44 589 60C589 67 583 70 577 70C570 70 567 67 564 60C546 11 508 11 508 11C477 11 477 89 477 113C477 134 477 136 487 148C581 266 602 383 602 383ZM410 99C322 22 245 11 205 11C145 11 115 56 115 120C115 169 141 277 173 328C220 401 274 420 309 420C408 420 408 289 408 211C408 174 408 116 410 99Z" transform="translate(45.183 -2.652) scale(0.003528 -0.003528)"/></g><ellipse class="ks-s" cx="0" cy="0" rx="9" ry="9" transform="translate(25.584 -26.975) rotate(-0)" style="stroke:var(--f-prune);stroke-width:0.6"/><circle cx="25.584" cy="-26.975" r="0.6" fill="currentColor"/><g fill="currentColor"><path d="M768 260C768 268 764 273 755 273C724 273 690 270 658 270C615 270 570 273 527 273C519 273 506 273 506 253C506 242 517 242 532 242H540C553 242 570 241 583 240C604 237 612 236 612 222C612 218 612 216 604 188C582 99 580 88 550 60C507 21 452 9 414 9C319 9 237 75 237 208C237 266 261 425 342 536C410 628 502 674 579 674C685 674 721 578 721 491C721 465 716 433 716 430C716 420 726 420 731 420C742 420 745 421 749 438L810 681C811 685 812 691 812 695C812 695 811 705 801 705C801 705 794 705 785 694L722 620C679 689 621 705 571 705C365 705 150 480 150 245C150 84 254 -22 396 -22C488 -22 561 24 590 61C599 37 621 1 632 1C639 1 641 7 644 18L692 209C698 232 700 242 744 242C757 242 768 242 768 260Z" transform="translate(27.984 -28.075) scale(0.003528 -0.003528)"/></g><circle cx="21.914" cy="-18.757" r="0.6" fill="currentColor"/><g fill="currentColor"><path d="M338 19C338 31 330 31 310 31C248 31 248 38 248 49C248 49 248 56 252 71L387 611C395 643 401 652 470 652C491 652 501 652 501 671C501 683 491 683 487 683C447 683 405 680 364 680C323 680 280 683 239 683C232 683 220 683 220 665C220 652 227 652 247 652C281 652 310 652 310 635C310 632 308 619 307 616L171 72C163 39 154 31 87 31C66 31 57 31 57 13C57 2 64 0 71 0C111 0 153 3 194 3C235 3 278 0 318 0C325 0 338 0 338 19Z" transform="translate(20.633 -14.457) scale(0.003528 -0.003528)"/></g><circle cx="10.061" cy="-33.907" r="0.6" fill="currentColor"/><g fill="currentColor"><path d="M788 444C788 608 686 705 560 705C355 705 148 468 148 236C148 85 242 -22 378 -22C578 -22 788 203 788 444ZM703 486C703 398 667 265 614 174C549 63 460 4 385 4C294 4 238 86 238 205C238 251 252 391 322 513C375 607 466 680 553 680C631 680 703 620 703 486Z" transform="translate(4.956 -34.407) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="10.061" y1="-33.907" x2="51.434" y2="-15.431"/><polygon fill="currentColor" points="52.977,-14.742 51.055,-14.582 51.813,-16.28"/><g fill="currentColor"><path d="M488 143C488 153 480 153 473 153C461 153 460 152 455 136C428 50 378 11 336 11C316 11 289 23 289 75C289 99 300 142 308 176L342 313C356 365 383 420 430 420C433 420 458 420 474 406C434 396 434 358 434 358C434 345 443 326 469 326C487 326 518 340 518 379C518 430 460 442 431 442C376 442 343 393 333 374C311 434 262 442 237 442C137 442 83 311 83 288C83 278 93 278 98 278C111 278 111 279 116 295C143 381 195 420 235 420C264 420 283 397 283 357C283 333 271 284 262 247L239 156C223 91 202 11 142 11C139 11 115 11 98 25C128 33 137 58 137 73C137 99 116 105 103 105C78 105 53 84 53 51C53 12 95 -11 141 -11C189 -11 222 27 239 57C259 0 308 -11 334 -11C437 -11 488 123 488 143Z" transform="translate(54.377 -12.242) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="10.061" y1="-33.907" x2="5.45" y2="-23.58"/><polygon fill="currentColor" points="4.761,-22.037 4.601,-23.959 6.298,-23.201"/><g fill="currentColor"><path d="M415 -3 513 391C514 397 516 402 516 405C516 416 508 431 488 431C458 431 451 402 449 394L376 100C369 71 329 11 270 11C225 11 216 55 216 88C216 149 249 239 274 307C282 328 287 342 287 361C287 411 254 442 211 442C118 442 83 294 83 288C83 278 93 278 98 278C111 278 112 280 116 294C124 325 151 420 209 420C220 420 231 417 231 391C231 367 221 340 207 301C181 231 155 157 155 105C155 18 213 -11 267 -11C313 -11 344 13 357 26C319 -139 245 -183 195 -183C147 -183 133 -145 133 -140C133 -140 134 -138 141 -137C172 -132 184 -105 184 -89C184 -68 168 -57 150 -57C138 -57 99 -63 99 -119C99 -171 140 -205 195 -205C299 -205 390 -102 415 -3Z" transform="translate(1.046 -19.937) scale(0.003528 -0.003528)"/></g><ellipse class="ks-s" cx="0" cy="0" rx="2" ry="2" transform="translate(66 -40) rotate(-0)" style="stroke:var(--f-prune);stroke-width:0.6"/><line class="ks-s" x1="64.6" y1="-38.6" x2="67.4" y2="-41.4"/><line class="ks-s" x1="64.6" y1="-41.4" x2="67.4" y2="-38.6"/><g fill="currentColor"><path d="M433 143C433 153 421 153 418 153C406 153 405 150 401 137C383 87 335 53 292 53C272 53 256 60 236 69C206 82 194 86 174 86C169 86 161 86 156 85C163 93 184 118 212 146L357 289C416 347 464 423 464 432C464 442 456 442 450 442C438 442 437 441 431 429C398 372 385 367 369 367C351 367 341 377 322 403C310 419 293 442 261 442C187 442 144 348 144 328C144 319 151 317 159 317C171 317 172 319 177 331C185 353 214 378 251 378C271 378 289 370 311 360C344 345 355 345 370 345C355 328 346 317 330 301L166 138C110 83 62 9 62 -1C62 -11 71 -11 77 -11C88 -11 89 -9 93 -2C107 19 134 64 172 64C194 64 202 53 220 28C236 8 251 -11 282 -11C379 -11 433 119 433 143Z" transform="translate(69.8 -38.9) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="54" y1="-42" x2="54" y2="-30.69" style="stroke:var(--f-rose);stroke-width:0.25"/><polygon fill="var(--f-rose)" points="54,-29 53.071,-30.69 54.929,-30.69"/><g fill="var(--f-rose)"><path d="M374 -63 483 375C487 390 487 392 487 396C487 417 470 422 460 422C448 422 425 414 421 385C407 414 380 442 337 442C225 442 110 294 110 153C110 68 157 0 232 0C283 0 326 41 338 53L317 -31C305 -81 299 -102 271 -136C231 -183 191 -183 176 -183C163 -183 132 -183 105 -172C125 -164 137 -143 137 -126C137 -113 128 -94 102 -94C84 -94 53 -108 53 -147C53 -187 90 -205 174 -205C279 -205 355 -139 374 -63ZM358 132C350 100 289 22 234 22C180 22 178 98 178 109C178 157 208 274 229 321C254 375 298 420 337 420C397 420 406 336 406 328L403 314Z" transform="translate(55.6 -34.4) scale(0.003528 -0.003528)"/></g><line class="ks-s" x1="55.361" y1="-36.709" x2="57.081" y2="-36.709" style="stroke:var(--f-rose);stroke-width:0.2"/><polygon fill="var(--f-rose)" points="57.961,-36.709 57.081,-36.239 57.081,-37.179"/></g></svg>
+  </figure>
+
+  <ol class="questions">
+    <li>On suppose que la sphère roule sans glisser. Exprimer l’accélération de <span class="lie">\(G\),</span> la vitesse angulaire \(\omega\left(t\right)\) et les composantes de l’action du plan. À quelle condition sur \(\alpha\) l’hypothèse est-elle justifiée ?</li>
+    <li>Retrouver \(\omega\left(t\right)\) par une méthode énergétique.</li>
+    <li>La condition précédente n’est pas remplie. Déterminer <span class="lie">\(x\left(t\right)\),</span> \(\omega\left(t\right)\) et la vitesse de glissement.</li>
+    <li>Dans ce second cas, exprimer l’énergie dissipée entre \(0\) et <span class="lie">\(t\),</span> et la vérifier par un bilan d’énergie.</li>
+    <li>Pour <span class="lie">\(\alpha=30^{\circ}\),</span> quelle est la plus petite valeur de \(f\) qui permet le roulement sans glissement ? Avec <span class="lie">\(f=0{,}10\),</span> calculer l’accélération de <span class="lie">\(G\).</span> On prend <span class="lie">\(g=9{,}81\ \mathrm{m{\cdot}s^{-2}}\).</span></li>
+  </ol>
+</section>
+
+<!-- ══════════════ CORRIGÉ ══════════════ -->
+<section class="partie colonne">
+  <details class="corrige">
+  <summary>Corrigé<span class="appel"></span><span class="chevron" aria-hidden="true"></span></summary>
+
+  <p>Les inconnues sont le mouvement et l’action du plan. Le théorème de la résultante et le théorème du moment cinétique en \(G\) donnent les équations du mouvement ; il faut leur ajouter soit la condition de roulement, soit la loi du glissement.</p>
+
+  <h2>1. Roulement sans glissement.</h2>
+
+  <p>Le plan exerce au point de contact \(I\) une action <span class="lie">\(-T\,\vec u_x-N\,\vec u_y\),</span> avec \(N\) positif. Le théorème de la résultante, projeté sur \(\vec u_x\) puis sur <span class="lie">\(\vec u_y\),</span> s’écrit</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ m\ddot x=mg\sin\alpha-T\qquad 0=mg\cos\alpha-N \]</div>
+  </div>
+
+  <p>Le poids, appliqué en <span class="lie">\(G\),</span> n’a pas de moment en <span class="lie">\(G\).</span> Avec <span class="lie">\(\overrightarrow{GI}=R\,\vec u_y\),</span> le théorème du moment cinétique donne</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ J\dot\omega=RT \]</div>
+  </div>
+
+  <p>La vitesse du point de la sphère en contact avec le plan est <span class="lie">\(\left(\dot x-R\omega\right)\vec u_x\).</span> Le roulement sans glissement impose <span class="lie">\(\dot x=R\omega\),</span> donc <span class="lie">\(\ddot x=R\dot\omega\).</span> L’équation du moment donne alors <span class="lie">\(T=\tfrac25 m\ddot x\),</span> que l’on reporte dans la première équation :</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \ddot x=\frac57\,g\sin\alpha \]</div>
+  </div>
+  </div>
+
+  <p>puis</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ T=\frac27\,mg\sin\alpha\qquad N=mg\cos\alpha \]</div>
+  </div>
+  </div>
+
+  <p>La loi du frottement exige <span class="lie">\(T\le fN\),</span> soit</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \tan\alpha\le\frac{7f}{2} \]</div>
+  </div>
+  </div>
+
+  <p>Enfin, \(\dot\omega=\ddot x/R\) et \(\omega\left(0\right)=0\) donnent <span class="lie">\(\omega=5g\sin\alpha\,t/\left(7R\right)\).</span></p>
+
+  <h2>2. Méthode énergétique.</h2>
+
+  <p>Le point de contact ayant une vitesse nulle, l’action du plan ne travaille pas : l’énergie mécanique se conserve. L’énergie cinétique est la somme de celle du centre de masse et de celle de la rotation autour de <span class="lie">\(G\) :</span></p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ E_{\text{c}}=\tfrac12 m\dot x^{2}+\tfrac12 J\omega^{2} \]</div>
+  </div>
+
+  <p>soit, avec <span class="lie">\(\dot x=R\omega\),</span></p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ E_{\text{c}}=\tfrac{7}{10}\,mR^{2}\omega^{2} \]</div>
+  </div>
+
+  <p>La conservation s’écrit <span class="lie">\(E_{\text{c}}-mgx\sin\alpha=0\).</span> En dérivant, avec <span class="lie">\(\dot x=R\omega\),</span></p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \tfrac75\,mR^{2}\omega\,\dot\omega=mgR\,\omega\sin\alpha \]</div>
+  </div>
+
+  <p>On simplifie par \(\omega\) et on intègre :</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \omega\left(t\right)=\frac{5g\sin\alpha}{7R}\,t \]</div>
+  </div>
+  </div>
+
+  <h2>3. Régime glissant.</h2>
+
+  <p>Pour <span class="lie">\(\tan\alpha\gt 7f/2\),</span> la sphère glisse. Le frottement s’oppose au glissement ; en supposant la vitesse de glissement dirigée vers le bas de la pente, <span class="lie">\(T=fN=fmg\cos\alpha\).</span> Les deux équations du mouvement sont alors découplées :</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \ddot x=g\left(\sin\alpha-f\cos\alpha\right)\qquad\dot\omega=\frac{5fg\cos\alpha}{2R} \]</div>
+  </div>
+
+  <p>d’où</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ x=\tfrac12 g\left(\sin\alpha-f\cos\alpha\right)t^{2} \]</div>
+  </div>
+  </div>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \omega=\frac{5fg\cos\alpha}{2R}\,t \]</div>
+  </div>
+  </div>
+
+  <p>La vitesse de glissement vaut</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ v_{\text{g}}=\dot x-R\omega=g\left(\sin\alpha-\tfrac72 f\cos\alpha\right)t \]</div>
+  </div>
+  </div>
+
+  <p>Elle est positive, ce qui justifie le sens choisi pour le frottement.</p>
+
+  <h2>4. Énergie dissipée.</h2>
+
+  <p>La puissance du frottement de glissement est <span class="lie">\(-T\,v_{\text{g}}\).</span> En intégrant sa valeur absolue de \(0\) à <span class="lie">\(t\),</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ Q=\tfrac12 fmg^{2}\cos\alpha\left(\sin\alpha-\tfrac72 f\cos\alpha\right)t^{2} \]</div>
+  </div>
+  </div>
+
+  <p>Le bilan consiste à calculer la différence entre l’énergie potentielle perdue, <span class="lie">\(mgx\sin\alpha\),</span> et l’énergie cinétique acquise, <span class="lie">\(\tfrac12 m\dot x^{2}+\tfrac12 J\omega^{2}\).</span> Avec \(s=\sin\alpha\) et <span class="lie">\(c=\cos\alpha\),</span> cette différence vaut</p>
+
+  <div class="eq">
+    <div class="eq-corps">\[ \tfrac12 mg^{2}t^{2}\left[s\left(s-fc\right)-\left(s-fc\right)^{2}-\tfrac52 f^{2}c^{2}\right] \]</div>
+  </div>
+
+  <p>Le crochet se réduit à <span class="lie">\(fc\left(s-\tfrac72 fc\right)\) :</span> on retrouve <span class="lie">\(Q\).</span></p>
+
+  <h2>5. Application numérique.</h2>
+
+  <p>La condition \(\tan\alpha\le 7f/2\) s’écrit <span class="lie">\(f\ge 2\tan\alpha/7\) :</span></p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ f_{\text{min}}=0{,}165 \]</div>
+  </div>
+  </div>
+
+  <p>Avec <span class="lie">\(f=0{,}10\),</span> la sphère glisse et</p>
+
+  <div class="encadre">
+  <div class="eq">
+    <div class="eq-corps">\[ \ddot x=g\left(\sin\alpha-f\cos\alpha\right)=4{,}1\ \mathrm{m{\cdot}s^{-2}} \]</div>
+  </div>
+  </div>
+
+  <p>contre \(3{,}5\ \mathrm{m{\cdot}s^{-2}}\) si elle pouvait rouler sans glisser, et \(4{,}9\ \mathrm{m{\cdot}s^{-2}}\) pour un glissement sans frottement.</p>
+
+  </details>
+
+  <nav class="suite" aria-label="Navigation entre exercices">
+    <a href="m9_22.html">← M9.22<span class="titre-exo"> Attache accélérée</span></a>
+    <a href="m9_30.html">M9.30<span class="titre-exo"> Le rotor</span> →</a>
+  </nav>
+</section>
+
+<footer class="pied">
+  <div class="colonne">
+    Hubert de Haan · www.kholaweb.com ·
+    <a href="../../../index.htm">Accueil</a> ·
+    <a href="../../../index.htm#kholor">Kholor</a> ·
+    <a href="mailto:kholaweb@free.fr">Contact</a>
+  </div>
+</footer>
+
+<script src="../../../scripts/protection.js"></script>
+
+</body>
+</html>

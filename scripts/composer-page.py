@@ -233,7 +233,10 @@ def cible(voisin, discipline, chapitre):
 
 
 # titres abrégés de la navigation, quand le titre entier ne tient pas sur la ligne
-TITRES_COURTS = {'E2.2': 'Réseau équivalent', 'E3.1': 'Charge sans perte', 'E3.5': 'Oscillation amortie', 'E4.2': 'Accord d’une station', 'EM11.1': 'Onde entre deux plans', 'EM11.2': 'Onde stationnaire', 'EM11.3': 'Réflexion métallique',
+TITRES_COURTS = {'M2.13': 'Ballon-sonde', 'M2.16': 'Palet et tapis', 'M3.17': 'Cercle tournant', 'M3.19': 'Cohésion d’un solide',
+                 'M4.12': 'Frottement enregistré', 'M5.9': 'Holweck-Lejay', 'M6.10': 'Cavendish', 'M7.14': 'Moteur ionique',
+                 'M7.15': 'Vers Mars', 'M9.30': 'Le rotor',
+                 'E2.2': 'Réseau équivalent', 'E3.1': 'Charge sans perte', 'E3.5': 'Oscillation amortie', 'E4.2': 'Accord d’une station', 'EM11.1': 'Onde entre deux plans', 'EM11.2': 'Onde stationnaire', 'EM11.3': 'Réflexion métallique',
                  'EM11.4': 'Modes TM', 'EM11.6': 'Ondes et plasma', 'EM11.7': 'Dispersion plasma',
                  'EM8.1': 'Champ d’une spire', 'EM10.1': 'Cadre et fil infini', 'EM10.2': 'Aimant et bobine',
                  'EM10.3': 'Aimant suspendu', 'EM10.4': 'Spires coulissantes', 'EM10.5': 'Aimant retourné',
