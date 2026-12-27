@@ -19,15 +19,40 @@ def dates(a, b, n=40):
     return [a + (b - a) * (k + .5) / n for k in range(n)]
 
 
-# E3.1
-R, C, E, T = 2.0, .5, 3.0, 1.4
+# E3.1 (réécrit) : échelon, paliers, rampe
+R, C, E = 2.0, .5, 3.0
 tau = R * C
-s = transitoire([('E', 'e', 'p', '0', lambda t: E if t <= T else 0.0), ('R', 'r', 'p', 'a', R),
-                 ('C', 'c', 'a', '0', C, 0.0)], 5.0)
-u = lambda t: E * (1 - exp(-t / tau)) if t <= T else E * (exp(T / tau) - 1) * exp(-t / tau)
-i = lambda t: E / R * exp(-t / tau) if t <= T else -E / R * (exp(T / tau) - 1) * exp(-t / tau)
-courbe('E3.1 u', lambda t: s(t)[0]['a'], u, dates(0, 5), E)
-courbe('E3.1 i', lambda t: s(t)[1]['c'], i, dates(0.01, 5), E / R)
+
+
+def _charge(e, fin, n=40000):
+    u, W, t, h = 0.0, 0.0, 0.0, fin / n
+    for _ in range(n):
+        f = lambda t_, u_: (e(t_) - u_) / tau
+        k1 = f(t, u); k2 = f(t + h / 2, u + h * k1 / 2); k3 = f(t + h / 2, u + h * k2 / 2); k4 = f(t + h, u + h * k3)
+        um = u + h * (k1 + k2) / 4 + h * h * (k1 - k2) / 16
+        um = u + h / 2 * (k1 + k2) / 2
+        W += R * (C * (e(t + h / 2) - um) / tau) ** 2 * h
+        u += h * (k1 + 2 * k2 + 2 * k3 + k4) / 6; t += h
+    return u, W
+
+
+vrai('E3.1 échelon', abs(_charge(un(E), 30 * tau)[1] - C * E * E / 2) < 1e-4)
+for T in (.3 * tau, 2 * tau):
+    a = exp(-T / tau)
+    W = _charge(lambda t: E / 2 if t < T else E, T + 30 * tau)[1]
+    vrai('E3.1 deux paliers T=%g' % T, abs(W - C * E * E * (1 + a) / 4) < 2e-3 * C * E * E)
+    u = _charge(lambda t: E / 2 if t < T else E, T + 1.0)[0]
+    vrai('E3.1 u après T=%g' % T, abs(u - (E - E / 2 * (1 + a) * exp(-1.0 / tau))) < 2e-3 * E)
+vrai('E3.1 quatre paliers', abs(_charge(lambda t: E * min(4, 1 + int(t / (20 * tau))) / 4, 100 * tau, 100000)[1] - C * E * E / 8) < 2e-3 * C * E * E)
+for T0 in (.05 * tau, tau, 10 * tau):
+    b = exp(-T0 / tau)
+    W = _charge(lambda t: E * min(t / T0, 1.0), T0 + 30 * tau)[1]
+    vrai('E3.1 rampe T0=%g' % T0, abs(W - C * E * E * tau / T0 * (1 - tau / T0 * (1 - b))) < 2e-3 * C * E * E)
+    u = _charge(lambda t: E * min(t / T0, 1.0), T0)[0]
+    vrai('E3.1 u rampe T0=%g' % T0, abs(u - E / T0 * (T0 - tau * (1 - b))) < 1e-3 * E)
+_b = exp(-10)
+vrai('E3.1 AN', abs(1e-7 * 25 / 2 - 1.25e-6) < 1e-12 and abs(1e-7 * 25 / 4 - .625e-6) < 1e-12
+     and round(1e-7 * 25 * .1 * (1 - .1 * (1 - _b)) * 1e6, 3) == .225)
 
 # E3.2
 R, L, C, q0 = .3, 1.3, .7, 2.0
@@ -63,14 +88,34 @@ tm = log((3 + sqrt(5)) / (3 - sqrt(5))) / sqrt(5)
 vrai('E3.4 tm', abs(tm - 0.8608) < 1e-3 and v(tm) >= max(v(tm - .02), v(tm + .02)), str(tm))
 vrai('E3.4 v max', abs(v(tm) - 0.825) < 2e-3, str(v(tm)))
 
-# E3.5  (L/R = RC = tau)
-R, tau, E = 2.0, .8, 5.0
+# E3.5 (réécrit) : L en série, R et C en parallèle
+R, E = 2.0, 5.0
+for L, C in ((1.6, .4), (.2, .4), (20.0, .4)):
+    t1, t2 = L / R, R * C
+    s = transitoire([('E', 'e', 'p', '0', un(E)), ('L', 'l', 'p', 'm', L, 0.0), ('R', 'r1', 'm', 'b', R),
+                     ('C', 'c', 'b', '0', C, 0.0), ('R', 'r2', 'b', '0', R)], 8.0)
+    u = lambda t: s(t)[0]['b']
+    h = 2e-2
+    for t in (1.0, 2.5, 5.0):
+        d1 = (u(t + h) - u(t - h)) / (2 * h); d2 = (u(t + h) - 2 * u(t) + u(t - h)) / h ** 2
+        vrai('E3.5 équation L=%g t=%g' % (L, t), abs(t1 * t2 * d2 + (t1 + t2) * d1 + 2 * u(t) - E) < 2e-2 * E)
+tau = .8
 L, C = R * tau, tau / R
 s = transitoire([('E', 'e', 'p', '0', un(E)), ('L', 'l', 'p', 'm', L, 0.0), ('R', 'r1', 'm', 'b', R),
-                 ('C', 'c', 'b', '0', C, 0.0), ('R', 'r2', 'b', '0', R)], 6.0)
-i = lambda t: E / (2 * R) * (1 + exp(-t / tau) * (sin(t / tau) - cos(t / tau)))
-courbe('E3.5 i', lambda t: s(t)[1]['l'], i, dates(0, 6), E / R)
-vrai('E3.5 maximum', i(pi * tau / 2) > max(i(pi * tau / 2 - .05), i(pi * tau / 2 + .05)))
+                 ('C', 'c', 'b', '0', C, 0.0), ('R', 'r2', 'b', '0', R)], 8.0)
+u = lambda t: E / 2 * (1 - exp(-t / tau) * (cos(t / tau) + sin(t / tau)))
+i = lambda t: E / (2 * R) * (1 - exp(-t / tau) * (cos(t / tau) - sin(t / tau)))
+courbe('E3.5 u', lambda t: s(t)[0]['b'], u, dates(0, 8), E)
+courbe('E3.5 i', lambda t: s(t)[1]['l'], i, dates(0, 8), E / R)
+vrai('E3.5 première arrivée', abs(u(3 * pi / 4 * tau) - E / 2) < 1e-9 and all(u(k * .01) < E / 2 for k in range(1, int(235 * tau))))
+vrai('E3.5 maximum u', abs(u(pi * tau) - E / 2 * (1 + exp(-pi))) < 1e-9 and u(pi * tau) > max(u(pi * tau - .05), u(pi * tau + .05)))
+vrai('E3.5 maximum i', abs(i(pi * tau / 2) - E / (2 * R) * (1 + exp(-pi / 2))) < 1e-9 and i(pi * tau / 2) > max(i(pi * tau / 2 - .05), i(pi * tau / 2 + .05)))
+q = lambda x: sqrt(2 * x) / (x + 1)
+vrai('E3.5 Q maximal', abs(q(1) - 1 / sqrt(2)) < 1e-12 and max(q(k / 100) for k in range(1, 2000)) <= q(1) + 1e-12)
+vrai('E3.5 apériodique', abs(q(3 - 2 * sqrt(2)) - .5) < 1e-12 and abs(q(3 + 2 * sqrt(2)) - .5) < 1e-12)
+vrai('E3.5 AN', abs(1e3 ** 2 * 1e-7 - .1) < 1e-12 and round(3 * pi / 4 * 100) == 236 and round(pi * 100) == 314
+     and round(2.5 * (1 + exp(-pi)), 2) == 2.61 and round(2.5 * (1 + exp(-pi / 2)), 1) == 3.0 and round(pi / 2 * 100) == 157
+     and round((3 - 2 * sqrt(2)) * 100) == 17 and round((3 + 2 * sqrt(2)) * .1, 2) == .58 and round(100 * exp(-pi / 2)) == 21)
 
 # E3.6 (réécrit) : établissement du courant dans un électroaimant
 def _e3_6():

@@ -1,68 +1,104 @@
 @meta
-titre: Circuit RC série soumis à une tension carrée
-chapeau: Un créneau de tension charge un condensateur puis le laisse se décharger. La tension aux bornes du condensateur reste continue, mais l'intensité change brusquement de signe.
-description: E3.1 Réponse d'un circuit RC série à un créneau de tension : équation différentielle, u(t), i(t) et courbes.
-motscles: circuit RC, régime transitoire, créneau, charge, décharge, constante de temps, exercice corrigé, CPGE, kholaweb
+titre: Charger un condensateur sans gaspiller
+chapeau: Charger un condensateur par un échelon de tension, à travers une résistance, dissipe autant d’énergie qu’on en stocke, quelle que soit la résistance. En montant la tension par paliers, ou progressivement, on réduit cette perte.
+description: E3.1 Charge d’un condensateur par un échelon, par paliers ou par une rampe de tension : énergie dissipée dans la résistance.
+motscles: circuit RC, bilan d’énergie, effet Joule, rampe de tension, constante de temps, exercice corrigé, CPGE, kholaweb
 marge: non
 
 @enonce
 
-Un circuit RC série est alimenté par une source de tension qui délivre la tension \(e\left(t\right)\) représentée ci-dessous : \(e=E\) pendant la durée \(T\), puis \(e=0\). Le condensateur est initialement déchargé, \(u\left(0\right)=0\). On note \(\tau=RC\) la constante de temps du circuit.
+Un condensateur de capacité \(C\), initialement déchargé, est relié à travers une résistance \(R\) à une source de tension dont on pilote la force électromotrice \(e(t)\). On note \(u\) la tension aux bornes du condensateur, \(i\) l’intensité et \(\tau=RC\). Dans tout l’exercice, la tension finale de la source vaut \(E\).
 
-@fig E3_1_enon_img1.svg | La source e(t), la résistance R parcourue par i et le condensateur C aux bornes duquel se mesure u(t). Le graphe de e(t) vaut E de 0 à T puis 0.
+@fig E3_1_enon_img1.svg | La source e(t), la résistance R et le condensateur C ; trois commandes possibles : un échelon, deux paliers, une rampe.
 
-@q Déterminer l'équation différentielle vérifiée par \(u\).
+@q La source impose \(e=E\) pour \(t\gt 0\). Déterminer \(u(t)\) et \(i(t)\), puis l’énergie fournie par la source, l’énergie stockée et l’énergie \(W\) dissipée dans la résistance au cours de la charge complète. Comment \(W\) dépend-elle de \(R\) ?
 
-@q Déterminer la loi \(u\left(t\right)\) pour tout \(t\gt 0\).
+@q La source impose maintenant \(e=E/2\) pour \(0\lt t\lt T\), puis \(e=E\) pour \(t\gt T\). Déterminer \(u(t)\).
 
-@q En déduire la loi \(i\left(t\right)\).
+@q Exprimer l’énergie \(W\) dissipée au total en fonction de \(C\), \(E\) et \(a=e^{-T/\tau}\). Examiner les cas \(T\ll\tau\) et \(T\gg\tau\).
+
+@q On monte la tension en \(N\) paliers égaux, chacun durant beaucoup plus longtemps que \(\tau\). Que vaut \(W\) ?
+
+@q On remplace les paliers par une rampe : \(e=Et/T_{\mathrm{o}}\) pour \(0\le t\le T_{\mathrm{o}}\), puis \(e=E\). Déterminer \(u(t)\) pendant la rampe.
+
+@q Calculer l’énergie totale dissipée avec la rampe. Que devient-elle quand \(T_{\mathrm{o}}\ll\tau\), puis quand \(T_{\mathrm{o}}\gg\tau\) ?
+
+@q Application numérique : \(R=1{,}0\) kΩ, \(C=100\) nF et \(E=5{,}0\) V. Calculer \(W\) pour l’échelon, pour deux paliers longs et pour une rampe de durée \(T_{\mathrm{o}}=10\,\tau\).
 
 @corrige
 
-La tension d'entrée est constante sur chacun des deux intervalles \(0\lt t\lt T\) et \(t\gt T\) : on résout l'équation différentielle sur chacun d'eux, puis on raccorde les deux solutions à la date \(T\) en utilisant la continuité de la tension aux bornes du condensateur.
+La tension du condensateur est continue : à chaque changement de \(e\), la valeur qu’elle vient d’atteindre sert de condition initiale. L’énergie dissipée s’obtient en intégrant \(Ri^{2}\).
 
-@h2 1. Équation différentielle.
+@h2 1. Un seul échelon.
 
-La loi des mailles s'écrit
+La loi des mailles, \(e=Ri+u\) avec \(i=C\,\mathrm{d}u/\mathrm{d}t\), s’écrit \(\tau\dot u+u=E\). Avec \(u(0)=0\), on obtient
 
-@eq e=R\,i+u
+@res(1) \begin{gathered}u=E\left(1-e^{-t/\tau}\right) \\[6pt] i=\frac{E}{R}\,e^{-t/\tau}\end{gathered}
 
-et l'intensité du courant de charge du condensateur est
+La source fournit \(\displaystyle\int_0^{\infty}Ei\,\mathrm{d}t=CE^{2}\), le condensateur stocke \(\tfrac12 CE^{2}\), et la résistance dissipe la différence, que l’on retrouve en intégrant \(Ri^{2}\) :
 
-@eq i=C\,\frac{du}{dt}
+@res(2) W=\frac{1}{2}\,CE^{2}
 
-On obtient
+Cette énergie ne dépend pas de \(R\) : une résistance plus faible augmente le courant mais raccourcit la charge.
 
-@res(1) \frac{du}{dt}+\frac{u}{\tau}=\frac{e}{\tau}
+@h2 2. Deux paliers.
 
-@h2 2. Loi \(u\left(t\right)\).
+Pour \(0\le t\le T\), on a \(u=\dfrac{E}{2}\left(1-e^{-t/\tau}\right)\). À la date \(T\), \(u(T)=E(1-a)/2\), avec \(a=e^{-T/\tau}\). Ensuite, \(u\) tend vers \(E\) à partir de cette valeur :
 
-Pour \(0\lt t\lt T\), la solution est la somme d'une solution particulière, \(u=E\), et de la solution générale de l'équation sans second membre :
+@res(3) u=E-\frac{E}{2}\left(1+a\right)e^{-(t-T)/\tau}
 
-@eq u=E+A\,e^{-t/\tau}
+@fig E3_1_cor_img1.svg | Tension aux bornes du condensateur pour les deux paliers et pour la rampe, comparée à la commande e de la source.
 
-La condition \(u\left(0\right)=0\) donne \(A=-E\), d'où
+@h2 3. Énergie dissipée avec deux paliers.
 
-@res(2) u=E\left(1-e^{-t/\tau}\right)
+Pendant le premier palier, \(i=\dfrac{E}{2R}\,e^{-t/\tau}\), donc
 
-Pour \(t\gt T\), le second membre est nul et \(u=B\,e^{-t/\tau}\). La continuité de \(u\) à la date \(T\) s'écrit
+@eq W_1=\int_0^{T}Ri^{2}\,\mathrm{d}t=\frac{CE^{2}}{8}\left(1-a^{2}\right)
 
-@eq B\,e^{-T/\tau}=E\left(1-e^{-T/\tau}\right)
+Pendant le second, l’intensité part de \(E(1+a)/2R\) et décroît avec la même constante de temps :
 
-soit
+@eq W_2=\frac{CE^{2}}{8}\left(1+a\right)^{2}
 
-@res(3) u=E\left(1-e^{-T/\tau}\right)e^{-\left(t-T\right)/\tau}
+La somme se simplifie :
 
-@fig E3_1_cor_img1.svg | À gauche, u(t) croît vers E jusqu'à la date T puis décroît vers zéro. À droite, i(t) décroît à partir de E sur R, saute à une valeur négative à la date T, puis remonte vers zéro.
+@res(4) W=\frac{CE^{2}}{4}\left(1+a\right)
 
-@h2 3. Loi \(i\left(t\right)\).
+Si \(T\ll\tau\), \(a\) tend vers 1 et l’on retrouve \(CE^{2}/2\) : le premier palier n’a pas eu le temps d’agir. Si \(T\gg\tau\), \(a\) tend vers 0 et la perte est divisée par deux.
 
-La loi des mailles donne \(i=\left(e-u\right)/R\). Pour \(0\lt t\lt T\), il vient
+@h2 4. Montée en N paliers.
 
-@res(4) i=\frac{E}{R}\,e^{-t/\tau}
+À chaque palier, le condensateur part de l’équilibre et \(e\) augmente de \(E/N\) : l’intensité est celle de la question 1 avec \(E/N\) à la place de \(E\), et la dissipation vaut \(C(E/N)^{2}/2\). Pour les \(N\) paliers,
 
-et, pour \(t\gt T\),
+@res(5) W_N=\frac{CE^{2}}{2N}
 
-@res(5) i=-\frac{E}{R}\left(1-e^{-T/\tau}\right)e^{-\left(t-T\right)/\tau}
+@h2 5. Rampe de tension.
 
-À la date \(T\), l'intensité varie brusquement de \(-E/R\) : la tension d'entrée saute de \(E\) à zéro, alors que celle du condensateur, qui ne peut pas sauter tant que l'intensité reste finie, garde sa valeur.
+L’équation \(\tau\dot u+u=Et/T_{\mathrm{o}}\) admet la solution particulière \(E(t-\tau)/T_{\mathrm{o}}\). Avec \(u(0)=0\),
+
+@res(6) u=\frac{E}{T_{\mathrm{o}}}\left[t-\tau\left(1-e^{-t/\tau}\right)\right]
+
+Lorsque \(t\gg\tau\), la tension suit la commande avec un retard \(\tau\).
+
+@h2 6. Énergie dissipée avec la rampe.
+
+Pendant la rampe, \(i=C\dot u=\dfrac{CE}{T_{\mathrm{o}}}\left(1-e^{-t/\tau}\right)\). On note \(b=e^{-T_{\mathrm{o}}/\tau}\). L’intégration de \(Ri^{2}\) de 0 à \(T_{\mathrm{o}}\) donne
+
+@eq W_1=\frac{CE^{2}\tau}{T_{\mathrm{o}}^{2}}\left[T_{\mathrm{o}}-2\tau(1-b)+\frac{\tau}{2}\left(1-b^{2}\right)\right]
+
+À la fin de la rampe, la tension du condensateur est inférieure à \(E\) de \(E-u(T_{\mathrm{o}})=E\tau(1-b)/T_{\mathrm{o}}\). La fin de la charge est celle de la question 1 avec cet écart à la place de \(E\) ; elle dissipe donc
+
+@eq W_2=\frac{C}{2}\left[\frac{E\tau}{T_{\mathrm{o}}}\left(1-b\right)\right]^{2}
+
+En additionnant,
+
+@res(7) W=CE^{2}\,\frac{\tau}{T_{\mathrm{o}}}\left[1-\frac{\tau}{T_{\mathrm{o}}}\left(1-b\right)\right]
+
+Pour \(T_{\mathrm{o}}\ll\tau\), on pose \(x=T_{\mathrm{o}}/\tau\) : \(1-b\simeq x-x^{2}/2\), et \(W\) tend vers \(CE^{2}/2\), valeur de l’échelon. Pour \(T_{\mathrm{o}}\gg\tau\),
+
+@res(8) W\simeq CE^{2}\,\frac{\tau}{T_{\mathrm{o}}}
+
+La perte peut être rendue aussi petite qu’on veut, au prix d’une charge lente.
+
+@h2 7. Application numérique.
+
+On a \(\tau=100\) µs. L’échelon dissipe \(W=1{,}25\) µJ et les deux paliers longs \(0{,}63\) µJ. La rampe de durée \(1{,}0\) ms ne dissipe que \(0{,}23\) µJ, soit 18 % de la valeur de l’échelon.

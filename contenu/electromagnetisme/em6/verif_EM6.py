@@ -84,4 +84,18 @@ m = 20000
 B = sum(spire(z1 + (k + .5) * (z2 - z1) / m - zm) for k in range(m)) * n * (z2 - z1) / m
 c = lambda zf: (zf - zm) / sqrt((zf - zm) ** 2 + 2 * a * a)
 v('8 solénoïde', B, 2 * mu * n / pi * (atan(c(z2)) - atan(c(z1))))
+# EM6.4 (fil replié en V)
+def _v(al, x, d=1.0):
+    ray = [0, .25, .5, 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024]
+    bas = [(s * cos(al), -s * sin(al), 0.0) for s in reversed(ray)]
+    haut = [(s * cos(al), s * sin(al), 0.0) for s in ray[1:]]
+    return champ(bas + haut, (x * d, 0.0, 0.0))[2]
+
+
+for al in (0.3, pi / 4, pi / 2):
+    v('4 extérieur %g' % al, _v(al, -1), 2 * __import__('math').tan(al / 2), 2e-3)
+    v('4 intérieur %g' % al, _v(al, 1), -2 / __import__('math').tan(al / 2), 2e-3)
+v('4 AN', 2e-7 * 10 / .05 * __import__('math').tan(pi / 8), 1.66e-5, 5e-3)
+v('4 périodes', 1 / sqrt(__import__('math').tan(pi / 8)), 1.554, 1e-3)
+
 print('%d vérifications réussies, %d en échec' % (ok, ko))

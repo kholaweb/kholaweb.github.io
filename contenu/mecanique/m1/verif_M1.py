@@ -44,11 +44,23 @@ r_, q_ = sp.Matrix([cos(th), sin(th), 0]), sp.Matrix([-sin(th), cos(th), 0])
 acc = sp.Matrix([D(x, t, 2), D(y, t, 2), D(z, t, 2)])
 att = -a * D(th, t) ** 2 * r_ + a * D(th, t, 2) * q_ - a * D(th, t, 2) * sp.Matrix([0, 0, 1])
 vrai('M1.2 a', sp.simplify(acc - att) == sp.zeros(3, 1))
-# M1.3
+# M1.3 (limaçon : vitesse, accélération, courbure)
 r = b - c * cos(q)
 for nom, e, f in zip(('vr', 'vq', 'ar', 'aq'), polaire(r, q),
                      (c * w * sin(q), w * r, w ** 2 * (2 * c * cos(q) - b), 2 * c * w ** 2 * sin(q))):
     nul('M1.3 ' + nom, e - f)
+_u = sp.Symbol('u', real=True)
+_x, _y = (b - c * cos(_u)) * cos(_u), (b - c * cos(_u)) * sin(_u)
+_det = D(_x, _u) * D(_y, _u, 2) - D(_y, _u) * D(_x, _u, 2)
+_v2 = D(_x, _u) ** 2 + D(_y, _u) ** 2
+_val = {b: 3.0, c: 2.0}
+vrai('M1.3 v2', max(abs(float((_v2 - (b * b + c * c - 2 * b * c * cos(_u))).subs(_val).subs(_u, k / 3))) for k in range(19)) < 1e-9)
+vrai('M1.3 déterminant', max(abs(float((_det - (b * b + 2 * c * c - 3 * b * c * cos(_u))).subs(_val).subs(_u, k / 3))) for k in range(19)) < 1e-9)
+_rho = lambda u: float((_v2 ** 1.5 / sp.Abs(_det)).subs(_val).subs(_u, u))
+_thI = sp.acos(sp.Rational(17, 18))
+vrai('M1.3 AN', abs(_rho(0) - 1.0) < 1e-9 and round(_rho(sp.pi), 1) == 3.6 and round(float(_thI) * 180 / 3.141592653589793) == 19
+     and abs(float(_det.subs(_val).subs(_u, _thI))) < 1e-9)
+
 # M1.4
 x, y = l * (q - sin(q)), l * (1 - cos(q))
 vx, vy, ax, ay = cart(x, y)

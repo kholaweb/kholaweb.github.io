@@ -57,7 +57,18 @@ for w in (200.0, 1000.0, 3000.0):
 w0 = 1 / math.sqrt(L * C)
 V, _ = resoudre([('P', 'A', yR(R)), ('A', '0', yL(L, w0)), ('A', '0', yC(C, w0))], [('P', '0', E)])
 proche('E4.2 maximum', abs(V['A']), E)
-
+Q = R * math.sqrt(C / L)
+for w in (w0 * (math.sqrt(1 + 1 / (4 * Q * Q)) - 1 / (2 * Q)), w0 * (math.sqrt(1 + 1 / (4 * Q * Q)) + 1 / (2 * Q))):
+    V, _ = resoudre([('P', 'A', yR(R)), ('A', '0', yL(L, w)), ('A', '0', yC(C, w))], [('P', '0', E)])
+    proche('E4.2 à -3 dB', abs(V['A']), E / math.sqrt(2))
+w1 = (-1 / R + math.sqrt(1 / R ** 2 + 4 * C / L)) / (2 * C); w2 = w1 + 1 / (R * C)
+proche('E4.2 produit', w1 * w2, w0 ** 2)
+proche('E4.2 courants', abs(E * yL(L, w0)), Q * E / R); proche('E4.2 courants C', abs(E * yC(C, w0)), Q * E / R)
+qm = math.sqrt(99) / (1.1 - 1 / 1.1)
+proche('E4.2 sélectivité', 1 / math.sqrt(1 + (qm * (1.1 - 1 / 1.1)) ** 2), 0.1)
+Ca = 1 / ((2 * math.pi * 1e6) ** 2 * 200e-6); Qa = 1e5 * math.sqrt(Ca / 200e-6)
+vrai('E4.2 AN', round(Ca * 1e12) == 127 and round(Qa) == 80 and round(1e3 / Qa, 1) == 12.6 and round(qm) == 52
+     and round(math.sqrt(1 + (Qa * (1.1 - 1 / 1.1)) ** 2)) == 15)
 
 # E4.3
 def courant43(R1, R2, L, C, w):

@@ -260,20 +260,66 @@ d.fil((-.9, -p / 2), (.9, -p / 2)); d.texte(-1.6, -p / 2 + 1.1, 'H', 'end')
 d.fil((p, -.9), (p, .9)); d.texte(p, 3.8, '`2`H')
 d.save('M2_8_cor_img1', F)
 
-# M2.9 : anneau sur un cercle avec ressort
+# M2.9 (réécrit) : anneau sur un cercle, fil passant au sommet et contrepoids
 d = Dessin()
-R, th = 22.0, .72
+R, th = 22.0, 1.15
 cercle(d, (0, 0), R)
-d.fleche(pt(-R - 6, 0), pt(R + 12, 0)); d.texte(R + 13, 3, 'x', 'start')
-d.fleche(pt(0, -R - 5), pt(0, R + 10)); d.texte(1.4, -R - 8, 'z', 'start')
-A, M = (-R, 0), (R * cos(th), R * sin(th))
-ressort(d, A, M)
-ligne(d, (0, 0), M, True)
-d.texte(-R - 1.6, 4.4, 'A', 'end'); d.texte(R + 1.6, 4.4, 'B', 'start'); d.texte(1.4, 4.4, 'O', 'start')
-disque(d, M); d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
-arc(d, (0, 0), 8, 0, th, 'θ', 2.2)
-pesanteur(d, R + 10, R + 4)
+A9, B9 = (0, -R), (0, R)
+M = (R * sin(th), -R * cos(th))
+ligne(d, (0, 0), A9, True); ligne(d, (0, 0), M, True)
+ligne(d, M, B9); ligne(d, B9, (0, 8.5))
+rect(d, -2.6, 3.5, 2.6, 8.5)
+disque(d, B9, 1.0)
+d.texte(0, -R - 2.6, 'B')
+d.texte(0, R + 4.6, 'A')
+d.texte(-1.8, 1.4, 'O', 'end')
+d.texte(-4.0, -4.6, "m'", 'end')
+disque(d, M); d.texte(M[0] + 2.4, -M[1] + 1.4, 'M', 'start')
+arc(d, (0, 0), 8, -PI / 2, -PI / 2 + th, 'θ', 2.6)
+pesanteur(d, R + 8, 14)
 d.save('M2_9_enon_img1', F)
+
+d = Dessin()
+R, th = 26.0, 1.25
+cercle(d, (0, 0), R)
+B9 = (0, R)
+M = (R * sin(th), -R * cos(th))
+ligne(d, (0, 0), B9, True); ligne(d, (0, 0), M, True); ligne(d, M, B9, True)
+d.point(pt(0, 0), 'O', 'g', 1.2)
+disque(d, B9, 1.0); d.texte(0, -R - 2.6, 'B')
+ur = (sin(th), -cos(th)); et = (cos(th), sin(th))
+dB = (B9[0] - M[0], B9[1] - M[1]); nB = sqrt(dB[0]**2 + dB[1]**2)
+vecteur(d, M, (15 * dB[0] / nB, 15 * dB[1] / nB), 'T', 'h')
+vecteur(d, M, (0, -18), 'P', 'g')
+vecteur(d, M, (11 * ur[0], 11 * ur[1]), 'N', 'b')
+vecteur(d, M, (9 * et[0], 9 * et[1]), 'u_θ', 'd')
+aMO, aMB = math.atan2(-M[1], -M[0]), math.atan2(dB[1], dB[0])
+if aMB - aMO > PI: aMB -= 2 * PI
+if aMO - aMB > PI: aMB += 2 * PI
+arc(d, M, 7.5, aMO, aMB, None, pointe=False)
+am = (aMO + aMB) / 2
+d.texte(M[0] + 12.0 * cos(am), -(M[1] + 12.0 * sin(am)) + 1.1, 'θ/2', 'middle', kc.ORANGE)
+disque(d, M); d.texte(M[0] - 1.8, -M[1] + 4.6, 'M', 'end')
+d.save('M2_9_cor_img1', F)
+
+d = Dessin()
+R = 24.0
+cercle(d, (0, 0), R)
+ligne(d, (0, -R - 3), (0, R + 3), True)
+t1, t2, t3, te = 5.86, 88.02, 123.56, 106.26
+for a0, a1 in ((-t1, t1), (t2, t3), (-t3, -t2)):
+    pts = [pt(R * sin(math.radians(a0 + (a1 - a0) * k / 60)), -R * cos(math.radians(a0 + (a1 - a0) * k / 60)))
+           for k in range(61)]
+    d.brut(kc.poly(pts, color=kc.ACIER, width=1.3), *pts)
+for s_, nom_, ancre in ((1, 'θ_e', 'start'), (-1, '−θ_e', 'end')):
+    E = (s_ * R * sin(math.radians(te)), -R * cos(math.radians(te)))
+    ligne(d, (0, 0), E, True)
+    disque(d, E, .8)
+    d.texte(E[0] + 3.0 * s_, -E[1] + .4, nom_, ancre)
+disque(d, (0, -R), .8)
+d.point(pt(0, 0), 'O', 'g', 1.2)
+d.texte(1.6, R + 4.4, 'A', 'start'); d.texte(1.6, -R - 2.0, 'B', 'start')
+d.save('M2_9_cor_img2', F)
 
 # M2.11 : bille dans un tube tournant
 d = Dessin()

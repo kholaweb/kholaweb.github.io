@@ -18,32 +18,47 @@ def basculant(d, pivot, vers, nom=None, cote='h', t=.8):
 
 # ------------------------------------------------------------------ E3.1
 d = Dessin()
-d.tension((0, 30), (0, 0), 'e(t)', 'g'); d.res((0, 0), (36, 0), 'R')
-d.courant((0, 0), (10, 0), 'i', 'h'); d.cond((36, 0), (36, 30), 'C', 'g'); d.fil((36, 30), (0, 30))
-d.fil((36, 0), (48, 0)); d.fil((36, 30), (48, 30)); d.fleche((47, 27), (47, 3), 'u(t)', 'd')
-g = d.graphe(80, 22, 34, 18)
-d.axes(g, 1.5, -.15, 1.3, 't', 'e(t)')
-d.courbe(g, lambda x: 1.0, 0, .6); d.courbe(g, lambda x: 0.0, .6, 1.35)
-d.rappel(g, (.6, 1), (.6, 0)); d.repere(g, x=.6, nom='T'); d.repere(g, y=1, nom='E')
+d.tension((0, 28), (0, 0), 'e(t)', 'g'); d.res((0, 0), (36, 0), 'R')
+d.courant((0, 0), (10, 0), 'i', 'h'); d.cond((36, 0), (36, 28), 'C', 'g'); d.fil((36, 28), (0, 28))
+d.fil((36, 0), (48, 0)); d.fil((36, 28), (48, 28)); d.fleche((47, 25), (47, 3), 'u(t)', 'd')
+d.noeud((36, 0)); d.noeud((36, 28))
+for k, (ox, titre) in enumerate(((-18, 'échelon'), (24, 'deux paliers'), (66, 'rampe'))):
+    g = d.graphe(ox, 58, 19, 13)
+    d.axes(g, 1.4, -.12, 1.4, 't', 'e')
+    if k == 0:
+        d.courbe(g, lambda x: 1.0, 0, 1.2)
+    elif k == 1:
+        d.courbe(g, lambda x: .5, 0, .55); d.courbe(g, lambda x: 1.0, .55, 1.2)
+        d.fil(g.P(.55, .5), g.P(.55, 1)); d.rappel(g, (.55, .5), (.55, 0)); d.repere(g, x=.55, nom='T')
+    else:
+        d.courbe(g, lambda x: min(x / .8, 1.0), 0, 1.2)
+        d.rappel(g, (.8, 1), (.8, 0)); d.repere(g, x=.8, nom='T_o')
+    d.rappel(g, (0, 1), (.55, 1)); d.repere(g, y=1, nom='E')
+    d.texte(g.X(.6), g.Y(0) + 9.0, titre)
 d.save('E3_1_enon_img1', F)
 
-tau, T = .4, 1.0
-
-
-def u31(t):
-    return 1 - exp(-t / tau) if t < T else (1 - exp(-T / tau)) * exp(-(t - T) / tau)
-
+T31 = 2.0
+def u_pal(s):
+    return .5 * (1 - exp(-s)) if s < T31 else 1 - .5 * (1 + exp(-T31)) * exp(-(s - T31))
+def u_ram(s):
+    T0 = 5.0
+    if s < T0:
+        return (s - 1 + exp(-s)) / T0
+    return 1 - (1 - exp(-T0)) / T0 * exp(-(s - T0))
 
 d = Dessin()
-g = d.graphe(0, 22, 26, 20)
-d.axes(g, 2.3, -.1, 1.25, 't', 'u(t)')
-d.courbe(g, u31, 0, 2.15)
-d.rappel(g, (0, 1), (T, 1)); d.rappel(g, (T, u31(T - 1e-9)), (T, 0)); d.repere(g, y=1, nom='E'); d.repere(g, x=T, nom='T')
-g = d.graphe(82, 22, 26, 20)
-d.axes(g, 2.3, -1.05, 1.25, 't', 'i(t)')
-d.courbe(g, lambda t: exp(-t / tau), 0, T); d.courbe(g, lambda t: -(exp(T / tau) - 1) * exp(-t / tau), T, 2.15)
-d.rappel(g, (T, exp(-T / tau)), (T, -(1 - exp(-T / tau))))
-d.repere(g, y=1, nom=('E', 'R')); d.repere(g, x=T, nom='T', cote='hd')
+g = d.graphe(0, 30, 13, 24)
+d.axes(g, 5.6, -.08, 1.35, 't')
+d.courbe(g, lambda x: .5, 0, T31); d.courbe(g, lambda x: 1.0, T31, 5.0); d.courbe(g, u_pal, 0, 5.0, couleur=1)
+d.rappel(g, (T31, .5), (T31, 0)); d.repere(g, x=T31, nom='T'); d.repere(g, y=1, nom='E'); d.repere(g, y=.5, nom=('E', '2'))
+d.texte(g.X(2.6), g.Y(1.0) - 2.6, 'deux paliers')
+d.nommer(g, .5, .5, 'e', 0, -1.6); d.nommer(g, 3.2, .66, 'u', 0, 0)
+g = d.graphe(92, 30, 9.4, 24)
+d.axes(g, 7.8, -.08, 1.35, 't')
+d.courbe(g, lambda s: min(s / 5.0, 1.0), 0, 7.2); d.courbe(g, u_ram, 0, 7.2, couleur=1)
+d.rappel(g, (5, 1), (5, 0)); d.repere(g, x=5, nom='T_o'); d.repere(g, y=1, nom='E')
+d.texte(g.X(3.4), g.Y(1.0) - 2.6, 'rampe')
+d.nommer(g, 1.9, .5, 'e', 0, 0); d.nommer(g, 3.4, .36, 'u', 0, 0)
 d.save('E3_1_cor_img1', F)
 
 # ------------------------------------------------------------------ E3.2
@@ -127,20 +142,25 @@ def circuit35(ferme=False):
     d.fil((52, 0), (76, 0)); d.cond((60, 0), (60, 34), 'C', 'g'); d.res((76, 0), (76, 34), 'R', 'g')
     d.fil((0, 34), (76, 34)); d.courant((60, 22), (60, 32), 'i_2', 'd'); d.courant((76, 26), (76, 33), 'i_1', 'd')
     d.noeud((60, 0)); d.noeud((60, 34))
+    d.fil((76, 0), (88, 0)); d.fil((76, 34), (88, 34)); d.fleche((87, 31), (87, 3), 'u(t)', 'd')
+    d.noeud((76, 0)); d.noeud((76, 34))
     return d
 
 
 circuit35().save('E3_5_enon_img1', F)
 
 i35 = lambda x: .5 * (1 + exp(-x) * (sin(x) - cos(x)))
+u35 = lambda x: .5 * (1 - exp(-x) * (cos(x) + sin(x)))
 d = Dessin()
-g = d.graphe(0, 30, 12, 46)
-d.axes(g, 7.0, -.03, .66, 't', 'i(t)')
-d.courbe(g, i35, 0, 6.6)
-d.rappel(g, (0, .5), (6.6, .5)); d.repere(g, y=.5, nom=('E', '2R'))
-d.rappel(g, (math.pi / 2, 0), (math.pi / 2, i35(math.pi / 2))); d.repere(g, x=math.pi / 2, nom=('πτ', '2'))
+g = d.graphe(0, 40, 16, 56)
+d.axes(g, 6.4, -.03, .72, 't/τ')
+d.courbe(g, u35, 0, 6.0); d.courbe(g, i35, 0, 6.0, couleur=1)
+d.rappel(g, (0, .5), (6.0, .5)); d.repere(g, y=.5, nom=('1', '2'))
+for x, f, nom in ((math.pi / 2, i35, ('π', '2')), (math.pi, u35, 'π')):
+    d.rappel(g, (x, 0), (x, f(x))); d.repere(g, x=x, nom=nom)
+d.nommer(g, 1.15, .635, 'Ri/E', 0, 0)
+d.nommer(g, 2.3, .40, 'u/E', 0, 0)
 d.save('E3_5_cor_img1', F)
-
 
 # ------------------------------------------------------------------ E3.6 (réécrit)
 from schemas import COURBES   # noqa: E402

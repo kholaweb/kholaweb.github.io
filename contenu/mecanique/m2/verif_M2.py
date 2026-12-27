@@ -157,18 +157,33 @@ for y in (5.0, 18.0, 33.0):
     u = V * V / (g * y)
     proche('M2.8 enveloppe y=%g' % y, y * u - g * y * y * (1 + u * u) / (2 * V * V), zmax)
     vrai('M2.8 maximum y=%g' % y, all(y * w - g * y * y * (1 + w * w) / (2 * V * V) <= zmax + 1e-9 for w in [i / 50 for i in range(0, 600)]))
-# M2.9
-m_, r_, k = 0.2, 0.5, 3.0
-for th in (0.4, 2.2):
-    MA = (-r_ - r_ * cos(th), -r_ * sin(th))
-    ftheta = k * (MA[0] * -sin(th) + MA[1] * cos(th)) - m_ * g * cos(th)
-    proche('M2.9 projection %g' % th, ftheta / (m_ * r_), k / m_ * sin(th) - g / r_ * cos(th))
-te = math.atan(m_ * g / (k * r_))
-for t_, stable in ((te, False), (te + pi, True)):
-    c = g / r_ * sin(t_) + k / m_ * cos(t_)
-    proche('M2.9 équilibre', g / r_ * cos(t_) - k / m_ * sin(t_), 0, 1e-9)
-    vrai('M2.9 stabilité', (c < 0) == stable)
-proche('M2.9 pulsation', abs(g / r_ * sin(te) + k / m_ * cos(te)), sqrt((g / r_) ** 2 + (k / m_) ** 2))
+# M2.9 (réécrit) : anneau sur un cercle vertical retenu par un contrepoids
+R9, m9, mu9 = .30, .050, 1.2
+def _ep(th):                                         # énergie potentielle, à une constante près
+    return m9 * g * R9 * (1 - cos(th)) + mu9 * m9 * g * 2 * R9 * cos(th / 2)
+def _ec(th, w):
+    return .5 * m9 * R9 ** 2 * w * w * (1 + mu9 * sin(th / 2) ** 2)
+def _acc(th, w):
+    return (g * (mu9 * sin(th / 2) - sin(th)) - mu9 * R9 / 4 * w * w * sin(th)) / (R9 * (1 + mu9 * sin(th / 2) ** 2))
+_th, _w, _h = 1.0, 0.0, 1e-4
+_e0 = _ep(_th) + _ec(_th, _w)
+for _k in range(20000):
+    _th, _w = rk4(lambda t, y: [y[1], _acc(y[0], y[1])], [_th, _w], _h, 1)
+proche('M2.9 énergie conservée', _ep(_th) + _ec(_th, _w), _e0, 1e-7)
+_te = 2 * math.acos(mu9 / 2)
+for _t in (0.0, _te, -_te):
+    proche('M2.9 équilibre %g' % _t, _acc(_t, 0), 0, 1e-9)
+vrai('M2.9 stabilité en 0', _acc(1e-4, 0) < 0)
+vrai('M2.9 instabilité en theta_e', _acc(_te + 1e-4, 0) > 0)
+proche('M2.9 période', 2 * pi * sqrt(-1e-6 / _acc(1e-6, 0)), 2 * pi * sqrt(2 * R9 / (g * (2 - mu9))), 1e-5)
+_s = sin(_te / 2)
+proche('M2.9 temps', sqrt(1e-6 / _acc(_te + 1e-6, 0)) if _acc(_te + 1e-6, 0) > 0 else 0, sqrt(R9 * (1 + mu9 * _s * _s) / (g * _s * _s)), 1e-4)
+_ok = lambda th: abs(sin(th) - mu9 * sin(th / 2)) <= .20 * abs(mu9 * cos(th / 2) - cos(th)) + 1e-12
+_bornes = [k / 100 for k in range(0, 18001) if k and _ok(math.radians(k / 100)) != _ok(math.radians((k - 1) / 100))]
+vrai('M2.9 arcs de repos', len(_bornes) == 3 and abs(_bornes[0] - 5.9) < .1 and abs(_bornes[1] - 88.0) < .1 and abs(_bornes[2] - 123.6) < .1, _bornes)
+vrai('M2.9 AN', round(math.degrees(_te), 1) == 106.3 and round(2 * pi * sqrt(2 * R9 / (g * (2 - mu9))), 2) == 1.74
+     and round(sqrt(R9 * (1 + mu9 * _s * _s) / (g * _s * _s)), 2) == .29)
+
 # M2.11
 tau = math.acosh(0.10 / 0.010) / 2
 vrai('M2.11 tau = 1,50 s', round(tau, 2) == 1.50, tau)

@@ -44,13 +44,11 @@ def reseau_22(etape):
         d.fil((0, 0), (26, 0)); d.fil((0, 38), (26, 38))
         droite_22(d, 26, 46)
     else:
-        d.courant_source((0, 38), (0, 0), ('5E_1 + E_2 - 2E_3', '5R'), 'g')
-        d.res((18, 0), (18, 38), ('5R', '7'), 'd'); d.res((38, 0), (38, 38), 'R', 'd')
-        d.courant((38, 0), (38, 10), 'I', 'd')
-        d.fil((0, 0), (38, 0)); d.fil((0, 38), (38, 38))
-        d.noeud((18, 0), 'B'); d.noeud((18, 38), 'C', 'b')
+        d.tension((0, 38), (0, 19), 'E_{Th}', 'g'); d.res((0, 19), (0, 0), ('5R', '7'), 'g')
+        d.res((34, 0), (34, 38), 'X', 'd'); d.courant((34, 0), (34, 10), 'I', 'd')
+        d.fil((0, 0), (34, 0)); d.fil((0, 38), (34, 38))
+        d.point((17, 0), 'B'); d.point((17, 38), 'C', 'b')
     return d
-
 
 reseau_22(0).save('E2_2_enon_img1', F)
 for k in (1, 2, 3):
@@ -426,29 +424,27 @@ d.save('E2_15_enon_img1', F)
 
 
 # ------------------------------------------------------------------ E2.16
-def pont(courants=False):
+def pont(vide=False):
     d = Dessin()
     A, B, C, D = (0, 24), (34, 0), (68, 24), (34, 48)
     d.res(A, B, 'R_1', 'h'); d.res(B, C, 'R_2', 'h'); d.res(D, C, 'R_3', 'b'); d.res(A, D, 'R_4', 'b')
-    d.res(B, D, 'R_d', 'g')
     d.fil(A, (-10, 24), (-10, 60)); d.fil(C, (78, 24), (78, 60))
     d.courant_source((78, 60), (-10, 60), 'I_o', 'b')
-    d.courant(B, (34, 14), 'i', 'd')
     for n, p, c in (('A', A, 'hg'), ('B', B, 'h'), ('C', C, 'hd'), ('D', D, 'b')):
-        d.noeud(p, n, c, 1.8)
-    if courants:
+        (d.point if vide and n in 'BD' else d.noeud)(p, n, c, 1.8)
+    if vide:
         def sur(a, b, t):
             return (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t)
-        d.courant(sur(A, B, 0), sur(A, B, .4), 'I', 'hg')
-        d.courant(sur(B, C, .55), C, 'I - i', 'hd')
-        d.courant(sur(A, D, 0), sur(A, D, .4), 'I_o - I', 'bg')
-        d.courant(sur(D, C, .55), C, 'I_o - I + i', 'bd')
+        d.courant(sur(A, B, 0), sur(A, B, .4), 'I_1', 'hg')
+        d.courant(sur(A, D, 0), sur(A, D, .4), 'I_2', 'bg')
+        d.fleche((34, 43), (34, 5), 'u_o', 'd')
+    else:
+        d.res(B, D, 'R_d', 'g'); d.courant(B, (34, 14), 'i', 'd')
     return d
 
 
 pont().save('E2_16_enon_img1', F)
 pont(True).save('E2_16_cor_img1', F)
-
 
 # ------------------------------------------------------------------ E2.17
 def source_217(d, x, i='I', ya=44):

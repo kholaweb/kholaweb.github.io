@@ -118,20 +118,43 @@ d.texte(-R - 5, -12, 'I'); d.texte(R + 5, -12, 'I')
 d.save('EM6_3_cor_img1', F)
 
 
-# EM6.4 : fil coudé
+# EM6.4 : fil replié en V (branches à l'angle α de l'axe Ox)
+al, L = 42, 34.0
+bout_h = (L * cos(rad(al)), -L * sin(rad(al)))
+bout_b = (L * cos(rad(al)), L * sin(rad(al)))
+
+
 def coude(d):
-    fil(d, [(-36, 0), (0, 0), (0, 34)])
-    sens(d, (0, 34), (0, 8)); d.texte(3.4, 22, 'I'); sens(d, (0, 0), (-36, 0))
-    marque(d, (0, 0), 'O', -1, -2.4); marque(d, (22, 0), 'M', 0, -2.6)
-    d.fil((0, 0), (22, 0), pointille=True); d.texte(11, -2.4, 'a')
+    fil(d, [bout_b, (0, 0), bout_h])
+    sens(d, bout_b, (0, 0)); sens(d, (0, 0), bout_h)
+    d.texte(bout_h[0] - 6.4, bout_h[1] + 3.0, 'I')
+    axe(d, (-30, 0), (40, 0), 'x', 0, -2.0)
+    angle(d, (0, 0), 9, 0, al, 'α', 12.0); angle(d, (0, 0), 9, 0, -al, 'α', 12.0)
+    marque(d, (0, 0), 'O', -1.4, -2.6)
 
 
-d = Dessin(); coude(d); d.save('EM6_4_enon_img1', F)
 d = Dessin(); coude(d)
-P = (0, 16)
-marque(d, P, 'P', -3, 1); d.fil(P, (22, 0))
-angle(d, (22, 0), 7, 180, 180 + math.degrees(math.atan(16 / 22)), 'α', 10.4)
-borne(d, (28, 5.5), False, ACIER); nom_vecteur(d, 33, 6.5, 'B')
+marque(d, (-20, 0), 'P', 0, -2.6); marque(d, (20, 0), "P'", 0, -2.6)
+d.fil((-20, 8), (0, 8), pointille=True); d.fil((-20, 1), (-20, 9), pointille=True); d.fil((0, 2), (0, 9), pointille=True)
+d.texte(-10, 12, 'd')
+d.save('EM6_4_enon_img1', F)
+
+d = Dessin()
+P, O = (-28, 0), (0, 0)
+u = (cos(rad(al)), -sin(rad(al)))
+t = (P[0] - O[0]) * u[0] + (P[1] - O[1]) * u[1]
+H = (t * u[0], t * u[1])
+fil(d, [O, bout_h]); sens(d, O, bout_h); d.texte(bout_h[0] - 6.4, bout_h[1] + 3.0, 'I')
+d.fil(O, (H[0] - 9 * u[0], H[1] - 9 * u[1]), pointille=True)
+axe(d, (-36, 0), (36, 0), 'x', 0, -2.0)
+d.fil(P, H); d.texte((P[0] + H[0]) / 2 - 3.6, (P[1] + H[1]) / 2 + 2.0, 'h')
+n = math.hypot(P[0] - H[0], P[1] - H[1])
+e1 = ((P[0] - H[0]) / n * 2.2, (P[1] - H[1]) / n * 2.2); e2 = (u[0] * 2.2, u[1] * 2.2)
+d.fil((H[0] + e1[0], H[1] + e1[1]), (H[0] + e1[0] + e2[0], H[1] + e1[1] + e2[1]), (H[0] + e2[0], H[1] + e2[1]))
+a0 = math.degrees(math.atan2(-(H[1] - P[1]), H[0] - P[0]))
+angle(d, P, 10, a0, 0, 'β_1', 14.0)
+angle(d, O, 7, 0, al, 'α', 10.0)
+marque(d, P, 'P', -2.8, 3.6); marque(d, O, 'O', 1.0, 4.0); marque(d, H, 'H', -3.0, 1.0)
 d.save('EM6_4_cor_img1', F)
 
 # EM6.5 : deux fils et un cercle

@@ -20,10 +20,34 @@ V, I = resoudre([('E', 'e', 'N', 'M', E), ('R', 'h', 'N', 'A', R), ('R', 'g', 'A
 egal('E2.1 u_AB', V['A'], E / 4)
 
 # E2.2
-V, I = resoudre([('E', 'e2', 'P', 'D', E2), ('R', 'g', 'P', 'A', R), ('R', 'ad', 'A', 'D', R),
-                 ('E', 'e3', 'A', 'Q', E3), ('R', 'h', 'Q', 'B', R), ('R', 'I', 'B', 'C', R),
-                 ('E', 'e1', 'S', 'C', E1), ('R', 'd', 'S', 'B', R), ('R', 'dc', 'D', 'C', R)], 'C')
+def _r22(v1, v2, v3, X=None):
+    res = [('E', 'e2', 'P', 'D', v2), ('R', 'g', 'P', 'A', R), ('R', 'ad', 'A', 'D', R),
+           ('E', 'e3', 'A', 'Q', v3), ('R', 'h', 'Q', 'B', R), ('E', 'e1', 'S', 'C', v1),
+           ('R', 'd', 'S', 'B', R), ('R', 'dc', 'D', 'C', R)]
+    if X is not None:
+        res.append(('R', 'I', 'B', 'C', X))
+    return resoudre(res, 'C')
+
+
+V, I = _r22(E1, E2, E3, R)
 egal('E2.2 I', I['I'], (5 * E1 + E2 - 2 * E3) / (12 * R))
+V, I = _r22(E1, E2, E3)
+egal('E2.2 E_Th', V['B'], (5 * E1 + E2 - 2 * E3) / 7)
+V, I = _r22(0, 0, 0, sp.Symbol('X', positive=True))
+V0, I0 = resoudre([('J', 'j', 'C', 'B', 1), ('R', 'g', 'D', 'A', R), ('R', 'ad', 'A', 'D', R), ('R', 'h', 'A', 'B', R),
+                   ('R', 'd', 'C', 'B', R), ('R', 'dc', 'D', 'C', R)], 'C')
+egal('E2.2 R_Th', V0['B'], 5 * R / 7)
+V, I = _r22(E, E, E, R)
+debit = lambda: (I['d'], I['g'], -I['h'])
+egal('E2.2 I1', debit()[0], 2 * E / (3 * R)); egal('E2.2 I2', debit()[1], E / (3 * R)); egal('E2.2 I3', debit()[2], E / (3 * R))
+egal('E2.2 U_AD', V['A'] - V['D'], 2 * E / 3)
+egal('E2.2 puissance', E * sum(debit()), 4 * E ** 2 / (3 * R)); egal('E2.2 part de X', R * I['I'] ** 2, E ** 2 / (9 * R))
+V, I = _r22(E, E, 3 * E, sp.Symbol('X', positive=True))
+egal('E2.2 I nul', I['I'], 0); egal('E2.2 I1 (3E)', I['d'], E / R); egal('E2.2 I2 (3E)', I['g'], 0)
+egal('E2.2 I3 (3E)', -I['h'], E / R); egal('E2.2 U_AD (3E)', V['A'] - V['D'], E)
+_eth, _rth = 4 * 12 / 7, 500 / 7
+vrai('E2.2 AN', round(_eth, 1) == 6.9 and round(_rth) == 71 and abs(12 / 300 - .040) < 1e-9
+     and round(_eth ** 2 / (4 * _rth), 3) == .165 and round(100 * .04 ** 2, 3) == .160 and round(4 * 144 / 300, 2) == 1.92)
 
 # E2.3
 res = [('R', 'r1', 'P', 'A', r1), ('R', 'R1', 'A', 'M', R1), ('R', 'R', 'A', 'B', R),
@@ -163,10 +187,21 @@ vrai('E2.15 meilleur diviseur', max(valeurs, key=valeurs.get) == 15)
 vrai('E2.15 I', abs(valeurs[15] - 1.714) < 1e-3 and abs(valeurs[30] - 1.5) < 1e-9)
 
 # E2.16
-V, I = resoudre([('J', 'o', 'C', 'A', Io), ('R', '1', 'A', 'B', R1), ('R', '2', 'B', 'C', R2),
-                 ('R', '3', 'D', 'C', R3), ('R', '4', 'A', 'D', R4), ('R', 'd', 'B', 'D', Rd)], 'C')
-egal('E2.16 i', I['d'], (R2 * R4 - R1 * R3) * Io / (Rd * (R1 + R2 + R3 + R4) + (R1 + R4) * (R2 + R3)))
-
+_pont = [('R', '1', 'A', 'B', R1), ('R', '2', 'B', 'C', R2), ('R', '3', 'D', 'C', R3), ('R', '4', 'A', 'D', R4)]
+_S = R1 + R2 + R3 + R4
+V, I = resoudre([('J', 'o', 'C', 'A', Io)] + _pont, 'C')
+egal('E2.16 u0', V['B'] - V['D'], (R2 * R4 - R1 * R3) * Io / _S)
+V, I = resoudre([('J', 'o', 'C', 'A', Io)] + _pont + [('R', 'd', 'B', 'D', Rd)], 'C')
+egal('E2.16 i', I['d'], (R2 * R4 - R1 * R3) * Io / _S / (Rd + (R1 + R4) * (R2 + R3) / _S))
+_x, _l = sp.symbols('x lambda', positive=True)
+_u = lambda a, b, c, d: (b * d - a * c) * Io / (a + b + c + d)
+egal('E2.16 quatre jauges', _u(R * (1 + _x), R * (1 - _x), R * (1 + _x), R * (1 - _x)), -R * Io * _x)
+egal('E2.16 une jauge', _u(R * (1 + _x), R, R, R), -R * Io * _x / (4 + _x))
+egal('E2.16 une jauge en tension', R * Io * (sp.Rational(1, 2) - (1 + _x) / (2 + _x)), -R * Io * _x / (4 + 2 * _x))
+egal('E2.16 température', _u(R1 * (1 + _l), R2 * (1 + _l), R3 * (1 + _l), R4 * (1 + _l)), (1 + _l) * _u(R1, R2, R3, R4))
+_xx = 2e-3
+vrai('E2.16 AN', round(-120 * .01 * _xx * 1000, 1) == -2.4 and round(-120 * .01 * _xx / (4 + _xx) * 1000, 2) == -.60
+     and round(100 * _xx / (4 + _xx), 2) == .05 and round(100 * 2 * _xx / (4 + 2 * _xx), 2) == .10)
 
 # E2.17
 def module(i, A, C, D, B):

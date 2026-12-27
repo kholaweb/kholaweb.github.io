@@ -91,25 +91,32 @@ d.point(pt(*helice(0)), 'H', 'bg', 1.4); d.point(pt(*helice(2 * PI)), 'B', 'bg',
 d.texte(-1.6, 1.1, 'O', 'end')
 d.save('M1_2_enon_img1', F)
 
-# M1.3 : pourtour r = b - c cos θ
-b, c = 22.0, 9.0
+# M1.3 : limaçon r = b - c cos θ, b = 1,5 c (creux et inflexions)
+b, c = 36.0, 24.0
 lim = lambda t: ((b - c * cos(t)) * cos(t), (b - c * cos(t)) * sin(t))
 d = Dessin()
-axes(d, -36, 24, -30, 32)
+axes(d, -68, 34, -48, 50)
 courbe(d, lim, 0, 2 * PI)
-th = 1.15
+th = 1.25
 r = b - c * cos(th)
 M = (r * cos(th), r * sin(th))
 d.fil((0, 0), pt(*M), pointille=True)
 ur, ut = (cos(th), sin(th)), (-sin(th), cos(th))
-vr, vt = c * sin(th), r
-k = 14 / sqrt(vr * vr + vt * vt)
-v = (k * (vr * ur[0] + vt * ut[0]), k * (vr * ur[1] + vt * ut[1]))
-vecteur(d, M, v, 'v', 'h')
-vecteur(d, M, (11 * ur[0], 11 * ur[1]), 'u_r', 'd')
-arc(d, M, 5, th, math.atan2(v[1], v[0]), 'γ', 2.0)
-arc(d, (0, 0), 6, 0, th, 'θ')
-d.point(pt(*M), 'M', 'bd', 1.4)
+vecteur(d, M, (13 * ur[0], 13 * ur[1]), 'u_r', 'd')
+vecteur(d, M, (13 * ut[0], 13 * ut[1]), 'u_θ', 'bg')
+arc(d, (0, 0), 7, 0, th, 'θ')
+d.point(pt(*M), 'M', 'd', 1.6)
+d.save('M1_3_enon_img1', F)
+
+d = Dessin()
+axes(d, -68, 40, -48, 50)
+courbe(d, lim, 0, 2 * PI)
+thI = math.acos((b * b + 2 * c * c) / (3 * b * c))
+for s, nom, cote in ((1, 'I', 'hd'), (-1, "I'", 'bd')):
+    rI = b - c * cos(thI)
+    d.point(pt(rI * cos(thI), s * rI * sin(thI)), nom, cote, 1.6)
+vecteur(d, (b - c, 0), (6, 0), 'a', 'h')
+vecteur(d, (-(b + c), 0), (42, 0), 'a', 'h')
 d.save('M1_3_cor_img1', F)
 
 # M1.4 : cycloïde

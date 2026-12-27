@@ -1,48 +1,102 @@
 @meta
-titre: Étude d'un circuit (RL, R//C) en régime transitoire
-chapeau: Une bobine et une résistance en série alimentent un condensateur shunté par une résistance. Un choix judicieux des constantes de temps donne une réponse oscillante amortie simple.
-description: E3.5 Réponse à un échelon d'un circuit du second ordre formé de RL en série et de R en parallèle avec C : i(t) et courbe.
-motscles: circuit du second ordre, régime pseudo-périodique, bobine, condensateur, échelon de tension, exercice corrigé, CPGE, kholaweb
+titre: Un circuit qui oscille à peine
+chapeau: Une bobine et une résistance en série alimentent un condensateur shunté par la même résistance. Ce circuit ne dépasse jamais un facteur de qualité de 1/√2 ; ce cas limite donne une montée rapide avec un très faible dépassement.
+description: E3.5 Circuit du second ordre RL en série avec R et C en parallèle : valeurs limites, facteur de qualité maximal, dépassement et courant.
+motscles: circuit du second ordre, facteur de qualité, régime pseudo-périodique, dépassement, échelon de tension, exercice corrigé, CPGE, kholaweb
 marge: non
 
 @enonce
 
-On considère le circuit représenté ci-dessous. On ferme l'interrupteur \(K\) à la date \(t=0\) ; le condensateur est initialement déchargé.
+On considère le circuit représenté ci-dessous, où les deux conducteurs ohmiques ont la même résistance \(R\). Le condensateur est initialement déchargé et l’on ferme l’interrupteur \(K\) à la date \(t=0\). On note \(u\) la tension aux bornes du condensateur, \(\tau_1=L/R\) et \(\tau_2=RC\).
 
 @fig E3_5_enon_img1.svg | La source E et l'interrupteur K alimentent, à travers une bobine L et une résistance R parcourues par i, l'association en parallèle d'un condensateur C, parcouru par i2, et d'une résistance R, parcourue par i1.
 
-Exprimer \(i\left(t\right)\) en posant \(\tau=L/R=RC\).
+@q Sans établir d’équation différentielle, donner les valeurs de \(i\), \(i_1\), \(i_2\) et \(u\) juste après la fermeture, puis au bout d’un temps très long.
+
+@q Établir l’équation différentielle vérifiée par \(u\). En déduire la pulsation propre \(\omega_{\mathrm{o}}\) et le facteur de qualité \(Q\).
+
+@q Montrer que \(Q\le 1/\sqrt{2}\) quels que soient \(L\), \(R\) et \(C\). Pour quelles valeurs de \(L/R^{2}C\) le régime est-il apériodique ou critique ?
+
+@q On choisit désormais \(L=R^{2}C\), de sorte que \(\tau_1=\tau_2=\tau\). Déterminer \(u(t)\).
+
+@q À quelle date \(u\) atteint-elle pour la première fois sa valeur finale ? Déterminer la date et la valeur de son maximum, puis le dépassement relatif.
+
+@q Déterminer \(i(t)\), puis la date et la valeur de son maximum. Le courant dans la bobine dépasse-t-il sa valeur finale dans la même proportion que la tension ?
+
+@q Application numérique : \(R=1{,}0\) kΩ, \(C=100\) nF et \(E=5{,}0\) V. Calculer \(L\) pour le choix précédent, la date à laquelle \(u\) atteint pour la première fois sa valeur finale, les maxima de \(u\) et de \(i\) avec leurs dates, et les inductances qui donneraient un régime apériodique.
 
 @corrige
 
-On introduit la tension \(v\) aux bornes de l'association en parallèle. La loi des mailles et la loi des nœuds fournissent deux équations du premier ordre ; l'élimination de \(v\) donne une équation du second ordre en \(i\).
+Les valeurs aux limites se lisent en utilisant la continuité du courant dans la bobine et de la tension du condensateur, puis le régime permanent. La loi des mailles et la loi des nœuds donnent ensuite une équation du second ordre en \(u\), dont il reste à discuter les coefficients.
 
-Ces deux lois s'écrivent
+@h2 1. Valeurs aux limites.
 
-@eq(1) E=L\,\frac{di}{dt}+R\,i+v
+À la fermeture, le courant dans la bobine reste nul et la tension du condensateur aussi : \(i=0\) et \(u=0\). La résistance en parallèle sur \(C\) n’est soumise à aucune tension, donc \(i_1=0\), puis \(i_2=i-i_1=0\).
 
-@eq(2) i=\frac{v}{R}+C\,\frac{dv}{dt}
+Au bout d’un temps très long, les grandeurs sont constantes : le condensateur ne laisse passer aucun courant et la bobine ne présente aucune tension. La source débite dans les deux résistances en série :
 
-On reporte \(v\), tiré de la relation (1), dans la relation (2) :
+@res(1) \begin{gathered}i=i_1=\frac{E}{2R} \\[6pt] i_2=0,\qquad u=\frac{E}{2}\end{gathered}
 
-@eq LC\,\frac{d^{2}i}{dt^{2}}+\left(\frac{L}{R}+RC\right)\frac{di}{dt}+2i=\frac{E}{R}
+@h2 2. Équation différentielle.
 
-Avec \(L/R=RC=\tau\), on a \(LC=\tau^{2}\), d'où
+La loi des mailles s’écrit \(E=L\dfrac{\mathrm{d}i}{\mathrm{d}t}+Ri+u\), et la loi des nœuds
 
-@res(3) \frac{d^{2}i}{dt^{2}}+\frac{2}{\tau}\,\frac{di}{dt}+\frac{2}{\tau^{2}}\,i=\frac{E}{R\tau^{2}}
+@eq i=\frac{u}{R}+C\,\frac{\mathrm{d}u}{\mathrm{d}t}
 
-L'équation caractéristique \(r^{2}+2r/\tau+2/\tau^{2}=0\) a pour racines \(r=\left(-1\pm\mathrm{j}\right)/\tau\), et la solution particulière constante est \(E/2R\). La solution générale s'écrit
+En reportant la seconde dans la première, on obtient
 
-@eq i=\frac{E}{2R}+e^{-t/\tau}\left(A\cos\frac{t}{\tau}+B\sin\frac{t}{\tau}\right)
+@eq(2) \tau_1\tau_2\,\ddot u+\left(\tau_1+\tau_2\right)\dot u+2u=E
 
-À la date \(0\), la continuité de l'intensité dans la bobine donne \(i=0\), et celle de la tension du condensateur \(v=0\). La relation (1) donne alors \(di/dt=E/L=E/R\tau\). Il vient
+On l’identifie à la forme \(\ddot u+\dfrac{\omega_{\mathrm{o}}}{Q}\,\dot u+\omega_{\mathrm{o}}^{2}u=\omega_{\mathrm{o}}^{2}\,\dfrac{E}{2}\) :
 
-@eq \begin{gathered}A=-\frac{E}{2R} \\[6pt] \frac{B-A}{\tau}=\frac{E}{R\tau}\end{gathered}
+@res(3) \begin{gathered}\omega_{\mathrm{o}}=\sqrt{\frac{2}{\tau_1\tau_2}} \\[6pt] Q=\frac{\sqrt{2\,\tau_1\tau_2}}{\tau_1+\tau_2}\end{gathered}
 
-soit \(B=E/2R\). Finalement,
+@h2 3. Un facteur de qualité borné.
 
-@res(4) i=\frac{E}{2R}\left[1+e^{-t/\tau}\left(\sin\frac{t}{\tau}-\cos\frac{t}{\tau}\right)\right]
+Comme \(\left(\sqrt{\tau_1}-\sqrt{\tau_2}\right)^{2}\ge 0\), on a \(\tau_1+\tau_2\ge 2\sqrt{\tau_1\tau_2}\), d’où
 
-@fig E3_5_cor_img1.svg | L'intensité i(t) part de zéro, dépasse la valeur finale E sur 2R avec un maximum à pi tau sur 2, puis s'en rapproche.
+@res(4) Q\le\frac{1}{\sqrt{2}}
 
-La dérivée de \(i\) est proportionnelle à \(e^{-t/\tau}\cos\left(t/\tau\right)\) : l'intensité atteint son maximum à la date \(\pi\tau/2\), et tend ensuite vers \(E/2R\), valeur du régime permanent où la bobine équivaut à un fil et le condensateur à un interrupteur ouvert.
+avec égalité si \(\tau_1=\tau_2\). Le régime est apériodique ou critique si \(Q\le 1/2\). En posant \(\xi=\tau_1/\tau_2=L/R^{2}C\), cette condition s’écrit \(\left(1+\xi\right)^{2}\ge 8\xi\), soit \(\xi^{2}-6\xi+1\ge 0\) :
+
+@res(5) \begin{gathered}\xi\le 3-2\sqrt{2}\simeq 0{,}17 \\[6pt] \text{ou}\quad\xi\ge 3+2\sqrt{2}\simeq 5{,}8\end{gathered}
+
+@h2 4. Réponse pour τ₁ = τ₂.
+
+L’équation (2) devient \(\tau^{2}\ddot u+2\tau\dot u+2u=E\). L’équation caractéristique \(\tau^{2}r^{2}+2\tau r+2=0\) a pour racines \(r=(-1\pm\mathrm{j})/\tau\) : le régime est pseudo-périodique. En posant \(s=t/\tau\),
+
+@eq u=\frac{E}{2}+e^{-s}\left(\lambda\cos s+\mu\sin s\right)
+
+Les conditions initiales sont \(u(0)=0\) et \(\dot u(0)=i_2(0)/C=0\). La première donne \(\lambda=-E/2\) et la seconde \(\mu=\lambda\). Finalement,
+
+@res(6) u=\frac{E}{2}\left[1-e^{-s}\left(\cos s+\sin s\right)\right]
+
+@h2 5. Première arrivée et dépassement.
+
+La tension atteint \(E/2\) pour la première fois quand \(\cos s+\sin s=0\), soit à la date
+
+@res(7) t_1=\frac{3\pi}{4}\,\tau
+
+La dérivée de la tension, \(\dot u=\dfrac{E}{\tau}\,e^{-s}\sin s\), s’annule pour la première fois après \(t=0\) en \(s=\pi\). Le maximum est atteint à la date \(\pi\tau\) et vaut
+
+@res(8) u_{\max}=\frac{E}{2}\left(1+e^{-\pi}\right)
+
+Le dépassement relatif est \(e^{-\pi}=4{,}3\,\%\).
+
+@fig E3_5_cor_img1.svg | Courbes de u et de i en fonction du temps réduit : la tension dépasse à peine sa valeur finale, le courant la dépasse d’environ vingt pour cent, plus tôt.
+
+@h2 6. Courant dans la bobine.
+
+La loi des nœuds donne \(i=u/R+C\dot u\), avec \(RC=\tau\), soit
+
+@res(9) i=\frac{E}{2R}\left[1-e^{-s}\left(\cos s-\sin s\right)\right]
+
+Sa dérivée par rapport à \(s\) vaut \(\dfrac{E}{R}\,e^{-s}\cos s\) : le maximum est atteint pour \(s=\pi/2\),
+
+@res(10) i_{\max}=\frac{E}{2R}\left(1+e^{-\pi/2}\right)
+
+Le courant dépasse sa valeur finale de \(21\,\%\), bien plus que la tension : au courant \(u/R\) de la résistance s’ajoute, tant que \(u\) croît, le courant de charge du condensateur.
+
+@h2 7. Application numérique.
+
+On a \(L=R^{2}C=0{,}10\) H et \(\tau=100\) µs. La tension atteint \(E/2=2{,}5\) V à la date 236 µs et culmine à 2,61 V à la date 314 µs. Le courant culmine à 3,0 mA à la date 157 µs, pour une valeur finale de 2,5 mA. Le régime serait apériodique pour \(L\le 17\) mH ou \(L\ge 0{,}58\) H.
