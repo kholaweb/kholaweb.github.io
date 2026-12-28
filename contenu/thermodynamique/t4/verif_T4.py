@@ -52,6 +52,14 @@ W1 = 8.31 * T1 / al * (r ** al - 1); W2 = 2 * 8.31 * T1 / al * (r ** (al / 2) - 
 verifie('T4.8 eta1', W1 / Wm, 1.27, 4e-3); verifie('T4.8 eta2', W2 / Wm, 1.12, 5e-3)
 verifie('T4.8 W1', W1, 4900, 1e-2); verifie('T4.8 W2', W2, 4360, 1e-2)
 verifie('T4.8 limite', 10000 * 8.31 * T1 / al * (r ** (al / 10000) - 1), Wm, 1e-4)
+verifie('T4.8 gain', W1 - W2, 560, 1e-2); verifie('T4.8 gain relatif', (W1 - W2) / W1, .114, 1e-2)
+verifie('T4.8 reste', W2 - Wm, 480, 1e-2)
+etaP = lambda u: (u ** al + (r / u) ** al - 2) / (al * math.log(r))
+verifie('T4.8 bords', etaP(1), etaP(r)); verifie('T4.8 creux', etaP(math.sqrt(r)), W2 / Wm)
+assert all(etaP(u) / etaP(math.sqrt(r)) < 1.02 for u in (1.7, 2, 2.5, 3))
+for N, v in ((3, 1.08), (4, 1.06), (8, 1.03)):
+    verifie('T4.8 etages', N * (r ** (al / N) - 1) / (al * math.log(r)), v, 5e-3)
+verifie('T4.6 parabole', 2 - 1 - math.log(2), .307, 1e-2)
 # T4.9 : intégration de du/((gamma-1)u) + dV/V = 0
 k, b = .002, 1.3
 u, V = 300.0, 1.0

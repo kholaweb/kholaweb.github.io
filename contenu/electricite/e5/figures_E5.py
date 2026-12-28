@@ -78,12 +78,13 @@ g = d.bode(0, 0, 24, .9, -2, 2.25, -46, 5, 'G_{dB}', xt=(-2, -1, 1, 2), yt=((-20
 d.asymptote(g, (-2, -40), (0, 0), (2, -40))
 d.courbe(g, lambda X: dB(H1(10**X)), -2, 2)
 x1 = L10((math.sqrt(13) - 3) / 2)
+coupure = dB(1 / 3 / math.sqrt(2))   # H_max / racine de 2 : -12,55 dB
 for X in (x1, -x1):
-    d.rappel(g, (X, 0), (X, dB(1 / 3) - 3))
-d.rappel(g, (x1, dB(1 / 3) - 3), (-x1, dB(1 / 3) - 3))
+    d.rappel(g, (X, 0), (X, coupure))
+d.rappel(g, (x1, coupure), (-x1, coupure))
 d.nommer(g, x1, 0, '-`0,52`', 0, -1.6, 'middle'); d.nommer(g, -x1, 0, '`0,52`', 0, -1.6, 'middle')
 d.nommer(g, .65, -9.5, '-`9,5`', 1.0, 0); d.rappel(g, (0, dB(1 / 3)), (.65, -9.5))
-d.texte(g.X(0) - 1.5, g.Y(dB(1 / 3) - 3) + 3.4, '-`12,5`', 'end')
+d.texte(g.X(0) - 1.5, g.Y(coupure) + 3.4, '-`12,6`', 'end')
 d.save('E5_1_cor_img1', F)
 
 d = Dessin()

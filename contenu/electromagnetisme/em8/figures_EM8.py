@@ -151,4 +151,50 @@ for y, sens in ((0, 'axe'), (-30, 'perp')):
     nom_vecteur(d, (46 - s * 8, y), 'F_2', 0, -4.0, 'middle', PRUNE)
     nom(d, (23, y), '`attraction`' if sens == 'axe' else '`répulsion`', 0, 4.0)
 d.save('EM8_7_cor_img1', F)
+# EM8.3, corrigé : allure des lignes de champ
+def cadre(x, ybas, yhaut, r=4.0):
+    """Boucle à coins arrondis de demi-largeur x, entre les ordonnées ybas et yhaut."""
+    pts = []
+    for cx, cy, a0 in ((x - r, yhaut - r, 0), (-x + r, yhaut - r, 90), (-x + r, ybas + r, 180), (x - r, ybas + r, 270)):
+        pts += [(cx + r * math.cos(math.radians(a0 + 90 * i / 12)), cy + r * math.sin(math.radians(a0 + 90 * i / 12)))
+                for i in range(13)]
+    return pts + pts[:1]
+
+
+d = Dessin()
+solide(d, (-22, 0), (-22, 32), (22, 32), (22, 0), (12, 0), (12, 22), (-12, 22), (-12, 0))
+solide(d, (-22, -15), (22, -15), (22, -5), (-22, -5))
+for x, ybas, yhaut in ((14.5, -7.5, 24.5), (17, -10, 27), (19.5, -12.5, 29.5)):
+    courbe(d, cadre(x, ybas, yhaut), ACIER, .25)
+    vect(d, (-1.5, yhaut), (1.5, yhaut), ACIER)                     # sens horaire, celui du courant de l'énoncé
+    vect(d, (1.5, ybas), (-1.5, ybas), ACIER)
+for y, creux in ((15, -2.2), (5, -2.6)):                      # fuites dans la fenêtre
+    courbe(d, [(-12 + 24 * i / 40, y + creux * math.sin(math.pi * i / 40)) for i in range(41)], ACIER, .25, True)
+for s in (-1, 1):                                             # épanouissement aux entrefers
+    courbe(d, [(s * (22 + 4.5 * math.sin(math.pi * i / 40)), 4 - 14 * i / 40) for i in range(41)], ACIER, .25, True)
+nom(d, (0, 7.6), '`fuites`', 0, 0, 'middle')
+nom(d, (9.5, -2.5), 'B', 0, 0, 'middle', couleur=ACIER)
+d.save('EM8_3_cor_img1', F)
+
+# EM8.3 : masse que la force magnétique peut porter, selon l'épaisseur x des entrefers
+mu0, N, S, I, g_ = 4e-7 * math.pi, 100, 4e-4, 1.0, 10.0
+le = .20 / 2000 + .10 / (2 * 500)
+masse = lambda x: mu0 * N * N * S * I * I / (g_ * (le + 2e-3 * x) ** 2)      # x en mm
+x1 = (math.sqrt(mu0 * N * N * S * I * I / (4.0 * g_)) - le) / 2 * 1e3
+d = Dessin()
+G = d.graphe(0, 0, 300, 3.6)
+d.axes(G, .222, 0, 15.5, 'x (`mm`)', '|F|/g (`kg`)')
+d.courbe(G, masse, 0, .2)
+ocre = kc.COURBES[1]
+d.brut(kc.line(G.P(0, 4), G.P(.2, 4), color=ocre, width=kc.TC), G.P(0, 4), G.P(.2, 4))
+d.texte(G.X(.2), G.Y(4) - 1.6, 'm = `4,0 kg`', 'end', ocre)
+d.rappel(G, (x1, 0), (x1, 4))
+d.brut(kc.point(G.P(x1, 4), 1.3), G.P(x1, 4))
+d.repere(G, x=x1, nom='x_1'); d.repere(G, x=.1, nom='`0,1`'); d.repere(G, x=.2, nom='`0,2`')
+d.repere(G, y=4, nom='4'); d.repere(G, y=masse(0), nom='`13`')
+for a, b, t in ((x1 - .008, x1 - .045, '`collage`'), (x1 + .008, x1 + .045, '`chute`')):
+    d.brut(kc.arrow(G.P(a, 1.1), G.P(b, 1.1), width=.25), G.P(a, 1.1), G.P(b, 1.1))
+    d.texte(G.X((a + b) / 2), G.Y(1.7), t)
+d.save('EM8_3_cor_img2', F)
+
 print('figures EM8 écrites')

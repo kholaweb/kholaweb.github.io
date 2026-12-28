@@ -162,6 +162,104 @@ ligne(d, P(1, 0), P(1, 1), True); ligne(d, P(0, 1), P(1, 1), True); ligne(d, P(0
 point(d, P(1, 1), 'A', 1.4, 3.0); point(d, P(VB, 5), 'B', 2.6, 1.4); point(d, P(.2, 5), 'C', -.6, 3.4)
 sauve(d, 'T4_8_cor_img1')
 
+# T4.8, deux étages : chemin ADEFC, et travail gagné (aire DBFE) sur la compression à un étage
+d = Dessin()
+ox, oy, sx, sy = -38, -28, 86, 11.5
+P = lambda v, p: (ox + sx * v, oy + sy * p)
+iso = lambda v: 1 / v                                  # isotherme à T1
+ad1 = lambda v: v ** -1.4                              # adiabatique issue de A
+pm = math.sqrt(5)                                      # pression intermédiaire, en P1
+vA, vB, vC, vD, vE = 1.0, 5 ** (-1 / 1.4), .2, pm ** (-1 / 1.4), 1 / pm
+ad2 = lambda v: pm * (vE / v) ** 1.4                   # adiabatique issue de E
+vF = vE * (pm / 5) ** (1 / 1.4)
+arcf = lambda f, a, b: [(a + (b - a) * k / 90, f(a + (b - a) * k / 90)) for k in range(91)]
+
+
+def aire(d, contour, couleur):
+    fond(d, kc.poly([pt(*P(*q)) for q in contour], color='none', closed=True, fill=couleur))
+
+
+gain, reste = kc.FOND_SOLIDE, '#F0EFEA'
+aire(d, arcf(ad1, vD, vB) + [(vF, 5)] + arcf(ad2, vF, vE), gain)
+aire(d, arcf(ad1, vA, vD) + arcf(iso, vE, vA), reste)
+aire(d, arcf(ad2, vE, vF) + arcf(iso, vC, vE), reste)
+repere_graphe(d, ox, oy, sx, sy, 0, 1.12, 0, 5.6, 'V', 'P', xt=[(1, 'V_1')],
+              yt=[(1, 'P_1'), (pm, 'P'), (5, 'P_2')])
+for k in range(0, 120, 4):
+    ligne(d, P(.2 + .8 * k / 120, iso(.2 + .8 * k / 120)), P(.2 + .8 * (k + 2) / 120, iso(.2 + .8 * (k + 2) / 120)))
+chemin_(d, ad1, ox, oy, sx, sy, vA, vB, .8)
+fleche_courbe(d, P(.45, ad1(.45)), P(.43, ad1(.43)))
+segment(d, P(vB, 5), P(vF, 5)); transformation(d, P(vF, 5), P(vC, 5))
+# second étage
+violet = kc.COURBES[3]
+trace(d, [pt(*P(vD, pm)), pt(*P(vE, pm))], 3)
+trace(d, [pt(*P(*q)) for q in arcf(ad2, vE, vF)], 3)
+for a, b in (((.52, pm), (.50, pm)), ((.33, ad2(.33)), (.315, ad2(.315)))):
+    d.brut(kc.arrow(pt(*P(*a)), pt(*P(*b)), color=violet, width=kc.TC), pt(*P(*a)), pt(*P(*b)))
+ligne(d, P(1, 0), P(1, 1), True); ligne(d, P(0, 1), P(1, 1), True)
+ligne(d, P(0, pm), P(vE, pm), True); ligne(d, P(0, 5), P(vC, 5), True)
+point(d, P(vA, 1), 'A', 1.4, 3.0); point(d, P(vB, 5), 'B', 1.8, 2.8); point(d, P(vC, 5), 'C', -.8, 3.2)
+point(d, P(vD, pm), 'D', 2.4, 1.8); point(d, P(vE, pm), 'E', -2.0, -3.0); point(d, P(vF, 5), 'F', 0, 3.2)
+# légende des deux aires, dans la partie libre du diagramme
+for p, couleur, texte in ((4.5, gain, 'W_1 - W_2'), (3.7, reste, 'W_2 - W_m')):
+    x, y = P(.62, p)
+    d.brut(kc.poly([pt(x, y - 1.5), pt(x + 5, y - 1.5), pt(x + 5, y + 1.5), pt(x, y + 1.5)], color=kc.PRUNE,
+                   width=.2, closed=True, fill=couleur), pt(x, y - 1.5), pt(x + 5, y + 1.5))
+    nom(d, (x + 7, y), texte, 0, 0, 'start')
+sauve(d, 'T4_8_cor_img2')
+
+# T4.8 : travail à deux étages selon la pression intermédiaire, W/Wm en fonction de u = P/P1
+r, al = 5.0, 2 / 7
+eta = lambda u: (u ** al + (r / u) ** al - 2) / (al * math.log(r))
+d = Dessin()
+g = d.graphe(0, 0, 17, 170)                            # axe des abscisses au niveau W = Wm
+x0 = .4                                                # l'axe des ordonnées est tracé en P/P1 = 0,4
+ab = lambda u: u - x0
+d.axes(g, ab(5.5), 0, .34, 'P/P_1', 'W/W_m')
+rouge = kc.COURBES[0]
+d.courbe(g, lambda X: eta(X + x0) - 1, ab(1), ab(5))
+um, e1, e2 = math.sqrt(r), eta(1), eta(math.sqrt(r))
+d.rappel(g, (ab(1), 0), (ab(1), e1 - 1)); d.rappel(g, (ab(5), 0), (ab(5), e1 - 1))
+d.rappel(g, (0, e1 - 1), (ab(5), e1 - 1))
+d.rappel(g, (ab(um), 0), (ab(um), e2 - 1)); d.rappel(g, (0, e2 - 1), (ab(um), e2 - 1))
+for u, t in ((1, '1'), (um, '`2,24`'), (3, '3'), (4, '4'), (5, '5')):
+    d.repere(g, x=ab(u), nom=t)
+for v, t in ((0, '1'), (e2 - 1, '`1,12`'), (e1 - 1, '`1,27`')):
+    d.repere(g, y=v, nom=t)
+for u, v in ((1, e1), (um, e2), (5, e1)):
+    d.brut(kc.point(g.P(ab(u), v - 1), 1.3, rouge), g.P(ab(u), v - 1))
+sauve(d, 'T4_8_cor_img3')
+
+# T4.8 : N étages de même taux de compression, WN/Wm en fonction de N
+etaN = lambda N: N * (r ** (al / N) - 1) / (al * math.log(r))
+d = Dessin()
+g = d.graphe(0, 0, 11, 170)
+d.axes(g, 9.2, 0, .34, 'N', 'W_N/W_m')
+for N in range(1, 9):
+    d.repere(g, x=N, nom=str(N))
+    d.brut(kc.line(g.P(N, 0), g.P(N, etaN(N) - 1), color=rouge, dots=True), g.P(N, 0), g.P(N, etaN(N) - 1))
+    d.brut(kc.point(g.P(N, etaN(N) - 1), 1.3, rouge), g.P(N, etaN(N) - 1))
+    d.texte(g.X(N), g.Y(etaN(N) - 1) - 1.8, '`%s`' % ('%.2f' % etaN(N)).replace('.', ','), 'middle', rouge)
+d.repere(g, y=0, nom='1')
+sauve(d, 'T4_8_cor_img4')
+
+# ---------------------------------------------------------------- T4.6
+sc = lambda x: x - 1 - math.log(x)
+d = Dessin()
+g = d.graphe(0, 0, 20, 30)
+d.axes(g, 4.5, 0, 1.95, 'x', 'S_c/nR')
+d.courbe(g, sc, .08, 4.0)
+xs = [3.0 * k / 300 for k in range(301)]
+d.brut(g.points(xs, [(x - 1) ** 2 / 2 for x in xs], rouge, dots=True, ylim=(0, 1.75)),
+       g.P(0, 0), g.P(2.85, 1.75))
+for x, t in ((1, '1'), (2, '2'), (3, '3'), (4, '4')):
+    d.repere(g, x=x, nom=t)
+for y, t in ((.5, '`0,5`'), (1, '1'), (1.5, '`1,5`')):
+    d.repere(g, y=y, nom=t)
+d.texte(g.X(3.15), g.Y(.72), 'x - 1 - `ln` x', 'start', rouge)
+d.texte(g.X(2.95), g.Y(1.72), '(x - 1)^2/2', 'start', rouge)
+sauve(d, 'T4_6_cor_img1')
+
 # ---------------------------------------------------------------- T4.11
 d = Dessin()
 boite(d, -36, -13, 36, 13); guide(d, (0, -13), (0, 13))

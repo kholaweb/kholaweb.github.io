@@ -3,7 +3,7 @@ import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..'))
 from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
-                       nom_vecteur, arrow, point, cos, sin, pi, sqrt, COURBES)
+                       nom_vecteur, arrow, line, point, cos, sin, pi, sqrt, COURBES)
 
 from outils_em import fond, arc_de, PRUNE, ROSE, ACIER   # noqa: E402
 
@@ -198,5 +198,58 @@ for beta, coul, nx, ny in ((.35, COURBES[0], -13, -3.5), (1.0, COURBES[1], -10, 
     marque(d, pts[-1])
 d.texte(-12, -2.6, '1'); d.texte(-8.5, -13.5, '2'); d.texte(10.6, -14.5, '3')
 d.save('EM5_7_cor_img1', F)
+
+# EM5.7 : vitesse élevée, la trajectoire est la corde AA∞
+d = Dessin()
+cylindre(d)
+al = 35
+Ainf = (R * cos(rad(180 - 2 * al)), -R * sin(rad(180 - 2 * al)))
+corde = [(R + (Ainf[0] - R) * k / 40, Ainf[1] * k / 40) for k in range(41)]
+courbe(d, corde, couleur=ACIER)
+fleche(d, corde, 24)
+d.fil((0, 0), Ainf)
+marque(d, Ainf, 'A_∞', -3.2, -1.8)
+angle(d, (R, 0), 7, 180, 180 - al, 'α', 10)
+angle(d, (0, 0), 6, 0, 180 - 2 * al, '`Δ`θ', 10.5)
+d.save('EM5_7_cor_img2', F)
+
+# EM5.7 : vitesse initiale tangente, trois valeurs de β = v0 / (Rω)
+d = Dessin()
+cylindre(d)
+for beta, coul, a1, k_fl, tirets in ((.6, COURBES[0], 360, 40, False), (1.0, COURBES[1], 360, 40, False),
+                                     (1.3, COURBES[2], 180, 30, True)):
+    pts = [(R * cos(rad(a1 * k / 180)), -beta * R * sin(rad(a1 * k / 180))) for k in range(181)]
+    if tirets:
+        for k in range(0, 180, 6):
+            courbe(d, pts[k:k + 4], couleur=coul)
+    else:
+        courbe(d, pts, couleur=coul)
+    if not tirets:
+        fleche(d, pts, k_fl, coul)
+vec(d, (R, 0), (R, -11), couleur=PRUNE); nom_vecteur(d, R + 3.2, -8, 'v'); d.texte(R + 4.8, -7.4, '_0', 'middle', PRUNE)
+d.texte(-9, -7, 'β = `0,6`', 'middle', COURBES[0])
+d.texte(-21.5, -19, 'β = `1`', 'middle', COURBES[1])
+d.texte(16.5, -27, 'β = `1,3`', 'middle', COURBES[2])
+d.save('EM5_7_cor_img3', F)
+
+
+# EM5.7 : angle de sortie en fonction de β, pour α = 60°
+def sortie(beta, al=rad(60)):
+    ts = math.atan2(2 * beta * cos(al), beta * beta - 1)
+    return math.degrees(math.atan2(beta * sin(al) * sin(ts), cos(ts) - beta * cos(al) * sin(ts)))
+
+
+d = Dessin()
+g = d.graphe(0, 0, 10, .26)
+d.axes(g, 8.8, 0, 205, 'β', '`Δ`θ')
+d.courbe(g, sortie, 0.001, 8.3)
+d.brut(line(g.P(0, 60), g.P(8.3, 60), color=COURBES[0], dots=True), g.P(0, 60), g.P(8.3, 60))
+d.texte(g.X(8.3), g.Y(60) + 3.6, 'π - 2α', 'end', COURBES[0])
+d.rappel(g, (1, 0), (1, 120)); d.rappel(g, (0, 120), (1, 120))
+for v in (1, 2, 4, 6, 8):
+    d.repere(g, x=v, nom=str(v))
+for v, t in ((60, '`60°`'), (120, '`120°`'), (180, '`180°`')):
+    d.repere(g, y=v, nom=t)
+d.save('EM5_7_cor_img4', F)
 if __name__ == '__main__':
     planche(F, os.path.join(os.environ['TEMP'], 'planche_EM.png'))

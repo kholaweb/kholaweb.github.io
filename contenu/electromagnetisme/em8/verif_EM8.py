@@ -74,3 +74,12 @@ E = 1e-7 * 9.27e-24 ** 2 / (0.25e-9) ** 3
 ok('E dipolaire', E, 5e-25, 0.11)
 ok('T', E / 1.38e-23, 4e-2, 5e-2)
 print('%d contrôles, %d échec(s)' % (n, echecs))
+
+# EM8.3 : graphe de la masse portée
+import math as _m
+_k = 4e-7 * _m.pi * 100 ** 2 * 4e-4 * 1.0 ** 2 / 10.0
+_le = .20 / 2000 + .10 / (2 * 500)
+_masse = lambda x: _k / (_le + 2e-3 * x) ** 2
+_x1 = (_m.sqrt(_k / 4.0) - _le) / 2 * 1e3
+assert abs(_masse(0) - 12.57) < .01 and abs(_x1 - .0772) < .0005 and abs(_masse(_x1) - 4) < 1e-9 and _masse(.1) < 4
+print('EM8.3 graphe : contrôlé')

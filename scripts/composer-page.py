@@ -84,13 +84,18 @@ def typographie(t):
     """Apostrophe courbe et espaces insécables, hors des formules ; formule liée à la
     ponctuation qui la suit."""
     morceaux = FORMULE.split(t)
-    for k in range(0, len(morceaux), 2):
-        m = morceaux[k].replace("'", '\u2019')
-        m = re.sub(r' ([;:!?»])', '\u00a0\\1', m)
-        m = m.replace('« ', '«\u00a0')
-        m = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', m)
-        m = re.sub(r'\*(.+?)\*', r'<em>\1</em>', m)
-        morceaux[k] = m
+    formules = morceaux[1::2]
+    # les formules sont mises de côté, pour qu'un passage en gras ou en italique
+    # puisse en contenir
+    m = '\x00'.join(morceaux[0::2]).replace("'", '\u2019')
+    m = re.sub(r' ([;:!?»])', '\u00a0\\1', m)
+    m = m.replace('« ', '«\u00a0')
+    m = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', m)
+    m = re.sub(r'\*(.+?)\*', r'<em>\1</em>', m)
+    hors = m.split('\x00')
+    morceaux = [hors[0]]
+    for f, h in zip(formules, hors[1:]):
+        morceaux += [f, h]
     out = ''
     k = 0
     while k < len(morceaux):

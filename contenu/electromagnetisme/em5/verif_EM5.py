@@ -97,3 +97,14 @@ for beta, attendu in ((1e-4, pi), (1e4, pi - 2 * al)):
     ts = atan2(2 * beta * cos(al), beta ** 2 - 1)
     v('7 angle de sortie', atan2(beta * sin(al) * sin(ts), cos(ts) - beta * cos(al) * sin(ts)), attendu, 1e-3)
 print('%d vérifications réussies, %d en échec' % (ok, ko))
+
+# EM5.7 : angle de sortie (figures)
+import math
+def _sortie(beta, al=math.radians(60)):
+    ts = math.atan2(2 * beta * math.cos(al), beta * beta - 1)
+    x, y = math.cos(ts) - beta * math.cos(al) * math.sin(ts), beta * math.sin(al) * math.sin(ts)
+    assert abs(x * x + y * y - 1) < 1e-9
+    return math.degrees(math.atan2(y, x))
+assert abs(_sortie(1e-6) - 180) < .01 and abs(_sortie(1e6) - 60) < .01 and abs(_sortie(1) - 120) < 1e-9
+assert all(_sortie(b / 10) > _sortie((b + 1) / 10) for b in range(1, 100))
+print('EM5.7 angle de sortie : contrôlé')

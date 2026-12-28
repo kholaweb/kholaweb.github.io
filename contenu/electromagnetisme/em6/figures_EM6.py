@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.join(ICI, '..'))
 from outils_em import (Dessin, planche, courbe, ellipse, vec, axe, marque, angle,   # noqa: E402
                        nom_vecteur, arrow, cos, sin, pi, sqrt, COURBES)
 
-from outils_em import PRUNE, ROSE, ACIER   # noqa: E402
+from outils_em import PRUNE, ROSE, ACIER, kc   # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 rad = math.radians
@@ -37,6 +37,7 @@ def arc_oriente(d, c, r, a0, a1):
 
 def borne(d, p, sortant=True, couleur=None):
     """Courant ou champ perpendiculaire à la figure : point (vers le lecteur) ou croix."""
+    d.brut(kc.ellipse(p, 1.5, 1.5, color='none', fill='#fff'), (p[0] - 1.5, p[1] - 1.5), (p[0] + 1.5, p[1] + 1.5))
     ellipse(d, p, 1.5, 1.5, couleur=couleur)
     if sortant:
         marque(d, p)
@@ -104,18 +105,39 @@ d = Dessin(); spire_plan(d); d.save('EM6_2_enon_img1', F)
 d = Dessin()
 R = 24.0
 fil_ = arc((0, 0), R, 0, 360, 120); courbe(d, fil_)
-for t in range(20, 161, 20):
-    for cote, sortant in ((-1, True), (1, False)):
-        borne(d, (cote * R * sin(rad(t)), -R * cos(rad(t))), sortant)
 axe(d, (0, R + 6), (0, -R - 10), 'z', 2.8, 1.5)
-t = 60
+spires = [math.degrees(math.acos(1 - (2 * k + 1) / 8)) for k in range(8)]     # équidistantes selon Oz
+t = spires[1]
 Pt = (R * sin(rad(t)), -R * cos(rad(t)))
 marque(d, (0, 0), 'O', -3, 1.2)
 d.fil((0, 0), Pt); d.fil((0, Pt[1]), Pt, pointille=True)
 d.texte(Pt[0] / 2, Pt[1] - 1.6, 'r'); d.texte(Pt[0] / 2 + 1.6, Pt[1] / 2 + 3.4, 'a')
 angle(d, (0, 0), 6, 90, 90 - t, 'θ', 9)
+for u in spires:
+    for cote, sortant in ((-1, True), (1, False)):
+        borne(d, (cote * R * sin(rad(u)), -R * cos(rad(u))), sortant)
 d.texte(-R - 5, -12, 'I'); d.texte(R + 5, -12, 'I')
 d.save('EM6_3_cor_img1', F)
+
+
+# EM6.3, question 1 : spire vue en coupe et champ d'un élément en un point de l'axe
+d = Dessin()
+R, z = 18.0, 24.0
+axe(d, (0, 8), (0, -40), 'z', 2.8, 1.5)
+d.fil((-R + 1.6, 0), (R - 1.6, 0), pointille=True)
+d.texte(-R - 4.4, 1.1, 'I'); d.texte(R + 4.4, 1.1, 'I')
+marque(d, (0, 0), 'O', -3, 4)
+d.texte(R / 2, -1.8, 'R')
+M = (0, -z)
+d.fil(M, (R, 0), pointille=True); d.texte(R / 2 + 2.6, -z / 2, 'd')
+borne(d, (-R, 0), True); borne(d, (R, 0), False)
+h = math.hypot(R, z)
+B = (M[0] + 14 * z / h, M[1] - 14 * R / h)
+vec(d, M, B, 'd`E`' if False else None, couleur=ACIER)
+nom_vecteur(d, B[0] + 4.0, B[1] + 1.0, 'B', '`d`')
+angle(d, M, 8, -90, -math.degrees(math.atan2(z, R)), 'α', 11)
+marque(d, M, 'M', -3.2, 1.2)
+d.save('EM6_3_cor_img2', F)
 
 
 # EM6.4 : fil replié en V (branches à l'angle α de l'axe Ox)
