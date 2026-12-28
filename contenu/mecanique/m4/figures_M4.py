@@ -154,6 +154,7 @@ d.save('M4_2_enon_img1', F)
 d = Dessin()
 hachures(d, -9, 9, 40, 1)
 ressort(d, (0, 40), (0, 4), 12, 2.0)
+ligne(d, (0, 4.4), (0, 3))
 disque(d, (0, 2), 2.6); d.texte(4.6, -.6, 'm, r', 'start')
 ligne(d, (-13, 14), (-13, -10)); ligne(d, (13, 14), (13, -10)); ligne(d, (-13, -10), (13, -10))
 ligne(d, (-13, 10), (13, 10))
@@ -275,6 +276,129 @@ d.save('M4_5_enon_img1', F)
 # M4.6 : même dispositif que M3.9
 open(os.path.join(F, 'M4_6_enon_img1.svg'), 'w', encoding='utf-8', newline='\n').write(
     open(os.path.join(ICI, '..', 'm3', 'figures', 'M3_9_enon_img1.svg'), encoding='utf-8').read())
+
+# ── figures des corrigés détaillés (27/12)
+def arc_interieur(d, o, r, a0, a1, nom, ecart=2.4):
+    """Angle géométrique d'un triangle : arc sans pointe (a0 < a1)."""
+    p, q = (o[0] + r * cos(a0), o[1] + r * sin(a0)), (o[0] + r * cos(a1), o[1] + r * sin(a1))
+    d.brut('<path d="M %.3f %.3f A %.3f %.3f 0 0 0 %.3f %.3f" fill="none" stroke="#000" stroke-width="0.2"/>'
+           % (p[0], -p[1], r, r, q[0], -q[1]), pt(*p), pt(*q))
+    m = (a0 + a1) / 2
+    d.texte(o[0] + (r + ecart) * cos(m), -(o[1] + (r + ecart) * sin(m)) + 1.1, nom)
+
+
+def force(d, p, u, L, nom, dx, dy):
+    q = (p[0] + u[0] * L, p[1] + u[1] * L)
+    d.brut(kc.arrow(pt(*p), pt(*q), color=kc.VIEUX_ROSE, width=.25), pt(*p), pt(*q))
+    nom_vecteur(d, (q[0] + dx, q[1] + dy), nom)
+
+
+def unitaire(u):
+    n = math.hypot(*u)
+    return (u[0] / n, u[1] / n)
+
+
+# M4.1 : bilan des forces
+d = Dessin()
+h, x = 30.0, 26.0
+M = (x, 0)
+d.fleche(pt(-8, 0), pt(52, 0)); d.texte(53, 3.2, 'x', 'start')
+ligne(d, (-5, h), (5, h)); ligne(d, (-5, -h), (5, -h))
+ligne(d, (0, h), (0, -h), True)
+ligne(d, (0, h), M); ligne(d, (0, -h), M)
+u1, u2 = unitaire((-x, h)), unitaire((-x, -h))
+force(d, M, u1, 14, 'T_1', 3.6, 1.4)
+force(d, M, u2, 14, 'T_2', 3.6, -1.4)
+force(d, M, (0, 1), 12, 'R', 3.0, 0)
+force(d, M, (0, -1), 12, 'P', 3.0, 0)
+al = math.atan(h / x)
+arc(d, M, 7, PI, PI - al, 'α', 2.4)
+disque(d, M, 1.6); d.texte(x + 3.4, -2.0, 'M', 'start'); d.texte(x + 1.4, 4.6, 'x', 'start') if False else None
+d.texte(x, 5.0, 'M', 'middle') if False else None
+d.texte(-1.8, -h / 2, 'a', 'end'); d.texte(-1.8, h / 2, 'a', 'end'); d.texte(-1.8, 4.6, 'O', 'end')
+d.texte(7.0, -h + 7.0, 'l', 'start'); d.texte(7.0, h - 5.0, 'l', 'start')
+cote(d, (0, -h - 6), (x, -h - 6), 'x', 'b')
+d.save('M4_1_cor_img1', F)
+
+# M4.3 : forces sur la sphère, en mouvement vers le bas
+d = Dessin()
+disque(d, (0, 0), 2.6); d.texte(3.6, 1.4, 'M', 'start')
+force(d, (0, 0), (0, -1), 18, 'P', 3.4, 0)
+force(d, (-1.6, 0), (0, 1), 11, 'Π', -3.0, 0)
+force(d, (0, 0), (0, 1), 18, 'T', 3.0, 0)
+force(d, (1.6, 0), (0, 1), 7, 'F', 3.2, 0)
+d.fleche(pt(-20, 14), pt(-20, -18)); d.texte(-18.6, 18, 'z', 'start')
+d.save('M4_3_cor_img1', F)
+
+# M4.5 : équilibre
+d = Dessin()
+a, b = 30.0, 44.0
+O, A, B = (0, 0), (0, a), (b, 0)
+d.fleche(pt(-6, 0), pt(70, 0)); d.texte(71, 3.2, 'y', 'start')
+d.fleche(pt(0, -6), pt(0, a + 10)); d.texte(1.6, -a - 8, 'z', 'start')
+ligne(d, A, B)
+u = unitaire((-b, a))
+force(d, B, u, 22, 'T', 3.0, 1.6)
+force(d, B, (0, -1), 12.4, 'P', 3.2, 0)
+force(d, B, (1, 0), 18.2, 'R', -1.0, 3.6)
+arc_interieur(d, B, 8, PI - math.atan(a / b), PI, 'α')
+disque(d, A, .9); disque(d, B, 1.6); disque(d, O, .7)
+d.texte(-1.8, -a + 1.0, 'A', 'end'); d.texte(-1.8, 4.6, 'O', 'end'); d.texte(B[0] + 1.6, 5.0, 'B', 'start')
+d.save('M4_5_cor_img1', F)
+
+# M4.5 : forces pendant le mouvement
+d = Dessin()
+a, b, th = 30.0, 44.0, .36
+O, A, B = (0, 0), (0, a), (b * cos(th), b * sin(th))
+d.fleche(pt(-6, 0), pt(66, 0)); d.texte(67, 3.2, 'y', 'start')
+d.fleche(pt(0, -6), pt(0, a + 14)); d.texte(1.6, -a - 12, 'z', 'start')
+ligne(d, O, B); ligne(d, A, B)
+u, ur, ut = unitaire((A[0] - B[0], A[1] - B[1])), (cos(th), sin(th)), (-sin(th), cos(th))
+force(d, B, u, 17, 'T', -.6, -3.8)
+force(d, B, (0, -1), 11, 'P', -3.4, 1.0)
+force(d, B, ur, 17, 'R', 1.6, 3.0)
+vecteur(d, B, (9 * ur[0], 9 * ur[1]))
+vecteur(d, B, (10 * ut[0], 10 * ut[1]))
+nom_vecteur(d, (B[0] + 9 * ur[0] + 1.0, B[1] + 9 * ur[1] - 3.6), 'u_r')
+nom_vecteur(d, (B[0] + 10 * ut[0] - 3.4, B[1] + 10 * ut[1] - .4), 'u_θ')
+arc(d, O, 14, 0, th, 'θ', 2.4)
+aBO, aBA = math.atan2(-B[1], -B[0]), math.atan2(A[1] - B[1], A[0] - B[0])
+arc_interieur(d, B, 8, aBA if aBA > 0 else aBA + 2 * PI, aBO + 2 * PI, 'γ')
+disque(d, A, .9); disque(d, B, 1.6); disque(d, O, .7)
+d.texte(-1.8, -a + 1.0, 'A', 'end'); d.texte(-1.8, 4.6, 'O', 'end'); d.texte(B[0] + 2.0, -B[1] + 4.8, 'B', 'start')
+d.texte((A[0] + B[0]) / 2, -(A[1] + B[1]) / 2 - 2.2, 'l', 'start'); d.texte(B[0] / 2 + 3, -B[1] / 2 + 3.4, 'b')
+d.texte(-1.8, -a / 2, 'a', 'end')
+d.save('M4_5_cor_img2', F)
+
+# M4.6 : élastique vertical (même figure qu'en M3.9), puis forces dans la base polaire
+open(os.path.join(F, 'M4_6_cor_img1.svg'), 'w', encoding='utf-8', newline='\n').write(
+    open(os.path.join(ICI, '..', 'm3', 'figures', 'M3_9_cor_img1.svg'), encoding='utf-8').read())
+d = Dessin()
+a, th, l0 = 34.0, .95, 20.0
+O, B, A, M = (0, 0), (a, 0), (a + l0, 0), (a * cos(th), -a * sin(th))
+pts = [pt(a * cos(-k * PI / 120), a * sin(-k * PI / 120)) for k in range(61)]
+d.brut('<path d="M %s" fill="none" stroke="#000" stroke-width="0.25"/>' % ' L '.join('%.3f %.3f' % q for q in pts), *pts)
+ligne(d, O, (a, 0), True); ligne(d, O, (0, -a - 4), True); ligne(d, O, M, True)
+ligne(d, B, A); ligne(d, B, M)
+ligne(d, (A[0], 4), (A[0], -4))
+ur, ut = (cos(th), -sin(th)), (-sin(th), -cos(th))
+ligne(d, (M[0] - 12 * ut[0], M[1] - 12 * ut[1]), (M[0] + 12 * ut[0], M[1] + 12 * ut[1]), True)
+ub = unitaire((B[0] - M[0], B[1] - M[1]))
+force(d, M, ub, 13, 'T', -3.4, .6)
+force(d, M, (-ur[0], -ur[1]), 12, 'R', -3.4, -1.0)
+force(d, M, (0, -1), 13, 'P', 3.2, 0)
+vecteur(d, M, (11 * ur[0], 11 * ur[1]), 'u_r', 'd')
+vecteur(d, M, (11 * ut[0], 11 * ut[1]))
+nom_vecteur(d, (M[0] + 11 * ut[0] + .4, M[1] + 11 * ut[1] - 3.4), 'u_θ')
+arc(d, O, 9, 0, -th, 'θ', 2.4)
+a_bm, a_bo = math.atan2(M[1] - B[1], M[0] - B[0]) + 2 * PI, PI
+arc_interieur(d, B, 7, a_bo, a_bm, 'β')
+a_mb, a_t = math.atan2(B[1] - M[1], B[0] - M[0]), math.atan2(-ut[1], -ut[0])
+arc_interieur(d, M, 8, min(a_mb, a_t), max(a_mb, a_t), 'δ')
+disque(d, B, .8); disque(d, M); d.texte(M[0] + 5.0, -M[1] + 1.4, 'M', 'start')
+d.texte(-1.8, -1.0, 'O', 'end'); d.texte(a, -2.6, 'B'); d.texte(A[0] + 1.6, -1.6, 'A', 'start')
+arc(d, M, 7, -PI / 2, -PI / 2 - th, 'θ', 2.4)
+d.save('M4_6_cor_img2', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M4.png'))
 print('figures écrites')

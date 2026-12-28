@@ -38,9 +38,10 @@ def nom_fleche(d, x, y, nom, couleur, anchor='middle'):
     lettre = GRECS.get(base, base)
     sub = ''.join(GRECS.get(c, c) for c in indice).replace('θ', '\U0001D703') or None
     it = not grec
-    w = k._width(lettre, 'i' if it else 'r', k.FS) + (k._width(sub, 'r', k.FSS) if sub else 0)
+    coord = sub in ('x', 'y', 'z', 'X', 'Y', 'Z') or (lettre in ('u', 'e') and sub == 'r')  # coordonnée : indice en italique
+    w = k._width(lettre, 'i' if it else 'r', k.FS) + (k._width(sub, 'i' if coord else 'r', k.FSS) if sub else 0)
     x0 = x - (w / 2 if anchor == 'middle' else w if anchor == 'end' else 0)
-    d.brut(k.vlabel(x0, y, lettre, sub, color=couleur, it=it), (x0 - .4, y - 4.4), (x0 + w + .4, y + 1.6))
+    d.brut(k.vlabel(x0, y, lettre, sub, color=couleur, it=it, sub_it=coord), (x0 - .4, y - 4.4), (x0 + w + .4, y + 1.6))
 
 
 class DessinCouleur(schemas.Dessin):

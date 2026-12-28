@@ -114,7 +114,7 @@ def diffusion(nom_fichier, avec_axe):
     ligne(d, (0, b), (52, b), True)
     S = (50 * cos(PI - dev), 50 * sin(PI - dev))
     ligne(d, (0, 0), S, True)
-    arc(d, (0, 0), 17, PI - dev, PI, 'D', 2.8)
+    arc(d, (0, 0), 17, PI, PI - dev, 'D', 2.8)
     cote(d, (46, 0), (46, b), 'b', 'd')
     vect(d, (38, b), (28, b), kc.PRUNE); nom_vecteur(d, (32, b), 'v_o', dy=3.6)
     if avec_axe:

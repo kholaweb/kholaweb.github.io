@@ -124,7 +124,6 @@ d.texte(-2.2, 1.0, 'A', 'end'); d.texte(B[0] + 1.2, -B[1] + 4.0, 'B', 'start')
 d.texte(-1.0, -3.2, 'q'); d.texte(B[0] - 1.8, -B[1] - 2.6, 'q')
 arc(d, A, 11, 0, al, 'α', 2.2)
 ligne(d, B, (B[0], 0), True); cote(d, (B[0] + 5, 0), (B[0] + 5, B[1]), 'h', 'd')
-cote(d, (0, -6), (B[0], -6), 'd', 'b')
 pesanteur(d, 4, 26)
 d.save('M3_1_enon_img1', F)
 
@@ -155,7 +154,7 @@ d = Dessin()
 dd, x = 26.0, 32.0
 axes(d, -18, 46, -6, dd + 10)
 ressort(d, (0, dd), (x, 0), 12, 1.6)
-disque(d, (0, dd), .8); d.texte(-2.0, -dd + 1, 'A', 'end')
+disque(d, (0, dd), .8); d.texte(1.8, -dd - 1.8, 'A', 'start')
 disque(d, (x, 0), 1.6); d.texte(x, 5.0, 'M')
 cote(d, (-8, 0), (-8, dd), 'd', 'g'); ligne(d, (-9.5, dd), (0, dd), True)
 d.save('M3_4_enon_img1', F)
@@ -200,6 +199,7 @@ d.save('M3_6_cor_img1', F)
 
 # M3.7 : perle sur un demi-cercle avec ressort (x vertical descendant)
 d = Dessin()
+d.vitesses = ('V',); d.unitaires = tuple(d.unitaires) + ('v',)   # v est ici un vecteur de base
 a, th = 25.0, .8
 O, W, P = (0, 0), (0, a), (a * sin(th), -a * cos(th))
 arc_pts(d, O, a, PI, 2 * PI, 'guide')
@@ -218,6 +218,42 @@ vecteur(d, P, (9 * cos(th), 9 * sin(th)), 'v', 'h')
 pesanteur(d, a + 10, 22)
 d.save('M3_7_enon_img1', F)
 
+# M3.7 (corrigé) : forces sur la perle
+d = Dessin()
+d.vitesses = ('V',); d.unitaires = tuple(d.unitaires) + ('v',)   # v est ici un vecteur de base
+a, th = 25.0, .8
+O, W, P = (0, 0), (0, a), (a * sin(th), -a * cos(th))
+arc_pts(d, O, a, PI, 2 * PI, 'guide')
+d.fleche(pt(-a - 6, 0), pt(a + 12, 0)); d.texte(a + 13, 3, 'y', 'start')
+d.fleche(pt(0, a), pt(0, -a - 11)); d.texte(-1.6, a + 11, 'x', 'end')
+ligne(d, W, P, True); ligne(d, O, P, True)
+ur, vr = (sin(th), -cos(th)), (cos(th), sin(th))
+uw = (W[0] - P[0], W[1] - P[1]); n_ = sqrt(uw[0] ** 2 + uw[1] ** 2); uw = (uw[0] / n_, uw[1] / n_)
+for u_, L_, nom, dx, dy, c in ((uw, 13.0, 'T', 3.4, 1.0, kc.VIEUX_ROSE), ((-ur[0], -ur[1]), 9.0, 'N', -3.4, -1.0, kc.VIEUX_ROSE),
+                               ((0, -1), 11.0, 'g', -2.6, 0.0, kc.VIEUX_ROSE), (ur, 9.0, 'u', 3.0, .4, '#000'), (vr, 9.0, 'v', 2.6, 1.2, '#000')):
+    q = (P[0] + u_[0] * L_, P[1] + u_[1] * L_)
+    d.brut(kc.arrow(pt(*P), pt(*q), color=c, width=.25), pt(*P), pt(*q))
+    nom_vecteur(d, (q[0] + dx, q[1] + dy), nom)
+disque(d, P); d.texte(P[0] + 2.8, -P[1] - .4, 'P', 'start')
+d.texte(P[0] - 4.4, -(P[1] - 11.0) + 1.0, 'M', 'end')
+d.texte(-2.4, -a + 1.0, 'Ω', 'end'); d.texte(-1.6, -1.4, 'O', 'end'); disque(d, W, .7); disque(d, O, .6)
+arc(d, O, 8, -PI / 2, -PI / 2 + th, 'θ', 2.4)
+d.save('M3_7_cor_img1', F)
+
+# M3.8 (corrigé) : forces sur la droite OA
+d = Dessin()
+u_ = (cos(.5), sin(.5))
+ligne(d, (0, 0), (52 * u_[0], 52 * u_[1]), True)
+A_ = (30 * u_[0], 30 * u_[1])
+for p0, L_, sens, nom, dx, dy, c in (((0, 0), 9.0, 1, 'I', 1.0, -3.2, '#000'), (A_, 12.0, -1, 'F_1', -.6, 3.4, kc.VIEUX_ROSE),
+                                     (A_, 12.0, 1, 'F_2', -1.2, 3.4, kc.VIEUX_ROSE)):
+    q = (p0[0] + sens * u_[0] * L_, p0[1] + sens * u_[1] * L_)
+    d.brut(kc.arrow(pt(*p0), pt(*q), color=c, width=.25), pt(*p0), pt(*q))
+    nom_vecteur(d, (q[0] + dx, q[1] + dy), nom)
+disque(d, A_); d.texte(A_[0] + 1.0, -A_[1] + 4.6, 'A', 'start')
+disque(d, (0, 0), .7); d.texte(-1.6, 1.4, 'O', 'end')
+d.save('M3_8_cor_img1', F)
+
 # M3.9 : élastique et quart de cercle
 d = Dessin()
 a, th, l0 = 30.0, .95, 20.0
@@ -229,10 +265,46 @@ ligne(d, (A[0], 4), (A[0], -4))
 disque(d, B, .8); disque(d, M)
 d.texte(-1.8, -1.0, 'O', 'end'); d.texte(a, -2.6, 'B'); d.texte(A[0] + 1.6, -1.6, 'A', 'start')
 d.texte(M[0] + 1.6, -M[1] + 4.6, 'M', 'start'); d.texte(a / 2, -1.8, 'a')
-arc(d, O, 9, -th, 0, 'θ', 2.4)
+arc(d, O, 9, 0, -th, 'θ', 2.4)
 cote(d, (a, 6), (A[0], 6), 'l_o', 'h')
 pesanteur(d, -6, -12)
 d.save('M3_9_enon_img1', F)
+
+# M3.9 (corrigé) : élastique vertical, trois états
+d = Dessin()
+for x, L, nom, masse, titre in ((0, 24.0, 'l_o', False, '`à vide`'), (26, 34.0, 'l_e', True, '`à l’équilibre`'), (52, 44.0, 'l', True, '`à la date `t')):
+    ligne(d, (x - 4, 0), (x + 4, 0))
+    ligne(d, (x, 0), (x, -L))
+    if masse:
+        disque(d, (x, -L)); d.texte(x + 2.6, L + 1.2, 'M', 'start')
+    cote(d, (x - 6, 0), (x - 6, -L), nom, 'g')
+    d.texte(x, -4.0, titre)
+ligne(d, (-2, -24), (30, -24), True); ligne(d, (3, -34), (26, -34), True)
+cote(d, (9, -24), (9, -34), 'a', 'd')
+d.fleche(pt(66, 0), pt(66, -40)); d.texte(67.6, 40, 'x', 'start')
+vecteur(d, (66, 0), (0, -9), 'u_x', 'd')
+disque(d, (66, 0), .6); 
+d.save('M3_9_cor_img1', F)
+
+# M3.9 (corrigé) : forces sur le cercle
+d = Dessin()
+a, th, l0 = 30.0, .95, 20.0
+O, B, A, M = (0, 0), (a, 0), (a + l0, 0), (a * cos(th), -a * sin(th))
+arc_pts(d, O, a, -PI / 2, 0, 'guide')
+ligne(d, O, (a, 0), True); ligne(d, O, (0, -a - 4), True); ligne(d, O, M, True)
+ligne(d, B, A); ligne(d, B, M)
+ligne(d, (A[0], 4), (A[0], -4))
+disque(d, B, .8)
+d.texte(-1.8, -1.0, 'O', 'end'); d.texte(a, -2.6, 'B'); d.texte(A[0] + 1.6, -1.6, 'A', 'start')
+arc(d, O, 9, 0, -th, 'θ', 2.4)
+ub = ((B[0] - M[0]), (B[1] - M[1])); n_ = sqrt(ub[0] ** 2 + ub[1] ** 2); ub = (ub[0] / n_, ub[1] / n_)
+ur = (cos(th), -sin(th))
+for u, L, nom, dx, dy in ((ub, 12.0, 'T', -3.6, -.4), ((-ur[0], -ur[1]), 11.0, 'R', -3.6, -.6), ((0, -1), 12.0, 'P', 3.2, 0.0)):
+    q = (M[0] + u[0] * L, M[1] + u[1] * L)
+    d.brut(kc.arrow(pt(*M), pt(*q), color=kc.VIEUX_ROSE, width=.25), pt(*M), pt(*q))
+    nom_vecteur(d, (q[0] + dx, q[1] + dy), nom)
+disque(d, M); d.texte(M[0] + 2.6, -M[1] + 1.6, 'M', 'start')
+d.save('M3_9_cor_img2', F)
 
 # M3.10 (réécrit) : pendule électrostatique, puis énergie potentielle
 d = Dessin()
@@ -311,13 +383,31 @@ courbe(d, lambda t: (t, r0 * sqrt(max(0.0, 1 - (t / T) ** 2))), 0, T)
 courbe(d, lambda t: (t, sqrt(r0 ** 2 + (t * .72) ** 2)), 0, 48, couleur=1)
 ligne(d, (0, 0), (48, .72 * 48), True)
 d.texte(-1.6, -r0 + 1.0, 'r_o', 'end'); d.texte(T, 4.4, 't_1')
-d.texte(38, -9.0, 'E_m < `0`', 'middle'); d.texte(30, -31.0, 'E_m > `0`', 'middle')
+d.texte(40, -20.0, '`asymptote`', 'start'); d.texte(38, -9.0, 'E_m < `0`', 'middle'); d.texte(30, -31.0, 'E_m > `0`', 'middle')
 d.save('M3_12_cor_img1', F)
 
 # M3.13 : zones interdites
 d = Dessin()
 axes(d, -30, 32, -26, 28)
 c2 = 90.0
+# hachures de la zone interdite, entre les deux branches
+def libre(x_, y_):
+    return all(((x_ - x0) / 9.0) ** 2 + ((y_ - y0) / 3.6) ** 2 > 1 for x0, y0 in ((16, 14), (-16, -17)))
+for k_ in range(-8, 9):
+    seg = []
+    for i_ in range(0, 525):
+        x_ = -26 + i_ * .1
+        y_ = x_ + 6.0 * k_
+        dedans = -22 <= y_ <= 22 and x_ * y_ > -c2 and libre(x_, y_) and abs(x_) > .6 and abs(y_) > .6
+        if dedans:
+            seg.append((x_, y_))
+        else:
+            if len(seg) > 8:
+                d.fil((seg[0][0], -seg[0][1]), (seg[-1][0], -seg[-1][1]))
+            seg = []
+    if len(seg) > 8:
+        d.fil((seg[0][0], -seg[0][1]), (seg[-1][0], -seg[-1][1]))
+d.texte(5.5, 24, 'xy = E_m/k', 'start')
 courbe(d, lambda u: (u, -c2 / u), -26, -3.8)
 courbe(d, lambda u: (u, -c2 / u), 3.8, 26)
 d.texte(16, -14, '`interdit`', 'middle'); d.texte(-16, 17, '`interdit`', 'middle')
@@ -363,7 +453,7 @@ cercle(d, (0, H), R, .28 * R)
 ligne(d, (0, 0), (-R, H)); ligne(d, (0, 0), (R, H))
 d.fleche(pt(0, 0), pt(0, H + 13)); d.texte(1.6, -H - 11, 'z', 'start')
 z = .62 * H; r = z * math.tan(al)
-M = (r * .92, z - .28 * r * .39)
+M = (r, z)
 disque(d, M); d.texte(M[0] + 2.4, -M[1] + 2.0, 'M', 'start')
 ligne(d, (0, z), M, True)
 vecteur(d, M, (-11 * cos(al), 11 * sin(al)), 'N', 'h')
@@ -376,7 +466,7 @@ d.save('M3_16_enon_img1', F)
 d = Dessin()
 sx, sy = 16.0, 14.0
 axes(d, -3, 62, -3, 56, 'r', 'E_{p,eff}', origine=True)
-courbe(d, lambda u: (sx * u, sy * (1.0 / (2 * u * u) * 1.6 + u)), .46, 2.9)
+courbe(d, lambda u: (sx * u, sy * (1.0 / (2 * u * u) * 1.6 + u)), .52, 2.9)
 rm = 1.6 ** (1 / 3)
 E = sy * (.8 / 1.0 + 1.0) * 1.12
 f = lambda u: sy * (.8 / (u * u) + u)
@@ -390,6 +480,7 @@ ligne(d, (0, E), (50, E), True)
 for u, nom in ((r1, 'r_1'), (r2, 'r_2')):
     ligne(d, (sx * u, 0), (sx * u, E), True); d.texte(sx * u, 4.6, nom)
 ligne(d, (0, 0), (40, sy * 2.5), True)
+d.texte(40, -sy * 2.5 + 4.6, '`asymptote`', 'start')
 d.texte(-1.6, -E + 1.0, 'E_m', 'end')
 d.save('M3_16_cor_img1', F)
 

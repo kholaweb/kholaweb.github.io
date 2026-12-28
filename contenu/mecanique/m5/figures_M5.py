@@ -164,6 +164,7 @@ def fleche_cote(d, x, y0, y1, nom):
 d = Dessin()
 for x0, ya, ym in ((0, 40, 12), (40, 36, -1)):
     ressort(d, (x0, ya), (x0, ym + 2), 10, 1.8)
+    ligne(d, (x0, ym + 3.0), (x0, ym + 1.6))
     disque(d, (x0, ya), .8); disque(d, (x0, ym), 2.0)
     ligne(d, (x0 - 11, 20), (x0 - 11, -10)); ligne(d, (x0 + 11, 20), (x0 + 11, -10))
     ligne(d, (x0 - 11, -10), (x0 + 11, -10)); ligne(d, (x0 - 11, 16), (x0 + 11, 16))
@@ -211,7 +212,7 @@ for x0, zo, z, repos in ((0, 0, 0, True), (48, 5, 7, False)):
 hachures(d, -14, 14, 5, -1)
 courbe(d, lambda u: (u, 5 + 5 * cos((u - 48) / 14 * PI)), 34, 62, couleur=1)
 ligne(d, (0, 9), (44, 9), True); ligne(d, (0, 46), (48, 46), True)
-d.fleche(pt(24, 9), pt(24, 14)); d.texte(26.4, -10.4, 'z_O', 'start'); d.fleche(pt(24, 46), pt(24, 53)); d.texte(26.4, -48.4, 'z', 'start'); ligne(d, (24, 53), (48, 53), True); ligne(d, (24, 14), (44, 14), True)
+d.fleche(pt(24, 9), pt(24, 14)); d.texte(26.4, -10.4, 'z_O', 'start'); d.fleche(pt(24, 46), pt(24, 53)); d.texte(26.4, -48.4, 'z', 'start'); ligne(d, (24, 53), (48, 53), True); ligne(d, (24, 14), (39, 14), True)
 d.texte(0, 3.6, '`repos`'); d.texte(48, 7.6, '`mouvement`')
 d.save('M5_4_enon_img1', F)
 
@@ -225,6 +226,21 @@ ligne(d, (0, sy), (sx * sqrt(2), sy), True); ligne(d, (sx * sqrt(2), 0), (sx * s
 ligne(d, (sx, 0), (sx, sy * H(1)), True)
 d.texte(sx, 4.6, '`1`'); d.texte(sx * sqrt(2) + 1.0, 4.8, '√2'); d.texte(-1.4, -sy + 1.0, '`1`', 'end')
 d.save('M5_4_cor_img1', F)
+
+# M5.5 : au repos et en mouvement
+d = Dessin()
+for x0, yp, ym, nomp, nomm, L in ((0, 44, 12, 'P_o', 'M', 'l_e'), (34, 50, 17, 'P', 'M', 'l')):
+    ressort(d, (x0, yp), (x0, ym + 3), 10, 1.8)
+    ligne(d, (x0, ym + 4.0), (x0, ym + 2.0))
+    disque(d, (x0, yp), .8); disque(d, (x0, ym), 2.4)
+    d.texte(x0 - 3.6, -yp + 1.0, nomp, 'end'); d.texte(x0 - 3.6, -ym + 1.0, nomm, 'end')
+    d.texte(x0 - 3.6, -(yp + ym) / 2, L, 'end')
+ligne(d, (0, 44), (58, 44), True); ligne(d, (34, 50), (58, 50), True)
+ligne(d, (0, 12), (58, 12), True); ligne(d, (34, 17), (58, 17), True)
+for x, y0, y1, nom in ((54, 44, 50, 'a'), (54, 12, 17, 'δ')):
+    d.fleche(pt(x, y0), pt(x, y1)); d.texte(x + 2.4, -(y0 + y1) / 2 + 1.1, nom, 'start')
+d.fleche(pt(-14, 4), pt(-14, 58)); d.texte(-12.6, -56, 'z', 'start')
+d.save('M5_5_cor_img3', F)
 
 # M5.5 : oscillateur suspendu à un point mobile
 d = Dessin()

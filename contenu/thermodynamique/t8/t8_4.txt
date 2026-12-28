@@ -17,36 +17,62 @@ Le sous-sol est assimilé à un milieu homogène, semi-infini, de conductivité 
 
 @corrige
 
-L'équation de la chaleur, linéaire, se résout en notation complexe.
+Le sol obéit à l'équation de la chaleur, linéaire : forcé sinusoïdalement en surface, il se traite en notation complexe.
 
 @h2 1. Signification de T₀.
 
-C'est la moyenne annuelle de la température de surface, et aussi la température du sous-sol à grande profondeur.
+La moyenne de \(\theta_0\cos\omega t\) sur une période est nulle : \(T_0\) est la moyenne annuelle de la température de surface. C'est aussi, dans ce modèle, la température du sous-sol à grande profondeur, où les variations s'éteignent.
 
 @h2 2. Équation.
 
-La densité de flux est \(\varphi=-K\,\partial\theta/\partial x\), et le bilan d'énergie d'une tranche s'écrit \(\rho c\,\partial\theta/\partial t=-\partial\varphi/\partial x\), d'où
+La température ne dépend que de \(x\) et \(t\), le transfert se fait par conduction seule et le sol ne contient pas de source. La loi de Fourier donne la densité de flux thermique selon \(\vec u_x\), \(T_0\) étant constante :
+
+@eq \varphi=-K\,\frac{\partial\theta}{\partial x}
+
+Le système est la tranche de sol comprise entre \(x\) et \(x+\mathrm{d}x\), d'aire \(\Sigma\). Le premier principe, appliqué pendant \(\mathrm{d}t\), s'écrit
+
+@eq \rho c\,\Sigma\,\mathrm{d}x\,\frac{\partial\theta}{\partial t}\,\mathrm{d}t=\left[\varphi(x)-\varphi(x+\mathrm{d}x)\right]\Sigma\,\mathrm{d}t
+~~~
+\begin{gathered}\rho c\,\Sigma\,\mathrm{d}x\,\frac{\partial\theta}{\partial t}\,\mathrm{d}t=\\\left[\varphi(x)-\varphi(x+\mathrm{d}x)\right]\Sigma\,\mathrm{d}t\end{gathered}
+
+soit \(\rho c\,\partial\theta/\partial t=-\partial\varphi/\partial x\). En reportant la loi de Fourier,
 
 @res \frac{\partial\theta}{\partial t}=D\,\frac{\partial^{2}\theta}{\partial x^{2}}
 
 @h2 3. Régime sinusoïdal.
 
-On pose \(\underline\theta=\underline f(x)\,\mathrm{e}^{j\omega t}\). L'équation devient \(j\omega\underline f=D\underline f''\), dont les solutions sont en \(\exp\left(\pm\sqrt{j\omega/D}\,x\right)\). La température restant finie en profondeur, seule convient \(\underline f=A\exp\left(-\sqrt{j\omega/D}\,x\right)\). En \(x=0\), \(\underline\theta=\theta_0\,\mathrm{e}^{j\omega t}\), donc
+L'équation étant linéaire et l'excitation de pulsation \(\omega\), on pose \(\underline\theta=\underline f(x)\,\mathrm{e}^{j\omega t}\). Après simplification par l'exponentielle,
+
+@eq j\omega\,\underline f=D\,\underline f''
+
+L'équation caractéristique \(r^{2}=j\omega/D\) a deux racines opposées. Comme \(\sqrt j=\left(1+j\right)/\sqrt2\),
+
+@eq \sqrt{\frac{j\omega}{D}}=\frac{1+j}{\delta}\qquad\delta=\sqrt{\frac{2D}{\omega}}
+
+La solution générale est
+
+@eq \underline f=A\,\mathrm{e}^{-\left(1+j\right)x/\delta}+B\,\mathrm{e}^{\left(1+j\right)x/\delta}
+
+Le second terme a une amplitude qui diverge en profondeur, donc \(B=0\), ce qui donne la forme annoncée :
+
+@eq \underline\theta=A\,\mathrm{e}^{j\omega t}\exp\left(-\sqrt{\frac{j\omega}{D}}\,x\right)
+
+En \(x=0\), \(\underline\theta=\theta_0\,\mathrm{e}^{j\omega t}\), donc
 
 @res A=\theta_0
 
-Avec \(\sqrt j=\left(1+j\right)/\sqrt2\), on a \(\sqrt{j\omega/D}=\left(1+j\right)/\delta\), où \(\delta=\sqrt{2D/\omega}\), et la partie réelle donne
+En séparant le module et la phase, \(\underline\theta=\theta_0\,\mathrm{e}^{-x/\delta}\,\mathrm{e}^{j\left(\omega t-x/\delta\right)}\), dont la partie réelle est
 
 @res \theta(x,t)=\theta_0\,\mathrm{e}^{-x/\delta}\cos\left(\omega t-\frac x\delta\right)
 
-L'amplitude est divisée par \(\mathrm{e}\) à chaque profondeur \(\delta\) et l'oscillation prend du retard avec la profondeur. La phase se propage à la vitesse
+L'amplitude est divisée par \(\mathrm{e}\) à chaque profondeur \(\delta\), et l'oscillation prend du retard avec la profondeur. En écrivant l'argument du cosinus sous la forme \(\omega\left(t-x/v\right)\), la phase se propage à la vitesse
 
 @res v=\omega\delta=\sqrt{2D\omega}
 
-Pour une période d'un an, \(\omega\approx 2{,}0\times10^{-7}\ \mathrm{rad\cdot s^{-1}}\) :
+Pour une période d'un an, \(\omega\approx 2{,}0\times10^{-7}\ \mathrm{rad\cdot s^{-1}}\), et
 
 @res \delta\approx 1{,}0\ \mathrm{m}\qquad v\approx 2{,}0\times10^{-7}\ \mathrm{m\cdot s^{-1}}
 ~~~
 \begin{gathered}\delta\approx 1{,}0\ \mathrm{m}\\v\approx 2{,}0\times10^{-7}\ \mathrm{m\cdot s^{-1}}\end{gathered}
 
-soit environ \(1{,}7\ \mathrm{cm}\) par jour. Vers 3 m de profondeur, le retard est de six mois : la température, à peine variable, y est la plus haute en hiver.
+soit environ \(1{,}7\ \mathrm{cm}\) par jour. À la profondeur \(\pi\delta\), environ \(3{,}1\ \mathrm{m}\), le retard est de six mois et l'amplitude n'est plus que \(\mathrm{e}^{-\pi}\approx 4\ \%\) de celle de la surface : la température, à peine variable, y est la plus haute en hiver. Les variations journalières, de pulsation 365 fois plus grande, pénètrent environ 19 fois moins.

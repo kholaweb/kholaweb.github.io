@@ -21,29 +21,61 @@ On admet que \(n\) s'annule à tout instant en \(x=0\) et \(x=L\), et ne s'annul
 
 @corrige
 
-Le bilan sur une tranche contient un terme de diffusion et un terme de production.
+Un bilan de neutrons sur une tranche du barreau, avec un terme de diffusion et un terme de production, conduit à une équation linéaire, résolue d'abord en régime stationnaire puis par séparation des variables.
 
 @h2 1. Équation.
 
-Entre \(x\) et \(x+\mathrm{d}x\), pendant \(\mathrm{d}t\), le nombre de neutrons de la tranche varie de \(\left(\partial n/\partial t\right)S\,\mathrm{d}x\,\mathrm{d}t\) : il en entre par diffusion \(-\left(\partial j/\partial x\right)S\,\mathrm{d}x\,\mathrm{d}t\), avec \(j=-D\,\partial n/\partial x\), et il s'en crée \(KnS\,\mathrm{d}x\,\mathrm{d}t\).
+Le système est la tranche comprise entre \(x\) et \(x+\mathrm{d}x\), de volume \(S\,\mathrm{d}x\). La loi de Fick donne la densité de courant de neutrons \(j=-D\,\partial n/\partial x\). Pendant \(\mathrm{d}t\), la variation du nombre de neutrons de la tranche est la somme du nombre net de neutrons entrés par diffusion et du nombre de neutrons créés :
+
+@eq \frac{\partial n}{\partial t}\,S\,\mathrm{d}x\,\mathrm{d}t=\left[j(x)-j(x+\mathrm{d}x)\right]S\,\mathrm{d}t+KnS\,\mathrm{d}x\,\mathrm{d}t
+~~~
+\begin{aligned}\frac{\partial n}{\partial t}\,S\,\mathrm{d}x\,\mathrm{d}t={}&\left[j(x)-j(x+\mathrm{d}x)\right]S\,\mathrm{d}t\\&+KnS\,\mathrm{d}x\,\mathrm{d}t\end{aligned}
+
+Le crochet vaut \(-\left(\partial j/\partial x\right)\mathrm{d}x\). En reportant la loi de Fick et en simplifiant par \(S\,\mathrm{d}x\,\mathrm{d}t\),
 
 @res \frac{\partial n}{\partial t}=D\,\frac{\partial^{2}n}{\partial x^{2}}+Kn
 
 @h2 2. Régime stationnaire.
 
-\(n''+\left(K/D\right)n=0\) et \(n(0)=0\) donnent \(n=A\sin\left(\sqrt{K/D}\,x\right)\). La condition \(n(L)=0\), sans autre annulation à l'intérieur, impose \(\sqrt{K/D}\,L=\pi\) : ce régime n'existe que pour la longueur \(L_S=\pi\sqrt{D/K}\), et alors
+Avec \(\partial n/\partial t=0\), l'équation devient
 
-@res n(x)=A\sin\frac{\pi x}{L_S}
+@eq \frac{\mathrm{d}^{2}n}{\mathrm{d}x^{2}}+\frac KD\,n=0
+
+dont la solution générale est
+
+@eq n(x)=A\sin\left(\sqrt{\frac KD}\,x\right)+B\cos\left(\sqrt{\frac KD}\,x\right)
+~~~
+\begin{aligned}n(x)={}&A\sin\left(\sqrt{\frac KD}\,x\right)\\&+B\cos\left(\sqrt{\frac KD}\,x\right)\end{aligned}
+
+La condition \(n(0)=0\) impose \(B=0\), et \(A\neq0\) puisque le barreau contient des neutrons. La condition \(n(L)=0\) impose alors que \(\sqrt{K/D}\,L\) soit un multiple entier de \(\pi\). Un multiple supérieur ou égal à 2 ferait s'annuler \(n\) à l'intérieur du barreau : il reste \(\sqrt{K/D}\,L=\pi\). Le régime stationnaire n'existe donc que pour la longueur
 
 @res L_S=\pi\sqrt{\frac DK}\approx 7{,}9\ \mathrm{cm}
 
+et la densité de neutrons est alors
+
+@res n(x)=A\sin\frac{\pi x}{L_S}
+
+La constante \(A\), positive, reste indéterminée : l'équation et les conditions aux limites sont homogènes.
+
 @h2 3. Solution factorisée.
 
-En reportant \(n=h\,g\),
+En reportant \(n=h\,g\) dans l'équation,
+
+@eq h\,g'=D\,h''g+K\,hg
+
+puis en divisant par \(hg\),
 
 @eq \frac{g'(t)}{g(t)}=D\,\frac{h''(x)}{h(x)}+K
 
-Le premier membre ne dépend que de \(t\), le second que de \(x\) : ils valent une même constante \(\mu\). Ainsi \(g'=\mu g\) et \(h''+\left(K-\mu\right)h/D=0\). Les conditions \(h(0)=h(L)=0\), avec \(h\neq0\) à l'intérieur, imposent que \(h\) soit proportionnelle à \(\sin\left(\pi x/L\right)\), d'où \(\mu=K-D\pi^{2}/L^{2}\) et \(g\) proportionnelle à \(\mathrm{e}^{\mu t}\) :
+Le premier membre ne dépend que de \(t\), le second que de \(x\) : ils valent une même constante \(\mu\), d'où
+
+@eq g'=\mu g\qquad h''+\frac{K-\mu}{D}\,h=0
+
+Les conditions aux limites s'écrivent \(h(0)=h(L)=0\). Si \(K-\mu\le0\), les solutions sont des exponentielles ou des fonctions affines, qui ne peuvent s'annuler aux deux extrémités sans être identiquement nulles. Donc \(K-\mu\gt0\) et \(h\) est sinusoïdale. Comme à la question précédente, l'absence d'annulation à l'intérieur impose que \(h\) soit proportionnelle à \(\sin\left(\pi x/L\right)\), avec
+
+@eq \mu=K-\frac{D\pi^{2}}{L^{2}}
+
+La fonction \(g\) est proportionnelle à \(\mathrm{e}^{\mu t}\), et
 
 @res n(x,t)=A\sin\frac{\pi x}{L}\,\exp\left[\left(K-\frac{D\pi^{2}}{L^{2}}\right)t\right]
 ~~~
@@ -51,8 +83,8 @@ Le premier membre ne dépend que de \(t\), le second que de \(x\) : ils valent u
 
 @h2 4. Longueur critique.
 
-La densité croît sans limite si \(\mu\gt0\), c'est-à-dire si
+La densité croît sans limite au cours du temps si \(\mu\gt0\), c'est-à-dire si \(K\gt D\pi^{2}/L^{2}\), soit
 
 @res L\gt L_C=\pi\sqrt{\frac DK}\approx 7{,}9\ \mathrm{cm}
 
-\(L_C\) est la longueur \(L_S\) : au-dessous, les pertes par les extrémités l'emportent ; au-dessus, la réaction s'emballe.
+La longueur critique est égale à \(L_S\). Si \(L\lt L_C\), les pertes par les extrémités l'emportent sur la production et la population de neutrons s'éteint ; si \(L\gt L_C\), la réaction s'emballe.

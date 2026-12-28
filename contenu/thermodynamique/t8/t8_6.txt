@@ -29,39 +29,53 @@ Un bilan sur une tranche de tige compare la chaleur conduite le long de l'axe à
 
 @h2 1. Loi de Fourier.
 
-La densité de flux est \(-\lambda\,\mathrm{d}T/\mathrm{d}x\), uniforme sur la section d'aire \(\pi a^{2}\), d'où
+La loi de Fourier donne la densité de flux thermique selon \(\vec u_x\), \(-\lambda\,\mathrm{d}T/\mathrm{d}x\). La température étant uniforme dans la section, cette densité l'est aussi ; on la multiplie par l'aire \(\pi a^{2}\). Comme \(T_0\) est constante,
 
 @res q(x)=-\pi a^{2}\lambda\,\frac{\mathrm{d}T_d}{\mathrm{d}x}
 
-La conductivité \(\lambda\) mesure l'aptitude du matériau à conduire la chaleur ; elle s'exprime en \(\mathrm{W\cdot m^{-1}\cdot K^{-1}}\).
+La conductivité thermique \(\lambda\) est le flux qui traverse l'unité d'aire sous un gradient de température unité : elle mesure l'aptitude du matériau à conduire la chaleur. Elle s'exprime en \(\mathrm{W\cdot m^{-1}\cdot K^{-1}}\).
 
 @h2 2. Bilan d'une tranche.
 
-En régime permanent, \(q(x)\) est égal à la somme de \(q(x+\mathrm{d}x)\) et de la puissance cédée au fluide par la surface \(2\pi a\,\mathrm{d}x\), soit \(h\,T_d\,2\pi a\,\mathrm{d}x\) :
+Le système est la tranche comprise entre \(x\) et \(x+\mathrm{d}x\). En régime permanent, son énergie ne varie pas : la puissance \(q(x)\) qui y entre est égale à la puissance \(q(x+\mathrm{d}x)\) qui en sort par conduction, augmentée de la puissance cédée au fluide par la surface latérale, d'aire \(2\pi a\,\mathrm{d}x\) :
+
+@eq q(x)=q(x+\mathrm{d}x)+h\,T_d(x)\,2\pi a\,\mathrm{d}x
+
+Comme \(q(x+\mathrm{d}x)-q(x)=\left(\mathrm{d}q/\mathrm{d}x\right)\mathrm{d}x\),
 
 @res \frac{\mathrm{d}q}{\mathrm{d}x}=-2\pi ah\,T_d
 
 @h2 3. Équations et solutions.
 
-En combinant les deux relations, \(T_d\) et \(q\) vérifient la même équation :
+En reportant la loi de Fourier dans le bilan,
+
+@eq -\pi a^{2}\lambda\,\frac{\mathrm{d}^{2}T_d}{\mathrm{d}x^{2}}=-2\pi ah\,T_d
+
+soit
 
 @res \frac{\mathrm{d}^{2}T_d}{\mathrm{d}x^{2}}-\frac{T_d}{\delta^{2}}=0\qquad\delta=\sqrt{\frac{\lambda a}{2h}}
 ~~~
 \begin{gathered}\frac{\mathrm{d}^{2}T_d}{\mathrm{d}x^{2}}-\frac{T_d}{\delta^{2}}=0\\\delta=\sqrt{\frac{\lambda a}{2h}}\end{gathered}
 
-Les solutions qui restent finies, avec \(T(0)=T_e=T_1\), sont
+En dérivant le bilan, puis en remplaçant \(\mathrm{d}T_d/\mathrm{d}x\) par sa valeur tirée de la loi de Fourier, on trouve que \(q\) vérifie la même équation :
+
+@res \frac{\mathrm{d}^{2}q}{\mathrm{d}x^{2}}-\frac{q}{\delta^{2}}=0
+
+La solution générale est \(T_d=\alpha\,\mathrm{e}^{-x/\delta}+\beta\,\mathrm{e}^{x/\delta}\). La température reste finie le long de la tige infinie, donc \(\beta=0\), et la condition \(T(0)=T_1\) donne \(\alpha=T_1-T_0\). La loi de Fourier fournit ensuite \(q\) :
 
 @res T_d=\left(T_1-T_0\right)\mathrm{e}^{-x/\delta}\qquad q=q(0)\,\mathrm{e}^{-x/\delta}
 ~~~
 \begin{gathered}T_d=\left(T_1-T_0\right)\mathrm{e}^{-x/\delta}\\q=q(0)\,\mathrm{e}^{-x/\delta}\end{gathered}
 
+La température \(T=T_0+T_d\) décroît de \(T_1\) vers \(T_0\).
+
 @fig T8_6_cor_img1.svg | La température le long de l'ailette.
 
-Non : au-delà de quelques \(\delta\), la tige est pratiquement à la température du fluide et n'évacue presque plus rien. Une longueur de \(5\delta\) suffit.
+Une longueur infinie est inutile. La portion comprise entre \(0\) et \(\ell\) évacue la fraction \(1-\mathrm{e}^{-\ell/\delta}\) de la puissance totale, soit plus de 99 % pour \(\ell=5\delta\) : au-delà, la tige est pratiquement à la température du fluide.
 
 @h2 4. Puissance évacuée.
 
-C'est la puissance qui entre à la base :
+En régime permanent, toute la puissance cédée au fluide entre par la base : c'est \(q(0)\), obtenue en dérivant \(T_d\) en \(x=0\) :
 
 @res q(0)=\frac{\pi a^{2}\lambda\left(T_1-T_0\right)}{\delta}=\pi\left(T_1-T_0\right)\sqrt{2h\lambda a^{3}}
 ~~~
@@ -70,5 +84,7 @@ C'est la puissance qui entre à la base :
 À rayon fixé, on l'augmente en augmentant \(h\), par une ventilation par exemple, en choisissant un matériau plus conducteur, ou en multipliant les ailettes.
 
 @h2 5. Résistance d'entrée.
+
+Par analogie avec la loi d'Ohm, la résistance d'entrée est le quotient de \(T_d(0)\) par \(q(0)\) :
 
 @res R_{th}=\frac{T_d(0)}{q(0)}=\frac{1}{\pi\sqrt{2h\lambda a^{3}}}

@@ -134,21 +134,82 @@ d.fleche(pt(0, 0), pt(0, -20), 'v_o', 'd')
 d.fleche(pt(27, 0), pt(27, -18)); d.texte(28.4, 19, 'z', 'start'); ligne(d, (25.8, 0), (28.2, 0)); d.texte(28.4, 1, '`0`', 'start')
 ligne(d, (-27, a), (-27, -prof)); ligne(d, (-28.2, a), (-25.8, a)); ligne(d, (-28.2, -prof), (-25.8, -prof))
 d.texte(-29, (prof - a) / 2, 'h', 'end')
+d.brut('<circle class="s" cx="0" cy="%.3f" r="%.2f" style="stroke-dasharray:1.2 0.9"/>' % (prof - a, a), (-a, prof - 2 * a), (a, prof))
+d.point(pt(0, -(prof - a)), None, 'g', .9) if False else None
+ligne(d, (0, -(prof - a)), (13, -(prof - a)), True)
+d.fil(pt(11, -(prof - a)), pt(11, -prof)); d.fil(pt(9.8, -(prof - a)), pt(12.2, -(prof - a))); d.texte(13, prof - a / 2 + 1.1, 'a', 'start')
+d.fil(pt(-9, a), pt(-9, 0)); d.fil(pt(-10.2, 0), pt(-7.8, 0)); d.fil(pt(-10.2, a), pt(-7.8, a)); d.texte(-11, -a / 2 + 1.1, 'a', 'end')
+ligne(d, (0, 0), (-10.2, 0), True)
 d.save('M2_3_cor_img1', F)
 
 # M2.4 : point sur une sphère
 d = Dessin()
-R, eps, th = 22.0, .16, .85
+R, eps, th = 22.0, .24, .85
 cercle(d, (0, 0), R)
-ligne(d, (0, 0), (0, R + 7)); d.texte(-1.8, -R - 4, 'A', 'end')
+ligne(d, (0, 0), (0, R + 7)); disque(d, (0, R), .7); d.texte(-1.6, -R - 1.2, 'A', 'end')
 M0 = (R * sin(eps), R * cos(eps)); M = (R * sin(th), R * cos(th))
 ligne(d, (0, 0), M0); ligne(d, (0, 0), M)
 disque(d, M0, .9); disque(d, M)
 d.texte(M0[0] + 1.4, -M0[1] - 2.2, 'M_o', 'start'); d.texte(M[0] + 2.2, -M[1] - .4, 'M', 'start')
-arc(d, (0, 0), 14, PI / 2, PI / 2 - eps, 'ε', 2.2)
+arc(d, (0, 0), 16, PI / 2, PI / 2 - eps, 'ε', 2.4)
 arc(d, (0, 0), 8, PI / 2, PI / 2 - th, 'θ', 2.4)
 d.texte(-1.8, 1.4, 'O', 'end')
 d.save('M2_4_enon_img1', F)
+
+def fvec(d, p, u, s_, nom_=None, dx=0.0, dy=0.0, couleur='#000'):
+    q = (p[0] + u[0] * s_, p[1] + u[1] * s_)
+    d.brut(kc.arrow(pt(*p), pt(*q), color=couleur, width=.25), pt(*p), pt(*q))
+    if nom_:
+        nom_vecteur(d, (q[0] + dx, q[1] + dy), nom_)
+
+
+# M2.1 (corrigé) : forces dans le plan vertical du fil
+d = Dessin()
+L, al = 34.0, .55
+M = (L * sin(al), -L * cos(al))
+ligne(d, (0, 4), (0, M[1] - 6), True)
+ligne(d, (0, 0), M)
+arc(d, (0, 0), 10, -PI / 2, -PI / 2 + al, 'α', 2.4)
+fvec(d, M, (-sin(al), cos(al)), 13, 'T', 3.6, 0, kc.VIEUX_ROSE)
+fvec(d, M, (0, -1), 11, 'P', -3.0, 1.0, kc.VIEUX_ROSE)
+fvec(d, M, (1, 0), 9, 'u_r', .6, 2.0)
+fvec(d, (-12, -16), (0, 1), 9, 'u_z', -3.6, -2.0)
+disque(d, M); d.texte(M[0] + 2.2, -M[1] + 4.2, 'M', 'start')
+disque(d, (0, 0), .7); d.texte(-1.4, -1.2, 'O', 'end')
+d.save('M2_1_cor_img1', F)
+
+# M2.2 (corrigé)
+d = Dessin()
+L, th = 34.0, .6
+er, et = (sin(th), -cos(th)), (cos(th), sin(th))
+M = (L * er[0], L * er[1])
+ligne(d, (0, 4), (0, -L - 4), True)
+ligne(d, (0, 0), M)
+arc(d, (0, 0), 11, -PI / 2, -PI / 2 + th, 'θ', 2.4)
+fvec(d, M, (-er[0], -er[1]), 13, 'T', 3.6, 0, kc.VIEUX_ROSE)
+fvec(d, M, (0, -1), 11, 'P', -3.0, 1.0, kc.VIEUX_ROSE)
+fvec(d, M, et, 10, 'u_θ', 3.0, .6)
+fvec(d, M, er, 9, 'u_r', 3.4, 1.0)
+disque(d, M); d.texte(M[0] + 2.2, -M[1] + 4.2, 'M', 'start')
+disque(d, (0, 0), .7); d.texte(-1.4, -1.2, 'O', 'end')
+d.save('M2_2_cor_img1', F)
+
+# M2.4 (corrigé)
+d = Dessin()
+Ra, th = 24.0, .75
+er, et = (sin(th), cos(th)), (cos(th), -sin(th))
+M = (Ra * er[0], Ra * er[1])
+cercle(d, (0, 0), Ra)
+ligne(d, (0, 0), (0, Ra + 9), True); disque(d, (0, Ra), .7); d.texte(-1.6, -Ra - 1.2, 'A', 'end')
+ligne(d, (0, 0), M, True)
+arc(d, (0, 0), 13, PI / 2, PI / 2 - th, 'θ', 2.4)
+fvec(d, (0, 0), er, 8.5, 'u_r', 3.2, 1.6)
+fvec(d, M, er, 10, 'R', -3.6, 0, kc.VIEUX_ROSE)
+fvec(d, M, (0, -1), 12, 'P', -3.0, 1.0, kc.VIEUX_ROSE)
+fvec(d, M, et, 10, 'u_θ', 3.2, .4)
+disque(d, M); d.texte(M[0] + 2.6, -M[1] + .4, 'M', 'start')
+disque(d, (0, 0), .7); d.texte(-1.8, 1.4, 'O', 'end')
+d.save('M2_4_cor_img1', F)
 
 # M2.5 (réécrit) : gouttelette lancée horizontalement, puis plan des vitesses
 d = Dessin()
@@ -247,6 +308,12 @@ d.save('M2_8_enon_img1', F)
 d = Dessin()
 p = 44.0                      # portée maximale v0²/g
 axes(d, -4, p + 9, -3, 32, 'y', 'z')
+for i in range(-6, 14):
+    k = 3.4 * i
+    y1 = -p + sqrt(2 * p * p + 2 * p * k)
+    y0 = max(k, 0.0)
+    if y1 > y0 + .4:
+        d.brut('<path d="M %.3f %.3f L %.3f %.3f" fill="none" stroke="#b9b9b9" stroke-width="0.12"/>' % (y0, -(y0 - k), y1, -(y1 - k)), pt(y0, y0 - k), pt(y1, y1 - k))
 courbe(d, lambda y: (y, p / 2 - y * y / (2 * p)), 0, p, couleur=1)
 ym, zm = .55 * p, .2 * p
 D = sqrt(p * p - 2 * p * zm - ym * ym)
@@ -258,6 +325,9 @@ d.point(pt(ym, zm), 'M', 'hd', 1.4)
 d.texte(1.6, -p / 2 - 1.4, 'v_o²/2g' if False else '`sommet`', 'start') if False else None
 d.fil((-.9, -p / 2), (.9, -p / 2)); d.texte(-1.6, -p / 2 + 1.1, 'H', 'end')
 d.fil((p, -.9), (p, .9)); d.texte(p, 3.8, '`2`H')
+d.texte(11.2, -15.0, '`tir en cloche`')
+d.texte(28.5, -16.0, '`parabole de sûreté`', 'start')
+d.texte(23.0, -3.4, '`tir tendu`')
 d.save('M2_8_cor_img1', F)
 
 # M2.9 (réécrit) : anneau sur un cercle, fil passant au sommet et contrepoids
@@ -323,11 +393,11 @@ d.save('M2_9_cor_img2', F)
 
 # M2.11 : bille dans un tube tournant
 d = Dessin()
-u, n = (cos(-.24), sin(-.24)), (-sin(-.24), cos(-.24))
+u, n = (cos(-.42), sin(-.42)), (-sin(-.42), cos(-.42))
 L = 30.0
 for e in (.9, -.9):
     ligne(d, (-L * u[0] + e * n[0], -L * u[1] + e * n[1]), (L * u[0] + e * n[0], L * u[1] + e * n[1]))
-d.fleche(pt(0, -10), pt(0, 24)); d.texte(1.4, -22, 'z', 'start')
+d.fleche(pt(0, -3), pt(0, 24)); d.texte(1.4, -22, 'z', 'start')
 d.fleche(pt(0, 0), pt(34, 0)); d.texte(35, 3, 'y', 'start')
 d.fleche(pt(0, 0), pt(-16, -13)); d.texte(-17, 15, 'x', 'end')
 d.brut('<path class="s" style="stroke:%s" d="M -5 -15.6 A 5 1.8 0 1 0 5 -15.6"/>' % kc.ORIENT, (-5, -17.4), (5, -13.8))
@@ -338,11 +408,29 @@ for p0 in ((0, 0), B):
 m0 = (B[0] / 2 - 6 * n[0], B[1] / 2 - 6 * n[1])
 d.fleche(pt(*m0), pt(-6 * n[0], -6 * n[1])); d.fleche(pt(*m0), pt(B[0] - 6 * n[0], B[1] - 6 * n[1]))
 d.texte(m0[0] - 1.0, -m0[1] + 3.8, 'r')
-disque(d, B, 1.2); d.texte(B[0] + .6, -B[1] - 2.8, 'B')
+disque(d, B, 1.2); d.texte(B[0] + 1.2, -B[1] - 2.6, 'B')
 d.texte(-1.6, -1.6, 'O', 'end')
 d.texte(-L * u[0] - 1.0, L * u[1] - 2.6, 'T')
 pesanteur(d, 26, 20)
 d.save('M2_11_enon_img1', F)
+
+# M2.11 (corrigé) : vue de dessus
+d = Dessin()
+th = .55
+u, n = (cos(th), sin(th)), (-sin(th), cos(th))
+L = 30.0
+for e in (1.0, -1.0):
+    ligne(d, (-L * u[0] + e * n[0], -L * u[1] + e * n[1]), (L * u[0] + e * n[0], L * u[1] + e * n[1]))
+d.fleche(pt(0, 0), pt(34, 0)); d.texte(35, 3, 'x', 'start')
+d.fleche(pt(0, 0), pt(0, 25)); d.texte(1.4, -24, 'y', 'start')
+arc(d, (0, 0), 11, 0, th, 'θ', 2.4)
+B = (17 * u[0], 17 * u[1])
+fvec(d, B, u, 9, 'u_r', 3.0, -2.6)
+fvec(d, B, n, 9, 'u_θ', -3.4, .4)
+disque(d, B, 1.2); d.texte(B[0] + 1.0, -B[1] + 4.4, 'B', 'start')
+disque(d, (0, 0), .7); d.texte(-1.6, 3.4, 'O', 'end')
+d.texte(-L * u[0] - 1.6, L * u[1] + 1.0, 'T', 'end')
+d.save('M2_11_cor_img1', F)
 
 # M2.10 (réécrit) : centre tournant, puis courbe de résonance
 d = Dessin()

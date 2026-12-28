@@ -193,5 +193,23 @@ arc(d, (0, 0), 9, 0, th, 'θ', 2.4); arc(d, (0, 0), 17, 0, al, 'α', 3.0)
 pesanteur(d, 54, 40)
 d.save('M6_7_enon_img1', F)
 
+# M6.2 : positions d'équilibre, intersections de tan θ avec kR/mg
+d = Dessin()
+sx, sy, lim = 9.0, 4.5, math.atan(4.5)
+axes(d, -4, 2 * PI * sx + 6, -22, 24, 'θ', 'y')
+for t0, t1 in ((0, lim), (PI - lim, PI + lim), (2 * PI - lim, 2 * PI)):
+    courbe(d, lambda t: (sx * t, sy * math.tan(t)), t0, t1, couleur='acier')
+for t in (PI / 2, 3 * PI / 2):
+    ligne(d, (sx * t, -21), (sx * t, 21), pointille=True)
+trace(d, [pt(0, 2 * sy), pt(2 * PI * sx, 2 * sy)], 1)
+d.texte(-1.4, -2 * sy + 1.0, 'kR/mg', 'end')
+for i, t in enumerate((math.atan(2), math.atan(2) + PI)):
+    ligne(d, (sx * t, 0), (sx * t, 2 * sy), pointille=True)
+    disque(d, (sx * t, 2 * sy), .7)
+    d.texte(sx * t - .4, 3.6, 'θ_%d' % (i + 1), 'middle')
+for t, n in ((PI / 2, 'π/2'), (PI, 'π'), (3 * PI / 2, '3π/2'), (2 * PI, '2π')):
+    d.texte(sx * t + (4.8 if n == '3π/2' else 3.6 if n == 'π/2' else 0), 3.6, n, 'middle')
+d.save('M6_2_cor_graphe1', F)
+
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M6.png'))
 print('figures écrites')

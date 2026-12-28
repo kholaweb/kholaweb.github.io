@@ -15,7 +15,7 @@ Un condensateur de capacité \(C\), initialement déchargé, est relié à trave
 
 @q La source impose maintenant \(e=E/2\) pour \(0\lt t\lt T\), puis \(e=E\) pour \(t\gt T\). Déterminer \(u(t)\).
 
-@q Exprimer l’énergie \(W\) dissipée au total en fonction de \(C\), \(E\) et \(a=e^{-T/\tau}\). Examiner les cas \(T\ll\tau\) et \(T\gg\tau\).
+@q Exprimer l’énergie \(W\) dissipée au total en fonction de \(C\), \(E\) et \(a=\mathrm{e}^{-T/\tau}\). Examiner les cas \(T\ll\tau\) et \(T\gg\tau\).
 
 @q On monte la tension en \(N\) paliers égaux, chacun durant beaucoup plus longtemps que \(\tau\). Que vaut \(W\) ?
 
@@ -31,11 +31,17 @@ La tension du condensateur est continue : à chaque changement de \(e\), la vale
 
 @h2 1. Un seul échelon.
 
-La loi des mailles, \(e=Ri+u\) avec \(i=C\,\mathrm{d}u/\mathrm{d}t\), s’écrit \(\tau\dot u+u=E\). Avec \(u(0)=0\), on obtient
+La loi des mailles, \(e=Ri+u\) avec \(i=C\,\mathrm{d}u/\mathrm{d}t\), s’écrit \(\tau\dot u+u=E\). La solution est \(u=E+A\,\mathrm{e}^{-t/\tau}\). La tension du condensateur, initialement déchargé, est continue : \(u(0)=0\), donc \(A=-E\), et
 
-@res(1) \begin{gathered}u=E\left(1-e^{-t/\tau}\right) \\[6pt] i=\frac{E}{R}\,e^{-t/\tau}\end{gathered}
+@res(1) \begin{gathered}u=E\left(1-\mathrm{e}^{-t/\tau}\right) \\[6pt] i=\frac{E}{R}\,\mathrm{e}^{-t/\tau}\end{gathered}
 
-La source fournit \(\displaystyle\int_0^{\infty}Ei\,\mathrm{d}t=CE^{2}\), le condensateur stocke \(\tfrac12 CE^{2}\), et la résistance dissipe la différence, que l’on retrouve en intégrant \(Ri^{2}\) :
+La source fournit \(\displaystyle\int_0^{\infty}Ei\,\mathrm{d}t=CE^{2}\), le condensateur stocke \(\tfrac12 CE^{2}\), et la résistance dissipe la différence, que redonne l’intégrale de \(Ri^{2}\),
+
+@eq W=\int_0^{\infty}Ri^{2}\,\mathrm{d}t=\frac{E^{2}}{R}\int_0^{\infty}\mathrm{e}^{-2t/\tau}\,\mathrm{d}t=\frac{E^{2}\tau}{2R}
+~~~
+\begin{aligned} W&=\int_0^{\infty}Ri^{2}\,\mathrm{d}t\\ &=\frac{E^{2}}{R}\int_0^{\infty}\mathrm{e}^{-2t/\tau}\,\mathrm{d}t\\ &=\frac{E^{2}\tau}{2R} \end{aligned}
+
+soit, avec \(\tau=RC\),
 
 @res(2) W=\frac{1}{2}\,CE^{2}
 
@@ -43,15 +49,15 @@ Cette énergie ne dépend pas de \(R\) : une résistance plus faible augmente le
 
 @h2 2. Deux paliers.
 
-Pour \(0\le t\le T\), on a \(u=\dfrac{E}{2}\left(1-e^{-t/\tau}\right)\). À la date \(T\), \(u(T)=E(1-a)/2\), avec \(a=e^{-T/\tau}\). Ensuite, \(u\) tend vers \(E\) à partir de cette valeur :
+Pour \(0\le t\le T\), on a \(u=\dfrac{E}{2}\left(1-\mathrm{e}^{-t/\tau}\right)\). À la date \(T\), \(u(T)=E(1-a)/2\), avec \(a=\mathrm{e}^{-T/\tau}\). Pour \(t\gt T\), l’équation \(\tau\dot u+u=E\), avec cette valeur initiale, donne \(u=E-\left[E-u(T)\right]\mathrm{e}^{-(t-T)/\tau}\), soit :
 
-@res(3) u=E-\frac{E}{2}\left(1+a\right)e^{-(t-T)/\tau}
+@res(3) u=E-\frac{E}{2}\left(1+a\right)\mathrm{e}^{-(t-T)/\tau}
 
 @fig E3_1_cor_img1.svg | Tension aux bornes du condensateur pour les deux paliers et pour la rampe, comparée à la commande e de la source.
 
 @h2 3. Énergie dissipée avec deux paliers.
 
-Pendant le premier palier, \(i=\dfrac{E}{2R}\,e^{-t/\tau}\), donc
+Pendant le premier palier, \(i=\dfrac{E}{2R}\,\mathrm{e}^{-t/\tau}\), donc
 
 @eq W_1=\int_0^{T}Ri^{2}\,\mathrm{d}t=\frac{CE^{2}}{8}\left(1-a^{2}\right)
 
@@ -59,7 +65,11 @@ Pendant le second, l’intensité part de \(E(1+a)/2R\) et décroît avec la mê
 
 @eq W_2=\frac{CE^{2}}{8}\left(1+a\right)^{2}
 
-La somme se simplifie :
+On additionne et l’on met \(1+a\) en facteur,
+
+@eq W=\frac{CE^{2}}{8}\left(1+a\right)\left[\left(1-a\right)+\left(1+a\right)\right]
+
+soit
 
 @res(4) W=\frac{CE^{2}}{4}\left(1+a\right)
 
@@ -73,15 +83,15 @@ Si \(T\ll\tau\), \(a\) tend vers 1 et l’on retrouve \(CE^{2}/2\) : le premier 
 
 @h2 5. Rampe de tension.
 
-L’équation \(\tau\dot u+u=Et/T_{\mathrm{o}}\) admet la solution particulière \(E(t-\tau)/T_{\mathrm{o}}\). Avec \(u(0)=0\),
+L’équation \(\tau\dot u+u=Et/T_{\mathrm{o}}\) admet la solution particulière \(E(t-\tau)/T_{\mathrm{o}}\). On lui ajoute la solution \(A\,\mathrm{e}^{-t/\tau}\) de l’équation sans second membre ; la condition \(u(0)=0\) donne \(A=E\tau/T_{\mathrm{o}}\), d’où
 
-@res(6) u=\frac{E}{T_{\mathrm{o}}}\left[t-\tau\left(1-e^{-t/\tau}\right)\right]
+@res(6) u=\frac{E}{T_{\mathrm{o}}}\left[t-\tau\left(1-\mathrm{e}^{-t/\tau}\right)\right]
 
 Lorsque \(t\gg\tau\), la tension suit la commande avec un retard \(\tau\).
 
 @h2 6. Énergie dissipée avec la rampe.
 
-Pendant la rampe, \(i=C\dot u=\dfrac{CE}{T_{\mathrm{o}}}\left(1-e^{-t/\tau}\right)\). On note \(b=e^{-T_{\mathrm{o}}/\tau}\). L’intégration de \(Ri^{2}\) de 0 à \(T_{\mathrm{o}}\) donne
+Pendant la rampe, \(i=C\dot u=\dfrac{CE}{T_{\mathrm{o}}}\left(1-\mathrm{e}^{-t/\tau}\right)\). On note \(b=\mathrm{e}^{-T_{\mathrm{o}}/\tau}\). L’intégration de \(Ri^{2}\) de 0 à \(T_{\mathrm{o}}\) donne
 
 @eq W_1=\frac{CE^{2}\tau}{T_{\mathrm{o}}^{2}}\left[T_{\mathrm{o}}-2\tau(1-b)+\frac{\tau}{2}\left(1-b^{2}\right)\right]
 
@@ -89,11 +99,15 @@ Pendant la rampe, \(i=C\dot u=\dfrac{CE}{T_{\mathrm{o}}}\left(1-e^{-t/\tau}\righ
 
 @eq W_2=\frac{C}{2}\left[\frac{E\tau}{T_{\mathrm{o}}}\left(1-b\right)\right]^{2}
 
-En additionnant,
+En additionnant, avec \(\left(1-b^{2}\right)+\left(1-b\right)^{2}=2\left(1-b\right)\),
 
 @res(7) W=CE^{2}\,\frac{\tau}{T_{\mathrm{o}}}\left[1-\frac{\tau}{T_{\mathrm{o}}}\left(1-b\right)\right]
 
-Pour \(T_{\mathrm{o}}\ll\tau\), on pose \(x=T_{\mathrm{o}}/\tau\) : \(1-b\simeq x-x^{2}/2\), et \(W\) tend vers \(CE^{2}/2\), valeur de l’échelon. Pour \(T_{\mathrm{o}}\gg\tau\),
+Pour \(T_{\mathrm{o}}\ll\tau\), on pose \(x=T_{\mathrm{o}}/\tau\) : \(1-b\simeq x-x^{2}/2\), d’où
+
+@eq W\simeq\frac{CE^{2}}{x}\left[1-\left(1-\frac{x}{2}\right)\right]=\frac{CE^{2}}{2}
+
+qui est la valeur obtenue avec l’échelon. Pour \(T_{\mathrm{o}}\gg\tau\),
 
 @res(8) W\simeq CE^{2}\,\frac{\tau}{T_{\mathrm{o}}}
 
@@ -101,4 +115,4 @@ La perte peut être rendue aussi petite qu’on veut, au prix d’une charge len
 
 @h2 7. Application numérique.
 
-On a \(\tau=100\) µs. L’échelon dissipe \(W=1{,}25\) µJ et les deux paliers longs \(0{,}63\) µJ. La rampe de durée \(1{,}0\) ms ne dissipe que \(0{,}23\) µJ, soit 18 % de la valeur de l’échelon.
+On a \(\tau=100\) µs. L’échelon dissipe \(CE^{2}/2=1{,}25\) µJ et les deux paliers longs, d’après (5) avec \(N=2\), \(CE^{2}/4=0{,}63\) µJ. D’après (7), la rampe de durée \(1{,}0\) ms ne dissipe que \(0{,}23\) µJ, soit 18 % de la valeur de l’échelon.

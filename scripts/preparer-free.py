@@ -45,11 +45,19 @@ def fichiers():
     GitHub Pages), data/, package.json, node_modules/ et Word/.
     """
     yield RACINE / 'index.htm'
+    yield RACINE / 'sitemap.xml'
+    yield RACINE / 'robots.txt'
     # .htaccess ne sert qu'a free.fr : il y supprime le cache des pages, que
     # l'hebergeur ne pilote par aucun en-tete. GitHub Pages ne le lit pas.
     yield RACINE / '.htaccess'
     yield RACINE / 'css' / 'protection.css'
     yield RACINE / 'scripts' / 'protection.js'
+    yield RACINE / 'scripts' / 'contact.js'
+    yield RACINE / 'scripts' / 'carrousel.js'
+    # formulaire de contact : PHP de free.fr, activé pour ce seul dossier
+    yield RACINE / 'contact' / 'envoyer.php'
+    yield RACINE / 'contact' / '.htaccess'
+    yield RACINE / 'contact' / 'destinataire.php'
     for dossier in ('exercices', 'img'):
         for p in sorted((RACINE / dossier).rglob('*')):
             # ~$... et ~WRL... : fichiers temporaires de Word

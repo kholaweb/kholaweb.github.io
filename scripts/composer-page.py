@@ -200,7 +200,11 @@ def corps(liste, figures, role, marge, code):
         vider()
         if genre == 'p':
             avertir(code, c)
-            out.append('  <p>%s</p>' % typographie(c))
+            if c.startswith('- '):   # liste à puces : une ligne « - » par élément
+                elements = [typographie(x.strip()) for x in re.split(r'(?m)^- ', c) if x.strip()]
+                out.append('  <ul class="liste">\n%s\n  </ul>' % '\n'.join('    <li>%s</li>' % x for x in elements))
+            else:
+                out.append('  <p>%s</p>' % typographie(c))
         elif genre == 'rem':
             avertir(code, c.replace('Remarque', ''))
             out.append('  <p class="remarque"><strong>Remarque\u00a0:</strong> <em>%s</em></p>' % typographie(c))
@@ -233,7 +237,7 @@ def cible(voisin, discipline, chapitre):
 
 
 # titres abrégés de la navigation, quand le titre entier ne tient pas sur la ligne
-TITRES_COURTS = {'M2.13': 'Ballon-sonde', 'M2.16': 'Palet et tapis', 'M3.17': 'Cercle tournant', 'M3.19': 'Cohésion d’un solide',
+TITRES_COURTS = {'E1.12': 'Jauges', 'E1.14': 'Dérivations', 'EM3.12': 'Câble coaxial', 'EM3.17': 'Atmosphère', 'EM4.5': 'Charge et dipôle', 'EM6.11': 'Ligne de champ', 'EM7.4': 'Solénoïde', 'EM7.10': 'Éclair', 'M2.13': 'Ballon-sonde', 'M2.16': 'Palet et tapis', 'M3.17': 'Cercle tournant', 'M3.19': 'Cohésion d’un solide',
                  'M4.12': 'Frottement enregistré', 'M5.9': 'Holweck-Lejay', 'M6.10': 'Cavendish', 'M7.14': 'Moteur ionique',
                  'M7.15': 'Vers Mars', 'M9.30': 'Le rotor',
                  'E2.2': 'Réseau équivalent', 'E3.1': 'Charge sans perte', 'E3.5': 'Oscillation amortie', 'E4.2': 'Accord d’une station', 'EM11.1': 'Onde entre deux plans', 'EM11.2': 'Onde stationnaire', 'EM11.3': 'Réflexion métallique',
@@ -342,7 +346,7 @@ def composer(code):
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="canonical" href="https://www.kholaweb.com/{url}">
+<link rel="canonical" href="https://hdehaan.pages-perso.free.fr/{url}">
 
 <!-- Page composée par scripts/composer-page.py depuis {source} : modifier la
      source ou scripts/gabarit/page.css, puis recomposer. -->
@@ -416,8 +420,7 @@ def composer(code):
   <div class="colonne">
     Hubert de Haan · www.kholaweb.com ·
     <a href="../../../index.htm">Accueil</a> ·
-    <a href="../../../index.htm#kholor">Kholor</a> ·
-    <a href="mailto:kholaweb@free.fr">Contact</a>
+    <a href="../../../index.htm#kholor">Kholor</a>
   </div>
 </footer>
 
