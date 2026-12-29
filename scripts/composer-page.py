@@ -84,7 +84,7 @@ def typographie(t):
     """Apostrophe courbe et espaces insécables, hors des formules ; formule liée à la
     ponctuation qui la suit."""
     morceaux = FORMULE.split(t)
-    formules = morceaux[1::2]
+    formules = [f.replace('<', '&lt;') for f in morceaux[1::2]]   # « < » ouvrirait une balise
     # les formules sont mises de côté, pour qu'un passage en gras ou en italique
     # puisse en contenir
     m = '\x00'.join(morceaux[0::2]).replace("'", '\u2019')
@@ -149,7 +149,7 @@ def schema(dossier, nom, description, role, marge):
 
 # ------------------------------------------------------------------ blocs
 def formule_bloc(latex):
-    formes = [f.strip() for f in re.split(r'^~~~\s*$', latex, flags=re.M)]
+    formes = [f.strip().replace('<', '&lt;') for f in re.split(r'^~~~\s*$', latex, flags=re.M)]
     return formes
 
 
