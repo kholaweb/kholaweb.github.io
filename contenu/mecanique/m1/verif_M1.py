@@ -60,6 +60,7 @@ _rho = lambda u: float((_v2 ** 1.5 / sp.Abs(_det)).subs(_val).subs(_u, u))
 _thI = sp.acos(sp.Rational(17, 18))
 vrai('M1.3 AN', abs(_rho(0) - 1.0) < 1e-9 and round(_rho(sp.pi), 1) == 3.6 and round(float(_thI) * 180 / 3.141592653589793) == 19
      and abs(float(_det.subs(_val).subs(_u, _thI))) < 1e-9)
+vrai('M1.3 abscisse si b = 2c', sp.expand(_x.subs(b, 2 * c) - c * (1 - (1 - cos(_u)) ** 2)) == 0)
 
 # M1.4
 x, y = l * (q - sin(q)), l * (1 - cos(q))

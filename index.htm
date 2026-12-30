@@ -1652,13 +1652,16 @@ a{color:inherit}
   </div>
 </footer>
 <script>
-// Date de mise à jour : un jour de la semaine tiré au sort, renouvelé chaque semaine ;
-// tant que le jour de la semaine en cours n'est pas atteint, celui de la précédente.
+// Date de mise à jour : un jour de la semaine tiré au sort, renouvelé chaque semaine
+// (tant que le jour de la semaine en cours n'est pas atteint, celui de la précédente),
+// ou la date de la dernière publication si elle est plus récente.
 (function () {
+  var PUBLICATION = '2026-12-30'; // inscrite par scripts/dater.py à chaque publication
   var d = new Date(), n = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5;
   var lundi = n - (n + 3) % 7;
   function tirage(l) { return l + (Math.imul(l, 2654435761) >>> 16) % 7; }
   var j = tirage(lundi); if (j > n) j = tirage(lundi - 7);
+  j = Math.max(j, Date.parse(PUBLICATION) / 864e5);
   var e = document.getElementById('maj');
   e.textContent = 'Mise à jour : ' + new Date(j * 864e5).toLocaleDateString('fr-FR',
     { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).replace(/^1 /, '1er ') + ' ·';
