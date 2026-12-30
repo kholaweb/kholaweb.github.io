@@ -1,0 +1,80 @@
+@meta
+titre: Un filtre RC et sa charge
+chapeau: Brancher un appareil à la sortie d’un filtre en change les propriétés. Un diagramme de Bode permet de le mesurer.
+description: E5.16 Filtre RC passe-haut du premier ordre, à vide puis chargé : fonctions de transfert, fréquences de coupure, lecture d’un diagramme de Bode et condition sur la résistance de charge.
+motscles: filtre passe-haut, premier ordre, fonction de transfert, fréquence de coupure, résistance de charge, diagramme de Bode, régime sinusoïdal forcé, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On étudie le filtre de la figure (a), alimenté par une tension sinusoïdale \(e(t)\), avec \(R=1{,}0\ \mathrm{k\Omega}\) et \(C=0{,}22\ \mathrm{\mu F}\). Sa sortie est ensuite reliée à un montage équivalent à une résistance de charge \(R_c\), figure (b).
+
+@fig E5_16_enon_img1.svg | Figure a : condensateur C en série puis résistance R aux bornes de laquelle on prend u. Figure b : une résistance Rc est ajoutée en parallèle sur R.
+
+@q Prévoir la nature du filtre (a) par une analyse à basse et à haute fréquence.
+
+@q Déterminer sa fonction de transfert \(\underline H_a=\underline u/\underline e\), puis calculer sa fréquence de coupure \(f_{ca}\).
+
+@q Déterminer la fonction de transfert \(\underline H_b\) du filtre chargé et sa fréquence de coupure \(f_{cb}\). Comparer à \(f_{ca}\).
+
+@q On relève le diagramme de Bode du filtre chargé. Vérifier qu’il est conforme à \(\underline H_b\) et en déduire la valeur de \(R_c\).
+
+@fig E5_16_enon_img2.svg | Diagramme de Bode du filtre chargé, gain et phase ; les asymptotes du gain se coupent à 865 Hz.
+
+@q Comment choisir \(R_c\) pour que la fréquence de coupure reste, à mieux que \(1\ \%\), celle du filtre à vide ? Si la résistance de charge, imposée, est trop faible et que l’on ne peut modifier ni \(R\) ni \(C\), quel montage intercaler entre le filtre et la charge ?
+
+@corrige
+
+Le filtre à vide est un diviseur de tension ; la charge, en parallèle sur la résistance, se ramène au même schéma avec une résistance équivalente.
+
+@h2 1. Analyse qualitative.
+
+En basse fréquence, le condensateur se comporte comme un interrupteur ouvert : aucun courant ne traverse \(R\), donc \(u\simeq0\). En haute fréquence, il se comporte comme un fil : \(u\simeq e\). Le filtre est un passe-haut.
+
+@h2 2. Filtre à vide.
+
+Le condensateur et la résistance, parcourus par le même courant, forment un diviseur de tension, d’où
+
+@res(1) \underline H_a=\frac{R}{R+\dfrac{1}{jC\omega}}=\frac{jRC\omega}{1+jRC\omega}
+
+C’est un passe-haut du premier ordre, de gain unité en haute fréquence. La coupure correspond à \(|\underline H_a|=1/\sqrt2\), soit \(RC\omega=1\), d’où
+
+@res f_{ca}=\frac{1}{2\pi RC}=723\ \mathrm{Hz}
+
+@h2 3. Filtre chargé.
+
+Les résistances \(R\) et \(R_c\), en parallèle, équivalent à
+
+@eq R_e=\frac{RR_c}{R+R_c}
+
+Le schéma est alors celui de la figure (a) avec \(R_e\) à la place de \(R\). La relation (1) donne
+
+@res(2) \underline H_b=\frac{jR_eC\omega}{1+jR_eC\omega} \qquad f_{cb}=\frac{1}{2\pi R_eC}=f_{ca}\left(1+\frac{R}{R_c}\right)
+~~~
+\begin{gathered}\underline H_b=\frac{jR_eC\omega}{1+jR_eC\omega}\\ f_{cb}=\frac{1}{2\pi R_eC}=f_{ca}\left(1+\frac{R}{R_c}\right)\end{gathered}
+
+Comme \(R_e<R\), la fréquence de coupure augmente : la charge rétrécit la bande passante. Le gain en haute fréquence reste égal à \(1\).
+
+@h2 4. Lecture du diagramme.
+
+D’après (2), le gain et la phase du filtre chargé sont
+
+@eq G_{\mathrm{dB}}=20\log\frac{f/f_{cb}}{\sqrt{1+(f/f_{cb})^{2}}} \qquad \varphi=90^{\circ}-\arctan\frac{f}{f_{cb}}
+~~~
+\begin{gathered}G_{\mathrm{dB}}=20\log\frac{f/f_{cb}}{\sqrt{1+(f/f_{cb})^{2}}}\\ \varphi=90^{\circ}-\arctan\frac{f}{f_{cb}}\end{gathered}
+
+Le gain doit avoir une asymptote \(20\log(f/f_{cb})\), de pente \(+20\ \mathrm{dB}\) par décade, en basse fréquence, et une asymptote \(0\ \mathrm{dB}\) en haute fréquence. La phase doit passer de \(+90^{\circ}\) à \(0\) et, à la coupure, valoir \(45^{\circ}\) tandis que le gain vaut \(-3\ \mathrm{dB}\). Le diagramme relevé présente bien ces propriétés. Les asymptotes du gain se coupent à \(f_{cb}=865\ \mathrm{Hz}\), supérieure à \(f_{ca}\). La relation (2) donne
+
+@res R_c=\frac{R}{f_{cb}/f_{ca}-1}=5{,}1\ \mathrm{k\Omega}
+
+La superposition avec le diagramme du filtre à vide montre l’effet de la charge : les courbes gardent la même forme et sont translatées vers les hautes fréquences.
+
+@fig E5_16_cor_gr1.svg | Gain et phase du filtre à vide, de coupure 723 Hz, et du filtre chargé, de coupure 865 Hz : mêmes courbes, décalées vers les hautes fréquences.
+
+@h2 5. Limiter l’influence de la charge.
+
+L’écart relatif sur la fréquence de coupure vaut, d’après (2), \((f_{cb}-f_{ca})/f_{ca}=R/R_c\). On veut qu’il soit inférieur à \(0{,}01\), soit
+
+@res R_c\gt100\,R=0{,}10\ \mathrm{M\Omega}
+
+Si la charge a une résistance trop faible, on intercale un montage suiveur à amplificateur opérationnel idéal en régime linéaire. Son impédance d’entrée, infinie, ne charge pas le filtre. Son impédance de sortie, nulle, impose la tension \(u\) aux bornes de \(R_c\), quelle que soit la valeur de cette résistance.

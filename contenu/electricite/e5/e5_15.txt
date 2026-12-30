@@ -1,0 +1,106 @@
+@meta
+titre: Filtre de Colpitts
+chapeau: Une résistance, une bobine et deux condensateurs inégaux forment un filtre très sélectif, qui sépare les deux sons d’un produit de sinusoïdes.
+description: E5.15 Filtre passe-bande de Colpitts : analyse asymptotique, fonction de transfert, diagramme de Bode pour un facteur de qualité 10 et réponse à un produit de cosinus.
+motscles: filtre passe-bande, Colpitts, fonction de transfert, diagramme de Bode, facteur de qualité, multiplieur, régime sinusoïdal forcé, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Le quadripôle ci-dessous comporte une résistance \(R\), une bobine d’inductance \(L\) et deux condensateurs de capacités \(C\) et \(3C\). Il est utilisé en régime sinusoïdal forcé, en sortie ouverte : rien n’est branché aux bornes de la sortie.
+
+@fig E5_15_enon_img1.svg | Filtre de Colpitts : résistance R en série à l’entrée, bobine L vers la masse, puis condensateurs C et 3C en série vers la masse ; la sortie est prise aux bornes de 3C.
+
+@q Étudier qualitativement le comportement du quadripôle en basse et en haute fréquence. De quel type de filtre s’agit-il ?
+
+@q Déterminer la fonction de transfert \(\underline H=\underline u_s/\underline u_e\) et la mettre sous la forme \[\underline H=\frac{A}{1+jQ\left(\dfrac{\omega}{\omega_0}-\dfrac{\omega_0}{\omega}\right)}\] en précisant \(A\), \(\omega_0\) et \(Q\).
+
+@q On pose \(x=\omega/\omega_0\), \(X=\log x\) et \(G_{\mathrm{dB}}=20\log|\underline H|\). Déterminer les asymptotes de \(G_{\mathrm{dB}}(X)\). Pour \(Q=10\), tracer l’allure du diagramme de gain en y portant le gain maximal et le point d’intersection des asymptotes. Exprimer alors, en fonction de \(\omega_0\), la largeur \(\Delta\omega\) de la bande passante à \(-3\ \mathrm{dB}\).
+
+@q Un multiplieur fournit le signal d’entrée \(u_e(t)=2B\cos(\omega_1t)\cos(\omega_2t)\), avec \(\omega_1=100\,\omega_0\) et \(\omega_2=101\,\omega_0\). Écrire \(u_e\) comme une somme de cosinus, puis en déduire le signal de sortie pour \(Q=10\).
+
+@corrige
+
+L’étude aux fréquences extrêmes donne la nature du filtre ; un diviseur de tension et la loi des nœuds donnent ensuite la fonction de transfert, dont on tire le diagramme de Bode et la réponse au signal proposé.
+
+@h2 1. Comportements asymptotiques.
+
+Aux fréquences extrêmes, les condensateurs et la bobine se remplacent par un fil ou par une coupure.
+
+@fig E5_15_cor_fig1.svg | Schémas équivalents du filtre en basse fréquence, où la bobine court-circuite la branche de sortie, et en haute fréquence, où les condensateurs deviennent des fils.
+
+En basse fréquence, un condensateur se comporte comme un interrupteur ouvert et une bobine comme un fil : la bobine court-circuite la branche de sortie, donc \(u_s=0\).
+
+En haute fréquence, les condensateurs se comportent comme des fils et la bobine comme un interrupteur ouvert : la tension aux bornes de \(3C\), qui est celle d’un fil, est nulle.
+
+Le filtre arrête les basses et les hautes fréquences : c’est un filtre passe-bande.
+
+@h2 2. Fonction de transfert.
+
+On note \(\underline u\) la tension aux bornes de la bobine. Les condensateurs, en série et en sortie ouverte, forment un diviseur de tension dont les impédances sont \(1/(jC\omega)\) et \(1/(3jC\omega)\), d’où
+
+@res(1) \underline u_s=\frac{1/3}{1+1/3}\,\underline u=\frac{\underline u}{4}
+
+L’ensemble des deux condensateurs équivaut à une capacité \(3C/4\). La loi des nœuds au point commun à \(R\), \(L\) et \(C\) s’écrit
+
+@eq \frac{\underline u_e-\underline u}{R}=\frac{\underline u}{jL\omega}+\frac34\,jC\omega\,\underline u
+~~~
+\begin{gathered}\frac{\underline u_e-\underline u}{R}\\ =\frac{\underline u}{jL\omega}+\frac34\,jC\omega\,\underline u\end{gathered}
+
+soit, en multipliant par \(R\) et en regroupant les termes en \(\underline u\),
+
+@eq \underline u_e=\left[1+j\left(\frac34RC\omega-\frac{R}{L\omega}\right)\right]\underline u
+~~~
+\underline u_e=\left[1+j\left(\tfrac34RC\omega-\tfrac{R}{L\omega}\right)\right]\underline u
+
+Avec (1),
+
+@res(2) \underline H=\frac{1/4}{1+j\left(\dfrac34RC\omega-\dfrac{R}{L\omega}\right)}
+
+On identifie \(Q\,\omega/\omega_0\) à \(3RC\omega/4\) et \(Q\,\omega_0/\omega\) à \(R/(L\omega)\). Il vient \(Q/\omega_0=3RC/4\) et \(Q\,\omega_0=R/L\). Le produit puis le quotient de ces deux égalités donnent
+
+@eq Q^{2}=\frac{3R^{2}C}{4L} \qquad \omega_0^{2}=\frac{4}{3LC}
+
+d’où
+
+@res A=\frac14 \qquad \omega_0=\frac{2}{\sqrt{3LC}} \qquad Q=\frac{R}{L\omega_0}=\frac R2\sqrt{\frac{3C}{L}}
+~~~
+\begin{gathered}A=\frac14 \qquad \omega_0=\frac{2}{\sqrt{3LC}}\\ Q=\frac{R}{L\omega_0}=\frac R2\sqrt{\frac{3C}{L}}\end{gathered}
+
+@h2 3. Diagramme de Bode.
+
+Le gain vaut
+
+@res G_{\mathrm{dB}}=20\log A-10\log\left[1+Q^{2}\left(x-\frac1x\right)^{2}\right]
+~~~
+\begin{gathered}G_{\mathrm{dB}}=20\log A\\ -10\log\left[1+Q^{2}\left(x-\frac1x\right)^{2}\right]\end{gathered}
+
+Pour \(x\ll1\), le terme \(Q/x\) domine ; pour \(x\gg1\), c’est \(Qx\). Les asymptotes sont donc
+
+@res G_{\mathrm{dB}}=20\log\frac AQ+20X\ \ (x\ll1) \qquad G_{\mathrm{dB}}=20\log\frac AQ-20X\ \ (x\gg1)
+~~~
+\begin{gathered}G_{\mathrm{dB}}=20\log\frac AQ+20X\quad(x\ll1)\\ G_{\mathrm{dB}}=20\log\frac AQ-20X\quad(x\gg1)\end{gathered}
+
+soit des pentes de \(+20\) et \(-20\ \mathrm{dB}\) par décade. Pour \(Q=10\), elles se coupent en \(X=0\) à \(-32\ \mathrm{dB}\). En ce point, la courbe vaut \(20\log A=-12\ \mathrm{dB}\) : elle passe \(20\ \mathrm{dB}\), soit \(20\log Q\), au-dessus des asymptotes.
+
+La bande passante à \(-3\ \mathrm{dB}\) est l’ensemble des pulsations pour lesquelles \(|\underline H|\ge A/\sqrt2\). Ses bornes vérifient \(Q\,|x-1/x|=1\). Les racines positives de \(x^{2}\mp x/Q-1=0\) sont \(x=\sqrt{1+1/(4Q^{2})}\pm1/(2Q)\), d’où
+
+@res \Delta x=\frac1Q=0{,}10 \qquad x\in[0{,}95\,;\,1{,}05]
+~~~
+\begin{gathered}\Delta x=\frac1Q=0{,}10\\ x\in[0{,}95\,;\,1{,}05]\end{gathered}
+
+La bande passante a donc pour largeur \(\Delta\omega=\omega_0/10\) : le filtre est très sélectif.
+
+@fig E5_15_cor_gr1.svg | Diagramme de Bode en gain pour Q = 10 : pic à −12 dB en X = 0, asymptotes de pentes plus et moins 20 dB par décade qui se coupent à −32 dB.
+
+@h2 4. Réponse au signal du multiplieur.
+
+La formule \(2\cos a\cos b=\cos(a-b)+\cos(a+b)\) donne
+
+@res u_e(t)=B\cos(\omega_0t)+B\cos(201\,\omega_0t)
+
+Le filtre est linéaire : on traite chaque terme séparément. À \(\omega=\omega_0\), (2) donne \(\underline H=1/4\), réel : le terme est divisé par \(4\), sans déphasage. À \(\omega=201\,\omega_0\), le module vaut environ \(A/(Q\,x)=1{,}2\times10^{-4}\). Le second terme est pratiquement éliminé, d’où
+
+@res u_s(t)\simeq\frac B4\cos(\omega_0t)
+
+Le filtre ne garde que la différence des deux pulsations.

@@ -1,0 +1,68 @@
+@meta
+titre: Filtrer un signal sans le déformer
+chapeau: Un filtre élimine le bruit d’un signal périodique, mais il le restitue avec un léger retard. D’où vient-il ?
+description: E5.17 Filtrage d’un signal périodique par un passe-bas du premier ordre : choix de la pulsation de coupure, phase linéaire dans la bande passante, retard du signal et atténuation d’un bruit.
+motscles: filtre passe-bas, premier ordre, signal périodique, harmoniques, phase linéaire, retard, bruit, Fourier, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Un signal périodique, non nécessairement sinusoïdal, de fréquence \(f_s=100\ \mathrm{Hz}\), est pollué par un bruit de fréquence voisine de \(50\ \mathrm{kHz}\). On le filtre par un filtre passe-bas du premier ordre de pulsation de coupure \(\omega_c\) et de fonction de transfert \[\underline H=\frac{1}{1+j\,\omega/\omega_c}\]
+
+@q Pour atténuer le bruit sans déformer le signal, quelle valeur de \(\omega_c\) convient, \(628\ \mathrm{rad\,s^{-1}}\) ou \(1{,}0\times10^{4}\ \mathrm{rad\,s^{-1}}\) ? Justifier.
+
+@q Pour les pulsations petites devant \(\omega_c\), donner une valeur approchée du gain \(|\underline H|\), puis une approximation de la phase \(\varphi\) de la forme \(\varphi(\omega)\simeq-K\omega\), où \(K\) est une constante positive à exprimer.
+
+@q On note \(e(t)\) le signal d’entrée et \(s(t)\) le signal de sortie, et l’on suppose que les harmoniques qui comptent dans \(e(t)\) ont des pulsations petites devant \(\omega_c\). À l’aide de la décomposition de \(e(t)\) en série de Fourier, montrer que \(s(t)\simeq e(t-\tau)\). Exprimer \(\tau\) et le comparer à la période du signal.
+
+@q De combien de décibels le bruit est-il atténué ? Jusqu’à quel rang d’harmonique le gain reste-t-il supérieur à \(0{,}95\) ? Quelle est, à ce rang, l’erreur relative commise sur la phase par l’approximation précédente ?
+
+@corrige
+
+Le filtre est linéaire : chaque harmonique du signal est multipliée par le gain et déphasée, indépendamment des autres.
+
+@h2 1. Choix de la coupure.
+
+Le signal est la somme d’une valeur moyenne et de sinusoïdes de fréquences \(f_s\), \(2f_s\), \(3f_s\), etc. Pour qu’il garde sa forme, le filtre doit transmettre le fondamental et les premières harmoniques presque sans les modifier. Avec \(\omega_s=2\pi f_s=628\ \mathrm{rad\,s^{-1}}\), le premier choix placerait la coupure sur le fondamental : celui-ci serait déjà atténué et toutes les harmoniques fortement réduites. Le second choix donne \(\omega_c/\omega_s=16\) : quinze harmoniques sont dans la bande passante. Le bruit, de pulsation \(\omega_b\) telle que \(\omega_b/\omega_c=31\), reste, lui, fortement atténué. On prend
+
+@res \omega_c=1{,}0\times10^{4}\ \mathrm{rad\,s^{-1}}
+
+@h2 2. Phase dans la bande passante.
+
+Le gain vaut \(1/\sqrt{1+\omega^{2}/\omega_c^{2}}\), pratiquement égal à \(1\) pour \(\omega\ll\omega_c\). La phase vaut \(\varphi=-\arctan(\omega/\omega_c)\). Pour \(\omega\ll\omega_c\), \(\arctan u\simeq u\), d’où
+
+@res \varphi(\omega)\simeq-\frac{\omega}{\omega_c} \qquad K=\frac{1}{\omega_c}
+
+@h2 3. Retard.
+
+La décomposition du signal d’entrée en série de Fourier s’écrit
+
+@eq e(t)=a_0+\sum_{n\geqslant1}a_n\cos(n\omega_st+\theta_n)
+
+Pour les rangs transmis, le gain vaut pratiquement \(1\) et le déphasage \(-Kn\omega_s\). Le filtre étant linéaire, la sortie est
+
+@eq s(t)\simeq a_0+\sum_{n\geqslant1}a_n\cos(n\omega_st+\theta_n-Kn\omega_s)
+
+soit, en factorisant \(n\omega_s\),
+
+@eq s(t)\simeq a_0+\sum_{n\geqslant1}a_n\cos\left[n\omega_s(t-K)+\theta_n\right]
+~~~
+s(t)\simeq a_0+\sum_{n\geqslant1}a_n\cos\left[n\omega_s(t-K)+\theta_n\right]
+
+On reconnaît l’entrée prise à l’instant \(t-K\), d’où
+
+@res s(t)\simeq e(t-\tau) \qquad \tau=\frac{1}{\omega_c}=0{,}10\ \mathrm{ms}
+
+La période vaut \(10\ \mathrm{ms}\) : le retard n’en représente que \(1\ \%\). Le signal n’est pas déformé parce que la phase est proportionnelle à la fréquence : toutes les composantes sont retardées de la même durée.
+
+@h2 4. Atténuation du bruit et limites.
+
+À \(50\ \mathrm{kHz}\), \(\omega/\omega_c=31\) et le gain en décibels, \(G_{\mathrm{dB}}=20\log|\underline H|\), vaut \(20\log\left(1/\sqrt{1+31^{2}}\right)\), soit
+
+@res G_{\mathrm{dB}}\simeq-30\ \mathrm{dB}
+
+L’amplitude du bruit est divisée par \(31\).
+
+Le gain reste supérieur à \(0{,}95\) tant que \((\omega/\omega_c)^{2}\lt1/0{,}95^{2}-1\), soit \(\omega/\omega_c\lt0{,}33\) ; comme \(\omega=n\,\omega_s\) et \(\omega_s/\omega_c=0{,}0628\), cela va jusqu’au rang \(5\). À ce rang, \(\omega/\omega_c=0{,}314\) et le gain vaut \(0{,}954\). La phase exacte vaut \(-\arctan 0{,}314=-0{,}304\ \mathrm{rad}\) au lieu de \(-0{,}314\ \mathrm{rad}\) : l’approximation est juste à \(3\ \%\) près. Au rang \(10\), \(\omega/\omega_c=0{,}63\) : le gain tombe à \(0{,}85\) et la phase vaut \(-0{,}56\ \mathrm{rad}\) au lieu de \(-0{,}63\). La restitution est donc bonne pour un signal dont les harmoniques de rang supérieur à \(5\) pèsent peu.
+
+@fig E5_17_cor_gr1.svg | Valeur absolue du déphasage en fonction du rang n de l’harmonique, comparée à l’approximation linéaire : les deux courbes se confondent jusqu’au rang 5 environ.
