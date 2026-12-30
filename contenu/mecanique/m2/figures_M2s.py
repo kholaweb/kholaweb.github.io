@@ -1,4 +1,4 @@
-"""Schémas des exercices M2.13 et M2.16."""
+"""Schémas des exercices M2.12 et M2.14."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -15,7 +15,7 @@ def poly(d, pts, couleur, ep=None, tirets=False):
     d.brut(kc.poly(c, color=couleur, width=ep or kc.TC), *c)
 
 
-# M2.13 : le ballon à deux altitudes
+# M2.12 : le ballon à deux altitudes
 d = Dessin()
 hachures(d, -6, 74, 0)
 fx(d, (0, 0), (0, 66)); nom(d, (0, 66), 'z', -2.6, -1.0, 'end')
@@ -31,9 +31,9 @@ vect(d, (48, 42), (48, 31)); nom_vecteur(d, (48, 35), 'f', 2.6, 0, 'start')
 disque(d, (44, 42), .6)
 vect(d, (62, 36), (62, 50), kc.PRUNE); nom_fleche(d, 64, -43, 'v', kc.PRUNE, 'start')
 pesanteur(d, 72, 60, 12)
-d.save('M2_13_enon_img1', F)
+d.save('M2_12_enon_img1', F)
 
-# M2.13, corrigé : masse d'air déplacée en fonction de l'altitude
+# M2.12, corrigé : masse d'air déplacée en fonction de l'altitude
 d = Dessin()
 H, ma, M, z1 = 8.0, 3.6, 3.0, 16.6
 ze = z1 + H * math.log(ma / M)
@@ -48,9 +48,9 @@ nom(d, (0, ma * sy), 'm_a', -1.6, .6, 'end'); nom(d, (0, M * sy), 'M', -1.6, -.6
 ligne(d, (z1 * sx, 0), (z1 * sx, ma * sy), True); ligne(d, (ze * sx, 0), (ze * sx, M * sy), True)
 nom(d, (z1 * sx, 0), 'z_1', -1.2, -3.4); nom(d, (ze * sx, 0), 'z_e', 2.2, -3.4)
 disque(d, (ze * sx, M * sy), .7)
-d.save('M2_13_cor_img1', F)
+d.save('M2_12_cor_img1', F)
 
-# M2.16 : palet sur le tapis roulant
+# M2.14 : palet sur le tapis roulant
 d = Dessin()
 for x in (6, 74):
     d.brut(kc.circle(pt(x, -6), 6, color='#000', width=.2), pt(x - 6, -12), pt(x + 6, 0))
@@ -69,9 +69,9 @@ fx(d, (-2, 17), (78, 17)); nom(d, (78, 17), 'x', 1.8, 0, 'start')
 ligne(d, (36, 15.8), (36, 18.2)); nom(d, (36, 17), 'O', 0, 3.4)
 ligne(d, (51, 8), (51, 17), True)
 vect(d, (36, 13.5), (51, 13.5), kc.ORANGE); d.texte(43.5, -10.0, 'x', 'middle', kc.ORANGE)
-d.save('M2_16_enon_img1', F)
+d.save('M2_14_enon_img1', F)
 
-# M2.16, corrigé : portrait de phase quand le tapis est lent (v/ω = a/2)
+# M2.14, corrigé : portrait de phase quand le tapis est lent (v/ω = a/2)
 d = Dessin()
 a = 30.0; w = 15.0
 fx(d, (-6, 0), (58, 0)); nom(d, (58, 0), 'x', 1.6, 2.8, 'start')
@@ -94,5 +94,5 @@ disque(d, (a, 0), .5)
 nom(d, (x1, 0), 'x_1', 1.0, -3.2, 'start'); nom(d, (a, 0), 'a', 0, -3.2)
 nom(d, (0, w), 'v/ω', -1.6, 0, 'end')
 disque(d, (0, 0), .7)
-d.save('M2_16_cor_img1', F)
+d.save('M2_14_cor_img1', F)
 print('figures écrites')

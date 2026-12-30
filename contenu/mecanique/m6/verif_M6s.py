@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M6.10."""
+"""Contrôle des résultats de M6.8."""
 import math
 
 OK = KO = 0

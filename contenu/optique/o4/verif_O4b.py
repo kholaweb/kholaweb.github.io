@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrôle numérique des corrigés O4.13, O4.19, O4.20 et O4.25."""
+"""Contrôle numérique des corrigés O4.8, O4.9, O4.10 et O4.11."""
 from math import sqrt
 
 n = echec = 0
@@ -19,7 +19,7 @@ def image(oa, f):
     return 1 / (1 / f + 1 / oa)
 
 
-# O4.13
+# O4.8
 d, OP, OR, delta = .015, -.323, 1.11, .25
 p = -OP
 fr = d * OR / (OR - d); fa = d * p / (d + p)
@@ -35,7 +35,7 @@ fc2 = p * delta / (p - delta)
 ok('f_c près', fc2, 1.11, .005); ok('V_c', Vc, .90, .005)
 ok('oeil corrigé à 25 cm', image(-delta, 1 / (1 / fa + 1 / fc2)), d, 1e-9)
 
-# O4.19
+# O4.9
 dmin, dmax, Vi, eps = .50, 2.00, 2.5, 5.0e-4
 Vs = -1 / dmax
 ok('Vs', Vs, -.50)
@@ -48,7 +48,7 @@ ok('image de d’’min au PP', image(-d2, 1 / (Vs + Vi)), -dmin, 1e-9)
 ok('loin par le bas', 1 / (1 / dmax + Vs + Vi), .40)
 ok('AB', eps * d2 * 1e3, .125)
 
-# O4.20 (unités : cm)
+# O4.10 (unités : cm)
 D, dd, f2 = 42, 20, -6.5
 O2A1 = dd * f2 / (f2 - dd)
 ok('O2A1', O2A1, 4.9, .002)
@@ -63,7 +63,7 @@ ok('montage (b) net sur E', image(y2, f1), dd, 1e-9)
 Gp = (y1 / -dd) * (image(y2, f1) / y2)
 ok('G’ = 1/Gt', Gp, 1 / Gt, 1e-9); ok('G’', Gp, -.71, .002); ok('S’/S', Gp ** 2, .50, .01)
 
-# O4.25
+# O4.11
 V0, AA, e, f2p, Dd = 8.0, 1.00, .0050, 12.5, 6.5
 V = 4 / AA - V0
 ok('V accolées', V, -4.0); ok('f’', 100 / V, -25.0)

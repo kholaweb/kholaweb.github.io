@@ -43,3 +43,12 @@
   });
   document.addEventListener('cut', function (e) { e.preventDefault(); });
 })();
+
+/* Compteur de pages vues, tenu dans compteur.js, à côté de ce fichier. */
+(function () {
+  var ici = document.currentScript;
+  if (!ici) return;
+  var s = document.createElement('script');
+  s.src = ici.src.replace(/protection\.js.*$/, 'compteur.js');
+  document.head.appendChild(s);
+})();

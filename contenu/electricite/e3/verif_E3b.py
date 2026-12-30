@@ -1,4 +1,4 @@
-"""Contrôle des résultats des exercices E3.17 et E3.21.  py contenu/electricite/e3/verif_E3b.py"""
+"""Contrôle des résultats des exercices E3.13 et E3.15.  py contenu/electricite/e3/verif_E3b.py"""
 from math import exp, log, sqrt
 
 N, KO = [0], [0]
@@ -22,7 +22,7 @@ def rk4(f, y, t0, t1, n=4000):
     return y
 
 
-# ------------------------------------------------------------------ E3.17
+# ------------------------------------------------------------------ E3.13
 E, R, L, C = 5.0, 1000.0, 1.0, 7e-8
 # montage 2 : L di/dt = E - R i
 i = rk4(lambda t, i: (E - R * i) / L, 0.0, 0, 2e-3)
@@ -33,7 +33,7 @@ ok('17 u(tau1)', 5 * exp(-1), 1.8, .03)
 ok('17 u(tau2)', 10 * (1 - exp(-1)), 6.3, .005)
 ok('17 point 0,05 ms', 10 * (1 - exp(-.05 / .07)), 5.1, .002)
 
-# ------------------------------------------------------------------ E3.21
+# ------------------------------------------------------------------ E3.15
 R, Rp, C, Eo = 2.0e3, 3.0e3, 1.0e-6, 5.0
 tau, al = R * Rp * C / (R + Rp), Rp / (R + Rp)
 u = rk4(lambda t, u: ((Eo - u) / R - u / Rp) / C, 0.0, 0, 3e-3)

@@ -1,110 +1,136 @@
 @meta
-titre: Identification de circuits du premier ordre
-chapeau: Deux chronogrammes ont été relevés sur des circuits du premier ordre. Les valeurs initiale et finale de la tension suffisent à retrouver le montage qui a produit chacun d’eux.
-description: E3.17 Associer des chronogrammes à des circuits RL et RC du premier ordre : valeurs initiales, régime permanent et constante de temps.
-motscles: circuit RL, circuit RC, régime transitoire, chronogramme, constante de temps, continuité, exercice corrigé, CPGE, kholaweb
+titre: Filtre à capacités commutées
+chapeau: Deux petits condensateurs et un inverseur qui effectue cent mille allers et retours par seconde se comportent comme un filtre RC dont la résistance vaudrait des mégohms. C’est ainsi que l’on filtre dans les circuits intégrés.
+description: E3.17 Capacités commutées : partage de charge, suite récurrente, réponse à un échelon, bilan d’énergie, résistance équivalente et réponse en fréquence.
+motscles: capacités commutées, partage de charge, suite récurrente, filtre passe-bas, résistance équivalente, échantillonnage, exercice corrigé, CPGE, kholaweb
 marge: non
 
 @enonce
 
-Après une étude expérimentale de circuits du premier ordre, on dispose des deux chronogrammes suivants. Chacun donne l’évolution de la tension \(u\) aux bornes d’un dipôle.
+Un inverseur \(K\) relie le condensateur de capacité \(C_1\) à la source de tension \(e(t)\) (position 1), puis au condensateur de capacité \(C_2\) (position 2), aux bornes duquel on prélève la tension de sortie \(u\). Il reste pendant la durée \(T/2\) dans chaque position. Le contact fermé a la résistance \(r\). La sortie ne débite aucun courant.
 
-@fig E3_17_enon_img1.svg | Courbe 1 : u est nulle avant la date 0, saute à 5 volts puis décroît vers zéro ; le temps est gradué de 1 à 4 millisecondes. Courbe 2 : u part de zéro à la date 0 et croît vers 10 volts ; le temps est gradué de 0,1 à 0,4 milliseconde.
+@fig E3_17_enon_img1.svg | La source e, l’inverseur K à deux positions, le condensateur C1 et le condensateur de sortie C2 aux bornes duquel on mesure u.
 
-On propose les trois montages suivants. Dans chacun, la source de tension est idéale, de force électromotrice \(E\), dont la valeur peut différer d’un montage à l’autre ; la bobine et le condensateur sont idéaux. Pour \(t\lt 0\), l’interrupteur K est ouvert, tous les courants sont nuls et le condensateur est déchargé. On ferme K à la date \(t=0\).
+On donne \(C_1=1{,}0\ \mathrm{pF}\), \(C_2=10\ \mathrm{pF}\), \(T=10\ \mu\mathrm{s}\) et \(r=100\ \Omega\). On note \(e_n\) la valeur de la tension d’entrée à la fin de la position 1 de rang \(n\), et \(u_n\) la tension de sortie juste avant la position 2 qui la suit ; \(n=0,1,2,\dots\)
 
-@fig E3_17_enon_img2.svg | Montage 1 : la source alimente directement, après K, une résistance R et une bobine L en parallèle. Montage 2 : source, résistance R, interrupteur K et bobine L en série. Montage 3 : source, résistance R, interrupteur K et condensateur C en série. Dans les trois montages, u est la tension aux bornes du dernier dipôle cité.
+@q Justifier que, dans chaque position, les condensateurs ont le temps d’atteindre leur état final.
 
-@q Associer à chacune des deux courbes un montage, en justifiant la réponse.
+@q Montrer que \(u_{n+1}=u_n+\dfrac{C_1}{C_1+C_2}\left(e_n-u_n\right)\).
 
-@q Pour chacun des deux montages retenus, établir l’expression de \(u\left(t\right)\) pour \(t\gt 0\) et exprimer la constante de temps en fonction des composants ; on la notera \(\tau_1\) pour le montage de la courbe 1 et \(\tau_2\) pour celui de la courbe 2.
+@q L’entrée est un échelon : \(e_n=E\) pour tout \(n\), les deux condensateurs étant initialement déchargés. Exprimer \(u_n\).<p>Au bout de combien de périodes la sortie atteint-elle \(99\ \%\) de \(E\) ?</p>
 
-@q Relever sur chaque courbe la valeur de \(E\) et celle de la constante de temps. En déduire la valeur de \(L/R\) pour l’un des montages et celle de \(RC\) pour l’autre.
+@q Pour le même échelon, déterminer l’énergie totale dissipée dans le contact. Dépend-elle de \(r\) ? de \(T\) ?
+
+@q L’entrée est sinusoïdale : \(e_n\) est la partie réelle de \(\underline{E}\,\mathrm{e}^{j\omega nT}\) et, en régime établi, \(u_n\) est la partie réelle de \(\underline{U}\,\mathrm{e}^{j\omega nT}\). Déterminer la fonction de transfert \(\underline{H}=\underline{U}/\underline{E}\).
+
+@q Montrer qu’aux basses fréquences, et pour \(C_1\ll C_2\), le montage équivaut à un filtre passe-bas \(RC\) de capacité \(C_2\).<p>Calculer la résistance équivalente et la fréquence de coupure.</p><p>Étudier le gain \(\left|\underline{H}\right|\) en fonction de la fréquence et donner la fréquence au-delà de laquelle il cesse de décroître.</p>
 
 @corrige
 
-Une courbe est caractérisée par la valeur de \(u\) juste après la fermeture de l’interrupteur et par sa limite aux temps longs. On détermine ces deux valeurs pour chaque montage, sans résoudre d’équation différentielle.
+**Système et hypothèses.** La source est idéale et les condensateurs sont sans fuite ; le seul élément résistif est le contact. On suit les charges d’une position à la suivante.
 
-La valeur à la date \(0^{+}\) résulte de la continuité de l’intensité dans une bobine et de la tension aux bornes d’un condensateur. En régime permanent continu, une bobine idéale se comporte comme un fil et un condensateur comme un interrupteur ouvert.
+@h2 1. Durée des transitoires.
 
-Les équations différentielles ne sont nécessaires qu’ensuite, pour obtenir la loi complète et donner un sens au temps caractéristique lu sur les courbes.
+En position 1, \(C_1\) se charge à travers \(r\), avec la constante de temps \(rC_1\). En position 2, \(C_1\) et \(C_2\) échangent de la charge à travers \(r\) : les deux condensateurs sont alors en série dans la maille, et la constante de temps est \(rC_1C_2/(C_1+C_2)\).
 
-@h2 1. Choix des montages.
-
-Dans le montage 1, la source idéale est branchée directement aux bornes de la bobine dès que K est fermé. La tension \(u\) vaut donc \(E\) à toute date \(t\gt 0\). Aucune des deux courbes n’est constante pour \(t\gt 0\) : ce montage ne convient à aucune.
-
-Dans le montage 2, l’intensité dans la bobine est continue, donc \(i\left(0^{+}\right)=0\). La loi des mailles à la date \(0^{+}\) donne
-
-@eq u\left(0^{+}\right)=E-R\,i\left(0^{+}\right)=E
-
-En régime permanent, la bobine se comporte comme un fil et \(u\) est nulle. La tension saute de zéro à \(E\), puis tend vers zéro : c’est l’allure de la courbe 1.
-
-Dans le montage 3, la tension aux bornes du condensateur est continue, donc \(u\left(0^{+}\right)=0\). En régime permanent, aucun courant ne traverse le condensateur, la tension aux bornes de \(R\) est nulle et \(u=E\). La tension croît de zéro à \(E\) sans discontinuité : c’est l’allure de la courbe 2.
-
-@res(1) \text{courbe 1 : montage 2}\qquad\text{courbe 2 : montage 3}
+@num rC_1=1{,}0\times10^{-10}\ \mathrm{s} \qquad \frac{rC_1C_2}{C_1+C_2}=9{,}1\times10^{-11}\ \mathrm{s}
 ~~~
-\begin{gathered}\text{courbe 1 : montage 2}\\\text{courbe 2 : montage 3}\end{gathered}
+\begin{gathered} rC_1=1{,}0\times10^{-10}\ \mathrm{s}\\ \frac{rC_1C_2}{C_1+C_2}=9{,}1\times10^{-11}\ \mathrm{s} \end{gathered}
 
-@h2 2. Expressions de la tension.
+Les deux durées sont très petites devant \(T/2=5{,}0\ \mu\mathrm{s}\) : chaque transitoire est achevé bien avant la commutation suivante.
 
-Pour le montage 2, la loi des mailles et la relation entre tension et intensité d’une bobine s’écrivent
+@h2 2. Partage de la charge.
 
-@eq E=R\,i+u\qquad\text{et}\qquad u=L\,\frac{di}{dt}
+À la fin de la position 1 de rang \(n\), \(C_1\) porte la charge \(C_1e_n\) et \(C_2\) la charge \(C_2u_n\). En position 2, les armatures supérieures de \(C_1\) et de \(C_2\), reliées entre elles, forment un ensemble isolé : sa charge se conserve. À la fin, les deux condensateurs sont sous la même tension, que \(C_2\), isolé pendant la position 1 suivante, conserve : c’est \(u_{n+1}\), donc
 
-On dérive la première relation par rapport au temps, \(E\) étant constante, puis on remplace \(di/dt\) par \(u/L\) :
+@eq
+C_1e_n+C_2u_n=\left(C_1+C_2\right)u_{n+1}
 
-@eq 0=R\,\frac{di}{dt}+\frac{du}{dt}=\frac{R}{L}\,u+\frac{du}{dt}
+soit
 
-La tension vérifie donc
+@res(1)
+u_{n+1}=u_n+\frac{C_1}{C_1+C_2}\left(e_n-u_n\right)
 
-@eq \frac{du}{dt}+\frac{u}{\tau_1}=0\qquad\text{avec}\qquad\tau_1=\frac{L}{R}
+@h2 3. Réponse à un échelon.
+
+On pose \(q=C_2/(C_1+C_2)\). La relation (1) s’écrit \(u_{n+1}-E=q\left(u_n-E\right)\) : la suite \(u_n-E\) est géométrique, de raison \(q\) et de premier terme \(-E\). D’où
+
+@res(2)
+u_n=E\left(1-q^{n}\right)
+
+La condition \(u_n\ge 0{,}99\,E\) s’écrit \(q^{n}\le 0{,}01\), soit
+
+@res(3)
+n\ge\frac{\ln 100}{\ln\left(1+C_1/C_2\right)}
+
+@num n\ge\frac{\ln 100}{\ln 1{,}1}=48{,}3
+
+Il faut \(49\) périodes, soit \(0{,}49\ \mathrm{ms}\).
+
+La figure montre que \(u\) varie par paliers, un par période. Les valeurs \(u_n/E\) suivent de près \(1-\mathrm{e}^{-t/\tau}\), avec \(\tau=(C_1+C_2)\,T/C_1=11\,T\) : c’est la réponse réduite d’un filtre \(RC\) à un échelon, ce que justifie la question 6.
+
+@fig E3_17_cor_gr1.svg | Réponse à un échelon : la sortie monte par paliers, au voisinage de l’exponentielle de constante de temps (C1 + C2)T/C1, et dépasse 99 % de E à la 49e période.
+
+@h2 4. Bilan d’énergie.
+
+De l’état initial à l’état final, les charges sorties de la source se retrouvent sur les armatures de \(C_1\) et de \(C_2\), tous deux sous la tension \(E\) : la source a fourni la charge \(\left(C_1+C_2\right)E\) sous la tension constante \(E\), soit l’énergie
+
+@eq
+W_E=\left(C_1+C_2\right)E^{2}
+
+Les deux condensateurs en ont emmagasiné \(\frac12\left(C_1+C_2\right)E^{2}\). La conservation de l’énergie donne l’énergie dissipée dans le contact,
+
+@res(4)
+W_J=\frac12\left(C_1+C_2\right)E^{2}
+
+Elle ne dépend ni de \(r\) ni de \(T\). Comme pour la charge d’un condensateur à travers une résistance, la moitié de l’énergie fournie est dissipée : \(r\) fixe la durée de chaque transitoire, et non l’énergie dissipée pendant celui-ci.
+
+@h2 5. Fonction de transfert.
+
+On pose toujours \(q=C_2/(C_1+C_2)\). En régime établi, \(u_n\) est la partie réelle de \(\underline{U}\,\mathrm{e}^{j\omega nT}\). On écrit (1) sous la forme \(u_{n+1}=q\,u_n+(1-q)\,e_n\), relation linéaire à coefficients réels que vérifient donc aussi les grandeurs complexes, puis on divise par \(\mathrm{e}^{j\omega nT}\),
+
+@eq
+\underline{U}\,\mathrm{e}^{j\omega T}=q\,\underline{U}+\left(1-q\right)\underline{E}
+
+soit
+
+@res(5)
+\underline{H}=\frac{1-q}{\mathrm{e}^{j\omega T}-q}
+
+@h2 6. Équivalence avec un filtre RC.
+
+Pour \(\omega T\ll1\), on remplace \(\mathrm{e}^{j\omega T}\) par \(1+j\omega T\) dans (5),
+
+@eq
+\underline{H}\simeq\frac{1-q}{1-q+j\omega T}
+
+puis on divise le numérateur et le dénominateur par \(1-q\),
+
+@res(6)
+\underline{H}\simeq\frac{1}{1+j\omega\tau} \qquad \tau=\frac{T}{1-q}=\frac{C_1+C_2}{C_1}\,T
 ~~~
-\begin{gathered}\frac{du}{dt}+\frac{u}{\tau_1}=0\\\tau_1=\frac{L}{R}\end{gathered}
+\begin{gathered} \underline{H}\simeq\frac{1}{1+j\omega\tau}\\ \tau=\frac{T}{1-q}=\frac{C_1+C_2}{C_1}\,T \end{gathered}
 
-La solution est \(u=A\,\mathrm{e}^{-t/\tau_1}\), et la condition \(u\left(0^{+}\right)=E\) donne \(A=E\) :
+C’est la forme d’un filtre \(RC\). Pour \(C_1\ll C_2\), \(\tau\simeq T\,C_2/C_1\), que l’on écrit \(R_{\mathrm{eq}}C_2\) avec
 
-@res(2) u\left(t\right)=E\,\mathrm{e}^{-t/\tau_1}
-
-Pour le montage 3, l’intensité du courant de charge est \(i=C\,du/dt\). La loi des mailles \(E=R\,i+u\) devient
-
-@eq \frac{du}{dt}+\frac{u}{\tau_2}=\frac{E}{\tau_2}\qquad\text{avec}\qquad\tau_2=RC
+@res(7)
+R_{\mathrm{eq}}=\frac{T}{C_1} \qquad f_c=\frac{1}{2\pi R_{\mathrm{eq}}C_2}=\frac{C_1}{2\pi\,C_2\,T}
 ~~~
-\begin{gathered}\frac{du}{dt}+\frac{u}{\tau_2}=\frac{E}{\tau_2}\\\tau_2=RC\end{gathered}
+\begin{gathered} R_{\mathrm{eq}}=\frac{T}{C_1}\\ f_c=\frac{1}{2\pi R_{\mathrm{eq}}C_2}=\frac{C_1}{2\pi\,C_2\,T} \end{gathered}
 
-La solution est la somme de la solution constante \(u=E\) et de la solution \(A\,\mathrm{e}^{-t/\tau_2}\) de l’équation sans second membre. La condition \(u\left(0^{+}\right)=0\) donne \(A=-E\), d’où
-
-@res(3) u\left(t\right)=E\left(1-\mathrm{e}^{-t/\tau_2}\right)
-
-@h2 3. Valeurs lues sur les courbes.
-
-Sur la courbe 1, la tension à la date \(0^{+}\) est la force électromotrice de la source du montage 2 :
-
-@res(4) E=5\ \mathrm{V}
-
-À la date \(\tau_1\), d’après le résultat (2), la tension vaut
-
-@num u\left(\tau_1\right)=E\,\mathrm{e}^{-1}\approx1{,}8\ \mathrm{V}
-
-La courbe 1 prend cette valeur à la date 1 ms, donc
-
-@res(5) \tau_1=\frac{L}{R}\approx 1\ \mathrm{ms}
-
-@fig E3_17_cor_gr1.svg | Courbe 1 : à la date τ1 = 1 ms, la tension est tombée à E/e, soit 1,8 V.
-
-La courbe 2 a été relevée avec une autre source. La limite de sa tension est la force électromotrice de la source du montage 3
-
-@res(6) E=10\ \mathrm{V}
-
-À la date \(\tau_2\), d’après le résultat (3), la tension vaut
-
-@num u\left(\tau_2\right)=E\left(1-\mathrm{e}^{-1}\right)\approx 0{,}63\times 10=6{,}3\ \mathrm{V}
+@num R_{\mathrm{eq}}=\frac{10\times10^{-6}}{1{,}0\times10^{-12}}\ \Omega=10\ \mathrm{M\Omega} \qquad f_c=1{,}6\ \mathrm{kHz}
 ~~~
-\begin{gathered}u\left(\tau_2\right)=E\left(1-\mathrm{e}^{-1}\right)\\\approx 0{,}63\times 10=6{,}3\ \mathrm{V}\end{gathered}
+\begin{gathered} R_{\mathrm{eq}}=\frac{10\times10^{-6}}{1{,}0\times10^{-12}}\ \Omega=10\ \mathrm{M\Omega}\\ f_c=1{,}6\ \mathrm{kHz} \end{gathered}
 
-La courbe 2 prend cette valeur vers la date 0,07 ms, soit
+L’approximation \(C_1\ll C_2\) n’est ici bonne qu’à \(10\ \%\) près : sans elle, (6) donne \(1/(2\pi\tau)=1{,}45\ \mathrm{kHz}\), et la fréquence de coupure exacte, pour laquelle le module de (5) vaut \(1/\sqrt2\), est \(1{,}52\ \mathrm{kHz}\).
 
-@res(7) \tau_2=RC\approx 70\ \mu\mathrm{s}
+La fréquence de coupure ne dépend que de la fréquence de commutation et d’un rapport de capacités, que la fabrication d’un circuit intégré maîtrise bien mieux que des valeurs isolées. Une résistance de \(10\ \mathrm{M\Omega}\) y occuperait par ailleurs une surface considérable.
 
-On contrôle \(\tau_2\) en traçant la tangente à l’origine de la courbe 2 : de pente \(E/\tau_2\), elle atteint l’ordonnée \(E=10\ \mathrm{V}\) à la date \(\tau_2\), ici vers \(0{,}07\ \mathrm{ms}\).
+Le module de (5) s’écrit, puisque \(\left|\mathrm{e}^{j\omega T}-q\right|^{2}=1-2q\cos\omega T+q^{2}\),
 
-@fig E3_17_cor_gr2.svg | Courbe 2 : la tangente à l’origine (tirets) atteint l’asymptote E = 10 V à la date τ2 ≈ 0,07 ms ; la courbe y vaut 63 % de E, soit 6,3 V.
+@eq
+\left|\underline{H}\right|=\frac{1-q}{\sqrt{1-2q\cos\left(2\pi fT\right)+q^{2}}}
+
+Il ne dépend de \(f\) que par le cosinus. L’expression (5) est périodique en \(\omega\), de période \(2\pi/T\) : le montage, qui ne lit l’entrée qu’une fois par période, ne distingue pas les fréquences \(f\) et \(f+1/T\). Lorsque \(f\) croît de \(0\) à \(1/(2T)\), le cosinus décroît de \(1\) à \(-1\), le dénominateur croît, et le gain décroît de \(1\) à \((1-q)/(1+q)=C_1/(C_1+2C_2)\) ; il remonte ensuite jusqu’à \(1\). Le montage n’est donc un passe-bas que pour des signaux de fréquences inférieures à \(1/(2T)=50\ \mathrm{kHz}\) ; un filtre analogique sommaire, placé en amont, élimine les fréquences supérieures.
+
+@fig E3_17_cor_gr2.svg | Gain en fonction de la fréquence : le montage et le filtre RC de constante de temps (C1 + C2)T/C1 coïncident aux basses fréquences ; le gain du montage remonte au-delà de 50 kHz.

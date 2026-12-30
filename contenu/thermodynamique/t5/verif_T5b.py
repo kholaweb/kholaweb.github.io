@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrôle numérique des corrigés T5.19 et T5.23."""
+"""Contrôle numérique des corrigés T5.19 et T5.20."""
 from math import sqrt
 
 n_ = echec = 0
@@ -25,7 +25,7 @@ ok('qc', qc, 2030, .003); ok('qf', qf, -1580, .004); ok('w', -(qc + qf), -450)
 ok('eta', (qc + qf) / qc, .22, .015); ok('Carnot', 1 - 350 / 450, .2222, .001)
 ok('qf réversible', 350 * (sl1 - sv1), h4 - h3, .002)
 
-# T5.23
+# T5.20
 R, M, T1, T3, r, b = 8.314, 4.00e-3, 300, 1300, 4, .4
 cp = 5 * R / (2 * M)
 T2, T4 = T1 * r ** b, T3 * r ** -b

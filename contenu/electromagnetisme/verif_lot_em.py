@@ -1,4 +1,4 @@
-"""Contrôle de E1.12, E1.14, EM3.12, EM3.17, EM3.18, EM4.5, EM6.11, EM7.4 et EM7.10."""
+"""Contrôle de E1.10, E1.11, EM3.11, EM3.12, EM3.13, EM4.4, EM6.9, EM7.4 et EM7.5."""
 import math
 
 OK = KO = 0
@@ -34,7 +34,7 @@ def resoudre(M, b):
     return [A[i][n] / A[i][i] for i in range(n)]
 
 
-# ── E1.12 : pont résolu aux nœuds
+# ── E1.10 : pont résolu aux nœuds
 def pont(E, R, rTB, rBN):
     """Potentiels de A et B, haut à E, bas à 0, voltmètre idéal."""
     gA = 2 / R; gB = 1 / rTB + 1 / rBN
@@ -60,7 +60,7 @@ for beta in (0.0, 0.01):
     VA, VB = pont(E, R, R, R * (1 + al + beta))
     v('une jauge température %g' % beta, VB - VA, E * (al + beta) / 4, 1e-2)
 
-# ── E1.14
+# ── E1.11
 RV, RA = 1.0e6, 10.0
 v('seuil courte', RV / 100, 1e4, 1e-12); v('seuil longue', 100 * RA, 1e3, 1e-12)
 Rc = math.sqrt(RA * RV)
@@ -68,7 +68,7 @@ v('Rc', Rc, 3.2e3, 2e-2); v('erreur max', Rc / RV, 0.0032, 2e-2); v('erreurs ég
 Rm = 44.9e3
 v('R corrigée', Rm * RV / (RV - Rm), 47.0e3, 2e-3); v('erreur 4,5 %', 1 - Rm / 47e3, 0.045, 3e-2)
 
-# ── EM3.12
+# ── EM3.11
 R1, R2 = 1e-3, 3e-3
 G = 2 * pi * eps0 / math.log(R2 / R1)
 v('gamma', G, 51e-12, 1e-2)
@@ -79,7 +79,7 @@ best = max((Ec * r * math.log(R2 / r), r) for r in [i * 1e-6 for i in range(1, 3
 v('R1 optimal', best[1], R2 / math.e, 1e-3); v('R1 1,1 mm', R2 / math.e, 1.1e-3, 1e-2)
 v('U max', best[0], 3.3e3, 1e-2)
 
-# ── EM3.17
+# ── EM3.12
 RT, h, Es = 6370e3, 70e3, 100.0
 Q = 4 * pi * eps0 * RT ** 2 * Es
 v('Q', Q, 4.5e5, 5e-3); v('sigma', eps0 * Es, 8.9e-10, 1e-2); v('électrons', eps0 * Es / 1.6e-19, 5.5e9, 1e-2)
@@ -106,7 +106,7 @@ v('V(RT)', Vr(a1) - K4 * (1 / RT - 1 / a1), -U2, 1e-6)
 v('65 km', Es * RT * 65e3 / (RT + 65e3), U2, 3e-3)
 v('tau', Q / 1e3, 4.5e2, 5e-3)
 
-# ── EM3.18
+# ── EM3.13
 S, e, Uc = 1e-2, 1e-3, 100.0
 C = eps0 * S / e
 Qc = C * Uc
@@ -114,7 +114,7 @@ v('C', C, 89e-12, 1e-2); v('W', .5 * C * Uc ** 2, 4.4e-7, 1e-2); v('Q', Qc, 8.9e
 v('F', Qc ** 2 / (2 * eps0 * S), 4.4e-4, 1e-2)
 v('F = -dW/de à Q fixée', (Qc ** 2 * (e + 1e-8) / (2 * eps0 * S) - Qc ** 2 * e / (2 * eps0 * S)) / 1e-8, Qc ** 2 / (2 * eps0 * S), 1e-4)
 
-# ── EM4.5 : forces calculées sur un dipôle de deux charges
+# ── EM4.4 : forces calculées sur un dipôle de deux charges
 q, p, r, ee = 1.6e-19, 6.2e-30, 0.30e-9, 1.60e-19
 k = 8.99e9
 d = 1e-13
@@ -127,7 +127,7 @@ W = p * ee * k / r ** 2
 v('W', W, 9.9e-20, 1e-2); v('W eV', W / ee, 0.62, 1e-2); v('kT', 1.38e-23 * 300, 4.1e-21, 2e-2)
 v('rapport', W / (1.38e-23 * 300), 24, 2e-2)
 
-# ── EM6.11
+# ── EM6.9
 def B(x, y, IB=2.0):
     bx = by = 0.0
     for xa, i in ((-1, 1.0), (1, IB)):
@@ -163,7 +163,7 @@ v('B axe par spires', axe, mu0 * n * I, 1e-5)
 v('rapport Terre', mu0 * n * I / 50e-6 / 100, 1.26, 1e-2)
 v('IRM n', 1.5 / (mu0 * 400), 3.0e3, 1e-2)
 
-# ── EM7.10
+# ── EM7.5
 I, gam = 30e3, 1.0e-2
 for th in (2.0, 2.8):
     flux = integre(lambda b: I / (2 * pi) * 2 * pi * math.sin(b), 0, pi - th, 2000)

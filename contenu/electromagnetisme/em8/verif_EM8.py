@@ -11,7 +11,7 @@ def ok(nom, calc, attendu, tol=1e-2):
 
 
 mu0 = 4e-7 * math.pi
-# EM8.3
+# EM8.2
 N, I, S, l1, l2, m1, m2, g = 100, 1.0, 4e-4, .20, .10, 2000, 500, 10
 le = l1 / m1 + l2 / (2 * m2)
 ok('le', le, 2.0e-4)
@@ -30,7 +30,7 @@ ok('x1 (mm)', x1 * 1e3, 7.7e-2)
 ok('F(x1) = poids', -F(x1), 4 * g, 1e-9)
 lemax = math.sqrt(mu0 * N * N * S * I * I / (20 * g))
 ok('mu_r2 min', l2 / (2 * (lemax - l1 / m1)), 8.5e2)
-# EM8.5
+# EM8.3
 mu, hb, B0, B1 = 1.4e-26, 1.055e-34, 1.5, 1e-5
 ok('muB0', mu * B0, 2.1e-26)
 gam = 2 * mu / hb
@@ -54,7 +54,7 @@ def fin(signe, w0=1.0, w1=.02):
     return v[2]
 ok('retournement, omega=-omega0', fin(-1), -1.0, 1e-4)
 n += 1; z = fin(+1); echecs += not z > .99; print('%-6s %-30s %.6g (reste proche de +1)' % ('ok' if z > .99 else 'ECHEC', 'sens opposé', z))
-# EM8.7
+# EM8.4
 M1, M2, r = 2.0, 3.0, 1.7
 def Ep(R, a, b):
     d = math.sqrt(sum(c * c for c in R)); u = [c / d for c in R]
@@ -75,11 +75,11 @@ ok('E dipolaire', E, 5e-25, 0.11)
 ok('T', E / 1.38e-23, 4e-2, 5e-2)
 print('%d contrôles, %d échec(s)' % (n, echecs))
 
-# EM8.3 : graphe de la masse portée
+# EM8.2 : graphe de la masse portée
 import math as _m
 _k = 4e-7 * _m.pi * 100 ** 2 * 4e-4 * 1.0 ** 2 / 10.0
 _le = .20 / 2000 + .10 / (2 * 500)
 _masse = lambda x: _k / (_le + 2e-3 * x) ** 2
 _x1 = (_m.sqrt(_k / 4.0) - _le) / 2 * 1e3
 assert abs(_masse(0) - 12.57) < .01 and abs(_x1 - .0772) < .0005 and abs(_masse(_x1) - 4) < 1e-9 and _masse(.1) < 4
-print('EM8.3 graphe : contrôlé')
+print('EM8.2 graphe : contrôlé')

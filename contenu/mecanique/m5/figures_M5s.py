@@ -1,4 +1,4 @@
-"""Schéma de l'exercice M5.9."""
+"""Schéma de l'exercice M5.6."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -22,5 +22,5 @@ disque(d, O, .7); nom(d, O, 'O', -2.6, 1.0, 'end')
 arc(d, O, 17, PI / 2, PI / 2 - th, 'θ', 3.2)
 nom(d, (M[0] / 2, M[1] / 2), 'L', 3.0, -.6, 'start')
 pesanteur(d, L * sin(th) + 14, 30, 13)
-d.save('M5_9_enon_img1', F)
+d.save('M5_6_enon_img1', F)
 print('figures écrites')

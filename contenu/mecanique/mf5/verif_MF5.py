@@ -39,7 +39,7 @@ ok('Re turbulent', rho * U * d / eta, 1.6e4)
 ok('durée (min)', 0.150 / (U * S) / 60, 18)
 ok('2^(19/7)', 2 ** (19 / 7), 6.6)
 ok('2^(4/7)', 2 ** (4 / 7), 1.5)
-# MF5.9
+# MF5.7
 r_, r0, k = 7800., 1260., 1.0e4
 et = 2 * (r_ - r0) * g / (9 * k)
 ok('eta', et, 1.4)
@@ -50,7 +50,7 @@ v1 = g * (1 - r0 / r_) * tau
 ok('v1 = k r2', k * r * r, v1, 1e-9)
 ok('v1 (cm/s)', v1 * 100, 4.9)
 ok('Re bille', 2 * r0 * v1 * r / et, 0.2, 1)
-# MF5.10
+# MF5.8
 m, l, c, rh, et = 170., 15., .70, .60, 1.8e-5
 Sa = l * c
 i = math.radians(1.5)
@@ -66,7 +66,7 @@ for Re, cx, cz, c0, f, perte, cs, ps in ((2.5e5, .022, 1.02, .45, 46, 22, 2, 2),
     ok('f max polaire %g' % Re, best[0], f, cs)
     ok('Cz au max %g' % Re, best[1], cz, 5e-3)
     ok('altitude perdue %g' % Re, 1000 / best[0], perte, ps)
-# MF5.11
+# MF5.9
 ok('contrainte', 1.4 * .10 / 1e-3, 140)
 ok('puissance', 1.4 * .10 ** 2 / 1e-3, 14)
 print('%d contrôles, %d échec(s)' % (n, echecs))

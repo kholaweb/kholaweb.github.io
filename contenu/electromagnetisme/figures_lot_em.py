@@ -1,4 +1,4 @@
-"""Figures de EM3.12, EM3.17, EM3.18, EM4.5, EM6.11, EM7.4 et EM7.10.
+"""Figures de EM3.11, EM3.12, EM3.13, EM4.4, EM6.9, EM7.4 et EM7.5.
 py contenu/electromagnetisme/figures_lot_em.py
 """
 import math, os, sys
@@ -47,7 +47,7 @@ def tirets(d, a, b):
     d.fil(a, b, pointille=True)
 
 
-# ────────────────────────────────────────────────────────── EM3.12
+# ────────────────────────────────────────────────────────── EM3.11
 F = dossier('em3')
 d = Dessin()
 R1, R2 = 7.0, 21.0
@@ -67,7 +67,7 @@ tirets(d, (0, 0), M)
 marque(d, M, 'M', -1.0, -2.0)
 vec(d, M, pol(16.0, 52), couleur='#000')
 nom_vecteur(d, pol(16.0, 52)[0] + 3.0, pol(16.0, 52)[1] + 2.0, 'u_r', couleur='#000')
-d.save('EM3_12_enon_img1', F)
+d.save('EM3_11_enon_img1', F)
 
 d = Dessin()
 x1, x2, k, ht = 12.0, 36.0, 24.0, 24.0
@@ -77,9 +77,9 @@ courbe(d, [(x, -ht * x1 / x) for x in [x1 + (x2 - x1) * i / 60 for i in range(61
 courbe(d, [(0, 0), (x1, 0)], ROUGE, epais=.5); courbe(d, [(x2, 0), (48, 0)], ROUGE, epais=.5)
 tirets(d, (x1, 0), (x1, -ht)); tirets(d, (x2, 0), (x2, -ht * x1 / x2))
 d.texte(x1, 4.6, 'R_1'); d.texte(x2, 4.6, 'R_2'); d.texte(-2.4, 4.0, 'O')
-d.save('EM3_12_cor_img1', F)
+d.save('EM3_11_cor_img1', F)
 
-# ────────────────────────────────────────────────────────── EM3.17
+# ────────────────────────────────────────────────────────── EM3.12
 d = Dessin()
 RT, R = 9.0, 23.0
 for cx, repere in ((0.0, '(a)'), (60.0, '(b)')):
@@ -108,7 +108,7 @@ for cx, repere in ((0.0, '(a)'), (60.0, '(b)')):
         d.brut(fleche(c, pol(R, -150, c)), c, pol(R, -150, c))
         d.texte(c[0] - 11.0, -9.4, 'R_1'); d.texte(c[0] - 12.6, 10.6, 'R_2')
     d.texte(c[0], R + 7.0, '`%s`' % repere)
-d.save('EM3_17_enon_img1', F)
+d.save('EM3_12_enon_img1', F)
 
 # graphes du second modèle
 eps0, Re, h1, h2, Es = 8.854e-12, 6370e3, 60e3, 70e3, 100.0
@@ -146,10 +146,10 @@ courbe(d, [(ox + X(Re + h2 * i / 200), -pot(Re + h2 * i / 200) * ech) for i in r
 tirets(d, (ox + X(R1), 0), (ox + X(R1), -pot(R1) * ech))
 d.texte(ox + X(Re) + 1.2, -2.0, 'R_T', 'start'); d.texte(ox + X(R1), -2.0, 'R_1'); d.texte(ox + X(R2) + .8, -2.0, 'R_2')
 d.texte(ox - 1.6, 29.0, '-U', 'end')
-d.save('EM3_17_cor_img1', F)
+d.save('EM3_12_cor_img1', F)
 
 
-# ────────────────────────────────────────────────────────── EM3.18
+# ────────────────────────────────────────────────────────── EM3.13
 def plaques(d, champ_dedans):
     h = 22.0
     for x, s, coul in ((-16.0, '+', ROSE), (16.0, '-', ACIER)):
@@ -177,13 +177,13 @@ def plaques(d, champ_dedans):
         courbe(d, [(-16.0, h), (-16.0, h + 3.0)]); courbe(d, [(16.0, h), (16.0, h + 3.0)])
 
 
-d = Dessin(); plaques(d, False); d.save('EM3_18_enon_img1', F)
-d = Dessin(); plaques(d, True); d.save('EM3_18_cor_img1', F)
+d = Dessin(); plaques(d, False); d.save('EM3_13_enon_img1', F)
+d = Dessin(); plaques(d, True); d.save('EM3_13_cor_img1', F)
 
-# ────────────────────────────────────────────────────────── EM4.5
+# ────────────────────────────────────────────────────────── EM4.4
 F = dossier('em4')
 a_om, alpha = 18.0, 50.0
-for nom_fig in ('EM4_5_enon_img1', 'EM4_5_cor_img1'):
+for nom_fig in ('EM4_4_enon_img1', 'EM4_4_cor_img1'):
     d = Dessin()
     O = (0.0, 0.0)
     M = pol(40.0, a_om)
@@ -212,7 +212,7 @@ for nom_fig in ('EM4_5_enon_img1', 'EM4_5_cor_img1'):
         nom_vecteur(d, F2[0] - 1.0, F2[1] - 2.8, "F'", couleur=ROSE)
     d.save(nom_fig, F)
 
-# ────────────────────────────────────────────────────────── EM6.11
+# ────────────────────────────────────────────────────────── EM6.9
 F = dossier('em6')
 C = sqrt(.6 ** 2 + .07636) * (1.4 ** 2 + .07636)
 E = 27.0                                                        # mm par mètre
@@ -269,7 +269,7 @@ def champ_b(x, y):
     return bx, by
 
 
-for nom_fig in ('EM6_11_enon_img1', 'EM6_11_cor_img1'):
+for nom_fig in ('EM6_9_enon_img1', 'EM6_9_cor_img1'):
     d = Dessin()
     axe(d, P_(-1.75, 0), P_(2.15, 0), 'x', 0, 4.2)
     axe(d, P_(0, -1.15), P_(0, 1.2), 'y', 3, 2)
@@ -343,7 +343,7 @@ rect(d, -32.0, -10.0, -20.0, -28.0, '')     # extérieur
 d.texte(18.0, -1.8, '`côté à` r_1'); d.texte(18.0, -26.0, '`côté à` r_2')
 d.save('EM7_4_cor_img1', F)
 
-# ────────────────────────────────────────────────────────── EM7.10
+# ────────────────────────────────────────────────────────── EM7.5
 fl = __import__('outils_em').arrow
 
 
@@ -370,7 +370,7 @@ marque(d, M, 'M', -1.0, 5.2)
 d.texte(-11.8, 5.0, 'r')
 d.brut(fl((0, 0), (0, 27)), (0, 0), (0, 27))
 angle(d, (0, 0), 8.0, 90, 212, 'θ', 10.6)
-d.save('EM7_10_enon_img1', F)
+d.save('EM7_5_enon_img1', F)
 
 d = Dessin()
 commun(d)
@@ -386,15 +386,15 @@ nom_vecteur(d, -M[0] + 4.6, M[1] - 1.6, 'B', couleur=ACIER)
 d.texte(M[0] - 1.0, M[1] + 5.6, 'M')
 angle(d, (0, 0), 8.0, 90, 212, 'θ', 10.6)
 d.texte(-16.0, 23.0, '`calotte`', 'middle', PRUNE)
-d.save('EM7_10_cor_img1', F)
+d.save('EM7_5_cor_img1', F)
 
 if __name__ == '__main__':
     from PIL import Image
-    noms = ['em3/figures/EM3_12_enon_img1', 'em3/figures/EM3_12_cor_img1', 'em3/figures/EM3_17_enon_img1',
-            'em3/figures/EM3_17_cor_img1', 'em3/figures/EM3_18_enon_img1', 'em3/figures/EM3_18_cor_img1',
-            'em4/figures/EM4_5_enon_img1', 'em4/figures/EM4_5_cor_img1', 'em6/figures/EM6_11_enon_img1',
-            'em6/figures/EM6_11_cor_img1', 'em7/figures/EM7_4_enon_img1', 'em7/figures/EM7_4_cor_img1',
-            'em7/figures/EM7_10_enon_img1', 'em7/figures/EM7_10_cor_img1']
+    noms = ['em3/figures/EM3_11_enon_img1', 'em3/figures/EM3_11_cor_img1', 'em3/figures/EM3_12_enon_img1',
+            'em3/figures/EM3_12_cor_img1', 'em3/figures/EM3_13_enon_img1', 'em3/figures/EM3_13_cor_img1',
+            'em4/figures/EM4_4_enon_img1', 'em4/figures/EM4_4_cor_img1', 'em6/figures/EM6_9_enon_img1',
+            'em6/figures/EM6_9_cor_img1', 'em7/figures/EM7_4_enon_img1', 'em7/figures/EM7_4_cor_img1',
+            'em7/figures/EM7_5_enon_img1', 'em7/figures/EM7_5_cor_img1']
     k = 7.0 / (600 / 25.4)
     ims = []
     for n in noms:

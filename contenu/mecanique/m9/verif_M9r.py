@@ -1,4 +1,4 @@
-"""Vérification des exercices M9.23, M9.25, M9.27, M9.28, M9.29 et M9.32."""
+"""Vérification des exercices M9.23, M9.24, M9.26, M9.27, M9.28 et M9.30."""
 import math
 import sympy as sp
 
@@ -58,7 +58,7 @@ x = sp.sqrt(sp.Rational(7, 11))
 v('23 sortie l=10r0', nul((3 + x ** 2) / (1 - x ** 2) - 10))
 print('23 sqrt(7/11)=%.3f' % math.sqrt(7 / 11))
 
-# ---------------- M9.25
+# ---------------- M9.24
 x, Q = sp.symbols('x Q', positive=True)
 H = x ** 2 / (1 - x ** 2 + sp.I * x / Q)
 mod2 = sp.simplify(H * sp.conjugate(H))
@@ -84,7 +84,7 @@ print('25 w0=%.2f x=%.2f..%.1f  H/S=%.5f..%.6f  allongement=%.0f m' % (W0, x1, x
 v('25 bande', abs(x1 - 6.28) < .01 and abs(mod(x1, 1 / math.sqrt(2)) - 0.9997) < 1e-4 and abs(9.81 / W0 ** 2 - 981) < 0.5)
 v('25 basse frequence', abs(mod(0.1, 1 / math.sqrt(2)) - 0.01) < 1e-4)
 
-# ---------------- M9.27
+# ---------------- M9.26
 M, m, R, a, l, g, Gam, f, A = sp.symbols('M m r a l g Gamma f A', positive=True)
 acc = 2 * Gam / (R * (M + 6 * m))
 J = m * R ** 2 / 2
@@ -110,7 +110,7 @@ gm = (1000 + 90) * 0.30 * am / 2
 print('27 amax=%.3f  Gmax=%.1f  N1=%.0f N2=%.0f' % (am, gm, float(sol[N1].subs(num).subs(A, am)), float(sol[N2].subs(num).subs(A, am))))
 v('27 valeurs', abs(am - 3.31) < 5e-3 and abs(gm - 541) < 1)
 
-# ---------------- M9.28
+# ---------------- M9.27
 F, al, c = sp.symbols('F alpha c', positive=True)
 X2 = (F - (M + 4 * m) * g * sp.sin(al)) / (M + 6 * m)
 Tw = -m * X2 / 2
@@ -123,7 +123,7 @@ v('28 arriere', nul(s[Nb] - ((M + 4 * m) * g * sp.cos(al) / 4 - m * X2 * (c - R)
 Xmax = f * (M + 4 * m) * g * sp.cos(al) * l / (2 * m * (l + f * (c - R)))
 v('28 limite', nul(m * Xmax / 2 - f * ((M + 4 * m) * g * sp.cos(al) / 4 - m * Xmax * (c - R) / (2 * l))))
 
-# ---------------- M9.29 (version modifiée)
+# ---------------- M9.28 (version modifiée)
 L, om, mu, gg = 0.10, 2.0, 0.030, 9.81
 ra = mu * gg / om ** 2
 v1 = math.sqrt(om ** 2 * L ** 2 + 2 * mu * gg * L)
@@ -156,7 +156,7 @@ r1 = -ra + math.sqrt((L + ra) ** 2 - (0.15 / om) ** 2)
 print('29 r1(0,15)=%.4f  x1(0,25)=%.4f' % (r1, -ra + math.sqrt(v3 ** 2 - 0.25 ** 2) / om))
 v('29 r1', abs(om ** 2 * (L ** 2 - r1 ** 2) + 2 * mu * gg * (L - r1) - 0.15 ** 2) < 1e-12)
 
-# ---------------- M9.32
+# ---------------- M9.30
 al_, m1, k = sp.symbols('alpha m1 k', positive=True)
 Ep = -2 * (m + m1) * g * l * sp.cos(al_) - m * w ** 2 * l ** 2 * sp.sin(al_) ** 2 + 2 * k * l ** 2 * (1 - sp.cos(al_)) ** 2
 dEp = 2 * l * sp.sin(al_) * ((m + m1) * g - m * w ** 2 * l * sp.cos(al_) + 2 * k * l * (1 - sp.cos(al_)))

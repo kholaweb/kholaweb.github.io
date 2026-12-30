@@ -1,4 +1,4 @@
-"""Figures des exercices rédigés le 29 décembre 2026 (MF3.5, MF3.6, MF7.6, MF7.8,
+"""Figures des exercices rédigés le 29 décembre 2026 (MF3.5, MF3.6, MF7.6, MF7.7,
 O1, O5, O6, T2 et T8).
 
     py -X utf8 contenu/figures_15.py [lot ...]
@@ -152,7 +152,7 @@ def fluides():
     d.repere(g, x=1, nom='1')
     sortie(d, 'mecanique/mf7', 'MF7_6_cor_gr1')
 
-    # MF7.8 : la microcentrale
+    # MF7.7 : la microcentrale
     d = Dessin()
     liquide(d, (0, 24), (18, 24), (18, 40), (0, 40))
     composant(d, (0, 24), (18, 24), .5)
@@ -182,9 +182,9 @@ def fluides():
     nom(d, (119, -13.5), '`diffuseur`')
     vect(d, (30, 16), (30, 6))
     nom_vecteur(d, (31.6, 11), 'g', ancre='start', couleur=kc.VIEUX_ROSE)
-    sortie(d, 'mecanique/mf7', 'MF7_8_enon_img1')
+    sortie(d, 'mecanique/mf7', 'MF7_7_enon_img1')
 
-    # MF7.8 : énergie perdue à la sortie, sans puis avec diffuseur (J/kg, 1 J/kg = 11 mm)
+    # MF7.7 : énergie perdue à la sortie, sans puis avec diffuseur (J/kg, 1 J/kg = 11 mm)
     E = 11.0
     d = Dessin()
     d.fil(pt(0, 0), pt(70, 0))
@@ -203,7 +203,7 @@ def fluides():
     tirets(d, (62, 1.376 * E), (68, 1.376 * E))
     cote_double(d, (66, 1.376 * E), (66, 3.645 * E), '`gain 2,27`')
     nom(d, (18, -4), '`sans diffuseur`'); nom(d, (54, -4), '`avec diffuseur`')
-    sortie(d, 'mecanique/mf7', 'MF7_8_cor_gr1')
+    sortie(d, 'mecanique/mf7', 'MF7_7_cor_gr1')
 
     # MF3.5 : débitmètre de Venturi
     d = Dessin()
@@ -361,7 +361,7 @@ def optique():
     point(d, g, 1, D(1)); d.texte(g.X(1), g.Y(D(1)) - 2.4, '6,3', 'middle')
     sortie(d, 'optique/o1', 'O1_6_cor_gr1')
 
-    # O1.8 : réfractomètre d'Abbe
+    # O1.7 : réfractomètre d'Abbe
     H_, W = 30.0, 30.0 * math.tan(rad(60))
     a_, b_, c_ = (0, H_), (0, 0), (W, H_)
     g_ = (2.6, -4.5)
@@ -394,7 +394,7 @@ def optique():
     nom(d, a_, 'a', -2.6, 1.0); nom(d, b_, 'b', -2.8, -.8); nom(d, c2, 'c', 2.8, -.4); nom(d, d2, 'd', 2.8, -.8)
     nom(d, (14, 25), 'N'); nom(d, (42, 3.5), 'N')
     ligne(d, (48, 25.5), (60, 33)); nom(d, (60, 33), '`liquide,` n', 1.0, 1.6, 'start')
-    sortie(d, 'optique/o1', 'O1_8_enon_img1')
+    sortie(d, 'optique/o1', 'O1_7_enon_img1')
 
     d = Dessin()
     prismes(d)
@@ -409,9 +409,9 @@ def optique():
     arc(d, Hs, 10, 0, rad(-i)); nom(d, plus(Hs, -i / 2, 12.6), 'i', couleur=kc.ORANGE)
     nom(d, a_, 'a', -2.6, 1.0); nom(d, b_, 'b', -2.8, -.8); nom(d, c2, 'c', 2.8, -.4); nom(d, d2, 'd', 2.8, -.8)
     nom(d, (26, 24), 'N'); nom(d, (42, 1.5), 'N')
-    sortie(d, 'optique/o1', 'O1_8_cor_img1')
+    sortie(d, 'optique/o1', 'O1_7_cor_img1')
 
-    # O1.8 : indice en fonction de l'angle limite (ordonnée n − 1)
+    # O1.7 : indice en fonction de l'angle limite (ordonnée n − 1)
     ni = lambda il: math.sqrt(3) * math.sin(rad(60) - math.asin(math.sin(rad(il)) / math.sqrt(3)))
     il1 = math.degrees(math.asin(math.sqrt(3) * math.sin(rad(60) - math.asin(1 / math.sqrt(3)))))
     d, g = graphe(56, .86, 'i_{ℓ} `(°)`', 'n', x0=-68, larg=84.0, haut=48.0)
@@ -423,7 +423,7 @@ def optique():
     d.repere(g, x=-60, nom='−60'); d.repere(g, x=18, nom='18'); d.repere(g, x=il1, nom='46')
     d.repere(g, y=ni(-60) - 1, nom='1,73', cote='d'); d.repere(g, y=.5, nom='1,50'); d.repere(g, y=ni(18) - 1, nom='1,32')
     d.texte(g.X(0) - 1.6, g.Y(0) - 0.8, '`1`', 'end')
-    sortie(d, 'optique/o1', 'O1_8_cor_gr1')
+    sortie(d, 'optique/o1', 'O1_7_cor_gr1')
 
     # O5.8 : Michelson et lampe au sodium
     d = Dessin()
@@ -481,7 +481,7 @@ def optique():
     d.repere(g, x=113, nom='113'); d.repere(g, x=1013, nom='1013'); d.repere(g, y=29, nom='29')
     sortie(d, 'optique/o5', 'O5_9_cor_gr1')
 
-    # O5.13 : gravimètre
+    # O5.10 : gravimètre
     d = Dessin()
     solide(d, (28, 8), (28, -8), (36, 0))
     solide(d, (-7, -30), (7, -30), (0, -37.5))
@@ -505,15 +505,15 @@ def optique():
     nom(d, (-24, -10), 'z', -2.8, -1.0)
     tirets(d, (-24, -30), (-7, -30))
     vect(d, (22, -20), (22, -31)); nom_vecteur(d, (23.6, -26), 'g', ancre='start', couleur=kc.VIEUX_ROSE)
-    sortie(d, 'optique/o5', 'O5_13_enon_img1')
+    sortie(d, 'optique/o5', 'O5_10_enon_img1')
 
-    # O5.13 : signal au cours du temps (longueur d'onde exagérée)
+    # O5.10 : signal au cours du temps (longueur d'onde exagérée)
     d, g = graphe(.235, 2.6, 't `(s)`', 'E `(u. a.)`', x0=-.235, larg=96.0, haut=36.0)
     d.courbe(g, lambda x: 1 + math.cos(2 * math.pi * 200 * x * x), -.2, .2, ROUGE, 2400)
     d.repere(g, x=-.2, nom='−0,20'); d.repere(g, x=.2, nom='0,20')
-    sortie(d, 'optique/o5', 'O5_13_cor_gr1')
+    sortie(d, 'optique/o5', 'O5_10_cor_gr1')
 
-    # O6.10 : réseau sous incidence normale
+    # O6.5 : réseau sous incidence normale
     d = Dessin()
     for k in range(-5, 6):
         composant(d, (0, 4 * k - 1.3), (0, 4 * k + 1.3), 1.0)
@@ -526,9 +526,9 @@ def optique():
     arc(d, O, 15, 0, rad(25)); nom(d, plus(O, 12.5, 18), 'θ', couleur=kc.ORANGE)
     nom(d, plus(O, 25, 34), '+1', 3.4, 1.0); nom(d, plus(O, 0, 40), '0', 2.6, 0); nom(d, plus(O, -25, 34), '−1', 3.4, -1.0)
     cote(d, (4, -20), (4, -16), 'a', 'd')
-    sortie(d, 'optique/o6', 'O6_10_enon_img1')
+    sortie(d, 'optique/o6', 'O6_5_enon_img1')
 
-    # O6.10 : angle de l'ordre 1 selon le pas (µm, rad)
+    # O6.5 : angle de l'ordre 1 selon le pas (µm, rad)
     d, g = graphe(5.4, 1.9, 'a `(µm)`', 'θ_1 `(rad)`', larg=86.0, haut=60.0)
     d.courbe(g, lambda a: math.asin(min(1, .400 / a)), .400, 5.0, VIOLET, 800)
     d.courbe(g, lambda a: math.asin(min(1, .750 / a)), .750, 5.0, ROUGE, 800)
@@ -540,9 +540,9 @@ def optique():
     d.repere(g, y=math.pi / 2, nom='π/2'); d.repere(g, y=.10, nom='0,10'); d.repere(g, y=1, nom='1')
     d.texte(g.X(1.5), g.Y(.66), '`750 nm`', 'start', COURBES[ROUGE])
     d.texte(g.X(.86), g.Y(.165), '`400 nm`', 'start', COURBES[VIOLET])
-    sortie(d, 'optique/o6', 'O6_10_cor_gr1')
+    sortie(d, 'optique/o6', 'O6_5_cor_gr1')
 
-    # O6.11 : monochromateur
+    # O6.6 : monochromateur
     ii, th = 33.4, 12.0
     d = Dessin()
     for k in range(-5, 6):
@@ -565,9 +565,9 @@ def optique():
     disque(d, (xF, yf), .7)
     fx(d, (xF + 6, -10), (xF + 6, 13)); nom(d, (xF + 6, 13), 'x', 0, 2.8)
     rotation(d, (-18, -12), 4.0, rad(-40), rad(80)); nom(d, (-18, -12), '+')
-    sortie(d, 'optique/o6', 'O6_11_enon_img1')
+    sortie(d, 'optique/o6', 'O6_6_enon_img1')
 
-    # O6.11 : deux taches dans le plan focal, devant la fente (µm)
+    # O6.6 : deux taches dans le plan focal, devant la fente (µm)
     d, g = graphe(84, 1.35, 'x `(µm)`', None, x0=-68, larg=104.0, haut=38.0)
     fond_fente = [g.P(-50, 0), g.P(50, 0), g.P(50, 1.12), g.P(-50, 1.12)]
     fond(d, kc.poly(fond_fente, color='none', closed=True, fill=kc.FOND_SOLIDE))
@@ -585,7 +585,7 @@ def optique():
     d.texte(g.X(3), g.Y(1.02), 'λ_0', 'start', COURBES[ROUGE])
     d.texte(g.X(59), g.Y(1.02), 'λ_0 + `0,28 nm`', 'start', COURBES[VIOLET])
     d.texte(g.X(-68) + 1.0, g.Y(1.35) + 2.2, '`intensité`', 'start')
-    sortie(d, 'optique/o6', 'O6_11_cor_gr1')
+    sortie(d, 'optique/o6', 'O6_6_cor_gr1')
 
 
 # ------------------------------------------------------------ thermodynamique
@@ -650,7 +650,7 @@ def thermo():
     d.repere(g, x=zp, nom='11,7'); d.repere(g, x=H, nom='13,6'); d.repere(g, x=5, nom='5'); d.repere(g, y=F(0), nom='600')
     sortie(d, 'thermodynamique/t2', 'T2_19_cor_gr1')
 
-    # T2.22 : manomètre différentiel
+    # T2.20 : manomètre différentiel
     def appareil(d, n1, ni, n2):
         zone(d, [(-36, 0), (-36, n1), (-8, n1), (-8, 0), (-20, 0), (-20, ni), (-24, ni), (-24, 0)], kc.FOND_REGION)
         zone(d, [(-24, ni), (-20, ni), (-20, -30), (20, -30), (20, 0), (8, 0), (8, n2), (36, n2), (36, 0), (24, 0), (24, -34), (-24, -34)], kc.FOND_ASTRE)
@@ -668,7 +668,7 @@ def thermo():
     nom(d, (-22, 22), 'P_0'); nom(d, (22, 22), 'P_0')
     cote(d, (-36, 29), (-8, 29), 'S_1', 'h'); cote(d, (8, 29), (36, 29), 'S_2', 'h')
     nom(d, (0, -39), '`tube de section` s')
-    sortie(d, 'thermodynamique/t2', 'T2_22_enon_img1')
+    sortie(d, 'thermodynamique/t2', 'T2_20_enon_img1')
 
     d = Dessin()
     appareil(d, 13, -20, 18)
@@ -680,9 +680,9 @@ def thermo():
     cote(d, (43, 13), (43, 18), '', 'd'); nom(d, (49.5, 15.5), '`Δ`h_2')
     cote(d, (-30, -20), (-30, -10), '', 'g'); nom(d, (-35, -15), '`Δ`h')
     nom(d, (-22, 22), 'P_0 + `Δ`P'); nom(d, (22, 22), 'P_0')
-    sortie(d, 'thermodynamique/t2', 'T2_22_cor_img1')
+    sortie(d, 'thermodynamique/t2', 'T2_20_cor_img1')
 
-    # T2.22 : sensibilité selon l'écart des masses volumiques (mm/Pa)
+    # T2.20 : sensibilité selon l'écart des masses volumiques (mm/Pa)
     sig = lambda r: (lambda x: 1000 / (9.8 * (x + r * (2 * 995 + x))))
     d, g = graphe(66, 8.6, 'ρ_2 − ρ_1 `(kg·m`^{-3}`)`', 'σ `(mm·Pa`^{-1}`)`', larg=80.0, haut=50.0)
     d.courbe(g, sig(1 / 50), 0, 62, VIOLET, 500)
@@ -694,9 +694,9 @@ def thermo():
     d.repere(g, y=sig(1 / 150)(0), nom='7,7'); d.repere(g, y=sig(1 / 50)(0), nom='2,6')
     d.texte(g.X(9), g.Y(5.4), 'S_1 = S_2 = `150` s', 'start', COURBES[ROUGE])
     d.texte(g.X(34), g.Y(sig(1 / 50)(34)) + 4.6, 'S_1 = S_2 = `50` s', 'start', COURBES[VIOLET])
-    sortie(d, 'thermodynamique/t2', 'T2_22_cor_gr1')
+    sortie(d, 'thermodynamique/t2', 'T2_20_cor_gr1')
 
-    # T8.14 : cheminée et panache
+    # T8.13 : cheminée et panache
     d = Dessin()
     xs = [70 * (i / 90) ** 2 for i in range(91)]
     haut_ = [(x, 30 + 2.0 * math.sqrt(x)) for x in xs]
@@ -715,7 +715,7 @@ def thermo():
     tirets(d, (-10, 30), (-3, 30))
     vect(d, (-30, 44), (-14, 44), kc.PRUNE); nom_vecteur(d, (-22, 46.5), 'U', couleur=kc.PRUNE)
     nom(d, (46, 30), '`panache`')
-    sortie(d, 'thermodynamique/t8', 'T8_14_enon_img1')
+    sortie(d, 'thermodynamique/t8', 'T8_13_enon_img1')
 
     def cs(x):                                   # x en km, résultat en µg/m3
         x = max(x, .05) * 1000
@@ -730,9 +730,9 @@ def thermo():
     d.repere(g, y=10, nom='10'); d.repere(g, y=20, nom='20')
     d.texte(g.X(3.6), g.Y(40.4), '`39,3`', 'start')
     d.texte(g.X(20.6), g.Y(37.6) - 1.2, '`seuil : 37,6`', 'end')
-    sortie(d, 'thermodynamique/t8', 'T8_14_cor_gr1')
+    sortie(d, 'thermodynamique/t8', 'T8_13_cor_gr1')
 
-    # T8.16 : modèle de Kelvin
+    # T8.14 : modèle de Kelvin
     d = Dessin()
     zone(d, [(0, 0), (70, 0), (70, -34), (0, -34)], kc.FOND_REGION)
     composant(d, (0, 0), (70, 0), .7)
@@ -740,14 +740,14 @@ def thermo():
     nom(d, (8, 0), '0', -3.0, 1.4)
     nom(d, (44, 4), '`surface à` T_{S}')
     nom(d, (44, -18), '`à` t = 0, T = T_0')
-    sortie(d, 'thermodynamique/t8', 'T8_16_enon_img1')
+    sortie(d, 'thermodynamique/t8', 'T8_14_enon_img1')
 
     d, g = graphe(9.0, 1.18, 'z', '|j_{th}|', larg=80.0, haut=46.0)
     d.courbe(g, lambda u: math.exp(-u * u / 4), 0, 8.4, ROUGE, 500)
     d.courbe(g, lambda u: .5 * math.exp(-u * u / 16), 0, 8.4, VIOLET, 500)
     d.texte(g.X(1.15), g.Y(.86), 't_1', 'start', COURBES[ROUGE])
     d.texte(g.X(4.4), g.Y(.22), 't_2 = `4` t_1', 'start', COURBES[VIOLET])
-    sortie(d, 'thermodynamique/t8', 'T8_16_cor_gr1')
+    sortie(d, 'thermodynamique/t8', 'T8_14_cor_gr1')
 
 
 if __name__ == '__main__':

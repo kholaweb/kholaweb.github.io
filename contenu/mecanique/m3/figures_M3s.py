@@ -1,4 +1,4 @@
-"""Schémas des exercices M3.17 et M3.19."""
+"""Schémas des exercices M3.17 et M3.18."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -113,8 +113,8 @@ def morse(x):
     return (1 - math.exp(-x)) ** 2 - 1
 
 
-# M3.19 : potentiel de Morse (abscisse : α(r − re), ordonnée : Ep/D)
-for nom_fig, cor in (('M3_19_enon_img1', False), ('M3_19_cor_img1', True)):
+# M3.18 : potentiel de Morse (abscisse : α(r − re), ordonnée : Ep/D)
+for nom_fig, cor in (('M3_18_enon_img1', False), ('M3_18_cor_img1', True)):
     d = Dessin()
     Sx, Sy = (15.0, 24.0) if not cor else (26.0, 26.0)
     xmax = 4.2 if not cor else 2.4

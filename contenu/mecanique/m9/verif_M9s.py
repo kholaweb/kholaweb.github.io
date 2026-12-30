@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M9.26 et M9.30 (intégrations numériques)."""
+"""Contrôle des résultats de M9.25 et M9.29 (intégrations numériques)."""
 import math
 
 OK = KO = 0
@@ -17,7 +17,7 @@ def v(nom, calc, attendu, tol=1e-2, absolu=False):
 g = 9.81
 
 
-# ── M9.26
+# ── M9.25
 def sphere(al, f, duree=1.0, h=1e-5, m=1.0, R=.1):
     J = .4 * m * R * R
     x = vx = w = Q = 0.0
@@ -52,7 +52,7 @@ v('26 Q', Q, Qf, 2e-3); v('26 bilan', m * g * x * s - (.5 * m * vx * vx + .5 * J
 v('26 fmin', 2 * math.tan(al) / 7, .165, 2e-3); v('26 acc glisse', g * (s - f * c), 4.1, 2e-2)
 v('26 acc roule', 5 / 7 * g * s, 3.5); v('26 acc libre', g * s, 4.9)
 
-# ── M9.30
+# ── M9.29
 a, mu, Om, ro = 4.0, .40, 3.0, 3.7
 Omin = math.sqrt(g / (mu * a))
 v('30 Ωmin', Omin, 2.5); v('30 tr/min', Omin * 60 / (2 * math.pi), 24, 2e-2)

@@ -1,4 +1,4 @@
-"""Schémas des exercices O3.1, O3.3 et O3.4."""
+"""Schémas des exercices O3.1, O3.2 et O3.3."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -38,7 +38,7 @@ nom(d, (S1, 24.6), 'M_1', 3.6, 0); nom(d, (S2, 10.6), 'M_2', 3.0, 0)
 cote(d, (S2, -27), (S1, -27), 'a', 'b')
 d.save('O3_1_cor_img1', F)
 
-# ------------------------------------------------------------- O3.3 : miroirs concentriques
+# ------------------------------------------------------------- O3.2 : miroirs concentriques
 d = Dessin()
 k = 5.6
 R1, R2 = 8.7 * k, 4.7 * k
@@ -55,10 +55,10 @@ disque(d, O, .7)
 nom(d, O, 'O', 0, -3.2); nom(d, S2, 'S_2', 2.8, -3.0); nom(d, S1, 'S_1', 3.0, -3.0)
 nom(d, (R1 * cos(.34), R1 * sin(.34)), 'M_1', 4.0, 1.4); nom(d, (R2 * cos(.30), R2 * sin(.30)), 'M_2', -1.0, 3.6)
 fx(d, (R1 - 8, R1 * sin(.34) + 4), (R1 + 4, R1 * sin(.34) + 4)); nom(d, (R1 - 2, R1 * sin(.34) + 4), 'x', 0, 2.6)
-d.save('O3_3_enon_img1', F)
+d.save('O3_2_enon_img1', F)
 
 
-# ------------------------------------------------------------- O3.4 : points d'un rayon incident
+# ------------------------------------------------------------- O3.3 : points d'un rayon incident
 K, X2, R = .24, -58.0, 40.0
 
 
@@ -118,9 +118,9 @@ def figure(nom_fig, concave, images):
     d.save(nom_fig, F)
 
 
-figure('O3_4_enon_img1', True, False)
-figure('O3_4_cor_img1', True, True)
-figure('O3_4_cor_img2', False, True)
+figure('O3_3_enon_img1', True, False)
+figure('O3_3_cor_img1', True, True)
+figure('O3_3_cor_img2', False, True)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_O3.png'))
 print('figures écrites')

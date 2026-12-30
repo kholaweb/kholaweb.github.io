@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrôle numérique du corrigé T6.11 (R12)."""
+"""Contrôle numérique du corrigé T6.8 (R12)."""
 import io, os, math
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -53,7 +53,7 @@ ok('x3’', x3, .28, .02); ok('q’f', 183 - 55, 128, .001)
 ok('e’', (1 - .28) * 128 / (.85 * 34), 3.2, .01)
 ok('gain', ((1 - x3) * 128 / (.85 * 34)) / (88 / 34) - 1, .22, .06)
 
-# T6.17 : calcul avec les données de l'énoncé, puis lectures (tables de l'ammoniac)
+# T6.9 : calcul avec les données de l'énoncé, puis lectures (tables de l'ammoniac)
 TA, TC, pA, pB, cp, g, LA, LC = 263, 293, 2.8, 8.6, 2.12, 1.29, 1300, 1180
 TB = TA * (pB / pA) ** ((g - 1) / g)
 x = 1 - (LC + cp * (TA - TC)) / LA

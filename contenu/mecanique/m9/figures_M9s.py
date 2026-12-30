@@ -1,4 +1,4 @@
-"""Schémas des exercices M9.26 et M9.30."""
+"""Schémas des exercices M9.25 et M9.29."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +14,7 @@ def poly(d, pts, couleur, ep=None):
     d.brut(kc.poly(c, color=couleur, width=ep or kc.TC), *c)
 
 
-# M9.26 : sphère sur le plan incliné
+# M9.25 : sphère sur le plan incliné
 d = Dessin()
 al = .42
 ux = (cos(al), -sin(al)); uy = (-sin(al), -cos(al))
@@ -37,9 +37,9 @@ Z = (66, 40)
 cercle(d, Z, 2.0); ligne(d, (Z[0] - 1.4, Z[1] - 1.4), (Z[0] + 1.4, Z[1] + 1.4)); ligne(d, (Z[0] - 1.4, Z[1] + 1.4), (Z[0] + 1.4, Z[1] - 1.4))
 nom(d, Z, 'z', 3.8, 0, 'start')
 pesanteur(d, 54, 42, 13)
-d.save('M9_26_enon_img1', F)
+d.save('M9_25_enon_img1', F)
 
-# M9.30, énoncé : coupe du rotor
+# M9.29, énoncé : coupe du rotor
 d = Dessin()
 a, H = 26.0, 40.0
 solide(d, (a, 0), (a + 2.4, 0), (a + 2.4, H), (a, H))
@@ -52,9 +52,9 @@ M = (a - 1.35, H * .5)
 disque(d, M, 1.7); nom(d, M, 'M', -3.4, 0, 'end')
 cote(d, (0, H * .5 - 8), (a, H * .5 - 8), 'a', 'b')
 pesanteur(d, a + 12, H - 6, 13)
-d.save('M9_30_enon_img1', F)
+d.save('M9_29_enon_img1', F)
 
-# M9.30, corrigé : forces dans le référentiel tournant
+# M9.29, corrigé : forces dans le référentiel tournant
 d = Dessin()
 solide(d, (0, -22), (2.4, -22), (2.4, 24), (0, 24))
 M = (-1.35, 0)
@@ -66,9 +66,9 @@ vect(d, M, (M[0], -15)); nom_vecteur(d, (M[0], -14), 'P', -3.4, 0, 'end')
 disque(d, M, 1.7); nom(d, M, 'M', -2.8, -3.4, 'end')
 fx(d, (-44, -22), (-34, -22)); nom_vecteur(d, (-34, -22), 'u_r', 1.6, 0, 'start', couleur='#000')
 fx(d, (-44, -22), (-44, -12)); nom_vecteur(d, (-44, -12), 'u_z', -1.8, 0, 'end', couleur='#000')
-d.save('M9_30_cor_img1', F)
+d.save('M9_29_cor_img1', F)
 
-# M9.30, corrigé : la balle vue de dessus (écart des angles agrandi)
+# M9.29, corrigé : la balle vue de dessus (écart des angles agrandi)
 d = Dessin()
 a = 30.0
 th0 = math.acos(.70)          # angle de rotation de la balle, agrandi pour la lisibilité
@@ -90,5 +90,5 @@ disque(d, (a, 0), .7); nom(d, (a, 0), 'M `au lâcher`', 2.4, 0, 'start')
 arc(d, (0, 0), 8, 0, th0, 'φ', 2.8)
 nom(d, (.72 * r0, 0), 'r_o', 0, 2.4)
 nom(d, (.55 * P1[0], .55 * P1[1]), 'a', -2.4, 1.2)
-d.save('M9_30_cor_img2', F)
+d.save('M9_29_cor_img2', F)
 print('figures écrites')

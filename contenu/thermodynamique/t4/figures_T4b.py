@@ -1,4 +1,4 @@
-"""Schémas des exercices T4.18 et T4.20."""
+"""Schémas des exercices T4.13 et T4.14."""
 import io, os, math
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -148,7 +148,7 @@ for rempli, nom_fichier in ((False, 'enon'), (True, 'cor')):
         trait(d, [I, Fp], kc.PRUNE, .5)
         ligne(d, I, (I[0], 0), True); ligne(d, Fp, (Fp[0], 0), True)
         etat(d, I, 'I', -2.6, 2.4); etat(d, Fp, 'F', 3.0, 2.4)
-    d.save('T4_20_%s_img1' % nom_fichier, F)
+    d.save('T4_14_%s_img1' % nom_fichier, F)
     d = Dessin()
     diagramme_ts(d)
     if rempli:
@@ -158,10 +158,10 @@ for rempli, nom_fichier in ((False, 'enon'), (True, 'cor')):
                                                 for i in range(1, 21)], kc.PRUNE, .5)
         ligne(d, I, (I[0], 0), True); ligne(d, Fp, (Fp[0], 0), True); ligne(d, Fp, (0, Fp[1]), True)
         etat(d, I, 'I', -2.6, 2.4); etat(d, Fp, 'F', 3.0, 1.4)
-    d.save('T4_20_%s_img2' % nom_fichier, F)
+    d.save('T4_14_%s_img2' % nom_fichier, F)
 
 
-# ------------------------------------------------- T4.18 : chemins dans le diagramme (P, v)
+# ------------------------------------------------- T4.13 : chemins dans le diagramme (P, v)
 d = Dessin()
 fx(d, (0, 0), (84, 0)); fx(d, (0, 0), (0, 56))
 nom(d, (84, 0), 'V', 0, -3.6); nom(d, (0, 56), 'P', -2.4, -1.0, 'end')
@@ -184,7 +184,7 @@ for p, s, dx, dy in (((xN, P1), 'N', -2.6, -3.2), ((xBp, P1), "B'", 3.0, 1.6),
     etat(d, p, s, dx, dy)
 nom(d, (0, P1), 'P_s(T_1)', -1.6, 0, 'end'); nom(d, (0, P2), 'P_2', -1.6, 1.0, 'end')
 nom(d, (xN, 0), 'V_o', 0, -3.6); nom(d, (xBp, 0), "V'", 0, -3.6)
-d.save('T4_18_cor_img1', F)
+d.save('T4_13_cor_img1', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_T4b.png'))
 print('figures écrites')

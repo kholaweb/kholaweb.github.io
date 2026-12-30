@@ -1,4 +1,4 @@
-"""Schémas des exercices EM8.3, EM8.5 et EM8.7 (dipôle magnétique, électroaimant)."""
+"""Schémas des exercices EM8.2, EM8.3 et EM8.4 (dipôle magnétique, électroaimant)."""
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
@@ -46,7 +46,7 @@ def arc(d, o, r, a0, a1, couleur=ORANGE, ry=None):
     vect(d, pts[-6], pts[-1], couleur)
 
 
-# ══ EM8.3 : électroaimant de levage ═════════════════════════════════════
+# ══ EM8.2 : électroaimant de levage ═════════════════════════════════════
 d = Dessin()
 solide(d, (-22, 0), (-22, 32), (22, 32), (22, 0), (12, 0), (12, 22), (-12, 22), (-12, 0))
 solide(d, (-22, -15), (22, -15), (22, -5), (-22, -5))
@@ -67,9 +67,9 @@ nom(d, (9, 10), 'ℓ_1', 0, 0)
 nom(d, (0, -10), 'ℓ_2', 0, 2.4)
 nom(d, (-17, 12), 'μ_{r1}', 8.0, 0)
 nom(d, (0, -15), 'μ_{r2}', -12, 2.4)
-d.save('EM8_3_enon_img1', F)
+d.save('EM8_2_enon_img1', F)
 
-# ══ EM8.5 : base tournante, vue de dessus ═══════════════════════════════
+# ══ EM8.3 : base tournante, vue de dessus ═══════════════════════════════
 d = Dessin()
 O = (0, 0)
 axe(d, (-6, 0), (32, 0))
@@ -91,9 +91,9 @@ disque(d, (-13, -10), .45)
 nom_vecteur(d, (-13, -10), 'B_0', -4.0, 0, 'end', ACIER)
 disque(d, O, .5)
 nom(d, O, 'O', -2.2, -3.0)
-d.save('EM8_5_enon_img1', F)
+d.save('EM8_3_enon_img1', F)
 
-# ══ EM8.5 : cône de précession ══════════════════════════════════════════
+# ══ EM8.3 : cône de précession ══════════════════════════════════════════
 d = Dessin()
 H, rx, ry = 30.0, 17.0, 5.0
 axe(d, (0, -4), (0, H + 16))
@@ -111,9 +111,9 @@ arc(d, (0, 0), 13, pi / 2, math.atan2(P[1], P[0]))
 nom(d, (4.0, 14.5), 'θ', 0, 0, 'middle', ORANGE)
 disque(d, (0, 0), .5)
 nom(d, (0, 0), 'O', -2.6, -.6)
-d.save('EM8_5_cor_img1', F)
+d.save('EM8_3_cor_img1', F)
 
-# ══ EM8.7 : les deux dipôles ════════════════════════════════════════════
+# ══ EM8.4 : les deux dipôles ════════════════════════════════════════════
 d = Dessin()
 O, M = (0, 0), (46, 0)
 rappel(d, O, M)
@@ -130,7 +130,7 @@ rappel(d, (0, 0), (0, -11))
 rappel(d, (46, 0), (46, -11))
 cote(d, (0, -9), (46, -9))
 nom(d, (23, -9), 'r', 0, -2.8, 'middle', ORANGE)
-d.save('EM8_7_enon_img1', F)
+d.save('EM8_4_enon_img1', F)
 
 d = Dessin()
 for y, sens in ((0, 'axe'), (-30, 'perp')):
@@ -150,8 +150,8 @@ for y, sens in ((0, 'axe'), (-30, 'perp')):
     vect(d, (46, y), (46 - s * 11, y), PRUNE)
     nom_vecteur(d, (46 - s * 8, y), 'F_2', 0, -4.0, 'middle', PRUNE)
     nom(d, (23, y), '`attraction`' if sens == 'axe' else '`répulsion`', 0, 4.0)
-d.save('EM8_7_cor_img1', F)
-# EM8.3, corrigé : allure des lignes de champ
+d.save('EM8_4_cor_img1', F)
+# EM8.2, corrigé : allure des lignes de champ
 def cadre(x, ybas, yhaut, r=4.0):
     """Boucle à coins arrondis de demi-largeur x, entre les ordonnées ybas et yhaut."""
     pts = []
@@ -174,9 +174,9 @@ for s in (-1, 1):                                             # épanouissement 
     courbe(d, [(s * (22 + 4.5 * math.sin(math.pi * i / 40)), 4 - 14 * i / 40) for i in range(41)], ACIER, .25, True)
 nom(d, (0, 7.6), '`fuites`', 0, 0, 'middle')
 nom(d, (9.5, -2.5), 'B', 0, 0, 'middle', couleur=ACIER)
-d.save('EM8_3_cor_img1', F)
+d.save('EM8_2_cor_img1', F)
 
-# EM8.3 : masse que la force magnétique peut porter, selon l'épaisseur x des entrefers
+# EM8.2 : masse que la force magnétique peut porter, selon l'épaisseur x des entrefers
 mu0, N, S, I, g_ = 4e-7 * math.pi, 100, 4e-4, 1.0, 10.0
 le = .20 / 2000 + .10 / (2 * 500)
 masse = lambda x: mu0 * N * N * S * I * I / (g_ * (le + 2e-3 * x) ** 2)      # x en mm
@@ -195,6 +195,6 @@ d.repere(G, y=4, nom='4'); d.repere(G, y=masse(0), nom='`13`')
 for a, b, t in ((x1 - .008, x1 - .045, '`collage`'), (x1 + .008, x1 + .045, '`chute`')):
     d.brut(kc.arrow(G.P(a, 1.1), G.P(b, 1.1), width=.25), G.P(a, 1.1), G.P(b, 1.1))
     d.texte(G.X((a + b) / 2), G.Y(1.7), t)
-d.save('EM8_3_cor_img2', F)
+d.save('EM8_2_cor_img2', F)
 
 print('figures EM8 écrites')

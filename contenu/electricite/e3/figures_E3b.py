@@ -1,4 +1,4 @@
-"""Schémas et courbes des exercices E3.17 et E3.21.  py contenu/electricite/e3/figures_E3b.py"""
+"""Schémas et courbes des exercices E3.13 et E3.15.  py contenu/electricite/e3/figures_E3b.py"""
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
@@ -17,7 +17,7 @@ def grille(d, g, xs, ys, x0, x1, y0, y1):
         d.brut(k.line(g.P(x0, y), g.P(x1, y), color='#c8c8c8', width=.1), g.P(x0, y), g.P(x1, y))
 
 
-# ------------------------------------------------------------------ E3.17
+# ------------------------------------------------------------------ E3.13
 d = Dessin()
 # courbe 1 : t en ms, u en volts
 g = d.graphe(0, 26, 10, 4.4)
@@ -44,7 +44,7 @@ for y, n in ((1, '2'), (3, '6'), (5, '10')):
     d.repere(g, y=y, nom=n)
 d.texte(g.P(0, 0)[0] - 1.8, g.P(0, 0)[1] + 4.2, '`0`')
 d.texte(*g.P(2.6, 6.0), '`courbe 2`')
-d.save('E3_17_enon_img1', F)
+d.save('E3_13_enon_img1', F)
 
 d = Dessin()
 
@@ -80,10 +80,10 @@ def montage(x, y, titre, dipole, parallele=False):
 montage(0, 0, 'montage 1', 'L', True)
 montage(72, 0, 'montage 2', 'L')
 montage(36, 46, 'montage 3', 'C')
-d.save('E3_17_enon_img2', F)
+d.save('E3_13_enon_img2', F)
 
 
-# ------------------------------------------------------------------ E3.21
+# ------------------------------------------------------------------ E3.15
 d = Dessin()
 RX, RY, LX = 6.0, 11.0, 52.0
 d.brut(k.ellipse((0, 0), 4.3, 8.0, color=k.PRUNE, width=k.TS, fill=k.FOND_SOLIDE), (-4.3, -8), (4.3, 8))
@@ -95,7 +95,7 @@ d.brut(k.poly(demi, color=k.PRUNE, width=.45), *demi)
 d.brut(k.arrow((14, 19), (1.5, 2)), (1.5, 2), (14, 19)); d.texte(14, 22.5, '`axoplasme`')
 d.brut(k.arrow((46, -18), (38, -11.2)), (38, -18), (46, -11)); d.texte(46, -20, '`membrane`')
 d.texte(36, 18, '`extérieur`')
-d.save('E3_21_enon_img1', F)
+d.save('E3_15_enon_img1', F)
 
 
 def cellule(d, x, pas=26):
@@ -118,7 +118,7 @@ for j in range(3):
 d.fil((0, 26), (90, 26))
 d.noeud((90, 0)); d.noeud((90, 26))
 d.fil((90, 0), (96, 0), pointille=True); d.fil((90, 26), (96, 26), pointille=True)
-d.save('E3_21_enon_img2', F)
+d.save('E3_15_enon_img2', F)
 
 d = Dessin()
 d.tension((0, 26), (0, 0), 'e(t)', 'g')
@@ -129,7 +129,7 @@ d.fil((24, 0), (54, 0)); d.courant((44, 0), (50, 0), 'i = 0', 'h')
 d.fil((0, 26), (54, 26))
 d.noeud((24, 0)); d.noeud((24, 26)); d.noeud((40, 0)); d.noeud((40, 26))
 d.borne((54.6, 0)); d.borne((54.6, 26)); d.fleche((54.6, 23), (54.6, 3), 'u(t)', 'd')
-d.save('E3_21_enon_img3', F)
+d.save('E3_15_enon_img3', F)
 
 d = Dessin()
 d.borne((-.6, 0)); d.borne((-.6, 28))
@@ -142,7 +142,7 @@ d.fil((0, 28), (74, 28))
 d.noeud((34, 0)); d.noeud((34, 28)); d.noeud((50, 0)); d.noeud((50, 28))
 d.borne((74.6, 0)); d.borne((74.6, 28))
 d.fleche((-.6, 25), (-.6, 3), 'u(x)', 'g'); d.fleche((74.6, 25), (74.6, 3), 'u(x+`d`x)', 'd')
-d.save('E3_21_enon_img4', F)
+d.save('E3_15_enon_img4', F)
 
 delta = 1 / sqrt(6.0e9 * 5.6e-4) * 1000          # mm
 d = Dessin()
@@ -154,5 +154,5 @@ d.rappel(g, (delta, exp(-1)), (delta, 0)); d.rappel(g, (0, exp(-1)), (delta, exp
 d.repere(g, y=1, nom='`1`'); d.repere(g, y=exp(-1), nom='`0,37`'); d.repere(g, x=delta, nom='δ')
 for x in (1, 2, 3):
     d.repere(g, x=x, nom=str(x))
-d.save('E3_21_cor_img1', F)
+d.save('E3_15_cor_img1', F)
 

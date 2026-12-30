@@ -19,7 +19,7 @@ def nul(x):
 
 mu0 = 4 * math.pi * 1e-7
 
-# ── EM12.2 ──
+# ── EM12.1 ──
 N, I, L, ee, mur = 1000, 2.0, 0.50, 5.0e-3, 5000
 B = mu0 * N * I / (ee + (L - ee) / mur)
 ok(round(B, 2) == 0.49, 'champ dans l’entrefer')
@@ -30,7 +30,7 @@ ok(abs(He - 3.9e5) < 3e3 and round(Hf) == 78, 'excitations')
 ok(abs(Hf * (L - ee) + He * ee - N * I) < 1e-9, 'théorème d’Ampère')
 ok(abs(ee / L - 0.01) < 1e-12, 'entrefer au centième de la longueur')
 
-# ── EM12.3 ──
+# ── EM12.2 ──
 a, ep, S, Hg, m0 = sp.symbols('a e S H_e mu0', positive=True)
 Ha = -Hg * ep / a
 Ba = -m0 * a / ep * Ha
@@ -42,7 +42,7 @@ Bs, Hs = sp.symbols('B_a H_a')
 ai, Sa = -ep * Hg / Hs, m0 * Hg * S / Bs
 ok(nul(ai * Sa - m0 * Hg**2 * ep * S / (-Bs * Hs)), 'volume de l’aimant, section S_a')
 
-# ── EM12.4 ──
+# ── EM12.3 ──
 R, f, C, R0 = 100e3, 50.0, 1e-6, 5.0
 L, S, n1 = 0.50, 20e-4, 250
 ok(abs(10 / (2 * math.pi * f * R) * 1e6 - 0.32) < 0.005, 'capacité minimale')
@@ -69,7 +69,7 @@ ok(abs(aire - 6) < 0.05, 'aire du cycle tracé')
 ok(abs(branche(0, 1) - 1.3) < 0.01, 'rémanent lu sur la figure')
 ok(abs(branche(-0.5, 1)) < 0.05, 'coercitif lu sur la figure')
 
-# ── EM12.6 ──
+# ── EM12.4 ──
 r, a, b, N, mu, Is, i, Rr, t, w = sp.symbols('r a b N mu I i R t omega', positive=True)
 K = sp.integrate(mu * a / (2 * sp.pi * r), (r, b, a + b))
 ok(nul(sp.expand_log(K - mu * a / (2 * sp.pi) * sp.log(1 + a / b), force=True)) or

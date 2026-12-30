@@ -1,8 +1,8 @@
-"""Schémas des exercices T5.19 (cycle de Rankine) et T5.23 (cycle de Brayton)."""
+"""Schémas des exercices T5.19 (cycle de Rankine) et T5.20 (cycle de Brayton)."""
 import io, os, math
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-# Diagrammes de l'eau et outils de tracé : ceux des schémas T4.18 et T4.20.
+# Diagrammes de l'eau et outils de tracé : ceux des schémas T4.13 et T4.14.
 _t4 = io.open(os.path.join(ICI, '..', 't4', 'figures_T4b.py'), encoding='utf-8').read()
 exec(_t4.split('def etat(')[0])
 
@@ -138,7 +138,7 @@ grosse(d, (2, 23), (-9, 23)); nom(d, (-5, 23), '`travail`', 0, 4.4)
 d.save('T5_19_cor_img1', F)
 
 
-# ------------------------------------------------------------------ T5.23
+# ------------------------------------------------------------------ T5.20
 def turbomachines(d, xt):
     ferme(d, [(0, 20), (0, 44), (18, 39), (18, 25)])
     nom(d, (9, 32), '`compr.`', 0, 0)
@@ -160,7 +160,7 @@ conduite(d, [(22, 6), (6, 6), (6, 21.7)], (0,))
 grosse(d, (36, 72), (36, 61)); nom(d, (36, 69), 'q_{23}', 3.4, 0, 'start')
 grosse(d, (36, -.4), (36, -10)); nom(d, (36, -6), '−q_{41}', 3.4, 0, 'start')
 numero(d, (7.5, 51), '2'); numero(d, (66.5, 51), '3'); numero(d, (72.5, 13), '4'); numero(d, (12, 1.5), '1')
-d.save('T5_23_enon_img1', F)
+d.save('T5_20_enon_img1', F)
 
 d = Dessin()
 turbomachines(d, 66)
@@ -188,7 +188,7 @@ grosse(d, (16, -2.6), (16, -12)); nom(d, (16, -9), '−q_{y1}', 3.4, 0, 'start')
 nom(d, (51, -5.5), '`régénérateur`', 0, 0)
 numero(d, (21, 54), '2'); numero(d, (84.5, 52), '3'); numero(d, (82.5, 12), '4'); numero(d, (-1.6, 9), '1')
 numero(d, (50, 23.5), '`x`'); numero(d, (38, -2), '`y`')
-d.save('T5_23_enon_img2', F)
+d.save('T5_20_enon_img2', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_T5b.png'))
 print('figures écrites')

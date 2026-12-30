@@ -1,4 +1,4 @@
-"""Figures des exercices E1.12 et E1.14.  py contenu/electricite/e1/figures_E1b.py"""
+"""Figures des exercices E1.10 et E1.11.  py contenu/electricite/e1/figures_E1b.py"""
 import os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
@@ -9,7 +9,7 @@ from kholor_svg import circle, CR   # noqa: E402
 F = os.path.join(ICI, 'figures')
 
 
-# ── E1.12 : le pont
+# ── E1.10 : le pont
 def pont(haut_droite, bas_droite):
     d = Dessin()
     T, A, B, N = (50.0, 0.0), (30.0, 20.0), (70.0, 20.0), (50.0, 40.0)
@@ -26,11 +26,11 @@ def pont(haut_droite, bas_droite):
     return d
 
 
-pont('R', 'R(1+α)').save('E1_12_enon_img1', F)
-pont('R(1-α)', 'R(1+α)').save('E1_12_cor_img1', F)
+pont('R', 'R(1+α)').save('E1_10_enon_img1', F)
+pont('R(1-α)', 'R(1+α)').save('E1_10_cor_img1', F)
 
 
-# ── E1.14 : les deux montages
+# ── E1.11 : les deux montages
 def appareil(d, c, lettre):
     d.brut(circle(c, CR), (c[0] - CR, c[1] - CR), (c[0] + CR, c[1] + CR))
     d.texte(c[0], c[1] + 1.3, '`%s`' % lettre)
@@ -74,7 +74,7 @@ def montage(d, x0, longue, repere):
 d = Dessin()
 montage(d, 0.0, False, '(a)')
 montage(d, 68.0, True, '(b)')
-d.save('E1_14_enon_img1', F)
+d.save('E1_11_enon_img1', F)
 
 if __name__ == '__main__':
     planche(F, os.path.join(os.environ['TEMP'], 'planche_E1b.png'), 'E1_1')

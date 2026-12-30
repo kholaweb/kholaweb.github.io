@@ -1,0 +1,173 @@
+@meta
+titre: Le filtre de Hartley, un tripleur de fréquence
+chapeau: Un signal en créneaux entre, une sinusoïde sort. À quelle fréquence, et pourquoi ?
+description: E6.9 Filtre de Hartley : fonction de transfert, diagramme de Bode, réponses à un signal carré et à un échelon.
+motscles: filtre passe-bande, filtre de Hartley, diagramme de Bode, série de Fourier, tripleur de fréquence, réponse indicielle, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+On réalise le montage suivant, la sortie étant ouverte, avec \(L=1{,}0\ \mathrm{mH}\), \(C=100\ \mathrm{nF}\) et \(R=10\ \mathrm{k\Omega}\). Les deux bobines sont identiques, idéales et sans couplage.
+
+@fig E6_9_enon_img1.svg | La résistance R en série, le condensateur C vers la masse, puis deux bobines L ; la sortie est prise aux bornes de la seconde.
+
+@q <p>Montrer que la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) se met sous la forme ci-dessous.</p><p>\(\underline{H}=H_0\,\dfrac{2m\,\mathrm{j}\omega/\omega_0}{1+2m\,\mathrm{j}\omega/\omega_0+\left(\mathrm{j}\omega/\omega_0\right)^2}\)</p><p>Exprimer \(H_0\), \(m\) et \(\omega_0\), et calculer \(m\) et \(\omega_0\).</p>
+
+@q Tracer le diagramme de Bode en amplitude et en phase. Préciser les pentes des asymptotes, le gain \(\beta\) à leur intersection et le gain réel \(\alpha\) à la pulsation \(\omega_0\).
+
+@q Dans quelles bandes de pulsation le montage se comporte-t-il en dérivateur ou en intégrateur ?
+
+@q On applique \(e_1(t)=E_0+E_1\cos\left(\omega_0t\right)\). Comment produire ce signal au laboratoire ? Déterminer la sortie \(s_1(t)\) en régime permanent.
+
+@q <p>On applique un signal carré \(e_2(t)\), d’amplitude \(E=1{,}0\ \mathrm{V}\), de période \(T=6\pi\sqrt{2LC}\), de développement ci-dessous, où \(\omega=2\pi/T\).</p><p>\(e_2(t)=\dfrac{4E}{\pi}\displaystyle\sum_{n=0}^{\infty}\dfrac{\sin\left[\left(2n+1\right)\omega t\right]}{2n+1}\)</p><p>Calculer sa valeur efficace et représenter son spectre.</p>
+
+@q Calculer les amplitudes des trois premières composantes de la sortie \(s_2(t)\). Donner une expression approchée de \(s_2\) et justifier le nom de tripleur de fréquence.
+
+@q Le montage étant au repos, on applique à \(t=0\) un échelon de hauteur \(E\). Déterminer \(s_3\left(0^{+}\right)\) et \(\left(ds_3/dt\right)\left(0^{+}\right)\).
+
+@q Établir l’expression de \(s_3(t)\). Commenter sa pseudo-pulsation.
+
+@corrige
+
+La sortie est prise à la moitié de la branche des bobines : elle vaut à chaque instant la moitié de la tension aux bornes du condensateur. Le montage est un passe-bande très sélectif, ce qui explique toutes ses réponses.
+
+**Système.** Le circuit, sortie ouverte, dans l’approximation des régimes quasi stationnaires.
+
+@h2 1. Fonction de transfert.
+
+Aucun courant ne sort par la borne de sortie : les deux bobines sont parcourues par le même courant. Elles forment un diviseur de tension, et la tension \(\underline{v}\) aux bornes du condensateur vaut \(2\underline{s}\). La loi des nœuds, au point commun à \(R\), \(C\) et \(L\), s’écrit
+
+@eq
+\frac{\underline{e}-\underline{v}}{R}=\mathrm{j}C\omega\,\underline{v}+\frac{\underline{v}}{2\,\mathrm{j}L\omega}
+
+On remplace \(\underline{v}\) par \(2\underline{s}\), puis on multiplie par \(\mathrm{j}L\omega\),
+
+@res
+\underline{H}=\frac{\mathrm{j}\left(L/R\right)\omega}{1+2\,\mathrm{j}\left(L/R\right)\omega+2LC\left(\mathrm{j}\omega\right)^{2}}
+~~~
+\underline{H}=\frac{\mathrm{j}\,\dfrac LR\,\omega}{1+2\,\mathrm{j}\,\dfrac LR\,\omega+2LC\left(\mathrm{j}\omega\right)^{2}}
+
+L’identification avec la forme proposée donne successivement \(1/\omega_0^{2}=2LC\), \(2m/\omega_0=2L/R\) et \(2mH_0/\omega_0=L/R\), soit
+
+@res
+\omega_0=\frac1{\sqrt{2LC}}\qquad m=\frac1R\sqrt{\frac{L}{2C}}\qquad H_0=\frac12
+~~~
+\begin{gathered} \omega_0=\frac1{\sqrt{2LC}}\qquad H_0=\frac12\\ m=\frac1R\sqrt{\frac{L}{2C}} \end{gathered}
+
+Numériquement, \(\omega_0=7{,}07\times10^{4}\ \mathrm{rad\cdot s^{-1}}\) et \(m=7{,}1\times10^{-3}\).
+
+@h2 2. Diagramme de Bode.
+
+Pour \(\omega\ll\omega_0\), le dénominateur vaut 1 : \(\underline{H}\approx\mathrm{j}\left(L/R\right)\omega\). La pente est de \(+20\ \mathrm{dB}\) par décade et la phase vaut \(\pi/2\). Pour \(\omega\gg\omega_0\), le terme en \(\omega^{2}\) l’emporte : \(\underline{H}\approx1/\left(2\,\mathrm{j}RC\omega\right)\). La pente est de \(-20\ \mathrm{dB}\) par décade et la phase vaut \(-\pi/2\).
+
+Les deux asymptotes se coupent en \(\omega_0\), au module \(\left(L/R\right)\omega_0=m\), tandis que la valeur exacte est \(\underline{H}\left(\mathrm{j}\omega_0\right)=H_0\),
+
+@res
+\beta=20\log m=-43\ \mathrm{dB}\qquad\alpha=20\log H_0=-6{,}0\ \mathrm{dB}
+~~~
+\begin{gathered} \beta=20\log m=-43\ \mathrm{dB}\\ \alpha=20\log H_0=-6{,}0\ \mathrm{dB} \end{gathered}
+
+@fig E6_9_cor_gr1.svg | Gain en fonction de X, logarithme décimal du rapport de la pulsation à la pulsation propre.
+
+@fig E6_9_cor_gr2.svg | Phase en fonction de X : elle bascule presque brutalement de 90° à −90°.
+
+À la pulsation \(\omega_0\), la courbe passe 37 dB au-dessus du point d’intersection des asymptotes : le filtre est très sélectif. Sa bande passante à \(-3\ \mathrm{dB}\) vaut
+
+@res
+\Delta\omega=2m\,\omega_0=\frac1{RC}=1{,}0\times10^{3}\ \mathrm{rad\cdot s^{-1}}
+~~~
+\begin{aligned} \Delta\omega&=2m\,\omega_0=\frac1{RC}\\ &=1{,}0\times10^{3}\ \mathrm{rad\cdot s^{-1}} \end{aligned}
+
+@h2 3. Dérivateur et intégrateur.
+
+Un facteur \(\mathrm{j}\omega\) traduit une dérivation, un facteur \(1/\left(\mathrm{j}\omega\right)\) une intégration. D’après les comportements asymptotiques, le montage dérive aux basses pulsations et intègre aux hautes pulsations, avec une erreur d’environ 1 % à une décade de \(\omega_0\).
+
+@res
+\omega\le\frac{\omega_0}{10}:\quad s=\frac LR\,\frac{de}{dt}
+~~~
+\begin{gathered} \omega\le\frac{\omega_0}{10}\\ s=\frac LR\,\frac{de}{dt} \end{gathered}
+
+@res
+\omega\ge10\,\omega_0:\quad s=\frac1{2RC}\int e\,\mathrm{d}t
+~~~
+\begin{gathered} \omega\ge10\,\omega_0\\ s=\frac1{2RC}\int e\,\mathrm{d}t \end{gathered}
+
+\(\left|\underline{H}\right|\) est alors inférieur à \(10^{-3}\) : les signaux obtenus sont très faibles.
+
+@h2 4. Sinusoïde décalée.
+
+Un générateur basse fréquence réglé sur \(f_0=\omega_0/2\pi=11{,}3\ \mathrm{kHz}\), avec une composante continue (« offset ») \(E_0\), fournit \(e_1\). Le circuit étant linéaire, chaque composante se traite séparément. La composante continue est arrêtée, puisque \(\underline{H}(0)=0\) ; la sinusoïde, à la pulsation propre, est multipliée par \(1/2\) sans déphasage,
+
+@res
+s_1(t)=\frac{E_1}{2}\cos\left(\omega_0t\right)
+
+@h2 5. Le signal d’entrée.
+
+Comme \(e_2^{2}=E^{2}\) à chaque instant, la valeur efficace vaut
+
+@res
+E_{2,\mathrm{eff}}=E=1{,}0\ \mathrm{V}
+
+La période donnée correspond à \(\omega=2\pi/T=\omega_0/3=23{,}6\ \mathrm{krad\cdot s^{-1}}\). Le spectre ne contient que les pulsations \(k\omega\), avec \(k\) impair, d’amplitudes \(4E/\left(k\pi\right)\). La figure de la section suivante le représente, avec celui de la sortie.
+
+@h2 6. Le signal de sortie.
+
+Chaque composante de rang \(k\), de pulsation \(k\,\omega_0/3\), est multipliée par le module de la fonction de transfert,
+
+@eq
+\left|\underline{H}\right|=\frac{m\,x}{\sqrt{\left(1-x^{2}\right)^{2}+4m^{2}x^{2}}}\qquad x=\frac k3
+~~~
+\begin{gathered} \left|\underline{H}\right|=\frac{m\,x}{\sqrt{\left(1-x^{2}\right)^{2}+4m^{2}x^{2}}}\\ x=\frac k3 \end{gathered}
+
+Pour \(k=1\), \(3\) et \(5\), il vaut \(2{,}7\times10^{-3}\), \(0{,}50\) et \(6{,}6\times10^{-3}\). Les amplitudes de sortie sont donc
+
+@res
+3{,}4\ \mathrm{mV}\qquad212\ \mathrm{mV}\qquad1{,}7\ \mathrm{mV}
+
+@fig E6_9_cor_gr3.svg | Amplitudes des composantes d’entrée et de sortie ; seule celle de rang 3 reste visible en sortie.
+
+La composante de rang 3 domine les autres d’un facteur 60 au moins. Elle est transmise sans déphasage,
+
+@res
+s_2(t)\approx\frac{2E}{3\pi}\sin\left(\omega_0t\right)\qquad\frac{2E}{3\pi}=0{,}21\ \mathrm{V}
+
+La sortie est une quasi-sinusoïde de fréquence triple de celle du créneau : le montage triple la fréquence.
+
+@h2 7. Conditions initiales de la réponse à l’échelon.
+
+La tension du condensateur est continue : \(v\left(0^{+}\right)=0\). Comme \(s=v/2\) à tout instant,
+
+@res
+s_3\left(0^{+}\right)=0
+
+Les intensités dans les bobines sont continues, donc nulles en \(0^{+}\). Tout le courant de la résistance, \(E/R\), va alors dans le condensateur : \(C\,\left(dv/dt\right)\left(0^{+}\right)=E/R\). Ainsi
+
+@res
+\frac{ds_3}{dt}\left(0^{+}\right)=\frac{E}{2RC}
+
+@h2 8. La réponse à l’échelon.
+
+La fonction de transfert correspond à l’équation différentielle
+
+@eq
+2LC\,\frac{d^{2}s}{dt^{2}}+2\,\frac LR\,\frac{ds}{dt}+s=\frac LR\,\frac{de}{dt}
+~~~
+\begin{aligned} &2LC\,\frac{d^{2}s}{dt^{2}}+2\,\frac LR\,\frac{ds}{dt}+s\\ &\qquad=\frac LR\,\frac{de}{dt} \end{aligned}
+
+Pour \(t>0\), l’entrée est constante et le second membre est nul. Les racines de l’équation caractéristique \(2LC\,r^{2}+2\left(L/R\right)r+1=0\) sont complexes,
+
+@eq
+r=-\frac1{2RC}\pm\mathrm{j}\,\Omega\qquad\Omega=\sqrt{\omega_0^{2}-\frac1{4R^{2}C^{2}}}
+~~~
+\begin{gathered} r=-\frac1{2RC}\pm\mathrm{j}\,\Omega\\ \Omega=\sqrt{\omega_0^{2}-\frac1{4R^{2}C^{2}}} \end{gathered}
+
+La solution générale est \(s_3=\mathrm{e}^{-t/2RC}\left(a\cos\Omega t+b\sin\Omega t\right)\). La condition \(s_3\left(0^{+}\right)=0\) donne \(a=0\), et la dérivée initiale fixe \(b\),
+
+@res
+s_3(t)=\frac{E}{2RC\,\Omega}\,\mathrm{e}^{-t/2RC}\sin\left(\Omega t\right)
+
+soit \(7{,}1\ \mathrm{mV}\) d’amplitude initiale et un temps d’amortissement \(2RC=2{,}0\ \mathrm{ms}\).
+
+@fig E6_9_cor_gr4.svg | Réponse à l’échelon : des oscillations à la pulsation propre, lentement amorties.
+
+La pseudo-pulsation \(\Omega\) se confond avec \(\omega_0\) à \(3\times10^{-5}\) près, l’amortissement étant très faible. L’échelon contient toutes les fréquences, et le filtre n’en retient qu’une bande étroite autour de \(\omega_0\). La constante de temps \(2RC\) règle aussi l’établissement des régimes permanents des questions précédentes : ils sont atteints après une dizaine de millisecondes.

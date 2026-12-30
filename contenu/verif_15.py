@@ -26,7 +26,7 @@ assert Cp.subs(x, sp.Rational(1, 3)) == sp.Rational(16, 27)
 presque(16 / 27, 0.59)
 print('MF7.6 : correct')
 
-# ---------------------------------------------------------------- MF7.8 microcentrale
+# ---------------------------------------------------------------- MF7.7 microcentrale
 mu, eta, g = 1.0e3, 1.0e-3, 9.8
 La, Da, Ua = 60, 0.30, 1.2
 Lb, Db, Ub = 87, 0.20, 2.7
@@ -57,7 +57,7 @@ presque(ha, 0.35, 0.01); presque(ch - ha, 0.40, 0.01)
 gain = etat * mu * D * (Ub**2 / 2 - Ud**2 / 2 - zd * Ub**2 / 2)
 presque(gain, 0.16e3, 0.02)
 presque(Ub**2 / (2 * g), 0.37, 0.01)
-print('MF7.8 : correct (Dv = %.1f L/s, zh-zch = %.3f m, P = %.2f kW, gain = %.0f W)' % (D * 1e3, ch, P / 1e3, gain))
+print('MF7.7 : correct (Dv = %.1f L/s, zh-zch = %.3f m, P = %.2f kW, gain = %.0f W)' % (D * 1e3, ch, P / 1e3, gain))
 
 # ---------------------------------------------------------------- MF3.5 Venturi
 S1, S2, h, gs = sp.symbols('S1 S2 h g', positive=True)
@@ -91,7 +91,7 @@ presque((1 / dt) / 64e3, 100, 0.02); presque(100e6 / (1 / dt), 16, 0.02); presqu
 assert abs(n1 * 1000 / c * (n1 / n2 - 1) - dt) < 1e-15
 print('O1.6 : correct (dt = %.3e s, D = %.3f Mb/s)' % (dt, 1e-6 / dt))
 
-# ---------------------------------------------------------------- O1.8 Abbe
+# ---------------------------------------------------------------- O1.7 Abbe
 N_, A_ = 1.732, rad(60)
 r = asin(sin(rad(18)) / N_)
 n_liq = N_ * sin(A_ - r)
@@ -100,7 +100,7 @@ il = lambda n: deg(asin(N_ * sin(A_ - asin(n / N_))))
 presque(il(1.0), 46.4, 0.002); presque(il(1.73199), -60, 0.01); presque(N_ * sin(A_), 1.50, 0.001)
 nn = lambda i: N_ * sin(A_ - asin(sin(rad(i)) / N_))
 presque((nn(17.5) - nn(18.5)), 0.011, 0.02)
-print('O1.8 : correct (n = %.4f, i(n=1) = %.2f deg)' % (n_liq, il(1.0)))
+print('O1.7 : correct (n = %.4f, i(n=1) = %.2f deg)' % (n_liq, il(1.0)))
 
 # ---------------------------------------------------------------- O5.8 doublet
 lm, d_ = 589.3e-9, 0.15e-3
@@ -120,7 +120,7 @@ na1 = Nf * l0 * Pa / (2 * e_ * dP)
 presque(na1, 2.95e-4, 0.002); presque(dP / Nf, 31, 0.002); presque(na1 / Nf, 1.0e-5, 0.02)
 print('O5.9 : correct (n - 1 = %.4e)' % na1)
 
-# ---------------------------------------------------------------- O5.13 gravimètre
+# ---------------------------------------------------------------- O5.10 gravimètre
 g_, T = 9.81, 0.400
 l0 = 632.991e-9      # longueur d'onde du laser He-Ne dans le vide
 h = g_ * T**2 / 8
@@ -128,9 +128,9 @@ Ng = 4 * h / l0
 presque(h, 0.196, 0.002); presque(Ng, 1.24e6, 0.002); presque(g_ * T / l0, 6.2e6, 0.002)
 presque(2 * Ng * l0 / T**2, g_, 1e-9)
 assert 2 / Ng < 2e-6
-print('O5.13 : correct (N = %.4e, f max = %.3f MHz)' % (Ng, g_ * T / l0 / 1e6))
+print('O5.10 : correct (N = %.4e, f max = %.3f MHz)' % (Ng, g_ * T / l0 / 1e6))
 
-# ---------------------------------------------------------------- O6.10 pas du réseau
+# ---------------------------------------------------------------- O6.5 pas du réseau
 amax = 400e-9 / sin(0.10)
 presque(amax, 4.0e-6, 0.002); presque(1e-3 / amax, 250, 0.002); presque(1e-3 / 750e-9, 1333, 0.001)
 presque(400 / (750 - 400), 1.14, 0.005)
@@ -141,9 +141,9 @@ for a in (0.76e-6, 1.0e-6, 2e-6, 4.0e-6):                # l'écart le plus faib
         if ecarts:
             assert min(ecarts) == ecarts[0] and ecarts[0] >= 0.0999
 assert 2 * 400 > 750 and 3 * 400 < 2 * 750
-print('O6.10 : correct (a max = %.3f um)' % (amax * 1e6))
+print('O6.5 : correct (a max = %.3f um)' % (amax * 1e6))
 
-# ---------------------------------------------------------------- O6.11 monochromateur
+# ---------------------------------------------------------------- O6.6 monochromateur
 a, Nt, fp, b, l0 = 2.0e-6, 1.0e4, 0.200, 0.100e-3, 550e-9
 i = asin(-2 * l0 / a)
 presque(deg(i), -33.4, 0.002)
@@ -156,7 +156,7 @@ presque(-a * sin(i), 1100e-9, 1e-9); presque(1100 / 3, 367, 0.002)
 # premier zéro de l'intensité du réseau à (2 pi / N) de phase
 phi = 4 * pi + 2 * pi / Nt
 assert abs(sin(Nt * phi / 2) / sin(phi / 2)) < 1e-6
-print('O6.11 : correct (dx = %.2f um, Dlambda = %.3f nm)' % (dx * 1e6, Dl * 1e9))
+print('O6.6 : correct (dx = %.2f um, Dlambda = %.3f nm)' % (dx * 1e6, Dl * 1e9))
 
 
 # ================================================================ thermodynamique
@@ -200,7 +200,7 @@ f_ = lambda z: rho0 * V0 * g_ * T0 / P0 * (P0 - rho1 * g_ * z) * (1 / (T1 - z / 
 assert f_(150) > f_(250)
 print('T2.19 : correct (T1p = %.1f K, dTp = %.2f K, f = %.1f N, H = %.2f km, gradient %.2f km)' % (T1p, T2p - T1p, f0, H / 1000, H2 / 1000))
 
-# ---------------------------------------------------------------- T2.22 manomètre différentiel
+# ---------------------------------------------------------------- T2.20 manomètre différentiel
 r1, r2, g2 = 995, 1010, 9.8
 sig = lambda s_S, r2_=r2: 1000 / (g2 * ((r2_ - r1) + s_S * (r2_ + r1)))
 presque((r2 - r1) + (r2 + r1) / 50, 55.1, 0.001); presque((r2 - r1) + (r2 + r1) / 150, 28.4, 0.002)
@@ -213,9 +213,9 @@ s_S, dh = 1 / 50, .01
 h1 = .5; h2 = r1 * h1 / r2
 dP = r2 * g2 * (h2 + s_S * dh + dh) - r1 * g2 * (h1 - s_S * dh + dh)
 presque(dh / dP * 1000, sig(s_S), 1e-9)
-print('T2.22 : correct (%.3f et %.3f mm/Pa)' % (sig(1 / 50), sig(1 / 150)))
+print('T2.20 : correct (%.3f et %.3f mm/Pa)' % (sig(1 / 50), sig(1 / 150)))
 
-# ---------------------------------------------------------------- T8.14 panache
+# ---------------------------------------------------------------- T8.13 panache
 qm, U, H_, Dy, Dz = 32.6, 3.0, 180, 36, 9.0
 cs = lambda x: qm * 1e6 / (2 * pi * x * sqrt(Dy * Dz)) * exp(-H_**2 * U / (4 * Dz * x))
 xm = H_**2 * U / (4 * Dz)
@@ -240,9 +240,9 @@ def res(x, y, z, h=1e-2, hx=1e-1):
     return U * cx, Dy * cyy + Dz * czz
 a1, a2 = res(2700, 100, 120)
 presque(a1, a2, 1e-3)
-print('T8.14 : correct (cmax = %.2f, H = %.1f m, depassement %d-%d m)' % (cmax, Hmin, xs[0], xs[-1]))
+print('T8.13 : correct (cmax = %.2f, H = %.1f m, depassement %d-%d m)' % (cmax, Hmin, xs[0], xs[-1]))
 
-# ---------------------------------------------------------------- T8.16 Kelvin
+# ---------------------------------------------------------------- T8.14 Kelvin
 D, G = 1.0e-6, .030
 for dT, age in ((1000, 11), (2000, 45)):
     t = dT**2 / (pi * D * G**2)
@@ -256,7 +256,7 @@ dt, dz = 1e9, 10.0
 presque((j(z_, t_ + dt) - j(z_, t_ - dt)) / (2 * dt), D * (j(z_ + dz, t_) - 2 * j(z_, t_) + j(z_ - dz, t_)) / dz**2, 1e-4)
 integ = sum(exp(-((i + .5) * 10)**2 / (4 * D * t_)) * 10 for i in range(20000))
 presque(integ, sqrt(pi * D * t_), 1e-6)
-print('T8.16 : correct')
+print('T8.14 : correct')
 
 # relecture O5.9 : indice de l'air à 20 °C
 presque(2.93e-4 * 273.15 / 293.15, 2.7e-4, 0.015)

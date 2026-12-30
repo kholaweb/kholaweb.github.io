@@ -195,23 +195,23 @@ for eta in (0.3, 2.0):
 # M9.22
 ctl('M9.22 l', 9.8 / (4 * pi**2), 0.248, 2e-3)
 
-# M9.26
+# M9.25
 s, c, f_ = sin(pi / 6), cos(pi / 6), 0.10
-ctl('M9.26 fmin', 2 * tan(pi / 6) / 7, 0.165, 2e-3)
-ctl('M9.26 acc', g * (s - f_ * c), 4.055, 1e-3)
-ctl('M9.26 bilan', s * (s - f_ * c) - (s - f_ * c)**2 - 2.5 * f_**2 * c**2, f_ * c * (s - 3.5 * f_ * c))
+ctl('M9.25 fmin', 2 * tan(pi / 6) / 7, 0.165, 2e-3)
+ctl('M9.25 acc', g * (s - f_ * c), 4.055, 1e-3)
+ctl('M9.25 bilan', s * (s - f_ * c) - (s - f_ * c)**2 - 2.5 * f_**2 * c**2, f_ * c * (s - 3.5 * f_ * c))
 
-# M9.30
+# M9.29
 a, mu = 4.0, 0.40
-ctl('M9.30 Omin', sqrt(g / (mu * a)), 2.476, 1e-3)
-ctl('M9.30 N', 9 * a / g, 3.67, 1e-2)
-ctl('M9.30 beta', atan(g / (9 * a)) * 180 / pi, 15.2, 1e-2)
-ctl('M9.30 gamma', g - mu * 4 * a, 3.41)
+ctl('M9.29 Omin', sqrt(g / (mu * a)), 2.476, 1e-3)
+ctl('M9.29 N', 9 * a / g, 3.67, 1e-2)
+ctl('M9.29 beta', atan(g / (9 * a)) * 180 / pi, 15.2, 1e-2)
+ctl('M9.29 gamma', g - mu * 4 * a, 3.41)
 t1 = sqrt(a * a - 3.7**2) / (3 * 3.7)
-ctl('M9.30 t1', t1, 0.137, 3e-3)
-ctl('M9.30 h', g * t1**2 / 2, 0.092, 5e-3)
+ctl('M9.29 t1', t1, 0.137, 3e-3)
+ctl('M9.29 h', g * t1**2 / 2, 0.092, 5e-3)
 phi = acos(3.7 / a)
-ctl('M9.30 d', a * (tan(phi) - phi), 0.084, 5e-3)
-ctl('M9.30 frein', sqrt(sqrt(g * g + (a * 0.2)**2) / (mu * a)), 2.480, 1e-3)
+ctl('M9.29 d', a * (tan(phi) - phi), 0.084, 5e-3)
+ctl('M9.29 frein', sqrt(sqrt(g * g + (a * 0.2)**2) / (mu * a)), 2.480, 1e-3)
 
 print(ok, 'contrôles réussis,', ko, 'échecs')

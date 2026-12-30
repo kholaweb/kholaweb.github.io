@@ -1,4 +1,4 @@
-"""Schémas des exercices MF5.4, MF5.9, MF5.10 et MF5.11 (écoulements visqueux, aérodynamique)."""
+"""Schémas des exercices MF5.4, MF5.7, MF5.8 et MF5.9 (écoulements visqueux, aérodynamique)."""
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
@@ -108,7 +108,7 @@ cote(d, (10, -17), (44, -17))
 nom(d, (27, -17), 'L', 0, -3.0, 'middle', ORANGE)
 d.save('MF5_4_cor_img1', F)
 
-# ══ MF5.9 : bille dans la glycérine ═════════════════════════════════════
+# ══ MF5.7 : bille dans la glycérine ═════════════════════════════════════
 d = Dessin()
 fond(d, '#F3E7C9', (-14, 0), (14, 0), (14, 44), (-14, 44))
 courbe(d, [(-14, 50), (-14, 0), (14, 0), (14, 50)], '#000', .4)
@@ -120,7 +120,7 @@ nom_vecteur(d, (0, 15), 'v', -2.0, 0, 'end', ROSE)
 vect(d, (22, 34), (22, 20), PRUNE)
 nom_vecteur(d, (22, 27), 'g', 2.0, 0, 'start', PRUNE)
 nom(d, (6, 8), 'ρ_0, η', 0, 0)
-d.save('MF5_9_enon_img1', F)
+d.save('MF5_7_enon_img1', F)
 
 d = Dessin()
 kx, ky = 9.0, .9                       # 1 mm2 -> kx mm ; 1 cm/s -> 9 mm
@@ -139,9 +139,9 @@ for r2, v in ((1.2, 1.18), (1.9, 1.93), (2.7, 2.66), (3.5, 3.55), (4.9, 4.88)):
     disque(d, (r2 * kx, v * kx), .65)
 disque(d, (0, 0), .5)
 nom(d, (0, 0), 'O', -2.2, -2.6)
-d.save('MF5_9_enon_graphe1', F)
+d.save('MF5_7_enon_graphe1', F)
 
-# ══ MF5.10 : planeur ════════════════════════════════════════════════════
+# ══ MF5.8 : planeur ════════════════════════════════════════════════════
 d = Dessin()
 al = math.radians(18)
 u = (math.cos(al), -math.sin(al))          # vers l'avant, en descendant
@@ -169,7 +169,7 @@ vect(d, G, (0, -40 / math.cos(al)), PRUNE)
 nom_vecteur(d, (0, -40 / math.cos(al)), 'P', 2.2, 0, 'start', PRUNE)
 disque(d, G, .6)
 nom(d, G, 'G', -3.0, -4.2)
-d.save('MF5_10_enon_img1', F)
+d.save('MF5_8_enon_img1', F)
 
 
 def coef(d, p, pieces, dx, dy, ancre):
@@ -216,11 +216,11 @@ def polaires(nomfig, tangentes):
     d.save(nomfig, F)
 
 
-polaires('MF5_10_enon_graphe1', False)
-polaires('MF5_10_cor_graphe1', True)
+polaires('MF5_8_enon_graphe1', False)
+polaires('MF5_8_cor_graphe1', True)
 
 
-# ══ MF5.11 : Couette plan ═══════════════════════════════════════════════
+# ══ MF5.9 : Couette plan ═══════════════════════════════════════════════
 def plaques(d):
     fond(d, EAU, (10, 0), (64, 0), (64, 28), (10, 28))
     fond(d, kc.FOND_SOLIDE, (10, -5), (64, -5), (64, 0), (10, 0))
@@ -251,7 +251,7 @@ nom(d, (37.5, 12), '`d`z', 0, -3.0)
 vect(d, (56, 22), (56, 9), PRUNE)
 nom_vecteur(d, (56, 15.5), 'g', 1.8, 0, 'start', PRUNE)
 nom(d, (22, 22), 'ρ, η', 0, 0)
-d.save('MF5_11_enon_img1', F)
+d.save('MF5_9_enon_img1', F)
 
 d = Dessin()
 plaques(d)
@@ -262,5 +262,5 @@ for k in range(1, 8):
     y = 3.5 * k
     vect(d, (X0, y), (X0 + V * y / 28, y), ROSE)
 nom(d, (X0 + V * .5, 14), 'v(x)', 3.6, -1.6, 'start', ROSE)
-d.save('MF5_11_cor_img1', F)
+d.save('MF5_9_cor_img1', F)
 print('figures MF5 écrites')

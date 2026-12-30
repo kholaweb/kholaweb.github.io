@@ -1,4 +1,4 @@
-"""Contrôle des exercices EM11.13, 19, 22, 23, 24 et 25."""
+"""Contrôle des exercices EM11.8, 19, 22, 23, 24 et 25."""
 import cmath, math
 n = echecs = 0
 pi = math.pi
@@ -25,7 +25,7 @@ def d(f, x, h):
     return (f(x + h) - f(x - h)) / (2 * h)
 
 
-# EM11.13
+# EM11.8
 g = 6.0e7
 arr('tau', eps0 / g, 1.5e-19)
 arr('wtau 1 GHz', 2 * pi * 1e9 * eps0 / g, 9.3e-10)
@@ -41,7 +41,7 @@ eg('diffusion', d(lambda u: d(lambda v: E(v, t), u, de * 1e-3), z, de * 1e-3), m
 eg('Faraday', d(lambda u: E(u, t), z, de * 1e-4), -d(lambda s: B(z, s), t, 1e-11))
 eg('cB/E', c * math.sqrt(2) / (w * de), math.sqrt(g / (eps0 * w)), 1e-4)
 arr('cB/E ordre', c * math.sqrt(2) / (w * de), 1e6, 1)
-# EM11.19
+# EM11.9
 N = 4000
 I3 = sum(math.sin((i + .5) * pi / N) ** 3 for i in range(N)) * pi / N
 eg('int sin3', I3, 4 / 3)
@@ -55,7 +55,7 @@ K = 2 * pi * mu0 * c / 3
 eg('Pm = Rr i02/2', P, K * (a / lam) ** 2 * i0 ** 2 / 2)
 arr('K (ohm)', K, 790, 2)
 arr('Rr (mohm)', K * 1e-4 * 1e3, 79)
-# EM11.22
+# EM11.10
 E0, kk, A = 3.0, 5.0, .8
 w = kk * c
 Ei = lambda x, t: (E0 * math.cos(w * t - kk * x), 2 * E0 * math.cos(w * t - kk * x + pi / 4))
@@ -80,7 +80,7 @@ T = 2 * pi / w; M = 2000
 B2 = sum(sum(v * v for v in Bform(A, i * T / M)) for i in range(M)) / M
 eg('<B2(a)>', B2, 10 * E0 ** 2 / c ** 2)
 eg('pression', B2 / (2 * mu0), 5 * eps0 * E0 ** 2, 1e-5)
-# EM11.23
+# EM11.11
 arr('f1 (GHz)', c / (2 * .15) / 1e9, 1.0)
 L, nm, E1 = .15, 3, 2.0
 kn = nm * pi / L; wn = kn * c
@@ -92,7 +92,7 @@ eg('Faraday', d(lambda s: Bn(x, s), t, 1e-15), d(lambda u: En(u, t), x, 1e-7))
 for t in (0, 2e-10, 7e-10):
     U = sum(eps0 * En((i + .5) * L / N, t) ** 2 / 2 + Bn((i + .5) * L / N, t) ** 2 / (2 * mu0) for i in range(N)) * L / N
     eg('énergie t=%g' % t, U, eps0 * E1 ** 2 * L)
-# EM11.24
+# EM11.12
 e, m, e0, cc, R = 1.6e-19, 9.1e-31, 8.85e-12, 3.0e8, 1e-10
 w0 = math.sqrt(e * e / (4 * pi * e0 * m * R ** 3))
 arr('omega0', w0, 1.6e16)
@@ -103,7 +103,7 @@ arr('omega0 tau', w0 * tau, 1e7, 1)
 z0 = 3e-11
 En_ = m * w0 ** 2 * z0 ** 2 / 2
 eg('P = E/tau', (e * z0) ** 2 * w0 ** 4 / (12 * pi * e0 * cc ** 3), En_ / tau, 1e-9)
-# EM11.25
+# EM11.13
 F = lambda th: math.cos(pi / 2 * math.cos(th)) / math.sin(th)
 I = sum(F((i + .5) * pi / N) ** 2 * math.sin((i + .5) * pi / N) for i in range(N)) * pi / N
 arr('intégrale', I, 1.22, 3)

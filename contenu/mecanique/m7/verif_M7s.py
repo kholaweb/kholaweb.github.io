@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M7.14 et M7.15 (intégrations numériques)."""
+"""Contrôle des résultats de M7.9 et M7.10 (intégrations numériques)."""
 import math
 
 OK = KO = 0
@@ -34,7 +34,7 @@ def orbite(mu, x, y, u, w, dt, fin, pousse=0.0):
             return s, t, angle
 
 
-# ── M7.14
+# ── M7.9
 mu, m, F, r1, r2 = 3.99e14, 1500.0, .30, 6.770e6, 4.216e7
 v1, v2 = math.sqrt(mu / r1), math.sqrt(mu / r2)
 tau = m * (v1 - v2) / F
@@ -52,7 +52,7 @@ s, t, ang = orbite(mu, r1, 0.0, 0.0, v1, 2 * math.pi / 60, lambda s: math.hypot(
 v('14 durée simulée', t, tau, 5e-3); v('14 tours simulés', ang / (2 * math.pi), n, 5e-3)
 v('14 vitesse simulée', math.hypot(s[2], s[3]), v2, 3e-3)
 
-# ── M7.15
+# ── M7.10
 muS, muT, muM = 1.327e20, 3.986e14, 4.283e13
 RT, RM, ro, rp = 1.496e11, 2.279e11, 6.670e6, 3.690e6
 VT, VM = math.sqrt(muS / RT), math.sqrt(muS / RM)

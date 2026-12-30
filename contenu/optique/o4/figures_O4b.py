@@ -1,4 +1,4 @@
-"""Schémas des exercices O4.13, O4.19, O4.20 et O4.25."""
+"""Schémas des exercices O4.8, O4.9, O4.10 et O4.11."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -35,7 +35,7 @@ def virtuel_plein(d, a, b):
     d.brut(kc.line((a[0], -a[1]), (b[0], -b[1]), color=kc.VIEUX_ROSE, width=.25), (a[0], -a[1]), (b[0], -b[1]))
 
 
-# ---------------------------------------------------- O4.13 : l'œil
+# ---------------------------------------------------- O4.8 : l'œil
 d = Dessin()
 axe(d, -52, 62)
 zone(d, -50, -26)
@@ -45,9 +45,9 @@ composant(d, (15, -12), (15, 12)); nom(d, (15, 12), '`rétine`', 0, 2.8)
 foyer(d, -26, 'P'); foyer(d, 38, 'R'); nom(d, (15, 0), 'E', 2.4, -3.0)
 nom(d, (-38, 0), '`objets réels`', 0, 5.0)
 nom(d, (49, 0), '`objets virtuels`', 0, 5.0)
-d.save('O4_13_cor_img1', F)
+d.save('O4_8_cor_img1', F)
 
-# ---------------------------------------------------- O4.19 : objet, image et angle
+# ---------------------------------------------------- O4.9 : objet, image et angle
 def oeil(d, x):
     """Œil placé à droite de la lentille, qu'il regarde : ouverture et cornée vers la gauche."""
     ligne(d, (x + 5, 0), (x, 3.2)); ligne(d, (x + 5, 0), (x, -3.2))
@@ -70,9 +70,9 @@ rayon_trait(d, (a1, 2 * h), (0, h), True)
 foyer(d, 35, "F'", dy=3.2)
 arc(d, (0, 0), 11, math.pi, math.pi - math.atan(h / -a), 'α', 2.6, pointe=True)
 oeil(d, 3)
-d.save('O4_19_cor_img1', F)
+d.save('O4_9_cor_img1', F)
 
-# ---------------------------------------------------- O4.20 : photocopieur
+# ---------------------------------------------------- O4.10 : photocopieur
 def photocopieur(d, x1, x2, f1conv, n1, n2, repere):
     axe(d, -6, 90)
     composant(d, (0, -11), (0, 11)); nom(d, (0, 11), '`document`', 0, 2.8)
@@ -87,13 +87,13 @@ def photocopieur(d, x1, x2, f1conv, n1, n2, repere):
 d = Dessin()
 photocopieur(d, 37, 47, True, 'L_1', 'L_2', 'a')
 foyer(d, 0, 'A_o', dx=2.6); foyer(d, 84, 'A_i', dx=-2.6)
-d.save('O4_20_enon_img1', F)
+d.save('O4_10_enon_img1', F)
 
 d = Dessin()
 photocopieur(d, 37, 47, False, 'L_3', "L_4 + L_2", 'b')
-d.save('O4_20_cor_img1', F)
+d.save('O4_10_cor_img1', F)
 
-# ---------------------------------------------------- O4.25 : méthode de Badal
+# ---------------------------------------------------- O4.11 : méthode de Badal
 f1, xl, x2, f2, dep, h = 16.0, 14.0, 39.0, 25.0, 13.0, 7.0
 for etape, repere in ((1, 'a'), (2, 'b')):
     d = Dessin()
@@ -127,7 +127,7 @@ for etape, repere in ((1, 'a'), (2, 'b')):
     if etape == 1:
         nom(d, (x2 + f2, 0), "A'", 0, 3.4)
     lettre(d, -46, 8, repere)
-    d.save('O4_25_cor_img%d' % etape, F)
+    d.save('O4_11_cor_img%d' % etape, F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_O4b.png'))
 print('figures écrites')

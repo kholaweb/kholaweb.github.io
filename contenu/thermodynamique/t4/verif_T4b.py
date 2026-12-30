@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Contrôle numérique des corrigés T4.18, T4.20 et T4.25."""
+"""Contrôle numérique des corrigés T4.13, T4.14 et T4.15."""
 from math import log
 
 n_ = echec = 0
@@ -13,7 +13,7 @@ def ok(nom, valeur, attendu, tol=0.005):
         print('ÉCHEC', nom, valeur, 'au lieu de', attendu)
 
 
-# T4.18
+# T4.13
 V, m, T0, T1, T2 = 5.0e-3, 2.0e-3, 290, 350, 373
 Ps1, Ps2, cL, l1, l2, M, R, Cv = .46e5, 1.0e5, 4190, 2.30e6, 2.24e6, .018, 8.31, 21
 mg = M * Ps1 * V / (R * T1)
@@ -32,14 +32,14 @@ ok('Q’', Qp / 1e3, 1.29, .004)
 Qpp = m * cL * (T2 - T1) + m * (l2 - R * T2 / M) - mg * (l1 - R * T1 / M)
 ok('Q’ par l2', Qpp / 1e3, 1.28, .005)
 
-# T4.20 (tables de l'eau à 1 bar : saturation et vapeur à 500 K)
+# T4.14 (tables de l'eau à 1 bar : saturation et vapeur à 500 K)
 hI, hF, sI, sF, m4, Te = 417.5, 2928.7, 1.303, 7.943, 3.0, 500
 ok('lecture hI', hI, 420, .01); ok('lecture hF', hF, 2930, .002)
 ok('ΔH', m4 * (2930 - 420), 7.5e3, .006); ok('ΔH tables', m4 * (hF - hI), 7.53e3, .002)
 ok('ΔS', m4 * (7.9 - 1.3), 20, .02); ok('ΔS tables', m4 * (sF - sI), 19.9, .003)
 ok('Sc', 20 - 7.5e3 / Te, 5); ok('Sc tables', m4 * (sF - sI) - m4 * (hF - hI) / Te, 4.9, .02)
 
-# T4.25
+# T4.15
 V, n, T1, T2 = 4.0e-3, .100, 373, 353
 Ps1, Ps2, CL, L, R, g = 1.0e5, .50e5, 75.2, 40.7e3, 8.314, 1.40
 p1 = n * R * T1 / V

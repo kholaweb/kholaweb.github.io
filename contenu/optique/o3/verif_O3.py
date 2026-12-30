@@ -1,4 +1,4 @@
-"""Contrôle des résultats des exercices O3.1, O3.3 et O3.4 (optique paraxiale)."""
+"""Contrôle des résultats des exercices O3.1, O3.2 et O3.3 (optique paraxiale)."""
 import math
 
 ok = ko = 0
@@ -60,36 +60,36 @@ s = [reflechi(reflechi((P, m), *M1, 1), *M2, 1) for m in (.002, -.001)]
 verifie('O3.1 faisceau émergent parallèle', s[0][1], s[1][1] * (s[0][1] / s[1][1]) if s[1][1] else 0)
 verifie('O3.1 pentes égales à incidence nulle', (s[0][1] / .002) - (s[1][1] / -.001), 0, 1e-6)
 
-# ---------------------------------------------------------------- O3.3
+# ---------------------------------------------------------------- O3.2
 R1, a = 8.7, 4.0
 R2 = R1 - a
 M1, M2 = (R1, 0.0), (R2, 0.0)        # O à l'origine, axe orienté de O vers S1
 p = R1 * R2 / (R2 - 2 * a)
-verifie('O3.3 OA', p, -12.39, 1e-3)
+verifie('O3.2 OA', p, -12.39, 1e-3)
 B = image((p, .01), (.001, -.002), (M1, M2))
-verifie('O3.3 image dans le plan de S1', B[0], R1)
-verifie('O3.3 grandissement', B[1] / .01, -.702, 1e-3)
-verifie('O3.3 grandissement formule', B[1] / .01, R1 / p)
-verifie('O3.3 focale', R1 * R2 / (2 * a), 5.111, 1e-3)
+verifie('O3.2 image dans le plan de S1', B[0], R1)
+verifie('O3.2 grandissement', B[1] / .01, -.702, 1e-3)
+verifie('O3.2 grandissement formule', B[1] / .01, R1 / p)
+verifie('O3.2 focale', R1 * R2 / (2 * a), 5.111, 1e-3)
 for q in (-30.0, -7.0, 15.0):
     B = image((q, .01), (.001, -.002), (M1, M2))
-    verifie('O3.3 conjugaison %s' % q, 1 / B[0] - 1 / q, 2 * (1 / R2 - 1 / R1), 1e-6)
-    verifie('O3.3 grandissement %s' % q, B[1] / .01, B[0] / q, 1e-6)
+    verifie('O3.2 conjugaison %s' % q, 1 / B[0] - 1 / q, 2 * (1 / R2 - 1 / R1), 1e-6)
+    verifie('O3.2 grandissement %s' % q, B[1] / .01, B[0] / q, 1e-6)
 
-# ---------------------------------------------------------------- O3.4
+# ---------------------------------------------------------------- O3.3
 K, X2, R = .24, -58.0, 40.0
 y = lambda x: K * (x - X2)
 for C in (-R, R):
     S = 0.0
     refl = reflechi(((X2, 0.0), K), S, C, 1)
     v = lambda x: droite(refl[0], refl[1], x)
-    verifie('O3.4 1 prime dans le plan focal %s' % C, v(C / 2), K * (C / 2 - C))
+    verifie('O3.3 1 prime dans le plan focal %s' % C, v(C / 2), K * (C / 2 - C))
     B3 = image((C, y(C)), (.01, -.02), ((S, C),))
-    verifie('O3.4 3 prime x %s' % C, B3[0], C)
-    verifie('O3.4 3 prime symétrique %s' % C, B3[1], -y(C))
-    verifie('O3.4 3 prime sur le rayon réfléchi %s' % C, v(C), B3[1])
+    verifie('O3.3 3 prime x %s' % C, B3[0], C)
+    verifie('O3.3 3 prime symétrique %s' % C, B3[1], -y(C))
+    verifie('O3.3 3 prime sur le rayon réfléchi %s' % C, v(C), B3[1])
     s = [reflechi(((C / 2, y(C / 2)), m), S, C, 1)[1] for m in (.01, -.02)]
-    verifie('O3.4 4 prime à l’infini %s' % C, s[0], s[1])
-    verifie('O3.4 direction de 4 prime %s' % C, s[0], refl[1])
+    verifie('O3.3 4 prime à l’infini %s' % C, s[0], s[1])
+    verifie('O3.3 direction de 4 prime %s' % C, s[0], refl[1])
 
 print(ok, 'vérifications réussies,', ko, 'en échec')

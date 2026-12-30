@@ -540,7 +540,7 @@ vec(d, (10, 36), (1, 0), 10, 'a', 2.4, 0, couleur=kc.VIEUX_ROSE)
 vec(d, (-12, 15), (1, 0), 8, 'e_x', 1.8, .6); vec(d, (-12, 15), (0, 1), 8, 'e_y', -2.8, -1.0)
 d.save('M9_22_cor_img1', F)
 
-# ── M9.26 : sphère sur le plan incliné
+# ── M9.25 : sphère sur le plan incliné
 d = Dessin()
 al = .42
 u = (cos(al), -sin(al))
@@ -565,4 +565,4 @@ vec(d, (36, 36), (-n_[0], -n_[1]), 9, 'u_y', -3.2, -.6)
 d.brut(kc.ellipse(pt(36, 36), 1.4, 1.4, color='#000', width=.25), pt(34.6, 34.6), pt(37.4, 37.4))
 trait(d, (35.1, 35.1), (36.9, 36.9)); trait(d, (35.1, 36.9), (36.9, 35.1))
 nom_vecteur(d, (36, 36), 'u_z', -4.2, 1.4, couleur='#000')
-d.save('M9_26_cor_img1', F)
+d.save('M9_25_cor_img1', F)

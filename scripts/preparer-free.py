@@ -26,7 +26,7 @@ Une fois les fichiers deposes sur free.fr, le confirmer par :
 qui enregistre l'etat courant comme etant celui du serveur. Tant que cette
 confirmation n'est pas donnee, les fichiers restent annonces comme a envoyer.
 """
-import hashlib, json, shutil, sys
+import hashlib, json, re, shutil, sys
 from pathlib import Path
 
 arguments = [a for a in sys.argv[1:] if not a.startswith('--')]
@@ -53,6 +53,8 @@ def fichiers():
     yield RACINE / 'css' / 'protection.css'
     yield RACINE / 'scripts' / 'protection.js'
     yield RACINE / 'scripts' / 'contact.js'
+    # compteur de visites sans cookie (GoatCounter)
+    yield RACINE / 'scripts' / 'compteur.js'
     yield RACINE / 'scripts' / 'carrousel.js'
     # formulaire de contact : PHP de free.fr, activé pour ce seul dossier
     yield RACINE / 'contact' / 'envoyer.php'
@@ -91,6 +93,37 @@ for src in fichiers():
     dest = SITE / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(src, dest)
+
+# Renumerotation des exercices : une adresse deja publiee qu'aucun exercice
+# n'occupe plus renvoie vers le nouveau numero. Ces pages de renvoi n'existent
+# que dans la copie a publier, pour que les numeros restent continus dans le depot.
+histoire = RACINE / 'data' / 'renumerotation.json'
+etapes = json.loads(histoire.read_text(encoding='utf8')) if histoire.exists() else []
+renvois = 0
+for cle in sorted(publie):
+    m = re.fullmatch(r'exercices/(\w+)/(\w+)/([a-z]+\d+)_(\d+)\.html', cle)
+    if not m or cle in courant:
+        continue
+    code = '%s.%s' % (m.group(3).upper(), m.group(4))
+    for etape in etapes:
+        code = etape.get(code, code)
+    cible = code.lower().replace('.', '_') + '.html'
+    if not (RACINE / 'exercices' / m.group(1) / m.group(2) / cible).exists():
+        continue
+    rel = Path(cle)
+    dest = SITE / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_text(
+        '<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
+        '<title>Page déplacée</title>\n<meta name="robots" content="noindex">\n'
+        '<meta http-equiv="refresh" content="0; url=%s">\n</head>\n<body>\n'
+        '<p>Cet exercice a changé de numéro : <a href="%s">suivre le lien</a>.</p>\n'
+        '</body>\n</html>\n' % (cible, cible), encoding='utf8', newline='\n')
+    attendus.add(rel)
+    courant[cle] = empreinte(dest)
+    renvois += 1
+    (nouveaux if cle not in publie else modifies if publie[cle] != courant[cle]
+     else inchanges).append(rel)
 
 # un fichier retire du depot reste sur le serveur : le signaler, sans rien
 # supprimer nous-memes du cote distant
@@ -135,5 +168,7 @@ print('  a envoyer : %d jamais deposes, %d modifies' % (len(nouveaux), len(modif
 print('  deja en ligne : %d' % len(inchanges))
 if obsoletes:
     print('  a supprimer sur le serveur : %d' % len(obsoletes))
+if renvois:
+    print('  dont renvois vers un nouveau numero : %d' % renvois)
 print('  total     : %d fichiers, %.1f Mo' % (len(attendus), poids / 1e6))
 print('Liste detaillee : %s' % (SORTIE / 'liste.txt'))

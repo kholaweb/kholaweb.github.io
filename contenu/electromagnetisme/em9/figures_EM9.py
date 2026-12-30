@@ -83,7 +83,7 @@ def disque_plan(d, z, a, k=.28):
     courbe(d, pts, PRUNE, .45)
 
 
-# ══ EM9.2 : sphère, solénoïde, condensateur ═════════════════════════════
+# ══ EM9.1 : sphère, solénoïde, condensateur ═════════════════════════════
 def sphere(nom_fichier, gauss=False):
     d = Dessin()
     boule(d, 11)
@@ -110,8 +110,8 @@ def sphere(nom_fichier, gauss=False):
     d.save(nom_fichier, F)
 
 
-sphere('EM9_2_enon_img1')
-sphere('EM9_2_cor_img1', gauss=True)
+sphere('EM9_1_enon_img1')
+sphere('EM9_1_cor_img1', gauss=True)
 
 
 def solenoide(nom_fichier, contour=False):
@@ -146,8 +146,8 @@ def solenoide(nom_fichier, contour=False):
     d.save(nom_fichier, F)
 
 
-solenoide('EM9_2_enon_img2')
-solenoide('EM9_2_cor_img2', contour=True)
+solenoide('EM9_1_enon_img2')
+solenoide('EM9_1_cor_img2', contour=True)
 
 
 def condensateur(nom_fichier, champs=False):
@@ -182,11 +182,11 @@ def condensateur(nom_fichier, champs=False):
     d.save(nom_fichier, F)
 
 
-condensateur('EM9_2_enon_img3')
-condensateur('EM9_2_cor_img3', champs=True)
+condensateur('EM9_1_enon_img3')
+condensateur('EM9_1_cor_img3', champs=True)
 
 
-# ══ EM9.3 : électrode sphérique ═════════════════════════════════════════
+# ══ EM9.2 : électrode sphérique ═════════════════════════════════════════
 d = Dessin()
 boule(d, 9)
 disque(d, (0, 0), .5)
@@ -199,7 +199,7 @@ for k in range(8):
     vect(d, pol(16, an), pol(30, an), ROSE)
 nom_vecteur(d, pol(33, pi / 8), 'j', 0, 0, 'middle', ROSE)
 nom(d, (16, -32), '`milieu de conductivité ` γ', ancre='start')
-d.save('EM9_3_enon_img1', F)
+d.save('EM9_2_enon_img1', F)
 
 d = Dessin()
 boule(d, 9)
@@ -217,10 +217,10 @@ for k in range(4):
     an = pi / 4 + k * pi / 2
     vect(d, pol(12, an), pol(30, an), ROSE)
 nom_vecteur(d, pol(33, pi / 4), 'j', 0, 0, 'middle', ROSE)
-d.save('EM9_3_cor_img1', F)
+d.save('EM9_2_cor_img1', F)
 
 
-# ══ EM9.4 : deux sphères ════════════════════════════════════════════════
+# ══ EM9.3 : deux sphères ════════════════════════════════════════════════
 def deux_spheres(nom_fichier, champ=False):
     d = Dessin()
     R1, R2 = 10.0, 28.0
@@ -243,8 +243,8 @@ def deux_spheres(nom_fichier, champ=False):
     d.save(nom_fichier, F)
 
 
-deux_spheres('EM9_4_enon_img1')
-deux_spheres('EM9_4_cor_img1', champ=True)
+deux_spheres('EM9_3_enon_img1')
+deux_spheres('EM9_3_cor_img1', champ=True)
 
 d = Dessin()
 X = lambda x: 16.0 * x
@@ -263,10 +263,10 @@ courbe(d, [(X(u), Y(math.exp(-u))) for u in suite(0, 4.3, 300)], ACIER, .45)
 courbe(d, [(X(u), Y(1 - math.exp(-u))) for u in suite(0, 4.3, 300)], PRUNE, .45)
 nom(d, (X(3.3), Y(math.exp(-3.3))), 'Q/Q_0', 0, 3.6, couleur=ACIER)
 nom(d, (X(3.3), Y(1 - math.exp(-3.3))), 'Q_2/Q_0', 0, -4.2, couleur=PRUNE)
-d.save('EM9_4_cor_graphe1', F)
+d.save('EM9_3_cor_graphe1', F)
 
 
-# ══ EM9.5 : tube en coupe ═══════════════════════════════════════════════
+# ══ EM9.4 : tube en coupe ═══════════════════════════════════════════════
 def tube(nom_fichier, couche=False):
     d = Dessin()
     a, b = 8.0, 28.0
@@ -304,11 +304,11 @@ def tube(nom_fichier, couche=False):
     d.save(nom_fichier, F)
 
 
-tube('EM9_5_enon_img1')
-tube('EM9_5_cor_img1', couche=True)
+tube('EM9_4_enon_img1')
+tube('EM9_4_cor_img1', couche=True)
 
 
-# ══ EM9.6 : diode à vide ════════════════════════════════════════════════
+# ══ EM9.5 : diode à vide ════════════════════════════════════════════════
 def diode_vide(nom_fichier, corrige=False):
     d = Dessin()
     R = 18.0
@@ -343,11 +343,11 @@ def diode_vide(nom_fichier, corrige=False):
     d.save(nom_fichier, F)
 
 
-diode_vide('EM9_6_enon_img1')
-diode_vide('EM9_6_cor_img1', corrige=True)
+diode_vide('EM9_5_enon_img1')
+diode_vide('EM9_5_cor_img1', corrige=True)
 
 
-# ══ EM9.8 : source radioactive ══════════════════════════════════════════
+# ══ EM9.6 : source radioactive ══════════════════════════════════════════
 def source(nom_fichier, front=False):
     d = Dessin()
     disque(d, (0, 0), 1.3)
@@ -375,11 +375,11 @@ def source(nom_fichier, front=False):
     d.save(nom_fichier, F)
 
 
-source('EM9_8_enon_img1')
-source('EM9_8_cor_img1', front=True)
+source('EM9_6_enon_img1')
+source('EM9_6_cor_img1', front=True)
 
 
-# ══ EM9.10 : champ en z ═════════════════════════════════════════════════
+# ══ EM9.7 : champ en z ═════════════════════════════════════════════════
 d = Dessin()
 axe(d, (0, 0), (58, 0))
 nom(d, (58, 0), 'z', 1.4, -.1, 'start')
@@ -399,7 +399,7 @@ cote(d, (0, -15), (34, -15))
 rappel(d, M, (34, -15))
 rappel(d, (0, 0), (0, -15))
 nom(d, (17, -15), 'z', 0, -3.2, couleur=ORANGE)
-d.save('EM9_10_enon_img1', F)
+d.save('EM9_7_enon_img1', F)
 
 d = Dessin()
 W, H = 16.0, 9.0
@@ -415,10 +415,10 @@ courbe(d, [(W * u, H * math.cosh(u)) for u in suite(-2, 2, 300)], ACIER, .45)
 courbe(d, [(W * u, H * math.sinh(u)) for u in suite(-2, 2, 300)], PRUNE, .45)
 nom(d, (-2 * W, H * math.cosh(2)), 'f/E_0', 2.2, 1.0, 'start', ACIER)
 nom(d, (-2 * W, -H * math.sinh(2)), 'cg/E_0', 2.2, -1.6, 'start', PRUNE)
-d.save('EM9_10_cor_graphe1', F)
+d.save('EM9_7_cor_graphe1', F)
 
 
-# ══ EM9.11 : charge d'un condensateur ═══════════════════════════════════
+# ══ EM9.8 : charge d'un condensateur ═══════════════════════════════════
 d = Dessin()
 a, haut, bas = 17.0, 9.0, -9.0
 d.fil(pt(0, haut), pt(0, 24), pt(-42, 24))
@@ -439,7 +439,7 @@ nom(d, (a + 12, 0), 'e', 0, 0, 'start', ORANGE)
 rayon_oriente(d, a, pi, 'a', o=(0, bas), dx=0, dy=2.4, t=.55)
 vect(d, (-a - 5, haut), (-a - 5, bas), NOIR)
 nom(d, (-a - 5, 0), 'V(t)', -1.6, 0, 'end')
-d.save('EM9_11_enon_img1', F)
+d.save('EM9_8_enon_img1', F)
 
 d = Dessin()
 a, e = 22.0, 20.0
@@ -461,12 +461,12 @@ axe(d, (0, e / 2 + 5), (0, e / 2 + 15))
 nom(d, (0, e / 2 + 15), 'z', 2.0, -.5, 'start')
 nom(d, (-a - 2.5, -e / 2), 'q(t)', 0, 0, 'end')
 nom(d, (-a - 2.5, e / 2), '−q(t)', 0, 0, 'end')
-d.save('EM9_11_cor_img1', F)
+d.save('EM9_8_cor_img1', F)
 
 print('figures EM9 écrites')
 
 
-# ══ EM9.2 : coupes pour le théorème d'Ampère et le théorème de Gauss ═════
+# ══ EM9.1 : coupes pour le théorème d'Ampère et le théorème de Gauss ═════
 d = Dessin()
 a, r0 = 18.0, 8.0
 for x in (-a, a):
@@ -492,7 +492,7 @@ rappel(d, (r0, -12.5), (r0, -17))
 nom(d, (r0 / 2, -15), 'r', 0, -2.6, couleur=ORANGE)
 vect(d, (-8, -6), (-8, 6), ACIER)
 nom_vecteur(d, (-8, 0), 'B', -1.6, 0, 'end', ACIER)
-d.save('EM9_2_cor_img4', F)
+d.save('EM9_1_cor_img4', F)
 
 d = Dessin()
 a, e = 26.0, 18.0
@@ -509,4 +509,4 @@ vect(d, (-12, -e / 2 + 1), (-12, e / 2 - 3), ACIER)
 nom_vecteur(d, (-12, 0), 'E', -1.6, 0, 'end', ACIER)
 rappel(d, (17, 1.5), (31, 1.5))
 nom(d, (31.5, 1.5), 'z', 0, 0, 'start')
-d.save('EM9_2_cor_img5', F)
+d.save('EM9_1_cor_img5', F)

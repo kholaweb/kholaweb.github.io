@@ -55,7 +55,7 @@ v('2.1 ip', C * 4, .4e-6); v('2.1 Vd', R * C * 4, 4e-3); v('2.1 derive ip', 200e
 v('2.2 tau', 1e5 * 1e-8, 1e-3); v('2.2 fc', 1 / (2 * pi * 1e5 * 1e-8), 160, .006)
 t = 1e-4
 v('2.2 ecart', 1 - (1 - exp(-t / 1e-3)) / (t / 1e-3), .05, .04)
-# AO3.2
+# AO3.1
 mu, f0, RC = 1e5, 1e6, 1e-3
 tau = mu / (2 * pi * f0)
 fr = sqrt(f0 / (2 * pi * RC)); Q = sqrt(2 * pi * f0 * RC)

@@ -85,7 +85,7 @@ def ligne_moyenne(d):
     courbe(d, [(a, b), (c, b), (c, e), (a, e), (a, b)], NOIR, .22, True)
 
 
-# ══ EM12.2 : électroaimant ══════════════════════════════════════════════
+# ══ EM12.1 : électroaimant ══════════════════════════════════════════════
 def electroaimant(nom_fichier, corrige=False):
     d = Dessin()
     circuit_C(d)
@@ -108,11 +108,11 @@ def electroaimant(nom_fichier, corrige=False):
     d.save(nom_fichier, F)
 
 
-electroaimant('EM12_2_enon_img1')
-electroaimant('EM12_2_cor_img1', corrige=True)
+electroaimant('EM12_1_enon_img1')
+electroaimant('EM12_1_cor_img1', corrige=True)
 
 
-# ══ EM12.3 : aimant, fer doux, entrefer ═════════════════════════════════
+# ══ EM12.2 : aimant, fer doux, entrefer ═════════════════════════════════
 def aimant(nom_fichier):
     d = Dessin()
     circuit_C(d)
@@ -133,7 +133,7 @@ def aimant(nom_fichier):
     d.save(nom_fichier, F)
 
 
-aimant('EM12_3_enon_img1')
+aimant('EM12_2_enon_img1')
 
 def cycle(nom_fichier, charge):
     d = Dessin()
@@ -168,11 +168,11 @@ def cycle(nom_fichier, charge):
     d.save(nom_fichier, F)
 
 
-cycle('EM12_3_enon_graphe1', False)
-cycle('EM12_3_cor_graphe1', True)
+cycle('EM12_2_enon_graphe1', False)
+cycle('EM12_2_cor_graphe1', True)
 
 
-# ══ EM12.4 : montage et oscillogramme ═══════════════════════════════════
+# ══ EM12.3 : montage et oscillogramme ═══════════════════════════════════
 d = Dessin()
 d.tension(pt(0, 0), pt(0, 34), 'e', 'g')
 d.fil(pt(0, 34), pt(20, 34), pt(27.9, 24.1))
@@ -203,7 +203,7 @@ vect(d, (20, 0), (27, -7), NOIR)
 nom(d, (27, -7), 'x', 2.0, -1.0, 'start')
 vect(d, (84, 34), (91, 41), NOIR)
 nom(d, (91, 41), 'y', 2.0, 0, 'start')
-d.save('EM12_4_enon_img1', F)
+d.save('EM12_3_enon_img1', F)
 
 U = 9.0                                    # côté d'un carreau
 
@@ -241,11 +241,11 @@ def oscillogramme(nom_fichier, corrige=False):
     d.save(nom_fichier, F)
 
 
-oscillogramme('EM12_4_enon_graphe1')
-oscillogramme('EM12_4_cor_graphe1', corrige=True)
+oscillogramme('EM12_3_enon_graphe1')
+oscillogramme('EM12_3_cor_graphe1', corrige=True)
 
 
-# ══ EM12.6 : pince ampèremétrique ═══════════════════════════════════════
+# ══ EM12.4 : pince ampèremétrique ═══════════════════════════════════════
 def coupe(nom_fichier, champ=False):
     d = Dessin()
     a, b = 16.0, 13.0
@@ -284,8 +284,8 @@ def coupe(nom_fichier, champ=False):
     d.save(nom_fichier, F)
 
 
-coupe('EM12_6_enon_img1')
-coupe('EM12_6_cor_img1', champ=True)
+coupe('EM12_4_enon_img1')
+coupe('EM12_4_cor_img1', champ=True)
 
 d = Dessin()                                              # vue de dessus
 r1, r2 = 13.0, 29.0
@@ -311,7 +311,7 @@ disque(d, (0, 0), .9)
 nom(d, (0, 0), 'I(t)', 6.2, -2.6)
 vect(d, (0, 0), pol(21, 3.6), ORANGE)
 nom(d, pol(8.5, 3.6), 'r', 0, 2.6, couleur=ORANGE)
-d.save('EM12_6_cor_img2', F)
+d.save('EM12_4_cor_img2', F)
 
 d = Dessin()                                              # circuit équivalent
 d.fil(pt(0, 0), pt(0, 16), pt(62, 16), pt(62, 0), pt(54, 0))
@@ -323,6 +323,6 @@ indice(d, 46, -9.6, 'e', 'I')
 d.courant(pt(20, 0), pt(24, 0), 'i', 'h')
 vect(d, (18, -6), (4, -6), NOIR)
 nom(d, (11, -6), 'u', 0, -3.2)
-d.save('EM12_6_cor_img3', F)
+d.save('EM12_4_cor_img3', F)
 
 print('figures EM12 écrites')

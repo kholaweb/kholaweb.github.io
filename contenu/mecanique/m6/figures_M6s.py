@@ -1,4 +1,4 @@
-"""Schémas de l'exercice M6.10."""
+"""Schémas de l'exercice M6.8."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ ligne(d, A, (A[0] + (r - 7.0) * n[0], A[1] + (r - 7.0) * n[1]), True)
 nom(d, (A[0] + .32 * r * n[0], A[1] + .32 * r * n[1]), 'r', -2.4, 0, 'end')
 d.texte(-h - 2, -22, '`vue de dessus`', 'middle')
 cercle(d, (12, -20), 2.2); disque(d, (12, -20), .5); nom(d, (12, -20), 'z', 4.0, 0, 'start')
-d.save('M6_10_enon_img1', F)
+d.save('M6_8_enon_img1', F)
 
 # corrigé : attraction directe et attraction croisée
 d = Dessin()
@@ -48,5 +48,5 @@ vect(d, B, (-h, Fp[1]), kc.ACIER)
 ligne(d, Fp, (-h, Fp[1]), True)
 nom(d, (h, 14), 'r', 3.0, 0, 'start')
 cote(d, (-h, -9), (h, -9), 'l', 'b')
-d.save('M6_10_cor_img1', F)
+d.save('M6_8_cor_img1', F)
 print('figures écrites')

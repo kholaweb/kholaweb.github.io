@@ -1,8 +1,8 @@
-"""Schémas des exercices T6.11 (diagramme entropique d'un fréon, R12) et T6.17."""
+"""Schémas des exercices T6.8 (diagramme entropique d'un fréon, R12) et T6.9."""
 import io, os, math
 
 ICI = os.path.dirname(os.path.abspath(__file__))
-# Outils de tracé des schémas de machines T5.19 et T5.23.
+# Outils de tracé des schémas de machines T5.19 et T5.20.
 _t5 = io.open(os.path.join(ICI, '..', 't5', 'figures_T5b.py'), encoding='utf-8').read()
 exec(_t5.split('# ------------------------------------------------------------------ T5.19')[0])
 from scipy.interpolate import PchipInterpolator   # noqa: E402
@@ -222,7 +222,7 @@ def isenthalpe(h, ta, tb, n=40):
     return pts
 
 
-d = Dessin(); diagramme_ts12(d); d.save('T6_11_enon_img3', F)
+d = Dessin(); diagramme_ts12(d); d.save('T6_8_enon_img3', F)
 
 d = Dessin(); diagramme_ts12(d)
 c = kc.VIEUX_ROSE
@@ -239,7 +239,7 @@ for p, s, dx, dy in ((pt_(S1, TF), '1', 2.6, -2.4), (pt_(S1, T2), '2', 2.4, 1.8)
                      (pt_(S4, TF), '4', 1.8, -2.8), (pt_(S3p, T3p), "3'", 2.8, 1.8),
                      (pt_(S3q, T3p), "L'", -.4, 2.9), (pt_(S4p, TF), "4'", -2.6, -2.8)):
     marque(d, p, s, dx, dy)
-d.save('T6_11_cor_img2', F)
+d.save('T6_8_cor_img2', F)
 
 # cycle de Carnot entre -10 °C et 60 °C
 d = Dessin()
@@ -258,7 +258,7 @@ for p, s, dx, dy in ((A, 'A', 2.8, -2.4), (B, 'B', 2.8, 2.0), (C, 'C', -2.8, 2.0
 ligne(d, (0, 10), D, True); ligne(d, (0, 42), C, True); ligne(d, D, (18, 0), True); ligne(d, A, (58, 0), True)
 nom(d, (0, 10), '`–10`', -1.6, 0, 'end'); nom(d, (0, 42), '`59`', -1.6, 0, 'end')
 nom(d, (18, 0), '`0,33`', 0, -3.6); nom(d, (58, 0), '`0,68`', 0, -3.6)
-d.save('T6_11_cor_img3', F)
+d.save('T6_8_cor_img3', F)
 
 # le circuit de la machine frigorifique
 d = Dessin()
@@ -275,7 +275,7 @@ conduite(d, [(9, 19), (9, 6), (24, 6)], (1,))
 conduite(d, [(58, 6), (73, 6), (73, 18)], (0, 1))
 numero(d, (78, 40), '2'); numero(d, (4, 40), '3'); numero(d, (4, 7), '4'); numero(d, (78, 7), '1')
 nom(d, (41, 54), '`source chaude`', 0, 0); nom(d, (41, -6), '`source froide`', 0, 0)
-d.save('T6_11_enon_img1', F)
+d.save('T6_8_enon_img1', F)
 
 # volume de contrôle d'un élément en écoulement permanent
 d = Dessin()
@@ -288,9 +288,9 @@ nom(d, (8, 6), 'A', 0, -3.2); nom(d, (66, 6), 'B', 0, -3.2)
 nom(d, (8, 16), 'p_A, h_A', 0, 3.2); nom(d, (66, 16), 'p_B, h_B', 0, 3.2)
 grosse(d, (30, 33), (30, 22.6)); nom(d, (30, 30), 'q', 3.4, 0, 'start')
 grosse(d, (44, 33), (44, 22.6)); nom(d, (44, 30), 'w_u', 3.4, 0, 'start')
-d.save('T6_11_enon_img2', F)
+d.save('T6_8_enon_img2', F)
 
-# ------------------------------------------------- T6.17 : ammoniac, diagramme (ln p, h)
+# ------------------------------------------------- T6.9 : ammoniac, diagramme (ln p, h)
 # t (°C), p (bar), h_l, h_v (kJ/kg), s_l, s_v (kJ/K/kg) ; h_l = 200 et s_l = 1 à 0 °C.
 R717 = [(-50, .4084, -24.7, 1391.2, .0945, 6.4396), (-40, .7171, 19.2, 1407.8, .2867, 6.2425),
         (-30, 1.1945, 63.6, 1423.3, .4730, 6.0651), (-20, 1.9019, 108.6, 1437.7, .6538, 5.9041),
@@ -391,7 +391,7 @@ def diagramme_nh3(d):
     nom(d, (XN(1750), YN(46)), '`s en kJ/(K·kg)`', 0, 0, couleur=kc.ACIER)
 
 
-d = Dessin(); diagramme_nh3(d); d.save('T6_17_enon_img1', F)
+d = Dessin(); diagramme_nh3(d); d.save('T6_9_enon_img1', F)
 
 d = Dessin(); diagramme_nh3(d)
 ts0, hv, sv, c = satN(8.6)
@@ -413,8 +413,8 @@ trait(d, montee, kc.VIEUX_ROSE, .55)
 trait(d, [B, C], kc.VIEUX_ROSE, .55); trait(d, [C, D], kc.VIEUX_ROSE, .55); trait(d, [D, A], kc.VIEUX_ROSE, .55)
 for q, s, dx, dy in ((A, 'A', 2.4, -2.4), (B, 'B', 2.6, 2.0), (C, 'C', -2.2, 2.4), (D, 'D', -2.2, -2.6), (E, 'E', -1.6, 2.6)):
     marque(d, q, s, dx, dy)
-d.save('T6_17_cor_img1', F)
-print('T6.17 : p(-10)=%.2f TB=%.1f hB=%.0f hA=%.0f hC=%.0f x=%.3f'
+d.save('T6_9_cor_img1', F)
+print('T6.9 : p(-10)=%.2f TB=%.1f hB=%.0f hA=%.0f hC=%.0f x=%.3f'
       % (10 ** float(lnPN(-10)), TB, hB, float(HVN(-10)), float(HLN(20)),
          (float(HLN(20)) - float(HLN(-10))) / (float(HVN(-10)) - float(HLN(-10)))))
 

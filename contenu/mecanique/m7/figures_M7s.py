@@ -1,4 +1,4 @@
-"""Schémas des exercices M7.14 et M7.15."""
+"""Schémas des exercices M7.9 et M7.10."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +23,7 @@ def cercle_pts(o, r, a0, a1, n=120):
     return [(o[0] + r * cos(a0 + (a1 - a0) * i / n), o[1] + r * sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
 
 
-# M7.14 : les deux orbites à l'échelle
+# M7.9 : les deux orbites à l'échelle
 d = Dessin()
 r1, r2, rT, r = 11.0, 42.16, 7.0, 24.0
 r1, r2, rT, r = [x * 1.0 for x in (r1, r2, rT, r)]
@@ -45,9 +45,9 @@ for rr, ang, nm in ((r1, -2.5, 'r_1'), (r2, -.55, 'r_2')):
     d.texte(q[0] * k_ + (2.0 if nm == 'r_2' else -1.6), -(q[1] * k_) + (-.6 if nm == 'r_2' else 3.4), nm,
             'start' if nm == 'r_2' else 'end', kc.ORANGE)
 nom(d, (0, 0), '`Terre`', 0, 9.0)
-d.save('M7_14_enon_img1', F)
+d.save('M7_9_enon_img1', F)
 
-# M7.15, énoncé : ellipse de transfert (à l'échelle)
+# M7.10, énoncé : ellipse de transfert (à l'échelle)
 d = Dessin()
 RT, RM = 30.0, 45.69
 astre(d, (0, 0), 3.0); nom(d, (0, 0), 'S', 0, 4.6)
@@ -63,9 +63,9 @@ disque(d, (RT, 0), 1.4); disque(d, (-RM, 0), 1.4)
 nom(d, (RT, 0), '`Terre au départ`', -1.0, -7.0, 'end')
 nom(d, (-RM, 0), '`Mars à l’arrivée`', -2.6, 2.6, 'end')
 ligne(d, (-RM, 0), (RT, 0), True)
-d.save('M7_15_enon_img1', F)
+d.save('M7_10_enon_img1', F)
 
-# M7.15, corrigé : approche hyperbolique de Mars (unité : 1000 km)
+# M7.10, corrigé : approche hyperbolique de Mars (unité : 1000 km)
 d = Dessin()
 u = 2.3
 rp, mu, vi = 3.690, 4.283e13, 2648.0
@@ -100,5 +100,5 @@ vect(d, (0, 0), H, kc.ORANGE); d.texte(H[0] * .75 + 1.8, -(H[1] * .75) - .6, 'b'
 ligne(d, (0, 0), (rp * u, 0), True)
 disque(d, (rp * u, 0), .7)
 nom(d, (rp * u, 0), 'r_p', 2.2, 0, 'start')
-d.save('M7_15_cor_img1', F)
+d.save('M7_10_cor_img1', F)
 print('figures écrites', H, math.hypot(*H) / u)

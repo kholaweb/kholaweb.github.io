@@ -31,7 +31,7 @@ def axe(d, a, b):
     d.fleche(pt(*a), pt(*b))
 
 
-# ══ T9.2 : potentiel de Morse ═══════════════════════════════════════════
+# ══ T9.1 : potentiel de Morse ═══════════════════════════════════════════
 a, alpha = 74.14, 2.002e-2          # pm, pm^-1
 morse = lambda r: (1 - math.exp(-alpha * (r - a))) ** 2
 para = lambda r: (alpha * (r - a)) ** 2
@@ -59,5 +59,5 @@ courbe(d, suite(1, 300, morse), kc.COURBES[0], .4)
 courbe(d, suite(a - 62, a + 62, para), kc.COURBES[1], .34)
 nom(d, P(235, 1), 'E_p(r)', 0, -5.0, 'middle', kc.COURBES[0])
 nom(d, P(a + 62, para(a + 62)), '`parabole`', 1.6, 0, 'start', kc.COURBES[1])
-d.save('T9_2_cor_graphe1', F)
+d.save('T9_1_cor_graphe1', F)
 print('figures T9 écrites')

@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M4.9 et M4.12 (intégrations numériques)."""
+"""Contrôle des résultats de M4.7 et M4.8 (intégrations numériques)."""
 import math
 
 OK = KO = 0
@@ -14,7 +14,7 @@ def v(nom, calc, attendu, tol=1e-2, absolu=False):
         print('ÉCHEC', nom, calc, attendu)
 
 
-# ── M4.9 : le plateau ne fait que pousser l'objet
+# ── M4.7 : le plateau ne fait que pousser l'objet
 k, M, m, b, g = 200.0, .200, .050, .050, 9.81
 d = (M + m) * g / k
 vo = math.sqrt(k * (b * b - d * d) / (M + m))
@@ -43,7 +43,7 @@ v('9 h simulé', haut, h, 1e-3); v('9 amplitude simulée', (zmax - zmin) / 2, Zm
 v('9 centre', (zmax + zmin) / 2, -M * g / k, 1e-3)
 v('9 eta cinétique', (m * vo * vo / 2) / (k * b * b / 2), eta, 1e-9)
 
-# ── M4.12
+# ── M4.8
 m, x0, a, T, g = .200, .100, .008, .50, 9.81
 w = 2 * math.pi / T
 k = m * w * w

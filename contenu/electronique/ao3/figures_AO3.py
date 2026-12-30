@@ -1,4 +1,4 @@
-"""Schémas et courbes de l'exercice AO3.2.  py contenu/electronique/ao3/figures_AO3.py"""
+"""Schémas et courbes de l'exercice AO3.1.  py contenu/electronique/ao3/figures_AO3.py"""
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..'))
@@ -14,7 +14,7 @@ d.fil(a['s'], (59.4, 18)); d.borne((60, 18), '`S`', 'h')
 d.fil(a['p'], (28, 22), (28, 36)); d.fil((0, 36), (60, 36)); d.masse((46, 36))
 d.fleche((0, 35), (0, 15.4), 'e', 'g'); d.fleche((60, 35), (60, 19.4), 's', 'd')
 d.fleche((29, 15), (29, 21), 'ε', 'g')
-d.save('AO3_2_enon_img1', F)
+d.save('AO3_1_enon_img1', F)
 
 # réponse au signal triangulaire : intégration de a s'' + b s' + s = -RC e'
 RC, f0 = 1e-3, 1e6
@@ -56,7 +56,7 @@ for x in (5, 10, 15, 20):
     d.texte(g.P(x, -1.3)[0], g.P(x, -1.3)[1] + 3.4, str(x))
 for y, n in ((1, '1'), (.4, '0,4'), (-.4, '-0,4'), (-1, '-1')):
     d.repere(g, y=y, nom=n)
-d.save('AO3_2_enon_img2', F)
+d.save('AO3_1_enon_img2', F)
 
 
 def gain(X):
@@ -78,6 +78,6 @@ for x in (2, 3, 4, 5, 6):
 for y in (20, 40, 60, 76):
     d.repere(g, y=y, nom=str(y))
 d.rappel(g, (1, 76), (XR, 76))
-d.save('AO3_2_cor_img1', F)
+d.save('AO3_1_cor_img1', F)
 if __name__ == '__main__':
     planche(F, os.path.join(os.environ['TEMP'], 'planche_AO.png'))

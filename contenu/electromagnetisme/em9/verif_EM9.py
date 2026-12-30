@@ -18,7 +18,7 @@ def nul(x):
 
 r, t, R, a, b, L, h, e0, mu0, g, tau, Q0, c, w = sp.symbols('r t R a b L h epsilon0 mu0 gamma tau Q0 c omega', positive=True)
 
-# ── EM9.2 ──
+# ── EM9.1 ──
 Q = Q0 * sp.exp(-t * g / e0)
 E = Q / (4 * sp.pi * e0 * r**2)
 ok(nul(g * E + e0 * sp.diff(E, t)), 'Maxwell-Ampère sphère')
@@ -32,14 +32,14 @@ ok(nul(sp.diff(Ezr, r) - sp.diff(B.subs(Qt, Q0 * sp.cos(w * t)).doit(), t)), 'co
 rel = (mu0 * w**2 * r**2 / (4 * sp.pi * a**2)) / (1 / (sp.pi * e0 * a**2))
 ok(nul(rel.subs(mu0, 1 / (e0 * c**2)) - w**2 * r**2 / (4 * c**2)), 'correction relative')
 
-# ── EM9.3 ──
+# ── EM9.2 ──
 I = sp.symbols('I', positive=True)
 V = I / (4 * sp.pi * g * r)
 ok(nul(-sp.diff(V, r) - I / (4 * sp.pi * g * r**2)), 'potentiel')
 ok(nul(sp.integrate(1 / (4 * sp.pi * g * r**2), (r, a, sp.oo)) - 1 / (4 * sp.pi * g * a)), 'résistance')
 ok(nul(sp.integrate(1 / (4 * sp.pi * g * r**2), (r, a, 2 * a)) - 1 / (8 * sp.pi * g * a)), 'moitié entre a et 2a')
 
-# ── EM9.4 ──
+# ── EM9.3 ──
 R1, R2 = sp.symbols('R1 R2', positive=True)
 Ui = sp.integrate(e0 / 2 * (Q0 / (4 * sp.pi * e0 * r**2))**2 * 4 * sp.pi * r**2, (r, R1, sp.oo))
 Uf = Ui.subs(R1, R2)
@@ -49,12 +49,12 @@ ok(nul(P - g * Q**2 / (4 * sp.pi * e0**2) * (1 / R1 - 1 / R2)), 'puissance Joule
 ok(nul(sp.integrate(P, (t, 0, sp.oo)) - (Ui - Uf)), 'bilan d’énergie')
 ok(nul(e0 * sp.diff(Q, t) + g * Q), 'équation de Q')
 
-# ── EM9.5 ──
+# ── EM9.4 ──
 Rc = sp.integrate(1 / (2 * sp.pi * g * L * r), (r, a, b))
 ok(nul(sp.expand_log(Rc - sp.log(b / a) / (2 * sp.pi * g * L), force=True)), 'résistance du tube')
 ok(sp.limit(sp.log(1 + h / a) / (h / a), h, 0) == 1, 'tube mince')
 
-# ── EM9.6 ──
+# ── EM9.5 ──
 m, q, E0, I0 = sp.symbols('m q E0 I', positive=True)           # q : charge élémentaire
 I6 = 8 * sp.pi * e0 * h / (9 * R) * sp.sqrt(2 * q / m) * E0**sp.Rational(3, 2)
 V = E0 * (r / R)**sp.Rational(2, 3)
@@ -65,7 +65,7 @@ V0 = E0 * R**sp.Rational(-2, 3)
 ok(nul(sp.powsimp(V0**sp.Rational(3, 2) - 9 * I6 / (8 * sp.pi * e0 * h) * sp.sqrt(m / (2 * q)), force=True)), 'V0')
 ok(sp.limit(r * sp.diff(V, r), r, 0) == 0, 'fil non chargé')
 
-# ── EM9.8 ──
+# ── EM9.6 ──
 q0, v0 = sp.symbols('q0 v0', positive=True)
 qq = q0 * (sp.exp(-(t - r / v0) / tau) - 1)
 E = qq / (4 * sp.pi * e0 * r**2)
@@ -75,7 +75,7 @@ ok(nul(sp.diff(r**2 * E, r) / r**2 - rho / e0), 'Maxwell-Gauss')
 ok(nul(sp.diff(rho, t) + sp.diff(r**2 * j, r) / r**2), 'conservation de la charge')
 ok(nul(j + e0 * sp.diff(E, t)), 'Maxwell-Ampère')
 
-# ── EM9.10 ──
+# ── EM9.7 ──
 al, z = sp.symbols('alpha z', positive=True)
 f = E0 * sp.cosh(al * z / c)
 gz = E0 / c * sp.sinh(al * z / c)
@@ -84,7 +84,7 @@ ok(nul(sp.diff(gz, z) - al / c**2 * f), 'Ampère')
 ok(f.subs(z, 0) == E0 and nul(f - f.subs(z, -z)), 'parité')
 ok(nul((f * sp.exp(-al * t) - E0 / 2 * (sp.exp(-al * (t - z / c)) + sp.exp(-al * (t + z / c)))).rewrite(sp.exp)), 'deux ondes')
 
-# ── EM9.11 ──
+# ── EM9.8 ──
 V0, Rr, C, ee = sp.symbols('V0 R C e', positive=True)
 Cc = e0 * sp.pi * a**2 / ee
 Vt = V0 * (1 - sp.exp(-t / (Rr * C)))

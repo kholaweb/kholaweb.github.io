@@ -1,4 +1,4 @@
-"""Schémas des exercices EM11.13, 19, 22, 23, 24 et 25."""
+"""Schémas des exercices EM11.8, 19, 22, 23, 24 et 25."""
 import math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
@@ -75,7 +75,7 @@ def metal(d, x0, y0, x1, y1):
         k += 3.2
 
 
-# ══ EM11.13 : effet de peau ═════════════════════════════════════════════
+# ══ EM11.8 : effet de peau ═════════════════════════════════════════════
 d = Dessin()
 metal(d, 0, -20, 40, 24)
 trait(d, (0, -20), (0, 24), '#000', .5)
@@ -91,7 +91,7 @@ nom_vecteur(d, (0, 14), 'E', -2.2, 0, 'end', ACIER)
 fond(d, '#FFFFFF', (14, 14.5), (34, 14.5), (34, 22.5), (14, 22.5))
 nom(d, (24, 18), '`métal` : γ', 0, 0)
 nom(d, (-14, 18), '`vide`', 0, 0)
-d.save('EM11_13_enon_img1', F)
+d.save('EM11_8_enon_img1', F)
 
 d = Dessin()
 X, Y = 14.0, 26.0
@@ -113,9 +113,9 @@ for v, s in ((1, '`1`'), (-.37, ''), (.37, '`0,37`')):
         nom(d, (0, Y * v), s, -2.4, 0, 'end')
 rappel(d, (0, Y * math.exp(-1)), (X, Y * math.exp(-1)))
 nom(d, (X * 1.5, Y * .5), '`e`^{−z/δ}', 0, 0, 'start', PRUNE)
-d.save('EM11_13_cor_img1', F)
+d.save('EM11_8_cor_img1', F)
 
-# ══ EM11.19 : dipôle oscillant ══════════════════════════════════════════
+# ══ EM11.9 : dipôle oscillant ══════════════════════════════════════════
 d = Dessin()
 O = (0, 0)
 axe(d, (0, -16), (0, 44))
@@ -142,9 +142,9 @@ for y, s, q in ((8, 'S_2', 'q(t)'), (-8, 'S_1', '−q(t)')):
     nom(d, (0, y), q, -3.2, -.6, 'end')
 disque(d, O, .5)
 nom(d, O, 'O', -2.6, -.6, 'end')
-d.save('EM11_19_enon_img1', F)
+d.save('EM11_9_enon_img1', F)
 
-# ══ EM11.22 : incidence sur un métal parfait ════════════════════════════
+# ══ EM11.10 : incidence sur un métal parfait ════════════════════════════
 d = Dessin()
 metal(d, 34, -18, 46, 28)
 trait(d, (34, -18), (34, 28), '#000', .5)
@@ -161,7 +161,7 @@ nom_vecteur(d, (16, 16), 'k_i', 0, 3.4, 'middle', ROSE)
 nom(d, (-16, 24), '`vide`', 0, 0)
 nom(d, (50, 14), '`métal`', 0, 0, 'start')
 nom(d, (50, 9), '`parfait`', 0, 0, 'start')
-d.save('EM11_22_enon_img1', F)
+d.save('EM11_10_enon_img1', F)
 
 
 def amplitudes(d, x0, x1, fe, fb, H):
@@ -185,9 +185,9 @@ trait(d, (-50, 30), (-44, 30), ACIER, .45)
 nom(d, (-42, 30), '`champ` E', 0, -.4, 'start', ACIER)
 courbe(d, [(-22, 30), (-16, 30)], ROSE, .45, True)
 nom(d, (-14, 30), '`champ` B', 0, -.4, 'start', ROSE)
-d.save('EM11_22_cor_img1', F)
+d.save('EM11_10_cor_img1', F)
 
-# ══ EM11.23 : cavité ════════════════════════════════════════════════════
+# ══ EM11.11 : cavité ════════════════════════════════════════════════════
 d = Dessin()
 metal(d, -8, -14, 0, 26)
 metal(d, 48, -14, 56, 26)
@@ -205,7 +205,7 @@ nom(d, (48, 0), 'L', -2.6, -3.8)
 vect(d, (24, 0), (24, 14), ACIER)
 nom_vecteur(d, (24, 11), 'E', 2.0, 0, 'start', ACIER)
 nom(d, (24, -9), '`vide`', 0, 0)
-d.save('EM11_23_enon_img1', F)
+d.save('EM11_11_enon_img1', F)
 
 d = Dessin()
 Lc, H = 66.0, 20.0
@@ -223,9 +223,9 @@ trait(d, (2, 32), (8, 32), ACIER, .45)
 nom(d, (10, 32), '`champ` E', 0, -.4, 'start', ACIER)
 courbe(d, [(38, 32), (44, 32)], ROSE, .45, True)
 nom(d, (46, 32), '`champ` B', 0, -.4, 'start', ROSE)
-d.save('EM11_23_cor_img1', F)
+d.save('EM11_11_cor_img1', F)
 
-# ══ EM11.24 : atome de Thomson ══════════════════════════════════════════
+# ══ EM11.12 : atome de Thomson ══════════════════════════════════════════
 d = Dessin()
 R = 24.0
 d.brut(kc.ellipse(pt(0, 0), R, R, color='#000', width=.35, fill='#F3E7C9'), pt(-R, -R), pt(R, R))
@@ -244,9 +244,9 @@ nom(d, (R / 2 * math.cos(b), R / 2 * math.sin(b)), 'R', 0, -3.6)
 disque(d, (0, 0), .55)
 nom(d, (0, 0), 'O', -2.6, -.6, 'end')
 nom(d, (-12, 12), '+e', 0, 0)
-d.save('EM11_24_enon_img1', F)
+d.save('EM11_12_enon_img1', F)
 
-# ══ EM11.25 : antenne demi-onde ═════════════════════════════════════════
+# ══ EM11.13 : antenne demi-onde ═════════════════════════════════════════
 d = Dessin()
 H = 18.0
 axe(d, (0, -30), (0, 42))
@@ -269,7 +269,7 @@ nom(d, M, 'M', 2.8, 0, 'start')
 nom(d, (M[0] * .6, M[1] * .6), 'r', 1.6, -2.4, 'start')
 disque(d, (0, 0), .55)
 nom(d, (0, 0), 'O', 2.8, -2.8, 'start')
-d.save('EM11_25_enon_img1', F)
+d.save('EM11_13_enon_img1', F)
 
 d = Dessin()
 S = 34.0
@@ -287,5 +287,5 @@ courbe(d, [(8, 17), (14, 17)], ROSE, .35, True)
 nom(d, (16, 17), '`dipôle`', 0, -.4, 'start', ROSE)
 disque(d, (0, 0), .55)
 nom(d, (0, 0), 'O', -2.4, -3.4, 'end')
-d.save('EM11_25_cor_img1', F)
+d.save('EM11_13_cor_img1', F)
 print('figures EM11 écrites')

@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M3.17 et M3.19."""
+"""Contrôle des résultats de M3.17 et M3.18."""
 import math
 
 OK = KO = 0
@@ -60,7 +60,7 @@ for deg, att in ((20, 4.8), (10, 9.6)):
     v('17 T %d formule' % deg, 8 * I / (w0 * tm), att)
     v('17 T %d simulée' % deg, periode(acc1, tm), att, 1.5e-2)
 
-# ── M3.19
+# ── M3.18
 D, al, re, m, eV, kB = .34, 1.36e10, 2.87e-10, 1.06e-25, 1.60e-19, 1.38e-23
 D *= eV
 Ep = lambda r: D * ((1 - math.exp(-al * (r - re))) ** 2 - 1)

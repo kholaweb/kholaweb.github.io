@@ -57,7 +57,7 @@ def point(d, g, x, y):
 # ------------------------------------------------------------------ électricité et électronique
 @lot
 def electricite():
-    # E1.14 : erreurs des deux montages (abscisse X = log10(R / 100 ohms))
+    # E1.11 : erreurs des deux montages (abscisse X = log10(R / 100 ohms))
     RV, RA = 1.0e6, 10.0
     d, g = graphe(3.55, 11.0, 'R `(log.)`', '`erreur (%)`', larg=86.0)
     d.courbe(g, lambda X: 100 * (100 * 10 ** X) / RV, 0, 3, ROUGE)
@@ -70,7 +70,7 @@ def electricite():
     grad(d, g, ((0, '`100 Ω`'), (1, '`1 kΩ`'), (Xc, '`3,2 kΩ`'), (2, '`10 kΩ`'), (3, '`100 kΩ`')), (5, 10))
     etiquette(d, g, 2.55, 6.0, 'R / R_V', ROUGE, -2.0, 0, 'end')
     etiquette(d, g, .35, 5.6, 'R_A / R', VIOLET, 1.0)
-    sortie(d, 'electricite/e1', 'E1_14_cor_gr1')
+    sortie(d, 'electricite/e1', 'E1_11_cor_gr1')
 
     # E2.15 : intensité selon le nombre de piles par branche (n = 30, e = 2 V, r = 1 ohm, R = 10 ohms)
     I = lambda y: 30 * 2.0 * y / (30 * 10.0 + y * y)
@@ -130,7 +130,7 @@ def electromagnetisme():
     grad(d, g, (100, 200, 300), ((Ze, 'Z_{eq}'), (Z0, 'Z_0')))
     sortie(d, 'electromagnetisme/em10', 'EM10_6_cor_gr1')
 
-    # EM11.24 : décroissance de l'énergie, tau = 0,63 ns
+    # EM11.12 : décroissance de l'énergie, tau = 0,63 ns
     tau = 0.63
     d, g = graphe(3.4, 1.18, 't `(ns)`', 'ℰ / ℰ(0)')
     d.courbe(g, lambda t: math.exp(-t / tau), 0, 3.2, ROUGE)
@@ -138,7 +138,7 @@ def electromagnetisme():
     d.rappel(g, (0, math.exp(-1)), (tau, math.exp(-1)))
     d.asymptote(g, (0, 1), (tau, 0))
     grad(d, g, ((tau, 'τ'), 1, 2, 3), ((math.exp(-1), '0,37'), (1, '1')))
-    sortie(d, 'electromagnetisme/em11', 'EM11_24_cor_gr1')
+    sortie(d, 'electromagnetisme/em11', 'EM11_12_cor_gr1')
 
     # EM3.4 : champ sur l'axe du plan percé, en unité de sigma / 2 eps0
     d, g = graphe(5.6, 1.35, 'z / R', '2ε_0 E_z / σ', y0=-1.2, x0=-5.2, larg=80.0, haut=50.0)
@@ -361,14 +361,14 @@ def thermodynamique():
 
 @lot
 def e317():
-    # E3.17 : lecture des constantes de temps sur les deux courbes
+    # E3.13 : lecture des constantes de temps sur les deux courbes
     d, g = graphe(4.5, 6.0, 't `(ms)`', 'u `(V)`')
     d.courbe(g, lambda t: 5 * math.exp(-t), 0, 4.2, ROUGE)
     d.rappel(g, (1, 0), (1, 5 / math.e))
     d.rappel(g, (0, 5 / math.e), (1, 5 / math.e))
     point(d, g, 1, 5 / math.e)
     grad(d, g, ((1, '1'), 2, 3, 4), ((5 / math.e, '1,8'), (5, '5')))
-    sortie(d, 'electricite/e3', 'E3_17_cor_gr1')
+    sortie(d, 'electricite/e3', 'E3_13_cor_gr1')
 
     d, g = graphe(.45, 12.0, 't `(ms)`', 'u `(V)`')
     d.courbe(g, lambda t: 10 * (1 - math.exp(-t / .07)), 0, .42, VIOLET)
@@ -378,7 +378,7 @@ def e317():
     point(d, g, .07, 10 * (1 - math.exp(-1)))
     d.rappel(g, (0, 10 * (1 - math.exp(-1))), (.07, 10 * (1 - math.exp(-1))))
     grad(d, g, ((.07, '0,07'), (.2, '0,2'), (.4, '0,4')), ((10 * (1 - math.exp(-1)), '6,3'), (10, '10')))
-    sortie(d, 'electricite/e3', 'E3_17_cor_gr2')
+    sortie(d, 'electricite/e3', 'E3_13_cor_gr2')
 
 
 if __name__ == '__main__':

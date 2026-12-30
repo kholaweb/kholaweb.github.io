@@ -1,4 +1,4 @@
-"""Schémas des exercices M4.9 et M4.12."""
+"""Schémas des exercices M4.7 et M4.8."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -14,7 +14,7 @@ def poly(d, pts, couleur, ep=None):
     d.brut(kc.poly(c, color=couleur, width=ep or kc.TC), *c)
 
 
-# M4.9 : trois états de la catapulte
+# M4.7 : trois états de la catapulte
 d = Dessin()
 hachures(d, -2, 84, 0)
 fx(d, (-4, 0), (-4, 48)); nom(d, (-4, 48), 'z', -2.4, -1.0, 'end')
@@ -31,9 +31,9 @@ nom(d, (-4, y0), '0', -2.0, 0, 'end')
 ligne(d, (-4, y1), (28, y1), True); ligne(d, (-4, y2), (56, y2), True)
 nom(d, (-4, y1), '−d', -2.0, 0, 'end'); nom(d, (-4, y2), '−d − b', -2.0, 0, 'end')
 pesanteur(d, 88, 40, 12)
-d.save('M4_9_enon_img1', F)
+d.save('M4_7_enon_img1', F)
 
-# M4.12 : enregistrement x(t)
+# M4.8 : enregistrement x(t)
 x0, a, tau = 10.0, 0.8, .25
 
 
@@ -72,9 +72,9 @@ for n, s, dy in ((0, '10,0', 2.6), (1, '−8,4', -2.8), (2, '6,8', 2.6), (3, '�
     q = (n * tau * St, arche(n)[1] * Sx)
     disque(d, q, .6)
     nom(d, q, '`%s`' % s, 1.4 if n == 0 else 0, dy, 'start' if n == 0 else 'middle')
-d.save('M4_12_enon_img1', F)
+d.save('M4_8_enon_img1', F)
 
-# M4.12, corrigé : portrait de phase
+# M4.8, corrigé : portrait de phase
 d = Dessin()
 S = 4.0
 fx(d, (-11 * S, 0), (13 * S, 0)); nom(d, (13 * S, 0), 'x `(cm)`', 1.6, 2.6, 'start')
@@ -94,5 +94,5 @@ nom(d, (x0 * S, 0), 'x_o', 1.4, 2.6, 'start')
 for c in (-a, a):
     ligne(d, (c * S, -1.0), (c * S, 1.0))
 nom(d, (a * S, 0), 'a', .2, -3.4); nom(d, (-a * S, 0), '−a', -.8, -3.4)
-d.save('M4_12_cor_img1', F)
+d.save('M4_8_cor_img1', F)
 print('figures écrites')

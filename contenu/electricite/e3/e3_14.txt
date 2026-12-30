@@ -1,0 +1,190 @@
+@meta
+titre: Condensateur de découplage
+chapeau: Un circuit logique réclame du courant par à-coups. Quelques centaines de nanofarads placés à ses bornes suffisent à calmer sa tension d’alimentation, à condition de bien choisir le condensateur.
+description: E3.14 Condensateur de découplage : appels de courant d’un circuit logique, équation différentielle, régime périodique, résistance série du condensateur.
+motscles: condensateur de découplage, circuit RC, régime transitoire, résistance série, alimentation, exercice corrigé, CPGE, kholaweb
+marge: non
+
+@enonce
+
+Un circuit logique est alimenté par une source idéale de tension, de force électromotrice \(E=5{,}0\ \mathrm{V}\), à travers une résistance totale \(R=0{,}50\ \Omega\) (alimentation et pistes). À chaque basculement, il absorbe pendant la durée \(\tau=10\ \mathrm{ns}\) une intensité constante \(I_0=0{,}20\ \mathrm{A}\) ; il n’absorbe rien le reste du temps. On le modélise par une source de courant d’intensité \(i_c(t)\). Un condensateur de capacité \(C\) est placé à ses bornes, et l’on note \(u(t)\) la tension d’alimentation du circuit. On néglige l’inductance des pistes.
+
+@fig E3_14_enon_img1.svg | La source E en série avec la résistance R alimente, en parallèle, le condensateur C avec sa résistance série r et la source de courant qui modélise le circuit logique.
+
+Les questions 1 à 5 supposent le condensateur idéal, c’est-à-dire \(r=0\).
+
+@q On enlève le condensateur. Exprimer puis calculer la chute de tension \(E-u\) pendant un basculement.
+
+@q On place le condensateur. Le régime est permanent, puis un basculement commence à l’instant \(t=0\). Établir l’équation différentielle vérifiée par \(u\) pour \(0<t<\tau\), puis exprimer \(u(t)\).<p>En déduire la chute de tension maximale \(\Delta u\).</p>
+
+@q Que devient \(\Delta u\) lorsque \(\tau\ll RC\) ? Relier ce résultat à la charge absorbée par le circuit logique.<p>À partir de l’expression de \(\Delta u\) obtenue à la question 2, calculer la capacité minimale qui limite \(\Delta u\) à \(10\ \mathrm{mV}\).</p>
+
+@q Au bout de quelle durée après la fin du basculement l’écart \(E-u\) est-il divisé par cent ? La calculer pour \(C=200\ \mathrm{nF}\).
+
+@q Les basculements se répètent avec la période \(T\) et le régime périodique est établi.<p>Montrer, sans résoudre d’équation différentielle, que la valeur moyenne de \(E-u\) vaut \(RI_0\,\tau/T\).</p><p>Exprimer l’ondulation, différence entre les valeurs extrêmes de \(u\), et la calculer pour \(T=40\ \mathrm{ns}\) et \(C=1{,}0\ \mu\mathrm{F}\).</p>
+
+@q Le condensateur réel possède une résistance série \(r\). On reprend le basculement isolé de la question 2.<p>Montrer que \(u\) varie brusquement à l’instant \(t=0\), puis exprimer \(E-u(t)\) pour \(0<t<\tau\).</p><p>Comparer les chutes maximales, pour \(C=200\ \mathrm{nF}\), avec \(r=30\ \mathrm{m}\Omega\) (condensateur céramique) et avec \(r=1{,}0\ \Omega\) (condensateur électrolytique).</p>
+
+@corrige
+
+**Système et hypothèses.** Le circuit est celui de la figure, étudié dans l’approximation des régimes quasi stationnaires. La source et la résistance \(R\) sont parcourues par l’intensité \(i\), comptée de la source vers le circuit logique.
+
+@h2 1. Sans condensateur.
+
+La loi des mailles s’écrit \(u=E-Ri\), et la loi des nœuds donne \(i=i_c=I_0\). D’où
+
+@res(1)
+E-u=R\,I_0
+
+soit \(E-u=0{,}10\ \mathrm{V}\), deux pour cent de la tension d’alimentation, à chaque basculement.
+
+@h2 2. Basculement isolé.
+
+Avant \(t=0\), le régime est permanent et aucun courant ne circule, donc \(u=E\). La tension aux bornes d’un condensateur est continue : \(u(0^+)=E\).
+
+La loi des nœuds s’écrit
+
+@eq
+i=C\,\frac{du}{dt}+I_0
+
+et la loi des mailles donne \(i=(E-u)/R\). En éliminant \(i\), on obtient
+
+@res(2)
+RC\,\frac{du}{dt}+u=E-R\,I_0
+
+La solution est la somme de la constante \(E-RI_0\) et de la solution de l’équation sans second membre,
+
+@eq
+u(t)=E-R\,I_0+A\,\mathrm{e}^{-t/RC}
+
+La condition \(u(0)=E\) donne \(A=R\,I_0\), d’où
+
+@res(3)
+u(t)=E-R\,I_0\left(1-\mathrm{e}^{-t/RC}\right)
+
+La tension décroît pendant tout le basculement ; la chute est maximale à l’instant \(\tau\),
+
+@res(4)
+\Delta u=R\,I_0\left(1-\mathrm{e}^{-\tau/RC}\right)
+
+@h2 3. Capacité nécessaire.
+
+Si \(\tau\ll RC\), on remplace \(\mathrm{e}^{-\tau/RC}\) par \(1-\tau/RC\),
+
+@res(5)
+\Delta u\simeq\frac{I_0\,\tau}{C}
+
+\(I_0\,\tau\) est la charge réclamée par le circuit. Pendant un basculement aussi bref, \(u\) varie très peu : le courant \((E-u)/R\) venu de la source reste petit devant \(I_0\), le condensateur fournit pratiquement seul cette charge, et sa tension baisse de \(I_0\tau/C\).
+
+On impose \(\Delta u\le\Delta u_m=10\ \mathrm{mV}\) dans l’expression exacte (4). Cela s’écrit \(\mathrm{e}^{-\tau/RC}\ge 1-\Delta u_m/(RI_0)\). Le second membre est positif, car \(\Delta u_m<RI_0\) (sinon aucun condensateur ne serait nécessaire) ; en prenant le logarithme, on obtient
+
+@res(6)
+C\ge\frac{-\tau}{R\,\ln\left(1-\dfrac{\Delta u_m}{R\,I_0}\right)}
+
+@num C_{\min}=\frac{-10\times10^{-9}}{0{,}50\times\ln\left(1-0{,}10\right)}\ \mathrm{F}=1{,}9\times10^{-7}\ \mathrm{F}
+~~~
+\begin{aligned} C_{\min}&=\frac{-10\times10^{-9}}{0{,}50\times\ln0{,}90}\ \mathrm{F}\\ &=1{,}9\times10^{-7}\ \mathrm{F} \end{aligned}
+
+Une capacité de \(200\ \mathrm{nF}\) convient ; c’est la valeur que donne directement la formule approchée (5).
+
+@h2 4. Retour à l’état initial.
+
+Pour \(t>\tau\), \(i_c=0\) : l’équation devient \(RC\,du/dt+u=E\), et \(u\) est continue à l’instant \(\tau\). L’écart à \(E\) décroît donc exponentiellement à partir de \(\Delta u\),
+
+@res(7)
+E-u(t)=\Delta u\,\mathrm{e}^{-(t-\tau)/RC}
+
+Il est divisé par cent lorsque \(\mathrm{e}^{-(t-\tau)/RC}=1/100\), soit
+
+@res(8)
+t-\tau=RC\ln 100
+
+@num t-\tau=0{,}50\times200\times10^{-9}\times4{,}6\ \mathrm{s}=0{,}46\ \mu\mathrm{s}
+
+Cette durée vaut près de cinquante fois celle du basculement. Si le suivant arrive plus tôt, le condensateur n’a pas fini de se recharger : c’est l’objet de la question suivante.
+
+@h2 5. Régime périodique.
+
+La loi des nœuds \(i=C\,du/dt+i_c\) vaut à chaque instant. On la moyenne sur une période. En régime périodique, \(u(T)=u(0)\), donc la valeur moyenne de \(C\,du/dt\) est nulle : il reste \(\left\langle i\right\rangle=\left\langle i_c\right\rangle=I_0\tau/T\). Comme \(E-u=Ri\),
+
+@res(9)
+\left\langle E-u\right\rangle=R\,I_0\,\frac{\tau}{T}
+
+On note \(w=E-u\) la chute de tension, \(w_1\) sa valeur au début d’un basculement et \(w_2\) sa valeur à la fin. D’après (2), \(w\) tend exponentiellement, avec la constante de temps \(RC\), vers \(RI_0\) pendant le basculement, puis vers zéro. Avec \(\alpha=\mathrm{e}^{-\tau/RC}\) et \(\beta=\mathrm{e}^{-(T-\tau)/RC}\),
+
+@eq
+w_2=R\,I_0+\left(w_1-R\,I_0\right)\alpha \qquad w_1=\beta\,w_2
+~~~
+\begin{gathered} w_2=R\,I_0+\left(w_1-R\,I_0\right)\alpha\\ w_1=\beta\,w_2 \end{gathered}
+
+La seconde relation traduit la périodicité. On reporte \(w_1=\beta\,w_2\) dans la première,
+
+@eq
+w_2\left(1-\alpha\beta\right)=R\,I_0\left(1-\alpha\right)
+
+soit
+
+@eq
+w_2=R\,I_0\,\frac{1-\alpha}{1-\alpha\beta}
+
+et l’ondulation \(w_2-w_1=\left(1-\beta\right)w_2\) vaut
+
+@res(10)
+\delta u=R\,I_0\,\frac{\left(1-\alpha\right)\left(1-\beta\right)}{1-\alpha\beta}
+
+Pour \(C=1{,}0\ \mu\mathrm{F}\), la constante de temps \(RC=500\ \mathrm{ns}\) est grande devant \(T\). Au premier ordre, \(1-\alpha\simeq\tau/RC\), \(1-\beta\simeq(T-\tau)/RC\) et \(1-\alpha\beta\simeq T/RC\), d’où
+
+@res(11)
+\delta u\simeq\frac{I_0\,\tau}{C}\left(1-\frac{\tau}{T}\right)
+
+@num \delta u=\frac{0{,}20\times10\times10^{-9}}{1{,}0\times10^{-6}}\times0{,}75\ \mathrm{V}=1{,}5\ \mathrm{mV}
+
+La valeur moyenne de la chute, \(25\ \mathrm{mV}\) d’après (9), ne dépend pas de \(C\). Le condensateur lisse les appels de courant, mais c’est la résistance \(R\) qui fixe la tension moyenne. La limite de \(10\ \mathrm{mV}\) de la question 3, obtenue pour un basculement isolé, ne peut donc pas être respectée par la chute \(E-u\) à cette cadence, quelle que soit \(C\) : seule l’ondulation se réduit lorsque \(C\) augmente.
+
+La figure est tracée pour \(C=200\ \mathrm{nF}\), valeur pour laquelle l’ondulation, \(7{,}5\ \mathrm{mV}\) d’après (10), se voit mieux.
+
+@fig E3_14_cor_gr1.svg | Chute de tension E − u en régime périodique, pour C = 200 nF et T = 40 ns : elle croît pendant chaque basculement, décroît entre deux basculements et oscille autour de 25 mV.
+
+@h2 6. Résistance série du condensateur.
+
+À l’instant \(0^+\), la tension aux bornes de la capacité vaut encore \(E\). La branche du condensateur est parcourue par l’intensité \(i-I_0\), comptée dans le sens de la charge, donc
+
+@eq
+u=E+r\left(i-I_0\right)
+
+On pose \(w=E-u\). Comme \(i=w/R\), il vient \(w=r\,I_0-r\,w/R\), soit
+
+@res(12)
+w(0^+)=\frac{R\,r}{R+r}\,I_0
+
+La tension \(u\) saute : dès que le condensateur débite, une tension apparaît aux bornes de \(r\).
+
+On note ensuite \(u_C\) la tension aux bornes de la capacité. Elle vérifie \(C\,du_C/dt=i-I_0\), avec \(u=u_C+r\left(i-I_0\right)\) et \(u=E-Ri\). L’égalité de ces deux expressions de \(u\) donne
+
+@eq
+\left(R+r\right)\left(i-I_0\right)=E-R\,I_0-u_C
+
+puis, en remplaçant \(i-I_0\) par \(C\,du_C/dt\),
+
+@eq
+\left(R+r\right)C\,\frac{du_C}{dt}+u_C=E-R\,I_0
+
+La constante de temps devient \((R+r)C\). Avec \(u_C(0)=E\), on obtient \(u_C=E-RI_0\left(1-\mathrm{e}^{-t/(R+r)C}\right)\). Enfin \(w=Ri=R\left(I_0+C\,du_C/dt\right)\), soit
+
+@res(13)
+E-u(t)=R\,I_0\left(1-\frac{R}{R+r}\,\mathrm{e}^{-t/(R+r)C}\right)
+
+Pour \(r\) nul, (13) redonne (3) ; pour \(r\) grand devant \(R\), \(E-u\) vaut pratiquement \(RI_0\) dès \(t=0\), et le condensateur ne sert plus à rien.
+
+Après le basculement, \(i_c=0\) : le courant de la branche du condensateur vaut \(i\). La tension \(u_C\) restant continue, la chute diminue brusquement de \(w(0^+)\), puis décroît avec la constante de temps \((R+r)C\),
+
+@eq
+w(\tau^+)=w(\tau^-)-\frac{R\,r}{R+r}\,I_0 \qquad w(t)=w(\tau^+)\,\mathrm{e}^{-(t-\tau)/(R+r)C}
+~~~
+\begin{gathered} w(\tau^+)=w(\tau^-)-\frac{R\,r}{R+r}\,I_0\\ w(t)=w(\tau^+)\,\mathrm{e}^{-(t-\tau)/(R+r)C} \end{gathered}
+
+La chute est maximale en \(t=\tau^-\). Pour \(C=200\ \mathrm{nF}\), elle vaut \(14\ \mathrm{mV}\) avec le condensateur céramique et \(68\ \mathrm{mV}\) avec l’électrolytique, contre \(9{,}5\ \mathrm{mV}\) avec un condensateur idéal et \(100\ \mathrm{mV}\) sans condensateur.
+
+@fig E3_14_cor_gr2.svg | Chute de tension E − u pendant puis après un basculement isolé, pour C = 200 nF : condensateur idéal, céramique (r = 30 mΩ) et électrolytique (r = 1 Ω).
+
+On choisit donc, pour ces impulsions, un condensateur céramique, de faible résistance série. On le place au plus près de chaque circuit logique à cause de l’inductance des pistes, négligée ici, qui s’oppose aux variations rapides d’intensité ; un condensateur électrolytique de grande capacité, placé en amont, ne compense que les variations lentes.

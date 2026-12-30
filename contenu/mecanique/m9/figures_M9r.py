@@ -1,4 +1,4 @@
-"""Schémas et graphes des exercices M9.23, M9.25, M9.27, M9.28, M9.29 et M9.32."""
+"""Schémas et graphes des exercices M9.23, M9.24, M9.26, M9.27, M9.28 et M9.30."""
 import io, os
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -33,7 +33,7 @@ def sortant(d, p, r=2.2):
     disque(d, p, .5)
 
 
-# ---------------------------------------------------------------- M9.23 et M9.29
+# ---------------------------------------------------------------- M9.23 et M9.28
 # M9.23, énoncé : tube en rotation, vu de dessus
 d = Dessin()
 th, L = .62, 38.0
@@ -130,7 +130,7 @@ d.texte(g.X(3.55), g.Y(11.4), 'ω = ω_o', 'start', COURBES[3])
 d.texte(g.X(2.35), g.Y(11.4), 'ω = 1,2 ω_o', 'end', COURBES[1])
 d.save('M9_23_cor_img3', F)
 
-# M9.29, énoncé : bille lancée vers l'axe
+# M9.28, énoncé : bille lancée vers l'axe
 d = Dessin()
 solide(d, (-42, -3), (42, -3), (42, 3), (-42, 3))
 sortant(d, (0, 0)); nom(d, (0, 0), 'z', 3.4, 3.4, 'start'); nom(d, (0, 0), 'O', -2.0, -6.6, 'end')
@@ -141,10 +141,10 @@ disque(d, M, 1.7); nom(d, M, 'M', 0, 6.2)
 ligne(d, (42, -3), (42, -12), True); ligne(d, (0, -3), (0, -12), True); ligne(d, (-42, -3), (-42, -12), True)
 cote(d, (0, -10), (42, -10), 'l', 'b'); cote(d, (-42, -10), (0, -10), 'l', 'b')
 fx(d, (46, 0), (56, 0)); nom(d, (56, 0), 'x', 1.6, 0, 'start')
-d.save('M9_29_enon_img1', F)
+d.save('M9_28_enon_img1', F)
 
-# M9.29, corrigé : bille au repos dans le tube, puis lancée vers l'axe
-for nom_fig, mouvement in (('M9_29_cor_img1', False), ('M9_29_cor_img2', True)):
+# M9.28, corrigé : bille au repos dans le tube, puis lancée vers l'axe
+for nom_fig, mouvement in (('M9_28_cor_img1', False), ('M9_28_cor_img2', True)):
     d = Dessin()
     solide(d, (-30, -3), (30, -3), (30, 3), (-30, 3))
     ligne(d, (-30, -9), (-30, 9), True); nom(d, (-30, -9), 'O', -2.0, -2.0, 'end')
@@ -168,7 +168,7 @@ for nom_fig, mouvement in (('M9_29_cor_img1', False), ('M9_29_cor_img2', True)):
         nom(d, (58, -25), '`coupe du tube`')
     d.save(nom_fig, F)
 
-# M9.29, corrigé : portrait de phase (x en cm, vitesse en m/s)
+# M9.28, corrigé : portrait de phase (x en cm, vitesse en m/s)
 d = Dessin()
 W_, mu, gg, Lm = 2.0, .030, 9.81, .10
 ra = mu * gg / W_ ** 2
@@ -201,9 +201,9 @@ for V_, s_ in ((.2, '0,2'), (-.2, '−0,2'), (-.4, '−0,4')):
 for v0_, coul, s_ in ((.40, 0, '0,40'), (v3, 3, '0,347'), (.25, 1, '0,25'), (.15, 4, '0,15')):
     d.texte(g.X(10) + 1.6, g.Y(aller(v0_)(10)) + 1.0, 'v_o = ' + s_, 'start', COURBES[coul])
 d.texte(g.X(-1.4), g.Y(.05), '`zone d’adhérence`', 'end', kc.ORANGE)
-d.save('M9_29_cor_img3', F)
+d.save('M9_28_cor_img3', F)
 
-# ---------------------------------------------------------------- M9.25
+# ---------------------------------------------------------------- M9.24
 # énoncé : le sismographe
 d = Dessin()
 solide(d, (0, 0), (34, 0), (34, -3), (0, -3))
@@ -223,7 +223,7 @@ vect(d, (28, -13), (28, -3), kc.ORANGE); nom(d, (28, -8), 'S', 2.4, 0, 'start', 
 nom(d, (47, -13), '`repère fixe`', 0, -.4, 'start')
 fx(d, (-10, -13), (-10, 10)); nom_vecteur(d, (-10, 10), 'u_y', -1.6, 0, 'end', couleur='#000')
 pesanteur(d, 62, 58, 12)
-d.save('M9_25_enon_img1', F)
+d.save('M9_24_enon_img1', F)
 
 
 def reponse(x_, q):
@@ -243,7 +243,7 @@ for v_ in (1, 2, 3, 4, 5):
 d.texte(g.X(.13) + 1.0, g.Y(3.7), 'Q = 5', 'start', COURBES[0])
 d.texte(g.X(.24), g.Y(1.55), 'Q = 0,71', 'start', COURBES[3])
 d.texte(g.X(.42), g.Y(.34), 'Q = 0,2', 'start', COURBES[1])
-d.save('M9_25_enon_img2', F)
+d.save('M9_24_enon_img2', F)
 
 # corrigé : forces sur la masse
 d = Dessin()
@@ -255,7 +255,7 @@ vect(d, (-6, 0), (-6, 12)); nom_vecteur(d, (-6, 11), 'F_{ie}', -1.8, 1.0, 'end')
 ligne(d, (-6, 0), (0, 0), True)
 disque(d, M, 1.9); nom(d, M, 'M', 4.0, 0, 'start')
 fx(d, (16, -8), (16, 4)); nom_vecteur(d, (16, 4), 'u_y', 1.6, 0, 'start', couleur='#000')
-d.save('M9_25_cor_img1', F)
+d.save('M9_24_cor_img1', F)
 
 # corrigé : la bande sismique sur la courbe de réponse (ω0 = 0,10 rad/s, abscisse logarithmique)
 d = Dessin()
@@ -276,9 +276,9 @@ for v_, s_ in ((0, '0,01'), (1, '0,1'), (bas, '0,63'), (haut, '6,3')):
 d.repere(g, y=1, nom='1'); d.repere(g, y=.5, nom='0,5')
 d.nommer(g, (bas + haut) / 2, .55, '`périodes`', 0, -2.6, 'middle')
 d.nommer(g, (bas + haut) / 2, .55, '`de 1 à 10 s`', 0, 1.6, 'middle')
-d.save('M9_25_cor_img2', F)
+d.save('M9_24_cor_img2', F)
 
-# ---------------------------------------------------------------- M9.27
+# ---------------------------------------------------------------- M9.26
 R_, A_, L_ = 9.0, 16.0, 28.0
 G_ = (0.0, R_ + A_)
 O1, O2 = (-L_, R_), (L_, R_)
@@ -316,7 +316,7 @@ ligne(d, (-52, G_[1]), (-1.4, G_[1]), True); ligne(d, (-52, R_), (O1[0] - 1.4, R
 cote(d, (-49, R_), (-49, G_[1]), 'a', 'g')
 base(d, -52, 52)
 pesanteur(d, 68, 34, 12)
-d.save('M9_27_enon_img1', F)
+d.save('M9_26_enon_img1', F)
 
 # corrigé : actions extérieures sur la voiture
 d = Dessin()
@@ -330,7 +330,7 @@ for I, n_, t_, s in ((I1, 'N_1', 'T_1', -1), (I2, 'N_2', 'T_2', 1)):
     nom_vecteur(d, (I[0] + (11 if s > 0 else -9), 0), t_, 0, -5.4)
     disque(d, I, .8)
 base(d, -52, 52)
-d.save('M9_27_cor_img1', F)
+d.save('M9_26_cor_img1', F)
 
 # corrigé : une roue avant isolée
 d = Dessin()
@@ -344,7 +344,7 @@ vect(d, (0, 0), (17, 0)); nom_vecteur(d, (15, 0), 'T_2', 1.0, -5.4)
 vect(d, (1.4, 0), (1.4, 10.4)); nom_vecteur(d, (1.4, 6), 'N_2', 2.0, 0, 'start')
 disque(d, o, .9); nom(d, o, 'O_2', -2.4, 3.0, 'end'); disque(d, (0, 0), .8); nom(d, (0, 0), 'I_2', -3.6, -4.6, 'end')
 rotation(d, o, 17.5, 2.3, .9); nom(d, o, 'Γ', 0, 21.4, 'middle', kc.ORIENT)
-d.save('M9_27_cor_img2', F)
+d.save('M9_26_cor_img2', F)
 
 # corrigé : adhérence disponible et adhérence nécessaire à l'avant
 d = Dessin()
@@ -363,9 +363,9 @@ d.repere(g, y=1, nom='1'); d.repere(g, y=2, nom='2')
 d.brut(kc.point(g.P(Gm, T2f(Gm)), 1.2), g.P(Gm - 6, T2f(Gm) - .03), g.P(Gm + 6, T2f(Gm) + .03))
 d.nommer(g, 800, T2f(800), 'T_2', 1.6, 0)
 d.nommer(g, 800, fN2(800), 'f N_2', 1.6, 1.4)
-d.save('M9_27_cor_img3', F)
+d.save('M9_26_cor_img3', F)
 
-# ---------------------------------------------------------------- M9.28
+# ---------------------------------------------------------------- M9.27
 al = .36
 ux, uy = (cos(al), sin(al)), (-sin(al), cos(al))
 
@@ -402,7 +402,7 @@ E = P(84, 20)
 fx(d, E, add(E, ux, 10)); nom_vecteur(d, add(E, ux, 10), 'u_x', 1.6, 0, 'start', couleur='#000')
 fx(d, E, add(E, uy, 10)); nom_vecteur(d, add(E, uy, 10), 'u_y', -1.6, 1.0, 'end', couleur='#000')
 pesanteur(d, -8, 44, 13)
-d.save('M9_28_enon_img1', F)
+d.save('M9_27_enon_img1', F)
 
 d = Dessin()
 wagon(d)
@@ -415,9 +415,9 @@ for s, n_, t_ in ((22, 'N_b', 'T'), (58, 'N_a', 'T')):
     vect(d, P(s, 0), P(s - 13, 0)); nom_vecteur(d, P(s - 12, -5.4), t_, 0, 0)
     disque(d, P(s, 0), .8)
 nom(d, (0, 0), 'O', .5, -4.2)
-d.save('M9_28_cor_img1', F)
+d.save('M9_27_cor_img1', F)
 
-# ---------------------------------------------------------------- M9.32
+# ---------------------------------------------------------------- M9.30
 ALPHA = .66
 LL = 30.0
 O = (0.0, 0.0)
@@ -454,7 +454,7 @@ d.brut(kc.poly(coins_t, color=kc.ORIENT, width=.3), *coins_t)
 d.brut(kc.arrow(coins_t[-3], coins_t[-1], color=kc.ORIENT, width=.3, L=1.6, W=1.3), *coins_t[-3:])
 nom(d, (0, 8), 'ω', -8.4, -1.6, 'end', kc.ORIENT)
 pesanteur(d, Q[0] + 16, -2, 12)
-d.save('M9_32_enon_img1', F)
+d.save('M9_30_enon_img1', F)
 
 d = Dessin()
 losange(d)
@@ -469,7 +469,7 @@ vect(d, (6.4, Rp[1]), (6.4, Rp[1] - 17)); nom_vecteur(d, (6.4, Rp[1] - 15), 'T',
 ligne(d, (-6.4, Rp[1]), (-2.0, Rp[1]), True); ligne(d, (2.0, Rp[1]), (6.4, Rp[1]), True)
 nom(d, Rp, 'R', 4.0, 1.4, 'start')
 arc(d, O, 11, -PI / 2, -PI / 2 + ALPHA, 'α', 3.0)
-d.save('M9_32_cor_img1', F)
+d.save('M9_30_cor_img1', F)
 
 
 def ep(a, s):
@@ -488,7 +488,7 @@ d.repere(g, x=30, nom='30°', cote='b'); d.repere(g, x=ae, nom='52°', cote='h')
 d.repere(g, y=-1, nom='−1'); d.repere(g, y=2, nom='2')
 for a_, s_, coul, nom_ in ((75, .7, 1, 'ω = 0,7 ω_c'), (75, 1.0, 3, 'ω = ω_c'), (90, 1.5, 0, 'ω = 1,5 ω_c')):
     d.texte(g.X(a_) + 1.4, g.Y(ep(math.radians(a_), s_)), nom_, 'start', COURBES[coul])
-d.save('M9_32_cor_img2', F)
+d.save('M9_30_cor_img2', F)
 
 # positions d'équilibre en fonction de la vitesse angulaire
 d = Dessin()
@@ -504,5 +504,5 @@ d.repere(g, y=30, nom='30°'); d.repere(g, y=60, nom='60°'); d.repere(g, y=90, 
 d.nommer(g, 2.3, 72, '`stable`', 1.0, 4.0)
 d.nommer(g, 2.5, 0, '`instable`', 0, -2.4, 'middle')
 d.nommer(g, .5, 0, '`stable`', 0, -2.4, 'middle')
-d.save('M9_32_cor_img3', F)
+d.save('M9_30_cor_img3', F)
 print('figures écrites')

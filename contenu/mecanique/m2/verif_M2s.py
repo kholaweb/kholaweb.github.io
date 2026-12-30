@@ -1,4 +1,4 @@
-"""Contrôle des résultats de M2.13 et M2.16 (intégrations numériques)."""
+"""Contrôle des résultats de M2.12 et M2.14 (intégrations numériques)."""
 import math
 
 OK = KO = 0
@@ -22,7 +22,7 @@ def rk4(f, t, y, h):
     return [a + h / 6 * (p + 2 * q + 2 * r + s) for a, p, q, r, s in zip(y, k1, k2, k3, k4)]
 
 
-# ── M2.13
+# ── M2.12
 H, r0, g, M, ma, Vm, C = 8000.0, 1.2, 9.81, 3.0, 3.6, 24.0, .45
 V0 = ma / r0
 S0 = math.pi * (3 * V0 / (4 * math.pi)) ** (2 / 3)
@@ -61,7 +61,7 @@ while len(passages) < 3:
 v('13 période simulée', passages[2] - passages[0], T, 2e-3)
 C = C_
 
-# ── M2.16
+# ── M2.14
 m, k, f, g = .20, 20.0, .30, 9.81
 w, a = math.sqrt(k / m), f * m * g / k
 v('16 a', a, .029, 2e-2); v('16 aw', a * w, .29, 2e-2)
