@@ -7,70 +7,164 @@ marge: non
 
 @enonce
 
-On considère le circuit suivant, alimenté par une tension sinusoïdale \(e\) d'amplitude constante et de pulsation \(\omega\). L'amplificateur opérationnel est idéal et fonctionne en régime linéaire.
+On considère le circuit suivant, alimenté par une tension sinusoïdale \(e\) d'amplitude constante et de pulsation \(\omega\). L'amplificateur opérationnel est idéal et fonctionne en régime linéaire. La tension de sortie est notée \(s\).
 
 @fig E6_5_enon_img1.svg | L'entrée A est reliée par R au point B. Le point B est relié à la masse par un condensateur C, à la sortie S par une résistance R, et à l'entrée inverseuse par une résistance R. Un condensateur C relie la sortie à l'entrée inverseuse ; l'entrée non inverseuse est à la masse.
 
-@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) en fonction de \(x=\omega/\omega_o\), avec \(\omega_o=1/RC\).
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) en fonction de \(x=\omega/\omega_{\mathrm{o}}\), avec \(\omega_{\mathrm{o}}=1/RC\).
 
-@q Étudier les variations du module et de l'argument de \(\underline{H}\) en fonction de \(\log x\).
+@q On pose \(X=\log x\). Étudier les variations, en fonction de \(X\), du module de \(\underline{H}\) et de son argument \(\varphi\).
 
-@q Tracer les diagrammes de Bode en fonction de \(X=\log x\).
+@q Tracer les diagrammes de Bode, en gain et en phase, en fonction de \(X\).
 
 @corrige
 
-L’amplificateur opérationnel est idéal et fonctionne en régime linéaire : ses entrées n’absorbent aucun courant et sont au même potentiel. On étudie le régime sinusoïdal établi.
+Le montage contient un amplificateur opérationnel idéal : aucun courant n'entre par ses entrées. Il fonctionne en régime linéaire : ses deux entrées sont au même potentiel. L'entrée non inverseuse étant reliée à la masse, \(\underline{v}_-=\underline{v}_+=0\).
 
-L'entrée inverseuse est au potentiel nul. La loi des nœuds appliquée à cette entrée puis au point \(B\) donne la fonction de transfert, dont le dénominateur fixe les variations.
+La tension d'entrée est sinusoïdale et le circuit est linéaire : en régime établi, toutes les tensions sont sinusoïdales, de pulsation \(\omega\). On raisonne sur les amplitudes complexes, soulignées, des tensions et des potentiels, ces derniers mesurés par rapport à la masse : un condensateur a alors pour admittance \(\mathrm{j}C\omega\).
+
+Les potentiels inconnus sont \(\underline{v}_B\) et \(\underline{s}\). La loi des nœuds, écrite à l'entrée inverseuse puis au point \(B\), fournit deux équations sans autre inconnue. Écrite en \(S\), elle ferait apparaître une inconnue de plus, le courant de sortie de l'amplificateur.
 
 @h2 1. Fonction de transfert.
 
-À l'entrée inverseuse, la loi des nœuds s'écrit
+À l'entrée inverseuse, aucun courant ne pénètre dans l'amplificateur. La somme des courants qui y arrivent, de \(B\) par la résistance et de \(S\) par le condensateur, est donc nulle :
+
+@eq \frac{\underline{v}_B-\underline{v}_-}{R}+\mathrm{j}C\omega\left(\underline{s}-\underline{v}_-\right)=0
+
+Avec \(\underline{v}_-=0\), il reste
 
 @eq \frac{\underline{v}_B}{R}+\mathrm{j}C\omega\,\underline{s}=0
 
-soit
+On multiplie par \(R\) et l'on remarque que \(RC\omega=\omega/\omega_{\mathrm{o}}=x\), ce qui donne
 
 @eq(1) \underline{v}_B=-\,\mathrm{j}x\,\underline{s}
 
-Au point \(B\), la loi des nœuds donne
+Au point \(B\) aboutissent quatre branches, dont les autres extrémités sont aux potentiels \(\underline{e}\) (en \(A\)), \(0\) (la masse, à travers le condensateur), \(\underline{s}\) (en \(S\)) et \(0\) (l'entrée inverseuse). La loi des nœuds s'écrit
 
-@eq \left(3+\mathrm{j}x\right)\underline{v}_B=\underline{e}+\underline{s}
+@eq \frac{\underline{e}-\underline{v}_B}{R}+\mathrm{j}C\omega\left(0-\underline{v}_B\right)+\frac{\underline{s}-\underline{v}_B}{R}+\frac{0-\underline{v}_B}{R}=0
+~~~
+\begin{aligned}&\frac{\underline{e}-\underline{v}_B}{R}+\mathrm{j}C\omega\left(0-\underline{v}_B\right)\\&\quad+\frac{\underline{s}-\underline{v}_B}{R}+\frac{0-\underline{v}_B}{R}=0\end{aligned}
 
-En reportant la relation (1), on obtient
+On regroupe les termes en \(\underline{v}_B\) dans le premier membre, ce qui revient au théorème de Millman en \(B\) :
 
-@res(2) \underline{H}=-\,\frac{1}{1-x^{2}+3\,\mathrm{j}x}
+@eq \left(\frac{3}{R}+\mathrm{j}C\omega\right)\underline{v}_B=\frac{\underline{e}}{R}+\frac{\underline{s}}{R}
+
+puis l'on multiplie par \(R\) :
+
+@eq(2) \left(3+\mathrm{j}x\right)\underline{v}_B=\underline{e}+\underline{s}
+
+On élimine \(\underline{v}_B\) en reportant (1) dans (2) :
+
+@eq -\,\mathrm{j}x\left(3+\mathrm{j}x\right)\underline{s}=\underline{e}+\underline{s}
+
+On développe le premier membre avec \(\mathrm{j}^{2}=-1\) :
+
+@eq \left(x^{2}-3\,\mathrm{j}x\right)\underline{s}=\underline{e}+\underline{s}
+
+puis l'on rassemble les termes en \(\underline{s}\) :
+
+@eq -\left(1-x^{2}+3\,\mathrm{j}x\right)\underline{s}=\underline{e}
+
+La fonction de transfert est donc
+
+@res(3) \underline{H}=\frac{\underline{s}}{\underline{e}}=-\,\frac{1}{1-x^{2}+3\,\mathrm{j}x}
+
+Le dénominateur est du second degré en \(\mathrm{j}x\). En l'identifiant à celui de la forme canonique d'un passe-bas du second ordre, \(1+\mathrm{j}x/Q+\left(\mathrm{j}x\right)^{2}\), on lit le facteur de qualité \(Q=1/3\) ; le gain statique est \(-1\).
+
+D'après (3), \(\underline{H}\to-1\) quand \(x\to0\) et \(\underline{H}\) tend vers 0, comme \(1/x^{2}\), quand \(x\to+\infty\), ce que le circuit montre directement. Aux très basses fréquences, les condensateurs se comportent comme des interrupteurs ouverts (figure (a)). L'entrée inverseuse n'absorbant aucun courant et le condensateur qui la relie à \(S\) étant ouvert, la résistance qui vient de \(B\) ne porte aucun courant : \(\underline{v}_B=\underline{v}_-=0\). Le courant venu de \(A\) repart en totalité vers \(S\) par la résistance qui relie \(B\) à \(S\) : le montage est un amplificateur inverseur à deux résistances égales, et \(\underline{s}=-\,\underline{e}\), en accord avec la limite \(\underline{H}\to-1\).
+
+Aux très hautes fréquences, les condensateurs se comportent comme des fils (figure (b)). Le point \(B\) est à la masse et le point \(S\) au potentiel de l'entrée inverseuse, qui est nul : \(\underline{s}=0\), en accord avec la limite \(\underline{H}\to0\).
+
+@fig E6_5_cor_img3.svg | Deux schémas équivalents. (a) aux basses fréquences, les deux condensateurs sont remplacés par des interrupteurs ouverts : le montage est un amplificateur inverseur. (b) aux hautes fréquences, ils sont remplacés par des fils : le point B est à la masse et la sortie est reliée à l'entrée inverseuse.
+
+La relation (3) permet de vérifier que le régime linéaire supposé est possible. On l'écrit \(\left(1-x^{2}+3\,\mathrm{j}x\right)\underline{s}=-\,\underline{e}\), on multiplie par \(\omega_{\mathrm{o}}^{2}\), puis l'on remplace chaque facteur \(\mathrm{j}\omega\) par une dérivation par rapport au temps, ce qui donne l'équation différentielle
+
+@eq \frac{d^{2}s}{dt^{2}}+3\,\omega_{\mathrm{o}}\frac{ds}{dt}+\omega_{\mathrm{o}}^{2}\,s=-\,\omega_{\mathrm{o}}^{2}\,e
+
+dont les coefficients du premier membre sont positifs : le régime libre s'amortit et le montage est stable. L'amplificateur ne sature pas non plus si l'amplitude de \(e\) reste inférieure à la tension de saturation, car, comme on le verra, \(\left|\underline{H}\right|\) reste inférieur à 1.
 
 @h2 2. Variations du module et de l'argument.
 
-Le carré du module du dénominateur vaut
+La relation \(X=\log x\) s'inverse en \(x=10^{X}\). Comme \(x\) croît avec \(X\), une fonction de \(x\) a le même sens de variation par rapport à \(X\) que par rapport à \(x\).
 
-@eq \left(1-x^{2}\right)^{2}+9x^{2}=1+7x^{2}+x^{4}
+Le module d'un quotient est le quotient des modules. Le dénominateur de (3) a pour partie réelle \(1-x^{2}\) et pour partie imaginaire \(3x\), donc
 
-Cette expression croît avec \(x\), donc avec \(\log x\). Le module
+@eq \left|\underline{H}\right|=\frac{1}{\sqrt{\left(1-x^{2}\right)^{2}+9x^{2}}}
 
-@res(3) \left|\underline{H}\right|=\frac{1}{\sqrt{1+7x^{2}+x^{4}}}
+On développe le carré, \(\left(1-x^{2}\right)^{2}=1-2x^{2}+x^{4}\), puis l'on ajoute \(9x^{2}\) :
 
-décroît de 1 à 0 : le filtre est un passe-bas, sans résonance. Le signe moins de \(\underline{H}\) apporte un déphasage de \(\pi\) :
+@res(4) \left|\underline{H}\right|=\frac{1}{\sqrt{1+7x^{2}+x^{4}}}
 
-@eq \varphi=\pi-\arg\left(1-x^{2}+3\,\mathrm{j}x\right)
+Les termes \(7x^{2}\) et \(x^{4}\) croissent avec \(x\) : le dénominateur croît, et \(\left|\underline{H}\right|\) décroît de 1, quand \(X\to-\infty\), à 0, quand \(X\to+\infty\). Le module n'a pas de maximum : le montage est un filtre passe-bas sans résonance, ce qui s'accorde avec \(Q=1/3\), inférieur à la valeur \(1/\sqrt{2}\) au-delà de laquelle un tel filtre résonne.
 
-La partie imaginaire de ce nombre étant positive, il vient
+D'après (3), \(\underline{H}\) est le quotient de \(-1\), d'argument \(\pi\), par le nombre \(1-x^{2}+3\,\mathrm{j}x\), d'argument \(\theta\). L'argument \(\varphi\) de \(\underline{H}\) est donc
 
-@res(4) \varphi=\frac{\pi}{2}+\arctan\frac{1-x^{2}}{3x}
+@eq \varphi=\pi-\theta
 
-La fraction \(\left(1-x^{2}\right)/3x\) décroît : la phase décroît de \(\pi\) à 0 et vaut \(\pi/2\) pour \(x=1\).
+La partie imaginaire \(3x\) étant positive, \(\theta\) est compris entre 0 et \(\pi\). Sa cotangente est le rapport de la partie réelle à la partie imaginaire :
+
+@eq \cot\theta=\frac{1-x^{2}}{3x}
+
+Or \(\cot\theta=\tan\left(\pi/2-\theta\right)\), et \(\pi/2-\theta\) est compris entre \(-\pi/2\) et \(\pi/2\). La relation \(\cot\theta=a\) donne donc \(\theta=\pi/2-\arctan a\), quel que soit le signe de \(a\). On en déduit
+
+@res(5) \varphi=\frac{\pi}{2}+\arctan\frac{1-x^{2}}{3x}
+
+La fraction \(\left(1-x^{2}\right)/3x=1/(3x)-x/3\) est la somme de deux fonctions décroissantes de \(x\). La fonction arctan étant croissante, la phase \(\varphi\) décroît.
+
+Quand \(X\to-\infty\), \(\varphi\) tend vers \(\pi\) : c'est l'opposition de phase de l'amplificateur inverseur de la figure (a). Pour \(X=0\), c'est-à-dire \(\omega=\omega_{\mathrm{o}}\), \(\varphi=\pi/2\). Quand \(X\to+\infty\), \(\varphi\) tend vers 0 : d'après (3), \(\underline{H}\) se rapproche alors de \(1/x^{2}\), réel et positif.
+
+Avec la fonction arctan du rapport de la partie imaginaire à la partie réelle du dénominateur de (3), la même phase s'écrit en deux expressions, selon le signe de \(1-x^{2}\) :
+
+@eq \varphi=\pi-\arctan\frac{3x}{1-x^{2}}\quad\text{si }x<1
+
+@eq \varphi=-\arctan\frac{3x}{1-x^{2}}\quad\text{si }x>1
+
+Changer \(X\) en \(-X\), c'est remplacer \(x\) par \(1/x\), ce qui change le signe de la fraction figurant dans (5) : \(\varphi(1/x)=\pi-\varphi(x)\). La courbe de phase en fonction de \(X\) est donc symétrique par rapport au point d'abscisse 0 et d'ordonnée \(\pi/2\).
 
 @h2 3. Diagrammes de Bode.
 
-Le gain en décibels est
+Le gain en décibels est \(G_{\mathrm{dB}}=20\log\left|\underline{H}\right|\), soit, d'après (4),
 
-@eq G_{\mathrm{dB}}=-10\log\left(1+7x^{2}+x^{4}\right)
+@eq(6) G_{\mathrm{dB}}=-10\log\left(1+7x^{2}+x^{4}\right)
 
-Le diagramme asymptotique est l'axe \(G_{\mathrm{dB}}=0\) aux basses fréquences, la droite \(G_{\mathrm{dB}}=-40X\) aux hautes. Les deux droites se coupent en \(X=0\), où le gain réel vaut \(-9{,}5\ \mathrm{dB}\). La coupure à \(-3\ \mathrm{dB}\), où \(\left|\underline{H}\right|^{2}=1/2\), correspond à \(x^{4}+7x^{2}-1=0\), soit \(x^{4}+7x^{2}-1=0\), soit
+D'après (6), aux basses fréquences, \(x\ll1\), les termes \(7x^{2}\) et \(x^{4}\) sont négligeables devant 1 :
 
-@num \begin{gathered}x=0{,}37 \\[4pt] X=-0{,}43\end{gathered}
+@eq G_{\mathrm{dB}}\approx-10\log1=0
 
-@fig E6_5_cor_img1.svg | Gain en décibels en fonction de X : palier à zéro puis descente de quarante décibels par décade, la courbe passant à moins 9,5 décibels en X nul.
+Aux hautes fréquences, \(x\gg1\), le terme \(x^{4}\) l'emporte sur les deux autres :
+
+@eq G_{\mathrm{dB}}\approx-10\log x^{4}=-40\log x=-40X
+
+L'asymptote des hautes fréquences a une pente de \(-40\) dB par décade, attendue d'un passe-bas du second ordre. Elle coupe l'asymptote \(G_{\mathrm{dB}}=0\) en \(X=0\), où le gain exact vaut
+
+@num G_{\mathrm{dB}}=-10\log9=-9{,}5\ \mathrm{dB}
+
+Le diagramme asymptotique de gain est formé des deux demi-droites limitées à leur point de concours, l'origine. Celui de phase est formé des deux paliers \(\varphi=\pi\) pour \(X<0\) et \(\varphi=0\) pour \(X>0\).
+
+L'écart entre la courbe et le point de concours des asymptotes, 9,5 dB, est égal à \(20\log\left(1/Q\right)\) : le facteur de qualité étant faible, la courbe arrondit largement le coude.
+
+La coupure à \(-3\) dB correspond à la pulsation pour laquelle \(\left|\underline{H}\right|\) vaut sa valeur limite aux basses fréquences, 1, divisée par \(\sqrt{2}\), soit \(\left|\underline{H}\right|^{2}=1/2\). D'après (4), cette condition s'écrit
+
+@eq 1+7x^{2}+x^{4}=2
+
+soit
+
+@eq x^{4}+7x^{2}-1=0
+
+Cette équation du second degré en \(x^{2}\) a une racine positive :
+
+@eq x^{2}=\frac{\sqrt{53}-7}{2}
+
+d'où
+
+@num \begin{gathered}x=\sqrt{\frac{\sqrt{53}-7}{2}}=0{,}37 \\[4pt] X=\log x=-0{,}43\end{gathered}
+
+La bande passante s'arrête donc à la pulsation \(0{,}37\,\omega_{\mathrm{o}}\), nettement inférieure à \(\omega_{\mathrm{o}}\).
+
+Pour le tracé, on calcule un point à une décade de part et d'autre de \(\omega_{\mathrm{o}}\). Le gain vaut \(-0{,}3\) dB pour \(X=-1\) et \(-40{,}3\) dB pour \(X=1\) : il est à 0,3 dB de ses asymptotes. La phase converge plus lentement : elle vaut encore 163°, soit 2,85 rad, pour \(X=-1\), et 17°, soit 0,29 rad, pour \(X=1\).
+
+@fig E6_5_cor_img1.svg | Gain en décibels en fonction de X : palier à zéro puis descente de quarante décibels par décade ; la courbe passe à moins 3 décibels en X égal à moins 0,43 et à moins 9,5 décibels en X nul.
 
 @fig E6_5_cor_img2.svg | Phase en fonction de X, décroissante de pi à zéro, égale à pi sur deux en X nul.
+
+Aux pulsations grandes devant \(\omega_{\mathrm{o}}\), \(\underline{H}\approx-1/\left(\mathrm{j}x\right)^{2}\) : diviser par \(\left(\mathrm{j}\omega\right)^{2}\), c'est intégrer deux fois. Le montage se comporte alors en double intégrateur inverseur ; l'amplitude de sortie est alors très faible.

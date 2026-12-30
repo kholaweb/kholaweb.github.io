@@ -146,6 +146,31 @@ vrai('E6.5 x = 0,37', round(xc, 2) == .37 and round(math.log10(xc), 2) == -.43)
 proche('E6.5 phase(1)', cmath.phase(H5(1)), PI / 2)
 vrai('E6.5 gain décroissant', all(abs(H5(k / 100 + .01)) < abs(H5(k / 100)) for k in range(1, 3000)))
 
+# E6.5 : étapes du corrigé détaillé
+for x in XS:
+    s = H5(x)
+    vB = -J * x * s
+    proche('E6.5 nœud B', (1 - vB) + J * x * (0 - vB) + (s - vB) + (0 - vB), 0)
+    proche('E6.5 relation (2)', (3 + J * x) * vB, 1 + s)
+    proche('E6.5 module', abs(s), 1 / math.sqrt(1 + 7 * x * x + x ** 4))
+    proche('E6.5 phase', cmath.phase(s), PI / 2 + math.atan((1 - x * x) / (3 * x)))
+    proche('E6.5 symétrie', cmath.phase(H5(1 / x)), PI - cmath.phase(s))
+    if abs(x - 1) > 1e-3:
+        proche('E6.5 phase par cas', cmath.phase(s), (PI if x < 1 else 0) - math.atan(3 * x / (1 - x * x)))
+proche('E6.5 limite basse', H5(1e-6), -1, 1e-4)
+proche('E6.5 limite haute', H5(1e4) * 1e8, 1, 1e-3)
+proche('E6.5 racine', xc ** 2, (math.sqrt(53) - 7) / 2)
+for X, g, p in ((-1, -0.3, 163), (1, -40.3, 17)):
+    vrai('E6.5 point X=%d' % X, round(20 * math.log10(abs(H5(10.0 ** X))), 1) == g
+         and round(math.degrees(cmath.phase(H5(10.0 ** X)))) == p)
+vrai('E6.5 pas de saturation', all(abs(H5(k / 100)) < 1 for k in range(1, 3000)))
+vrai('E6.5 radians', round(cmath.phase(H5(.1)), 2) == 2.85 and round(cmath.phase(H5(10)), 2) == .29)
+vrai('E6.5 écart au coude', round(20 * math.log10(abs(H5(1))), 1) == -9.5)
+# schémas équivalents : basses fréquences (condensateurs ouverts), hautes fréquences (fils)
+V = resoudre([('A', 'B', G), ('B', 'm', G), ('B', 'S', G)], [('A', 1)], [('0', 'm', 'S')])
+proche('E6.5 figure (a) s', V['S'], -1)
+proche('E6.5 figure (a) vB', V['B'], 0)
+
 # E6.6
 for x in XS:
     V = resoudre([('E', 'a', G / 2), ('a', 'm', jc(x, .5)), ('m', 'A', G), ('A', 'S', G), ('A', '0', jc(x, 2)),

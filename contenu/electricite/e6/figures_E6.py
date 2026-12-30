@@ -34,6 +34,14 @@ def aop_gauche(d, x, y):
     return {'m': (x, y - 4), 'p': (x, y + 4), 's': (x - 14, y)}
 
 
+def asymptote_rouge(d, g, *pts):
+    """Asymptote en tirets dans la couleur de la courbe (charte des livres)."""
+    q = [g.P(*p) for p in pts]
+    for a, b in zip(q, q[1:]):
+        d.brut('<line x1="%.3f" y1="%.3f" x2="%.3f" y2="%.3f" stroke="#FF0000" stroke-width=".22" '
+               'stroke-dasharray="1.2 .8"/>' % (a[0], a[1], b[0], b[1]), a, b)
+
+
 def phase(h, depart):
     """Argument de h ramené au plus près de la valeur « depart »."""
     f = cmath.phase(h)
@@ -193,24 +201,46 @@ d.noeud((28, 36), 'B', 'hg')
 d.save('E6_5_enon_img1', F)
 
 
+# schémas équivalents : (a) basses fréquences, condensateurs ouverts ; (b) hautes fréquences, condensateurs en fils
+d = Dessin()
+for dx, rep in ((0, 'a'), (112, 'b')):
+    a = d.aop(dx + 58, 40)
+    d.res((dx + .6, 36), (dx + 24, 36), 'R'); d.res((dx + 24, 36), (dx + 48, 36), 'R'); d.fil((dx + 48, 36), a['m'])
+    d.fil((dx + 28, 36), (dx + 28, 8)); d.res((dx + 28, 8), (dx + 80, 8), 'R'); d.fil((dx + 80, 8), (dx + 80, 40))
+    d.fil(a['p'], (dx + 52, 44), (dx + 52, 62)); d.fil(a['s'], (dx + 88, 40))
+    if rep == 'b':
+        d.fil((dx + 28, 36), (dx + 28, 62)); d.fil((dx + 50, 36), (dx + 50, 22), (dx + 80, 22))
+    quadripole(d, dx + 0, dx + 88.6, 36, 40, 62, nom_e='A', nom_s='S')
+    if rep == 'b':
+        noeuds(d, (dx + 50, 36), (dx + 80, 22), (dx + 80, 40), (dx + 28, 62), (dx + 52, 62))
+        d.noeud((dx + 28, 36), 'B', 'hg')
+    else:
+        noeuds(d, (dx + 80, 40), (dx + 52, 62))
+        d.noeud((dx + 28, 36), 'B', 'hg')
+    d.texte(dx + 44, 74, '(%s)' % rep)
+d.save('E6_5_cor_img3', F)
+
+
 def H5(x):
     return -1 / (1 - x * x + 3j * x)
 
 
 d = Dessin()
 g = d.bode(0, 0, 28, 1.0, -1.75, 1.25, -52, 8, 'G_{dB}', xt=(-1, 1), yt=((-20, '-`20`'), (-40, '-`40`')))
-d.asymptote(g, (-1.75, 0), (0, 0), (1.25, -50))
+asymptote_rouge(d, g, (-1.75, 0), (0, 0), (1.25, -50))
 d.courbe(g, lambda X: dB(H5(10**X)), -1.75, 1.25)
 XC = L10(math.sqrt((-7 + math.sqrt(53)) / 2))
 d.rappel(g, (XC, 0), (XC, -3.01)); d.nommer(g, XC, 0, '-`0,43`', 0, -1.6, 'middle')
+d.rappel(g, (XC, -3.01), (XC - .32, -10)); d.nommer(g, XC - .32, -10, '-`3`', -.5, 2.5, 'end')
 d.rappel(g, (0, dB(1 / 3)), (-.4, dB(1 / 3) - 6)); d.nommer(g, -.4, dB(1 / 3) - 6, '-`9,5`', -.5, 2.5, 'end')
 d.save('E6_5_cor_img1', F)
 
 d = Dessin()
 g = d.bode(0, 0, 28, 11, -1.75, 1.5, -.25, PI + .5, 'φ', xt=(-1, 1), yt=((PI, 'π', 'd'),), cote_x='b')
 p = g.P(0, PI / 2)
-d.fil((p[0] - .7, p[1]), (p[0] + .7, p[1])); d.etiquette((p[0], p[1] - 2.2), ('π', '2'), 'd', 1.8)
-d.asymptote(g, (-1.75, PI), (0, PI))
+d.fil((p[0] - .7, p[1]), (p[0] + .7, p[1])); d.etiquette((p[0], p[1] + .9), 'π/2', 'g', 1.8)
+asymptote_rouge(d, g, (-1.75, PI), (0, PI))
+asymptote_rouge(d, g, (0, 0), (1.45, 0))
 d.courbe(g, lambda X: phase(H5(10**X), PI / 2), -1.75, 1.5, n=800)
 d.save('E6_5_cor_img2', F)
 

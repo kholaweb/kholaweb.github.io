@@ -273,10 +273,6 @@ vecteur(d, (0, 0), (9, 0), 'e_y', 'b'); vecteur(d, (0, 0), (0, 9), 'e_z', 'g')
 d.brut('<circle class="s" cx="0" cy="0" r="1.6"/>', (-1.6, -1.6), (1.6, 1.6)); nom_vecteur(d, (-4.6, 2.0), 'e_x', ancre='end')
 d.save('M4_5_enon_img1', F)
 
-# M4.6 : même dispositif que M3.9
-open(os.path.join(F, 'M4_6_enon_img1.svg'), 'w', encoding='utf-8', newline='\n').write(
-    open(os.path.join(ICI, '..', 'm3', 'figures', 'M3_9_enon_img1.svg'), encoding='utf-8').read())
-
 # ── figures des corrigés détaillés (27/12)
 def arc_interieur(d, o, r, a0, a1, nom, ecart=2.4):
     """Angle géométrique d'un triangle : arc sans pointe (a0 < a1)."""
@@ -370,35 +366,7 @@ d.texte((A[0] + B[0]) / 2, -(A[1] + B[1]) / 2 - 2.2, 'l', 'start'); d.texte(B[0]
 d.texte(-1.8, -a / 2, 'a', 'end')
 d.save('M4_5_cor_img2', F)
 
-# M4.6 : élastique vertical (même figure qu'en M3.9), puis forces dans la base polaire
-open(os.path.join(F, 'M4_6_cor_img1.svg'), 'w', encoding='utf-8', newline='\n').write(
-    open(os.path.join(ICI, '..', 'm3', 'figures', 'M3_9_cor_img1.svg'), encoding='utf-8').read())
-d = Dessin()
-a, th, l0 = 34.0, .95, 20.0
-O, B, A, M = (0, 0), (a, 0), (a + l0, 0), (a * cos(th), -a * sin(th))
-pts = [pt(a * cos(-k * PI / 120), a * sin(-k * PI / 120)) for k in range(61)]
-d.brut('<path d="M %s" fill="none" stroke="#000" stroke-width="0.25"/>' % ' L '.join('%.3f %.3f' % q for q in pts), *pts)
-ligne(d, O, (a, 0), True); ligne(d, O, (0, -a - 4), True); ligne(d, O, M, True)
-ligne(d, B, A); ligne(d, B, M)
-ligne(d, (A[0], 4), (A[0], -4))
-ur, ut = (cos(th), -sin(th)), (-sin(th), -cos(th))
-ligne(d, (M[0] - 12 * ut[0], M[1] - 12 * ut[1]), (M[0] + 12 * ut[0], M[1] + 12 * ut[1]), True)
-ub = unitaire((B[0] - M[0], B[1] - M[1]))
-force(d, M, ub, 13, 'T', -3.4, .6)
-force(d, M, (-ur[0], -ur[1]), 12, 'R', -3.4, -1.0)
-force(d, M, (0, -1), 13, 'P', 3.2, 0)
-vecteur(d, M, (11 * ur[0], 11 * ur[1]), 'u_r', 'd')
-vecteur(d, M, (11 * ut[0], 11 * ut[1]))
-nom_vecteur(d, (M[0] + 11 * ut[0] + .4, M[1] + 11 * ut[1] - 3.4), 'u_θ')
-arc(d, O, 9, 0, -th, 'θ', 2.4)
-a_bm, a_bo = math.atan2(M[1] - B[1], M[0] - B[0]) + 2 * PI, PI
-arc_interieur(d, B, 7, a_bo, a_bm, 'β')
-a_mb, a_t = math.atan2(B[1] - M[1], B[0] - M[0]), math.atan2(-ut[1], -ut[0])
-arc_interieur(d, M, 8, min(a_mb, a_t), max(a_mb, a_t), 'δ')
-disque(d, B, .8); disque(d, M); d.texte(M[0] + 5.0, -M[1] + 1.4, 'M', 'start')
-d.texte(-1.8, -1.0, 'O', 'end'); d.texte(a, -2.6, 'B'); d.texte(A[0] + 1.6, -1.6, 'A', 'start')
-arc(d, M, 7, -PI / 2, -PI / 2 - th, 'θ', 2.4)
-d.save('M4_6_cor_img2', F)
+# M4.6 : voir contenu/figures_28.py
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_M4.png'))
 print('figures écrites')
