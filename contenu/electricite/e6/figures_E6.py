@@ -237,7 +237,8 @@ d.save('E6_3_cor_img1', F)
 
 d = Dessin()
 g = d.bode(0, 0, 28, 9, -1.5, 1.75, -1.5 * PI - .3, .45, 'φ', xt=(-1, 1),
-           yt=((-PI / 2, ('-π', '2'), 'hg'), (-PI, '-π'), (-1.5 * PI, ('-`3`π', '2'))))
+           yt=((-PI / 2, ''), (-PI, '-π'), (-1.5 * PI, ('-`3`π', '2'))))
+d.nommer(g, XI, -PI / 2, ('-π', '2'), 2.2, 0, 'start')
 asymptote_rouge(d, g, (-1.5, -PI / 2), (XI, -PI / 2)); asymptote_rouge(d, g, (XI, -1.5 * PI), (1.75, -1.5 * PI))
 d.courbe(g, lambda X: -PI - math.atan(10**X / 2 - 10**-X), -1.5, 1.75)
 d.rappel(g, (XI, 0), (XI, -PI)); d.rappel(g, (0, -PI), (XI, -PI))
@@ -433,7 +434,7 @@ d = Dessin()
 g = d.bode(0, 0, 34, .75, -1.2, 1.25, -68, 8, 'G_{dB}', xt=(-1, 1))
 I = -20 * L10(Q7)
 d.repere(g, y=I - 20, nom='-`63`')
-d.rappel(g, (0, I), (.55, I + 6)); d.nommer(g, .55, I + 6, '-`43`', 1.0, 1.0)
+d.rappel(g, (-1.2, I), (0, I)); d.nommer(g, -1.2, I, '-`43`', -1.0, 1.0, 'end')
 asymptote_rouge(d, g, (-1.2, I - 24), (0, I), (1.2, I - 24))
 d.courbe(g, lambda X: dB(H7(10**X)), -1.2, 1.2, n=12000)
 d.save('E6_7_cor_img1', F)
@@ -481,9 +482,9 @@ for v in (1, 2, 3):
     d.repere(g, x=v, nom='`%d`' % v, cote='bg' if v == 1 else 'h')
 for k, q in enumerate((.1, 1, 10)):
     d.courbe(g, lambda x: -2 * math.atan(q * (x - 1 / max(x, 1e-9))), 0.0, 3.1, couleur=(3, 2, 0)[k], n=3100)
-d.nommer(g, 2.4, -2 * math.atan(.1 * (2.4 - 1 / 2.4)), 'Q = `0,1`', 0, 3.6, 'middle')
-d.nommer(g, 2.0, -2 * math.atan(1.5), 'Q = `1`', 0, -1.2)
-d.nommer(g, 1.25, -2.2, 'Q = `10`')
+d.texte(g.X(2.4), g.Y(-2 * math.atan(.1 * (2.4 - 1 / 2.4))) + 3.6, 'Q = `0,1`', 'middle', COURBES[3])
+d.texte(g.X(2.0), g.Y(-2 * math.atan(1.5)) - 1.2, 'Q = `1`', 'start', COURBES[2])
+d.texte(g.X(1.25), g.Y(-2.2), 'Q = `10`', 'start', COURBES[0])
 d.save('E6_8_cor_img1', F)
 
 # E6.8 : schémas équivalents : (a) aux deux extrémités du spectre, branche LC ouverte ; (b) à f_o, branche LC en fil
@@ -491,16 +492,14 @@ d = Dessin()
 for dx, rep in ((0, 'a'), (122, 'b')):
     a = d.aop(dx + 70, 36)
     d.fil((dx + .6, 40), (dx + 8, 40), (dx + 8, 32)); d.res((dx + 8, 32), (dx + 56, 32), "R'"); d.fil((dx + 56, 32), a['m'])
-    d.fil((dx + 50, 40), a['p']); d.res((dx + 56, 40), (dx + 56, 62), 'R', 'g')
+    d.fil((dx + 56, 40), a['p']); d.res((dx + 56, 40), (dx + 56, 62), 'R', 'g')
     d.fil((dx + 62, 32), (dx + 62, 14)); d.res((dx + 62, 14), (dx + 92, 14), "R'"); d.fil((dx + 92, 14), (dx + 92, 36))
     d.fil(a['s'], (dx + 100, 36))
     quadripole(d, dx + 0, dx + 100.6, 40, 36, 62, e='v_e', s='v_s')
     noeuds(d, (dx + 62, 32), (dx + 92, 36), (dx + 56, 62))
     if rep == 'b':
-        d.fil((dx + 8, 40), (dx + 50, 40))
+        d.fil((dx + 8, 40), (dx + 56, 40))
         noeuds(d, (dx + 8, 40), (dx + 56, 40))
-    else:
-        d.borne((dx + 49.4, 40))
     d.texte(dx + 50, 76, '(`%s`)' % rep)
 d.save('E6_8_cor_img2', F)
 
