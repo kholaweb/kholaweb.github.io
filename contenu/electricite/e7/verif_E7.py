@@ -1,4 +1,4 @@
-"""Vérification de E7.1 à E7.5, indépendante du corrigé.
+"""Vérification de E7.1 à E7.6, indépendante du corrigé.
     py contenu/electricite/e7/verif_E7.py"""
 import cmath, math, os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'scripts'))
@@ -92,4 +92,28 @@ proche('E7.5 phase', cmath.phase(It), 0)
 proche('E7.5 puissance source', puissance(E, It), 1936)
 print('E7.5 : L1 %.1f mH, PM %.0f W, C %.1f uF, I %.2f A' % (L1 * 1e3, P(R0), C * 1e6, abs(It)))
 vrai('E7.5 valeurs', round(L1 * 1e3) == 38 and round(P(R0)) == 2017 and round(C * 1e6) == 106)
+# contrôles des valeurs ajoutées à la reprise du 1er janvier 2027
+vrai('E7.1 pulsation et produits', round(2 * PI * 120e3 / 1e5, 2) == 7.54 and round(1e-6 * 40e-6 * (2 * PI * 120e3) ** 2, 1) == 22.7
+     and round(.1 * 4e-6 * 2 * PI * 120e3, 3) == .302 and round(1 / (2 * PI * math.sqrt(40e-12)) / 1e3) == 25)
+vrai('E7.1 Y2 et puissances', abs(1 / (.1 - J / (4e-6 * 2 * PI * 120e3)) - (.834 + 2.76j)) < .01
+     and round(4 * 3.0 ** 2) == 36 and round(.1 * 34.65 ** 2) == 120 and round(34.65 / 3) == 12)
+w = 2 * PI * 50
+Il = lambda c: math.hypot(20.0, 80 / 3 - c * w * 220)
+vrai('E7.2 courbe', round(Il(0), 1) == 33.3 and round((80 / 3) / (w * 220) * 1e6) == 386 and round(Il(246e-6), 1) == 22.2
+     and round(Il(526e-6), 1) == 22.2 and round(4400 * (4 / 3 + math.tan(math.acos(.9))) / (220 ** 2 * w) * 1e6) == 526)
+vrai('E7.2 module', round(math.hypot(3.96, 3.96 * 4 / 3), 1) == 6.6)
+Q = 2000 * math.tan(PI / 3)
+vrai('E7.3 Boucherot', round(Q) == 3464 and round(3000 / math.hypot(3000, Q), 3) == .655 and round((13.636 / 20.83) ** 2, 2) == .43)
+vrai('E7.4 puissances', round(220 * 12) == 2640 and round(220 * 30 * .7722 / 10) == 510 and round(220 * 40 * .8792 / 10) == 774)
+vrai('E7.5 sans condensateur', round(220 * abs(1 / (J * w) + 1 / (16 + 12j)), 1) == 11.4 and 9 * 16 == 12 ** 2)
+Q6 = 2000 * math.tan(math.acos(.6)) + 3000 * math.tan(math.acos(.7))
+S6 = math.hypot(7000, Q6)
+vrai('E7.6', round(Q6) == 5727 and round(S6 / 230, 1) == 39.3 and round(7000 / S6, 3) == .774 and round(Q6 / (w * 230 ** 2) * 1e6) == 345
+     and round(7000 / 230, 1) == 30.4 and round((7000 / S6) ** 2, 2) == .6)
+
+# points ajoutés après vérification
+vrai('E7.4 triangle', round((40 ** 2 + 12 ** 2 - 30 ** 2) / (2 * 40 * 12), 3) == .879 and 40 ** 2 + 12 ** 2 - 30 ** 2 == 844)
+vrai('E7.5 au maximum', round(220 / math.sqrt(2)) == 156 and round(220 / (12 * math.sqrt(2)), 1) == 13.0)
+vrai('E7.6 capacités', round(S6 / 7000, 2) == 1.29 and round(2 * Q6 / (w * 230 ** 2) * 1e6) == 689
+     and round(Q6 / 230, 1) == 24.9 and round(math.hypot(7000, Q6 - 689.2e-6 * w * 230 ** 2) / 230, 1) == 39.3)
 bilan()

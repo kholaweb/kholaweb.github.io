@@ -7,74 +7,146 @@ marge: non
 
 @enonce
 
-On considère le montage suivant, dont la sortie est ouverte. L'amplificateur opérationnel est idéal et fonctionne en régime linéaire. La tension d'entrée \(e\) est sinusoïdale, de pulsation \(\omega\), et l'on pose \(x=RC\omega\).
+On considère le montage suivant, dont la sortie est ouverte. L'amplificateur opérationnel est idéal et fonctionne en régime linéaire. La tension d'entrée \(e\) est sinusoïdale, de pulsation \(\omega\) ; la tension de sortie est notée \(s\). On pose \(x=RC\omega\).
 
 @fig E6_1_enon_img1.svg | L'entrée E alimente, par un condensateur C et une résistance R en série, l'entrée inverseuse. La contre-réaction comprend une résistance R et, en parallèle, deux condensateurs C en série dont le point milieu A est relié à la masse par une résistance R. L'entrée non inverseuse est reliée à la masse par une résistance R.
 
-@q Déterminer la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\).
+@q Déterminer, en fonction de \(x\), la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\), rapport des amplitudes complexes des tensions de sortie et d’entrée.
 
-@q Tracer le diagramme de Bode en fonction de \(X=\log x\).
+@q Tracer, en fonction de \(X=\log x\), le diagramme de Bode en gain \(G_{\mathrm{dB}}=20\log\left|\underline{H}\right|\) (asymptotes puis courbe réelle) et en phase \(\varphi=\arg\underline{H}\).
 
 @corrige
 
-L’amplificateur opérationnel est idéal et fonctionne en régime linéaire : ses entrées n’absorbent aucun courant et sont au même potentiel. On étudie le régime sinusoïdal établi.
+L’amplificateur opérationnel est idéal : aucun courant n’entre par ses entrées. Il fonctionne en régime linéaire : ses deux entrées sont au même potentiel.
 
-Aucun courant n'entre dans l'entrée non inverseuse : la résistance qui la relie à la masse n'est parcourue par aucun courant, et les deux entrées de l'amplificateur sont au potentiel nul. Deux lois des nœuds, au point \(A\) et à l'entrée inverseuse, suffisent.
+En régime sinusoïdal établi, on raisonne sur les amplitudes complexes, soulignées, des tensions et des potentiels, ces derniers mesurés par rapport à la masse : un condensateur a alors pour admittance \(\mathrm{j}C\omega\).
+
+Les potentiels inconnus sont celui du point \(A\), noté \(\underline{v}_A\), et \(\underline{s}\). La loi des nœuds, écrite au point \(A\) puis à l’entrée inverseuse, fournit deux équations sans autre inconnue. Écrite en \(S\), elle ferait apparaître une inconnue de plus, le courant de sortie de l’amplificateur.
 
 @h2 1. Fonction de transfert.
 
-La loi des nœuds appliquée au point \(A\), relié à la sortie et à l'entrée inverseuse par les condensateurs, donne
+Aucun courant n’entre dans l’entrée non inverseuse : la résistance qui la relie à la masse n’est parcourue par aucun courant. L’entrée non inverseuse est donc au potentiel nul, et l’entrée inverseuse aussi.
 
-@eq \underline{v}_A\left(2\,\mathrm{j}C\omega+\frac{1}{R}\right)=\mathrm{j}C\omega\,\underline{s}
+Le point \(A\) est relié par un condensateur à l’entrée inverseuse, par un condensateur à la sortie et par une résistance à la masse. La somme des courants qui le quittent est nulle :
 
-soit
+@eq \mathrm{j}C\omega\left(\underline{v}_A-0\right)+\mathrm{j}C\omega\left(\underline{v}_A-\underline{s}\right)+\frac{\underline{v}_A}{R}=0
+~~~
+\begin{aligned}&\mathrm{j}C\omega\left(\underline{v}_A-0\right)+\mathrm{j}C\omega\left(\underline{v}_A-\underline{s}\right)\\&\quad+\frac{\underline{v}_A}{R}=0\end{aligned}
+
+On multiplie par \(R\), on remarque que \(RC\omega=x\) et on isole \(\underline{v}_A\), ce qui donne
 
 @eq(1) \underline{v}_A=\frac{\mathrm{j}x}{1+2\,\mathrm{j}x}\,\underline{s}
 
-L'entrée inverseuse reçoit un courant de la branche d'entrée, un courant de la résistance de contre-réaction et un courant du point \(A\). La branche d’entrée a pour impédance \(R+1/(\mathrm{j}C\omega)=R(1+\mathrm{j}x)/(\mathrm{j}x)\). La somme de ces trois courants est nulle :
+À l’entrée inverseuse arrivent trois courants : celui de la branche d’entrée, dont l’impédance est \(R+1/(\mathrm{j}C\omega)\), celui de la résistance de contre-réaction et celui du condensateur relié à \(A\). Aucun ne pénètre dans l’amplificateur, leur somme est donc nulle :
 
-@eq \frac{\mathrm{j}C\omega}{1+\mathrm{j}x}\,\underline{e}+\frac{\underline{s}}{R}+\mathrm{j}C\omega\,\underline{v}_A=0
+@eq \frac{\underline{e}}{R+\dfrac{1}{\mathrm{j}C\omega}}+\frac{\underline{s}}{R}+\mathrm{j}C\omega\,\underline{v}_A=0
 
-En multipliant par \(R\) et en reportant la relation (1), on obtient
+En multipliant le numérateur et le dénominateur de la première fraction par \(\mathrm{j}C\omega\), puis l’équation entière par \(R\), on obtient
+
+@eq \frac{\mathrm{j}x}{1+\mathrm{j}x}\,\underline{e}+\underline{s}+\mathrm{j}x\,\underline{v}_A=0
+
+On reporte la relation (1). Le dernier terme devient \(-x^{2}\,\underline{s}/(1+2\,\mathrm{j}x)\), et le coefficient de \(\underline{s}\) est alors
+
+@eq 1-\frac{x^{2}}{1+2\,\mathrm{j}x}=\frac{1+2\,\mathrm{j}x-x^{2}}{1+2\,\mathrm{j}x}=\frac{\left(1+\mathrm{j}x\right)^{2}}{1+2\,\mathrm{j}x}
+
+Ainsi
 
 @eq \frac{\mathrm{j}x}{1+\mathrm{j}x}\,\underline{e}+\frac{\left(1+\mathrm{j}x\right)^{2}}{1+2\,\mathrm{j}x}\,\underline{s}=0
 
-d'où
+d’où
 
 @res(2) \underline{H}=-\,\frac{\mathrm{j}x\left(1+2\,\mathrm{j}x\right)}{\left(1+\mathrm{j}x\right)^{3}}
 
+La fonction de transfert tend vers zéro aux deux extrémités du spectre : le montage est un passe-bande. Les deux schémas équivalents ci-dessous le montrent directement.
+
+@fig E6_1_cor_img3.svg | Schémas équivalents : (a) aux basses fréquences, les condensateurs sont ouverts ; (b) aux hautes fréquences, ils sont remplacés par des fils.
+
+Aux basses fréquences (schéma (a)), les condensateurs se comportent comme des interrupteurs ouverts. Aucun courant n’arrive à l’entrée inverseuse, ni de l’entrée \(E\) ni du point \(A\) : la résistance de contre-réaction n’est parcourue par aucun courant, et \(\underline{s}\) est égale au potentiel nul de l’entrée inverseuse.
+
+Aux hautes fréquences (schéma (b)), les condensateurs se comportent comme des fils. La sortie est alors reliée directement à l’entrée inverseuse, et \(\underline{s}\) est nulle.
+
+L’expression (2) précise la façon dont \(\underline{H}\) s’annule. Pour \(x\ll1\), elle donne \(\underline{H}\simeq-\,\mathrm{j}x\) : le montage dérive le signal d’entrée et l’inverse.
+
+Pour \(x\gg1\), elle donne \(\underline{H}\simeq 2\,\mathrm{j}/x\) : le montage intègre le signal d’entrée et l’inverse.
+
+Reste à vérifier que le régime linéaire supposé est possible. Avec \(\tau=RC\), la relation (2) s’écrit
+
+@eq \left(1+\mathrm{j}\tau\omega\right)^{3}\underline{s}=-\,\mathrm{j}\tau\omega\left(1+2\,\mathrm{j}\tau\omega\right)\underline{e}
+
+En remplaçant \(\mathrm{j}\omega\) par la dérivation par rapport au temps et en développant, on obtient l’équation différentielle
+
+@eq \tau^{3}\frac{d^{3}s}{dt^{3}}+3\tau^{2}\frac{d^{2}s}{dt^{2}}+3\tau\frac{ds}{dt}+s=-\,\tau\frac{de}{dt}-2\tau^{2}\frac{d^{2}e}{dt^{2}}
+~~~
+\begin{aligned}&\tau^{3}\frac{d^{3}s}{dt^{3}}+3\tau^{2}\frac{d^{2}s}{dt^{2}}+3\tau\frac{ds}{dt}+s\\&\quad=-\,\tau\frac{de}{dt}-2\tau^{2}\frac{d^{2}e}{dt^{2}}\end{aligned}
+
+Son équation caractéristique, \(\left(1+\tau r\right)^{3}=0\), a pour racine triple \(r=-1/\tau\) : les solutions de l’équation sans second membre sont de la forme \(\left(\alpha+\beta t+\gamma t^{2}\right)\mathrm{e}^{-t/\tau}\). Elles tendent vers zéro : le montage est stable.
+
 @h2 2. Diagramme de Bode.
 
-Le gain en décibels s'écrit
+Le module d’un produit est le produit des modules, avec \(\left|1+2\,\mathrm{j}x\right|=\sqrt{1+4x^{2}}\) et \(\left|1+\mathrm{j}x\right|^{3}=\left(1+x^{2}\right)^{3/2}\). Ainsi
+
+@eq \left|\underline{H}\right|=\frac{x\sqrt{1+4x^{2}}}{\left(1+x^{2}\right)^{3/2}}
+
+et le gain en décibels s’écrit
 
 @res(3) G_{\mathrm{dB}}=20\log x+10\log\left(1+4x^{2}\right)-30\log\left(1+x^{2}\right)
 ~~~
 \begin{aligned}G_{\mathrm{dB}}={}&20\log x\\&+10\log\left(1+4x^{2}\right)\\&-30\log\left(1+x^{2}\right)\end{aligned}
 
-Les cassures du diagramme asymptotique sont en \(x=1/2\), due au numérateur, et en \(x=1\), due au dénominateur. Aux basses fréquences, le diagramme asymptotique est la droite
+Le diagramme asymptotique s’obtient en remplaçant chacun des trois termes par son équivalent de part et d’autre de sa cassure.
 
-@eq G_{\mathrm{dB}}=20X
+Le premier, \(20\log x=20X\), est une droite sur tout le spectre.
 
-Entre \(X=-0{,}30\) et \(X=0\), c'est la droite
+Le deuxième est négligeable pour \(x\ll1/2\) et vaut environ \(20\log\left(2x\right)\) pour \(x\gg1/2\) : sa cassure est en \(x=1/2\), soit \(X\simeq-0{,}30\).
 
-@eq G_{\mathrm{dB}}=40X+6
+Le troisième est négligeable pour \(x\ll1\) et vaut environ \(-60\log x\) pour \(x\gg1\) : sa cassure est en \(X=0\).
 
-et, aux hautes fréquences,
+La somme des trois équivalents donne trois droites :
 
-@eq G_{\mathrm{dB}}=6-20X
+@eq G_{\mathrm{dB}}=20X\quad\text{pour}\quad X\lt-0{,}30
 
-La courbe réelle s'écarte nettement de ce tracé au voisinage de \(x=1\), à cause de l'exposant 3 du dénominateur : elle vaut \(-2{,}0\ \mathrm{dB}\) pour \(x=1\), contre \(6\ \mathrm{dB}\) sur les asymptotes. La dérivée de \(G_{\mathrm{dB}}\) par rapport à \(x^{2}\) s’annule lorsque \(4x^{4}-6x^{2}-1=0\) : le module est maximal pour \(x^{2}=\left(3+\sqrt{13}\right)/4\), soit \(x\simeq 1{,}3\), où le gain vaut \(-1{,}7\ \mathrm{dB}\).
+@eq G_{\mathrm{dB}}=40X+6\quad\text{pour}\quad -0{,}30\lt X\lt0
+~~~
+\begin{gathered}G_{\mathrm{dB}}=40X+6\\[4pt]\text{pour}\quad -0{,}30\lt X\lt0\end{gathered}
 
-@fig E6_1_cor_img1.svg | Gain en décibels en fonction de X : la courbe monte à vingt décibels par décade, passe par un maximum arrondi puis redescend à vingt décibels par décade, sous les asymptotes.
+@eq G_{\mathrm{dB}}=6-20X\quad\text{pour}\quad X\gt0
 
-La phase est
+Leurs pentes sont de \(+20\), \(+40\) puis \(-20\) dB par décade. Elles se raccordent à \(-6\ \mathrm{dB}\) en \(X=-0{,}30\) et à \(+6\ \mathrm{dB}\) en \(X=0\).
 
-@res(4) \varphi=-\frac{\pi}{2}+\arctan 2x-3\arctan x
+En \(x=1/2\), la courbe réelle passe à \(-5{,}9\ \mathrm{dB}\), tout près du raccordement : ce que le numérateur ajoute au tracé asymptotique, le dénominateur le retranche presque entièrement.
 
-Sa dérivée,
+En \(x=1\), au contraire, elle passe à \(-2{,}0\ \mathrm{dB}\), soit 8 dB sous le point anguleux : le dénominateur y retranche \(30\log2\), environ 9 dB, tandis que le numérateur ne dépasse son asymptote que de 1 dB.
 
-@eq \frac{d\varphi}{dx}=-\,\frac{1+10x^{2}}{\left(1+x^{2}\right)\left(1+4x^{2}\right)}
+Pour trouver le maximum, on dérive \(G_{\mathrm{dB}}\) par rapport à \(u=x^{2}\), en écrivant \(20\log x=10\log u\) :
 
-est négative : la phase décroît de \(-\pi/2\) à \(-3\pi/2\).
+@eq \frac{dG_{\mathrm{dB}}}{du}=\frac{10}{\ln10}\left(\frac{1}{u}+\frac{4}{1+4u}-\frac{3}{1+u}\right)
 
-@fig E6_1_cor_img2.svg | Phase en fonction de X, décroissante de moins pi sur deux à moins trois pi sur deux.
+La parenthèse, réduite au même dénominateur, a pour numérateur \(1+6u-4u^{2}\). La racine positive de ce polynôme est
+
+@eq u=\frac{3+\sqrt{13}}{4}
+
+La dérivée y passe du positif au négatif : le gain est donc maximal pour
+
+@res(4) \begin{gathered}x_{\mathrm{m}}=\sqrt{\frac{3+\sqrt{13}}{4}}\simeq1{,}29 \\[6pt] G_{\mathrm{dB}}\left(x_{\mathrm{m}}\right)\simeq-1{,}7\ \mathrm{dB}\end{gathered}
+
+Le module de la fonction de transfert a donc pour maximum 0,82 environ : le montage atténue le signal à toutes les fréquences, et l’amplificateur ne sature pas si l’amplitude de \(e\) reste inférieure à la tension de saturation.
+
+@fig E6_1_cor_img1.svg | Gain en décibels en fonction de X : les trois asymptotes en tirets et la courbe réelle, qui passe par un maximum arrondi sous le point anguleux des asymptotes.
+
+Pour la phase, l’argument d’un produit est la somme des arguments. Celui de \(-\,\mathrm{j}x\) vaut \(-\pi/2\). Les nombres \(1+2\,\mathrm{j}x\) et \(1+\mathrm{j}x\) ont une partie réelle positive : leurs arguments sont \(\arctan 2x\) et \(\arctan x\). Ainsi
+
+@res(5) \varphi=-\,\frac{\pi}{2}+\arctan 2x-3\arctan x
+
+La dérivée de cette phase par rapport à \(x\) est
+
+@eq \frac{d\varphi}{dx}=\frac{2}{1+4x^{2}}-\frac{3}{1+x^{2}}=-\,\frac{1+10x^{2}}{\left(1+x^{2}\right)\left(1+4x^{2}\right)}
+~~~
+\begin{aligned}\frac{d\varphi}{dx}&=\frac{2}{1+4x^{2}}-\frac{3}{1+x^{2}}\\[4pt]&=-\,\frac{1+10x^{2}}{\left(1+x^{2}\right)\left(1+4x^{2}\right)}\end{aligned}
+
+Elle est négative : la phase décroît de façon monotone.
+
+Elle part de \(-\pi/2\) aux basses fréquences et tend vers \(-\pi/2+\pi/2-3\pi/2=-3\pi/2\) aux hautes fréquences, en accord avec les équivalents \(-\,\mathrm{j}x\) et \(2\,\mathrm{j}/x\) de la question 1, d’arguments \(-\pi/2\) et, à \(2\pi\) près, \(-3\pi/2\).
+
+Elle vaut \(-96^{\circ}\) pour \(x=0{,}1\) et \(-256^{\circ}\) pour \(x=10\) : l’essentiel de sa variation se produit entre \(X=-1\) et \(X=1\).
+
+@fig E6_1_cor_img2.svg | Phase en fonction de X, décroissante de moins pi sur deux à moins trois pi sur deux, avec ses deux asymptotes.

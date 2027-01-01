@@ -264,6 +264,10 @@ for v, nom, c in ((-2, '-`2`', 'h'), (-1, '-`1`', 'h'), (1, '`1`', 'b'), (2, '`2
 d.repere(g, y=PI / 2, nom=('π', '2'), cote='g'); d.repere(g, y=-PI / 2, nom=('-π', '2'), cote='d')
 for a_, b_ in ((-2, -1e-5), (1e-5, 2)):
     d.courbe(g, lambda X: cmath.phase(H7(10**X)), a_, b_, n=900)
+x1 = L10(math.sqrt(5) - 2)
+for xv, yv, nom, c in ((x1, -PI / 4, '-`0,63`', 'h'), (-x1, PI / 4, '`0,63`', 'b')):
+    d.rappel(g, (xv, 0), (xv, yv)); d.rappel(g, (0, yv), (xv, yv)); d.repere(g, x=xv, nom=nom, cote=c)
+d.repere(g, y=PI / 4, nom=('π', '4'), cote='g'); d.repere(g, y=-PI / 4, nom=('-π', '4'), cote='d')
 d.save('E5_7_cor_img2', F)
 
 # ------------------------------------------------------------------ E5.8  filtre à AO

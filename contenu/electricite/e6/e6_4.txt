@@ -11,68 +11,126 @@ Dans le montage suivant, l'amplificateur opérationnel est idéal et fonctionne 
 
 @fig E6_4_enon_img1.svg | L'entrée E est reliée par un condensateur C au point A. Le point A est relié à la masse par R, à la sortie S par un condensateur C, et à l'entrée inverseuse B par un condensateur C. Une résistance R relie B à S ; l'entrée non inverseuse est à la masse.
 
-@q Chercher, sans établir la fonction de transfert, la nature du filtre.
+@q Déterminer la nature du filtre sans établir la fonction de transfert. Aux hautes fréquences, on ne remplacera pas les condensateurs par des fils : on raisonnera sur la loi des nœuds en \(B\), puis en \(A\).
 
-@q Déterminer la fonction de transfert \(\underline{H}=\underline{v}_{\text{s}}/\underline{v}_{\text{e}}\) en fonction de \(x=\omega/\omega_o\), avec \(\omega_o=1/RC\).
+@q Déterminer la fonction de transfert \(\underline{H}=\underline{v}_{\text{s}}/\underline{v}_{\text{e}}\), rapport des amplitudes complexes, en fonction de \(x=\omega/\omega_{\mathrm{o}}\), avec \(\omega_{\mathrm{o}}=1/RC\).
 
-@q Tracer le diagramme de Bode en fonction de \(X=\log x\).
+@q Exprimer le gain en décibels \(G_{\mathrm{dB}}\) et la phase \(\varphi\) de \(\underline{H}\), puis tracer, en fonction de \(X=\log x\), le diagramme de Bode en gain et en phase (asymptotes et courbes réelles).
 
 @corrige
 
-L’amplificateur opérationnel est idéal et fonctionne en régime linéaire : ses entrées n’absorbent aucun courant et sont au même potentiel. On étudie le régime sinusoïdal établi.
+L’amplificateur opérationnel est idéal : aucun courant n’entre par ses entrées. Il fonctionne en régime linéaire : ses deux entrées sont au même potentiel. L’entrée non inverseuse étant reliée à la masse, le point \(B\) est au potentiel nul.
 
-La nature du filtre se lit sur les comportements limites des condensateurs. La fonction de transfert résulte ensuite de la loi des nœuds appliquée en \(A\) et en \(B\), ce dernier point étant au potentiel nul.
+En régime sinusoïdal établi, on raisonne sur les amplitudes complexes des tensions et des potentiels, mesurés par rapport à la masse.
+
+La nature du filtre se lit sur la limite de la tension de sortie aux deux extrémités du spectre. La fonction de transfert résulte ensuite de la loi des nœuds écrite en \(A\) et en \(B\).
 
 @h2 1. Nature du filtre.
 
 Aux basses fréquences, les condensateurs se comportent comme des interrupteurs ouverts.
 
-@fig E6_4_cor_img1.svg | Schéma aux basses fréquences : l'entrée est isolée, et aucun courant ne parcourt les deux résistances.
+@fig E6_4_cor_img1.svg | Schéma aux basses fréquences : l'entrée est isolée, et l'entrée inverseuse n'est reliée qu'à la sortie, par une résistance.
 
-Aucun courant ne traverse alors la résistance \(R\) qui relie \(B\) à la sortie, aucun courant ne traverse alors la résistance \(R\) qui relie \(B\) à la sortie, et la tension de sortie, égale au potentiel de \(B\), est nulle.
+Aucun courant ne traverse alors la résistance qui relie \(B\) à la sortie : la tension de sortie, égale au potentiel de \(B\), est nulle.
 
-Aux hautes fréquences, on ne peut pas remplacer les trois condensateurs par des fils : le point \(B\), au potentiel nul, serait, à un potentiel nul, relié directement à l’entrée, dont le potentiel \(v_{\text{e}}\) n’est pas nul. La tension de sortie restant finie, le courant \(\mathrm{j}C\omega\,\underline{v}_A\) que \(B\) reçoit de \(A\), égal à \(-\underline{v}_{\text{s}}/R\), reste fini : le potentiel de \(A\) tend vers zéro. En \(A\), la somme des courants des condensateurs d'entrée et de contre-réaction, égale à \(\underline{v}_A/R+\mathrm{j}C\omega\,\underline{v}_A\), reste finie. La quantité \(\mathrm{j}C\omega\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)\) reste donc finie, ce qui impose \(v_{\text{s}}\simeq-v_{\text{e}}\).
+Aux hautes fréquences, remplacer les trois condensateurs par des fils relierait directement l’entrée au point \(B\), dont le potentiel nul serait alors égal à \(v_{\text{e}}\), qui n’est pas nulle. Il faut raisonner sur les courants.
 
-Le montage arrête les basses fréquences et transmet les hautes : c'est un filtre passe-haut.
+Au point \(B\) arrivent le courant du condensateur relié à \(A\) et celui de la résistance, de somme nulle :
+
+@eq \mathrm{j}C\omega\,\underline{v}_A+\frac{\underline{v}_{\text{s}}}{R}=0
+
+La tension de sortie d’un amplificateur opérationnel reste, quelle que soit la pulsation, bornée par la tension de saturation : le potentiel \(\underline{v}_A=-\,\underline{v}_{\text{s}}/(\mathrm{j}RC\omega)\) tend donc vers zéro quand la pulsation augmente.
+
+En \(A\), la somme des courants qui quittent le nœud, par les trois condensateurs et par la résistance, est nulle :
+
+@eq \mathrm{j}C\omega\left(\underline{v}_A-\underline{v}_{\text{e}}\right)+\mathrm{j}C\omega\left(\underline{v}_A-\underline{v}_{\text{s}}\right)+\mathrm{j}C\omega\,\underline{v}_A+\frac{\underline{v}_A}{R}=0
+~~~
+\begin{aligned}&\mathrm{j}C\omega\left(\underline{v}_A-\underline{v}_{\text{e}}\right)+\mathrm{j}C\omega\left(\underline{v}_A-\underline{v}_{\text{s}}\right)\\&\quad+\mathrm{j}C\omega\,\underline{v}_A+\frac{\underline{v}_A}{R}=0\end{aligned}
+
+soit, en isolant les termes en \(\underline{v}_{\text{e}}\) et \(\underline{v}_{\text{s}}\),
+
+@eq \mathrm{j}C\omega\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)=3\,\mathrm{j}C\omega\,\underline{v}_A+\frac{\underline{v}_A}{R}
+
+D’après la relation écrite en \(B\), le terme \(3\,\mathrm{j}C\omega\,\underline{v}_A\) vaut \(-\,3\,\underline{v}_{\text{s}}/R\) : le membre de droite reste fini. Le facteur \(\mathrm{j}C\omega\) du membre de gauche devenant infini, la somme \(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\) tend vers zéro : \(\underline{v}_{\text{s}}\simeq-\,\underline{v}_{\text{e}}\).
+
+Le montage arrête les basses fréquences et transmet les hautes en les inversant : c’est un filtre passe-haut.
 
 @h2 2. Fonction de transfert.
 
-La loi des nœuds au point \(A\) donne
+Dans la loi des nœuds en \(A\), on multiplie par \(R\) et l’on remplace \(RC\omega\) par \(x\) :
 
-@eq \left(1+3\,\mathrm{j}x\right)\underline{v}_A=\mathrm{j}x\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)
+@eq(1) \left(1+3\,\mathrm{j}x\right)\underline{v}_A=\mathrm{j}x\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)
 
-Au point \(B\), la loi des nœuds s'écrit
+La loi des nœuds en \(B\) donne
 
-@eq \underline{v}_A=-\,\frac{\underline{v}_{\text{s}}}{\mathrm{j}x}
+@eq(2) \underline{v}_A=-\,\frac{\underline{v}_{\text{s}}}{\mathrm{j}x}
 
-En reportant cette expression dans la première relation, puis en multipliant par \(\mathrm{j}x\), on obtient
+On reporte la relation (2) dans la relation (1), puis on multiplie par \(\mathrm{j}x\) :
+
+@eq -\left(1+3\,\mathrm{j}x\right)\underline{v}_{\text{s}}=-\,x^{2}\left(\underline{v}_{\text{e}}+\underline{v}_{\text{s}}\right)
+
+En regroupant les termes en \(\underline{v}_{\text{s}}\), on obtient
 
 @eq \left(1-x^{2}+3\,\mathrm{j}x\right)\underline{v}_{\text{s}}=x^{2}\,\underline{v}_{\text{e}}
 
 soit
 
-@res(1) \underline{H}=\frac{x^{2}}{1-x^{2}+3\,\mathrm{j}x}
+@res(3) \underline{H}=\frac{x^{2}}{1-x^{2}+3\,\mathrm{j}x}
+
+On retrouve les limites de la question 1 : \(\underline{H}\simeq x^{2}\) tend vers zéro pour \(x\ll1\), et \(\underline{H}\) tend vers \(-1\) pour \(x\gg1\).
+
+Le montage est un passe-haut du second ordre, de facteur de qualité \(1/3\), puisque son dénominateur s’écrit \(1+\mathrm{j}x/Q+\left(\mathrm{j}x\right)^{2}\) avec \(Q=1/3\).
+
+Avec \(\tau=RC\), la relation (3) correspond à l’équation différentielle
+
+@eq \tau^{2}\frac{d^{2}v_{\text{s}}}{dt^{2}}+3\tau\frac{dv_{\text{s}}}{dt}+v_{\text{s}}=-\,\tau^{2}\frac{d^{2}v_{\text{e}}}{dt^{2}}
+~~~
+\begin{gathered}\tau^{2}\frac{d^{2}v_{\text{s}}}{dt^{2}}+3\tau\frac{dv_{\text{s}}}{dt}+v_{\text{s}}\\[4pt]=-\,\tau^{2}\frac{d^{2}v_{\text{e}}}{dt^{2}}\end{gathered}
+
+Les coefficients du premier membre sont positifs : le montage est stable.
 
 @h2 3. Diagramme de Bode.
 
-Le module vérifie
+Le carré du module du dénominateur vaut
+
+@eq \left(1-x^{2}\right)^{2}+9x^{2}=1+7x^{2}+x^{4}
+
+En divisant le numérateur et le dénominateur de \(\left|\underline{H}\right|^{2}\) par \(x^{4}\), on obtient
 
 @eq \left|\underline{H}\right|^{2}=\frac{1}{1+\dfrac{7}{x^{2}}+\dfrac{1}{x^{4}}}
 
-Il croît de 0 à 1. Le gain en décibels est
+Le module croît donc de 0 à 1. Comme il reste inférieur à 1, l’amplificateur ne sature pas si l’amplitude de \(v_{\text{e}}\) reste inférieure à la tension de saturation.
 
-@res(2) G_{\mathrm{dB}}=-10\log\left(1+\frac{7}{x^{2}}+\frac{1}{x^{4}}\right)
+Le gain en décibels, \(G_{\mathrm{dB}}=20\log\left|\underline{H}\right|\), est
 
-Le diagramme asymptotique est la droite \(G_{\mathrm{dB}}=40X\) aux basses fréquences, l'axe \(G_{\mathrm{dB}}=0\) aux hautes. Les deux droites se coupent en \(X=0\), où le gain réel vaut \(-9{,}5\ \mathrm{dB}\). La coupure à \(-3\ \mathrm{dB}\), où \(\left|\underline{H}\right|^{2}=1/2\), correspond à \(x^{4}-7x^{2}-1=0\), soit \(x^{4}-7x^{2}-1=0\), soit
+@res(4) G_{\mathrm{dB}}=-10\log\left(1+\frac{7}{x^{2}}+\frac{1}{x^{4}}\right)
 
-@num x=2{,}67
+Pour \(x\ll1\), le terme \(1/x^{4}\) domine : le diagramme asymptotique est la droite \(G_{\mathrm{dB}}=40X\), de pente \(+40\) dB par décade.
+
+Pour \(x\gg1\), l’asymptote est l’axe \(G_{\mathrm{dB}}=0\).
+
+Les deux droites se coupent en \(X=0\), où le gain réel vaut \(-10\log 9\simeq-9{,}5\ \mathrm{dB}\). Cet écart tient au faible facteur de qualité : la transition entre les deux asymptotes est étalée.
+
+La coupure à \(-3\ \mathrm{dB}\) correspond à \(\left|\underline{H}\right|^{2}=1/2\), soit \(1+7/x^{2}+1/x^{4}=2\). En multipliant par \(x^{4}\), on obtient
+
+@eq x^{4}-7x^{2}-1=0
+
+La racine positive en \(x^{2}\) est \(\left(7+\sqrt{53}\right)/2\), d’où
+
+@num x\simeq2{,}67\qquad X=\log x\simeq0{,}43
+
+Le montage ne transmet donc correctement que les pulsations supérieures à environ \(2{,}7\,\omega_{\mathrm{o}}\).
 
 @fig E6_4_cor_img2.svg | Gain en décibels en fonction de X : montée de quarante décibels par décade puis palier à zéro, la courbe passant à moins 9,5 décibels en X nul.
 
-La partie imaginaire du dénominateur étant positive, son argument vaut \(\pi/2-\arctan\left[\left(1-x^{2}\right)/3x\right]\), d'où
+Le numérateur de \(\underline{H}\) est un réel positif : la phase est l’opposée de l’argument du dénominateur. La partie imaginaire de celui-ci étant positive, son argument vaut \(\pi/2-\arctan\left[\left(1-x^{2}\right)/3x\right]\), d’où
 
-@res(3) \varphi=\arctan\frac{1-x^{2}}{3x}-\frac{\pi}{2}
+@res(5) \varphi=\arctan\frac{1-x^{2}}{3x}-\frac{\pi}{2}
 
-Elle décroît de 0 à \(-\pi\) et vaut \(-\pi/2\) pour \(x=1\).
+La quantité \(\left(1-x^{2}\right)/3x\) décroît avec \(x\) : la phase décroît de façon monotone, de 0 à \(-\pi\), en passant par \(-\pi/2\) pour \(x=1\).
+
+La limite \(-\pi\) correspond à l’inversion du signal trouvée à la question 1.
+
+La phase vaut \(-17^{\circ}\) pour \(x=0{,}1\) et \(-163^{\circ}\) pour \(x=10\) : l’essentiel de sa variation se produit entre \(X=-1\) et \(X=1\).
 
 @fig E6_4_cor_img3.svg | Phase en fonction de X, décroissante de zéro à moins pi, égale à moins pi sur deux en X nul.

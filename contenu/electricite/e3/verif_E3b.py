@@ -54,4 +54,35 @@ for _ in range(4000):                    # diviseur de tension cellule par cellu
     v *= zp / (lam * dx + zp)
 ok('21 chaîne', v, exp(-4000 * dx / delta), 2e-3)
 
+# E3.14 : découplage d'un circuit logique, valeurs numériques
+from math import log
+R14, I0, tau14, T14, C14 = 0.50, 0.20, 10e-9, 40e-9, 200e-9
+ok('14 sans C', R14 * I0, 100e-3)
+ok('14 Cmin', -tau14 / (R14 * log(1 - 10e-3 / (R14 * I0))), 1.9e-7, 0.01 * 1.9e-7)
+ok('14 retour', R14 * C14 * log(100), 0.46e-6, 0.01)
+ok('14 moyenne', R14 * I0 * tau14 / T14, 25e-3)
+
+
+def ondulation(C):
+    a, b = exp(-tau14 / (R14 * C)), exp(-(T14 - tau14) / (R14 * C))
+    return R14 * I0 * (1 - a) * (1 - b) / (1 - a * b)
+
+
+ok('14 ondulation 200 nF', round(ondulation(200e-9) * 1e3, 1), 7.5)
+ok('14 ondulation 1 uF', round(ondulation(1e-6) * 1e3, 1), 1.5)
+
+
+def chute(r, pas=20000):
+    """Chute E-u à la fin du basculement, par intégration de la tension du condensateur."""
+    w, h = 0.0, tau14 / pas                                     # w = E - u_C
+    for _ in range(pas):
+        i = (w + r * I0) / (R14 + r)                           # courant fourni par la source
+        w += h * (I0 - i) / C14
+    return R14 * (w + r * I0) / (R14 + r)
+
+
+ok('14 idéal', round(chute(0) * 1e3, 1), 9.5)
+ok('14 céramique', round(chute(30e-3) * 1e3), 14)
+ok('14 électrolytique', round(chute(1.0) * 1e3), 68)
+
 print('%d contrôles, %d échec(s)' % (N[0], KO[0]))

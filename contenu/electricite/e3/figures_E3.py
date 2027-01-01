@@ -22,6 +22,7 @@ d.tension((0, 28), (0, 0), 'e(t)', 'g'); d.res((0, 0), (36, 0), 'R')
 d.courant((0, 0), (10, 0), 'i', 'h'); d.cond((36, 0), (36, 28), 'C', 'g'); d.fil((36, 28), (0, 28))
 d.fil((36, 0), (48, 0)); d.fil((36, 28), (48, 28)); d.fleche((47, 25), (47, 3), 'u(t)', 'd')
 d.noeud((36, 0)); d.noeud((36, 28))
+d.borne((48, 0)); d.borne((48, 28))
 for k, (ox, titre) in enumerate(((-18, 'échelon'), (24, 'deux paliers'), (66, 'rampe'))):
     g = d.graphe(ox, 58, 19, 13)
     d.axes(g, 1.4, -.12, 1.4, 't', 'e')
@@ -33,7 +34,9 @@ for k, (ox, titre) in enumerate(((-18, 'échelon'), (24, 'deux paliers'), (66, '
     else:
         d.courbe(g, lambda x: min(x / .8, 1.0), 0, 1.2)
         d.rappel(g, (.8, 1), (.8, 0)); d.repere(g, x=.8, nom='T_o')
-    d.rappel(g, (0, 1), (.55, 1)); d.repere(g, y=1, nom='E')
+    if k:
+        d.rappel(g, (0, 1), (.55 if k == 1 else .8, 1))
+    d.repere(g, y=1, nom='E')
     d.texte(g.X(.6), g.Y(0) + 9.0, titre)
 d.save('E3_1_enon_img1', F)
 
@@ -87,6 +90,7 @@ d.cond((30, 0), (30, 30), "C'", 'g'); d.fil((30, 0), (48, 0)); d.res((48, 0), (4
 d.fil((.6, 30), (48, 30)); d.fil((48, 0), (60, 0)); d.fil((48, 30), (60, 30))
 d.fleche((3, 27), (3, 3), 'e(t)', 'd'); d.fleche((59, 27), (59, 3), 's(t)', 'd')
 d.noeud((30, 0)); d.noeud((30, 30)); d.noeud((48, 0)); d.noeud((48, 30))
+d.borne((60, 0)); d.borne((60, 30))
 g = d.graphe(90, 22, 30, 18)
 d.axes(g, 1.7, -.15, 1.3, 't', 'e(t)')
 d.courbe(g, lambda x: x / .7, 0, .7); d.courbe(g, lambda x: 0.0, .7, 1.55)
@@ -144,6 +148,7 @@ def circuit35(ferme=False):
     d.noeud((60, 0)); d.noeud((60, 34))
     d.fil((76, 0), (88, 0)); d.fil((76, 34), (88, 34)); d.fleche((87, 31), (87, 3), 'u(t)', 'd')
     d.noeud((76, 0)); d.noeud((76, 34))
+    d.borne((88, 0)); d.borne((88, 34))
     return d
 
 
@@ -163,9 +168,9 @@ d.nommer(g, 2.3, .40, 'u/E', 0, 0)
 d.save('E3_5_cor_img1', F)
 
 # ------------------------------------------------------------------ E3.6 (réécrit)
-from schemas import COURBES   # noqa: E402
+from schemas import COURBES, isource   # noqa: E402
 d = Dessin()
-d.courant_source((0, 30), (0, 0), 'I_o', 'g')
+d._source(isource, (0, 30), (0, 0), None, 'g', .5, fleche=False); d.courant((0, 8), (0, 0), 'I_o', 'g')
 d.fil((0, 0), (28, 0))
 d.fleche((9, 26), (9, 4), 'u', 'd')
 d.res((22, 0), (22, 30), 'R_1', 'd', variable=True)
@@ -208,7 +213,7 @@ def circuit37():
     d.fil(a['s'], (78, 26)); d.fil((78, 26), (78, 0))
     d.borne((22, 30)); d.res((22.6, 30), (46, 30), 'R_e', 'h'); d.fil((46, 30), a['p'])
     d.res((46, 30), (46, 48), 'R_e', 'd'); d.fil((12, 48), (84, 48)); d.borne((22, 48))
-    d.borne((84, 26)); d.fil((78, 26), (83.4, 26))
+    d.borne((84, 26)); d.fil((78, 26), (83.4, 26)); d.borne((84, 48))
     d.fleche((24, 45), (24, 33), 'V_e', 'd'); d.fleche((84, 45), (84, 29), 'V_s', 'd')
     for p in ((38, 22), (38, 10), (78, 10), (78, 26), (46, 30), (46, 48)):
         d.noeud(p)
@@ -301,6 +306,7 @@ d.fil((30, 0), (50, 0)); d.cond((32, 0), (32, 30), 'C', 'g'); d.res((50, 0), (50
 d.fil((24, 30), (50, 30)); d.interrupteur((12, 30), (24, 30), ouvert=True, nom='K', cote='h'); d.fil((0, 30), (12, 30))
 d.fil((50, 0), (60, 0)); d.fil((50, 30), (60, 30)); d.fleche((59, 27), (59, 3), 'u', 'd')
 d.noeud((32, 0)); d.noeud((32, 30)); d.noeud((50, 0)); d.noeud((50, 30))
+d.borne((60, 0)); d.borne((60, 30))
 d.brut('', (18, 41.5))
 d.save('E3_10_enon_img1', F)
 
@@ -331,6 +337,7 @@ def circuit311():
     for p in ((44, 0), (64, 0), (84, 0), (44, 36), (64, 36), (84, 36)):
         d.noeud(p)
     d.borne((0, 0), 'A', 'hg'); d.point((0, 36), 'B', 'bg')
+    d.borne((94, 0)); d.borne((94, 36))
     return d
 
 

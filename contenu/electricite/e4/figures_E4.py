@@ -1,8 +1,9 @@
 """Schémas, courbes et diagramme de Fresnel des exercices E4.1 à E4.8."""
-import math, os, sys
+import cmath, math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
 from schemas import Dessin, planche, line, arrow, COURBES   # noqa: E402
+from couleurs import k as kc        # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 
@@ -21,6 +22,7 @@ d = Dessin()
 d.tension((0, 30), (0, 0), 'e(t)', 'g'); d.res((0, 0), (32, 0), 'R')
 d.bob((32, 0), (32, 30), 'L', 'g'); d.fil((32, 0), (50, 0)); d.cond((50, 0), (50, 30), 'C', 'd')
 d.fil((0, 30), (50, 30)); d.fil((50, 0), (62, 0)); d.fil((50, 30), (62, 30)); d.fleche((61, 27), (61, 3), 'u(t)', 'd')
+d.borne((62.6, 0)); d.borne((62.6, 30))
 d.noeud((32, 0)); d.noeud((32, 30)); d.noeud((50, 0)); d.noeud((50, 30))
 d.save('E4_2_enon_img1', F)
 
@@ -31,7 +33,7 @@ x2 = x1 + 1 / Q42
 d = Dessin()
 g = d.graphe(0, 46, 70, 40)
 d.axes(g, 1.62, -.04, 1.18, 'ω/ω_o', '|H|')
-d.courbe(g, H42, .5, 1.55, n=600)
+d.courbe(g, H42, .002, 1.55, n=900)
 d.rappel(g, (0, 1), (1, 1)); d.rappel(g, (1, 1), (1, 0))
 d.rappel(g, (0, H42(x1)), (x2, H42(x1)))
 for x in (x1, x2):
@@ -116,13 +118,22 @@ k = 420.0                                                     # mm par ampère
 O = (0.0, 0.0)
 P = lambda z: (z.real * k, -z.imag * k)
 d = Dessin()
-d.fil((0, 0), (62, 0), pointille=True); d.texte(62, 3.6, 'u', 'end')
+d.fil((0, 0), (46, 0), pointille=True)
+d.brut(kc.arrow((46, 0), (62, 0), color='#000', width=.3), (46, 0), (62, 0)); d.texte(62, -2.0, 'u', 'end')
 for z in (IL, IC, I):
-    d.fleche(O, P(z))
+    d.brut(kc.arrow(O, P(z), color=kc.VIEUX_ROSE, width=.3), O, P(z))
 d.fil(P(IC), P(I), pointille=True); d.fil(P(IL), P(I), pointille=True)
-d.texte(P(IL)[0] + 1.5, P(IL)[1] + 2.5, 'I_L', 'start')
-d.texte(P(IC)[0] + 1.5, P(IC)[1] + 1.0, 'I_C', 'start')
-d.texte(P(I)[0] + 1.5, P(I)[1] + 2.0, 'I', 'start')
+for z, nom, dx, dy in ((IL, 'I_L', 1.5, 2.5), (IC, 'I_C', 1.5, 1.0), (I, 'I', 1.5, 2.0)):
+    d.texte(P(z)[0] + dx, P(z)[1] + dy, nom, 'start', kc.VIEUX_ROSE)
+for z, r, nom, dx in ((IL, 9.0, 'φ_L', 1.0), (I, 19.0, 'φ', 1.5)):
+    a = -cmath.phase(z)
+    p0, p1 = (r, 0.0), (r * math.cos(a), r * math.sin(a))
+    d.brut(kc.arc(O, r, 0, -math.degrees(a), color=kc.ORANGE, width=.25, fleche=True), p0, p1)
+    if nom == 'φ_L':          # contre son arc, sous l'axe, pour ne pas se lire comme l'angle de I à I_L
+        m = math.radians(22)
+        d.texte(12.6 * math.cos(m), 12.6 * math.sin(m) + 1.0, nom, 'middle', kc.ORANGE)
+    else:
+        d.texte((r + dx) * math.cos(a / 2), (r + dx) * math.sin(a / 2) + 1.4, nom, 'start', kc.ORANGE)
 d.point(O, 'O', 'g')
 d.save('E4_6_cor_img1', F)
 

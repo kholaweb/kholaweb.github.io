@@ -1,4 +1,4 @@
-"""Vérification de E5.1 à E5.14 : analyse nodale complexe et simulation transitoire du réseau,
+"""Vérification de E5.1 à E5.17 : analyse nodale complexe et simulation transitoire du réseau,
 indépendantes du corrigé.   py contenu/electricite/e5/verif_E5.py"""
 import cmath, math, os, sys
 import numpy as np
@@ -302,5 +302,33 @@ for X_, att in ((-.5, -17), (0, -10), (.5, -3)):
     x = 10**X_
     g_ = 20 * math.log10(abs((1 + 1j * x * math.sqrt(K_)) / (K_ * (1 + 1j * x / math.sqrt(K_)))))
     vrai('relecture E5.13 gain en X=%s' % X_, round(g_) == att, repr(g_))
+
+# E5.15 : réseau complet, fonction de transfert et réponse au signal du multiplieur
+R, L, C = 1000.0, 2e-3, 5e-9
+w0 = 2 / math.sqrt(3 * L * C)
+Q = R / (L * w0)
+proche('E5.15 Q', Q, R / 2 * math.sqrt(3 * C / L))
+for x in (.13, .95, 1.0, 1.4, 6.0, 201.0):
+    w = x * w0
+    V, *_ = resoudre([('E', 'A', yR(R)), ('A', '0', yL(L, w)), ('A', 'S', yC(C, w)), ('S', '0', yC(3 * C, w))], [('E', '0', 1)])
+    proche('E5.15 H', V['S'], .25 / (1 + 1j * Q * (x - 1 / x)))
+vrai('E5.15 asymptotes', round(20 * math.log10(.25 / 10)) == -32 and round(20 * math.log10(.25)) == -12)
+for x in (math.sqrt(1 + 1 / 400) - .05, math.sqrt(1 + 1 / 400) + .05):
+    proche('E5.15 bande', abs(.25 / (1 + 10j * (x - 1 / x))), .25 / math.sqrt(2))
+vrai('E5.15 harmonique haute', abs(abs(.25 / (1 + 10j * (201 - 1 / 201))) - 1.2e-4) < 5e-6)
+# E5.16 : filtre à vide et chargé
+R, C = 1000.0, .22e-6
+fa = 1 / (2 * PI * R * C)
+Rc = R / (865 / fa - 1)
+vrai('E5.16 coupures', round(fa) == 723 and abs(Rc - 5.1e3) < 60, repr((fa, Rc)))
+for f in (100.0, 865.0, 5000.0):
+    w = 2 * PI * f
+    V, *_ = resoudre([('E', 'S', yC(C, w)), ('S', '0', yR(R)), ('S', '0', yR(Rc))], [('E', '0', 1)])
+    proche('E5.16 Hb', V['S'], 1j * f / 865 / (1 + 1j * f / 865))
+# E5.17 : passe-bas du premier ordre
+wc, ws = 1.0e4, 2 * PI * 100
+vrai('E5.17 bruit', abs(2 * PI * 50e3 / wc - 31.4) < .1 and round(-20 * math.log10(math.hypot(1, 31))) == -30)
+vrai('E5.17 rang 5', 1 / math.hypot(1, 5 * ws / wc) > .95 > 1 / math.hypot(1, 6 * ws / wc))
+vrai('E5.17 phases', abs(math.atan(.314) - .304) < 1e-3 and abs(math.atan(.628) - .56) < 5e-3 and abs(1 / math.hypot(1, .628) - .85) < 5e-3)
 
 bilan()

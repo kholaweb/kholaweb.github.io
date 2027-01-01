@@ -94,14 +94,88 @@ def electricite():
     grad(d, g, (), ((-math.pi / 2, '−π/2'), (-math.pi, '−π')))
     sortie(d, 'electricite/e4', 'E4_1_cor_gr1')
 
+    # E4.7 : résistance itérative (kilohms) selon la pulsation (10^6 rad/s)
+    d, g = graphe(1.25, 2.4, 'ω `(10`^{6}` rad·s`^{−1}`)`', 'R_c `(kΩ)`')
+    d.courbe(g, lambda x: 2.0 * math.sqrt(max(0.0, 1 - x * x)), 0, 1, ROUGE, n=600)
+    grad(d, g, ((.5, '0,5'), (1, 'ω_c')), ((1, '1'), (2, 'R_{co}')))
+    sortie(d, 'electricite/e4', 'E4_7_cor_gr1')
+
     # E7.5 : puissance dans la résistance selon R / R0
     d, g = graphe(5.4, 2.4, 'R / R_o', 'P `(kW)`')
     PM = 220.0 ** 2 / (2 * 12) / 1000
     d.courbe(g, lambda x: PM * 2 * x / (1 + x * x), 0, 5, ROUGE)
     d.rappel(g, (1, 0), (1, PM))
     d.rappel(g, (0, PM), (1, PM))
+    d.rappel(g, (0, 1.936), (2.1, 1.936))
+    for r, nom, cote, dx in ((.75, '9 `Ω`', 'end', -1.0), (4 / 3, '16 `Ω`', 'start', 1.0)):
+        d.rappel(g, (r, 0), (r, 1.936))
+        point(d, g, r, 1.936)
+        etiquette(d, g, r, .35, nom, ROUGE, dx, 0, cote)
+    d.texte(g.X(2.1) + 1.0, g.Y(1.936) + 1.0, 'P_1', 'start')
     grad(d, g, (1, 2, 3, 4, 5), (1, (PM, '2,0')))
     sortie(d, 'electricite/e7', 'E7_5_cor_gr1')
+
+    # E7.1 : module de l'admittance (S) selon X = log10(f / 1 kHz)
+    def Ym(X):
+        w = 2 * math.pi * 1000 * 10 ** X
+        D = 1 - 1e-6 * 40e-6 * w * w
+        Y = .25 + 1 / (.1 + 1 / (1j * w * 4e-6)) + 1j * w * 1e-6 / (D if abs(D) > 1e-9 else 1e-9)
+        return abs(Y)
+    d, g = graphe(3.9, 14.0, 'f `(log.)`', '|Y| `(S)`', larg=88.0, haut=52.0)
+    X0 = math.log10(1 / (2 * math.pi * math.sqrt(40e-12)) / 1000)
+    for signe, bout in ((-1, 0.0), (1, 3.6)):
+        # points réguliers, resserrés en progression géométrique au voisinage de la résonance
+        xs = {bout + (X0 - bout) * k / 220 for k in range(220)}
+        xs |= {X0 + signe * .06 * .93 ** k for k in range(130)}
+        xs = sorted(x for x in xs if signe * (x - X0) > 0 and Ym(x) <= 13.6)
+        d.brut(g.points(xs, [Ym(x) for x in xs], COURBES[ROUGE]), *[g.P(x, Ym(x)) for x in xs])
+    d.rappel(g, (X0, 0), (X0, 13.6))
+    d.rappel(g, (0, 10.25), (3.6, 10.25))
+    X1 = math.log10(120)
+    d.rappel(g, (X1, 0), (X1, Ym(X1)))
+    d.rappel(g, (0, Ym(X1)), (X1, Ym(X1)))
+    point(d, g, X1, Ym(X1))
+    grad(d, g, ((0, '`1 kHz`'), (X0, '`25 kHz`'), (X1, '`120 kHz`'), (3, '`1 MHz`')), ((10.25, '10,25'), (Ym(X1), '2,94'), (.25, '0,25')))
+    sortie(d, 'electricite/e7', 'E7_1_cor_gr1')
+
+    # E7.6 : intensité de ligne (A) selon la capacité C (microfarads)
+    Q6 = 2000 * math.tan(math.acos(.6)) + 3000 * math.tan(math.acos(.7))
+    I6 = lambda c: math.hypot(7000, Q6 - c * 1e-6 * 100 * math.pi * 230 ** 2) / 230
+    C1 = Q6 / (100 * math.pi * 230 ** 2) * 1e6
+    d, g = graphe(820.0, 46.0, 'C `(µF)`', 'I `(A)`', larg=84.0, haut=56.0)
+    d.courbe(g, I6, 0, 750, ROUGE)
+    d.rappel(g, (0, I6(0)), (2 * C1, I6(0)))
+    d.rappel(g, (0, I6(C1)), (C1, I6(C1)))
+    for c in (C1, 2 * C1):
+        d.rappel(g, (c, 0), (c, I6(c)))
+        point(d, g, c, I6(c))
+    grad(d, g, ((C1, '345'), (2 * C1, '689')), ((I6(0), '39,3'), (I6(C1), '30,4')))
+    sortie(d, 'electricite/e7', 'E7_6_cor_gr2')
+
+    # E7.3 : intensité de ligne (A) selon la capacité C (microfarads)
+    I3 = lambda c: math.hypot(150 / 11, 100 * math.sqrt(3) / 11 - c * 1e-6 * 100 * math.pi * 220)
+    d, g = graphe(540.0, 25.0, 'C `(µF)`', 'I `(A)`', larg=84.0, haut=56.0)
+    d.courbe(g, I3, 0, 490, ROUGE)
+    d.rappel(g, (0, I3(0)), (456, I3(0)))
+    d.rappel(g, (0, 150 / 11), (228, 150 / 11))
+    for c in (228, 456):
+        d.rappel(g, (c, 0), (c, I3(c)))
+        point(d, g, c, I3(c))
+    grad(d, g, (228, 456), ((I3(0), '20,8'), (150 / 11, '13,6')))
+    sortie(d, 'electricite/e7', 'E7_3_cor_gr1')
+
+    # E7.2 : intensité de ligne (A) selon la capacité C (microfarads)
+    Il = lambda c: math.hypot(20.0, 80 / 3 - c * 1e-6 * 100 * math.pi * 220)
+    d, g = graphe(850.0, 38.0, 'C `(µF)`', 'I′ `(A)`', larg=84.0, haut=58.0)
+    d.courbe(g, Il, 0, 780, ROUGE)
+    I9 = 4400 / (220 * .9)
+    d.rappel(g, (0, I9), (526, I9))
+    d.rappel(g, (0, 20), (386, 20))
+    for c in (246, 386, 526):
+        d.rappel(g, (c, 0), (c, Il(c)))
+        point(d, g, c, Il(c))
+    grad(d, g, (246, 386, 526), ((I9, '22,2'), (20, '20'), (Il(0), '33,3')))
+    sortie(d, 'electricite/e7', 'E7_2_cor_gr1')
 
     # AO1.1 : résistance d'entrée selon alpha (X = 4 kΩ, R = 2 kΩ)
     Re = lambda a: 24.0 / (6 * (1 - a) + 4)

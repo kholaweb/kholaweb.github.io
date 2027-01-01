@@ -7,27 +7,31 @@ marge: non
 
 @enonce
 
-On considère le montage suivant. Les amplificateurs opérationnels sont idéaux et fonctionnent en régime linéaire.
+On considère le montage suivant, étudié en régime sinusoïdal de pulsation \(\omega\). Les amplificateurs opérationnels sont idéaux et fonctionnent en régime linéaire.
 
 @fig E6_7_enon_img1.svg | Trois amplificateurs. Le premier reçoit e par une résistance R ; sa contre-réaction associe R et C en parallèle, et sa sortie est s. Le deuxième inverse s à l'aide de deux résistances R1. Le troisième, avec la résistance R2 et le condensateur C, intègre cette tension ; sa sortie est ramenée à l'entrée du premier par la résistance R3.
 
 On donne \(C=680\ \mathrm{nF}\), \(R_2=R_3=47\ \mathrm{\Omega}\) et \(R=6{,}8\ \mathrm{k\Omega}\).
 
-@q Montrer que la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) se met sous la forme suivante, et préciser \(H_{\text{o}}\).
+@q Montrer que la fonction de transfert \(\underline{H}=\underline{s}/\underline{e}\) se met sous la forme suivante, et exprimer \(H_{\text{o}}\), \(\omega_{\mathrm{o}}\) et \(Q\) en fonction de \(R\), \(R_2\), \(R_3\) et \(C\).
 
-@eq \underline{H}=\frac{-H_{\text{o}}}{1+\mathrm{j}Q\left(\dfrac{\omega}{\omega_o}-\dfrac{\omega_o}{\omega}\right)}
+@eq \underline{H}=\frac{-H_{\text{o}}}{1+\mathrm{j}Q\left(\dfrac{\omega}{\omega_{\mathrm{o}}}-\dfrac{\omega_{\mathrm{o}}}{\omega}\right)}
 
-@q Déterminer la pulsation de résonance \(\omega_o\), la bande passante \(\Delta\omega\) à \(-3\ \mathrm{dB}\) et le facteur de qualité \(Q=\omega_o/\Delta\omega\).
+@q Établir l’expression de la bande passante \(\Delta\omega\) à \(-3\ \mathrm{dB}\) et vérifier que \(Q=\omega_{\mathrm{o}}/\Delta\omega\). Calculer \(f_{\mathrm{o}}=\omega_{\mathrm{o}}/2\pi\), \(Q\) et \(\Delta f=\Delta\omega/2\pi\).
 
-@q Déterminer le diagramme asymptotique du gain en décibels, l'ordonnée du point d'intersection des asymptotes, et donner l'allure de la courbe en fonction de \(X=\log x\), avec \(x=\omega/\omega_o\).
+@q Déterminer le diagramme asymptotique du gain en décibels, l’ordonnée du point d’intersection des asymptotes, et donner l’allure de la courbe en fonction de \(X=\log x\), avec \(x=\omega/\omega_{\mathrm{o}}\).
 
 @q Le montage reçoit le signal carré représenté ci-dessous, d'amplitude \(E=10\ \mathrm{V}\) et de fréquence \(f=1650\ \mathrm{Hz}\).
 
 @fig E6_7_enon_img2.svg | Tension carrée valant plus E sur la première demi-période et moins E sur la seconde.
 
-Cette tension se décompose en série de Fourier.
+Cette tension, de période \(T=1/f\), se décompose en série de Fourier, avec \(\omega=2\pi f\) :
 
 @eq e\left(t\right)=a_0+\sum_{n=1}^{\infty}\left(a_n\sin n\omega t+b_n\cos n\omega t\right)
+
+Le coefficient \(a_0\) est la valeur moyenne de \(e\) et, pour \(n\ge1\),
+
+@eq \begin{gathered}a_n=\frac{2}{T}\int_{0}^{T}e\left(t\right)\sin n\omega t\,\mathrm{d}t \\[6pt] b_n=\frac{2}{T}\int_{0}^{T}e\left(t\right)\cos n\omega t\,\mathrm{d}t\end{gathered}
 
 Déterminer \(a_0\) et les coefficients \(b_n\), puis montrer que
 
@@ -39,80 +43,144 @@ En déduire les amplitudes du fondamental et des harmoniques de rangs 3 et 5.
 
 @corrige
 
-L’amplificateur opérationnel est idéal et fonctionne en régime linéaire : ses entrées n’absorbent aucun courant et sont au même potentiel. On étudie le régime sinusoïdal établi.
+Les amplificateurs opérationnels sont idéaux : aucun courant n’entre par leurs entrées. Ils fonctionnent en régime linéaire : les deux entrées de chacun sont au même potentiel. Les entrées non inverseuses étant à la masse, les trois entrées inverseuses sont au potentiel nul.
 
-Chaque étage impose une relation simple entre sa tension d'entrée et sa tension de sortie ; la loi des nœuds à l'entrée du premier amplificateur les rassemble. Le montage étant linéaire, chaque harmonique du signal carré est ensuite filtré séparément.
+On raisonne sur les amplitudes complexes. La loi des nœuds aux entrées inverseuses des deuxième et troisième amplificateurs exprime leurs sorties en fonction de \(\underline{s}\) ; au point \(N\), entrée inverseuse du premier, elle relie ensuite \(\underline{s}\) à \(\underline{e}\).
+
+Le montage étant linéaire, chaque harmonique du signal carré est enfin filtré séparément.
 
 @h2 1. Fonction de transfert.
 
-Au deuxième étage, la loi des nœuds à l’entrée inverseuse, \(\underline{s}/R_1+\underline{s}_2/R_1=0\), donne \(\underline{s}_2=-\underline{s}\). Le troisième est un intégrateur inverseur, qui reçoit \(-\underline{s}\) ; sa sortie \(\underline{s}_3\) est telle que
+On note \(\underline{s}_2\) la sortie du deuxième amplificateur. La loi des nœuds à son entrée inverseuse, \(\underline{s}/R_1+\underline{s}_2/R_1=0\), donne \(\underline{s}_2=-\,\underline{s}\) : cet étage est un inverseur.
 
-@eq \underline{s}_3=\frac{\underline{s}}{\mathrm{j}R_2C\omega}
+À l’entrée inverseuse du troisième, la loi des nœuds s’écrit \(\underline{s}_2/R_2+\mathrm{j}C\omega\,\underline{s}_3=0\). Avec \(\underline{s}_2=-\,\underline{s}\), on obtient
 
-À l'entrée inverseuse du premier amplificateur, au potentiel nul, la loi des nœuds donne
+@eq(1) \underline{s}_3=\frac{\underline{s}}{\mathrm{j}R_2C\omega}
+
+Au point \(N\) arrivent les courants venant de l’entrée par \(R\), de la sortie du premier étage par \(R\) et \(C\) en parallèle, et de la sortie du troisième par \(R_3\). Leur somme est nulle :
 
 @eq \frac{\underline{e}}{R}+\underline{s}\left(\frac{1}{R}+\mathrm{j}C\omega\right)+\frac{\underline{s}_3}{R_3}=0
 
-En reportant \(\underline{s}_3\), on obtient
+On reporte la relation (1), puis on multiplie par \(R\) :
 
-@res(1) \underline{H}=\frac{-1}{1+\mathrm{j}\left(RC\omega-\dfrac{R}{R_2R_3C\omega}\right)}
+@eq \underline{e}+\underline{s}\left(1+\mathrm{j}RC\omega+\frac{R}{\mathrm{j}R_2R_3C\omega}\right)=0
+~~~
+\begin{gathered}\underline{e}+\underline{s}\left(1+\mathrm{j}RC\omega+\frac{R}{\mathrm{j}R_2R_3C\omega}\right)\\[4pt]=0\end{gathered}
 
-C'est la forme annoncée, avec \(H_{\text{o}}=1\).
+d’où
+
+@res(2) \underline{H}=\frac{-1}{1+\mathrm{j}\left(RC\omega-\dfrac{R}{R_2R_3C\omega}\right)}
+
+C’est la forme annoncée, avec \(H_{\text{o}}=1\). L’identification des coefficients de \(\omega\) et de \(1/\omega\) au dénominateur donne
+
+@eq \begin{gathered}\frac{Q}{\omega_{\mathrm{o}}}=RC \\[6pt] Q\,\omega_{\mathrm{o}}=\frac{R}{R_2R_3C}\end{gathered}
+
+Le produit de ces deux relations donne \(Q^{2}\), et leur quotient \(\omega_{\mathrm{o}}^{2}\). Ainsi
+
+@res(3) \begin{gathered}H_{\text{o}}=1 \\[4pt] \omega_{\mathrm{o}}=\frac{1}{C\sqrt{R_2R_3}} \\[6pt] Q=\frac{R}{\sqrt{R_2R_3}}\end{gathered}
+
+Le module est maximal, égal à 1, pour \(\omega=\omega_{\mathrm{o}}\). La sortie est alors l’opposée de l’entrée.
+
+Le module tend vers zéro aux deux extrémités du spectre. Aux basses fréquences, le gain du troisième étage, intégrateur, devient très grand : sa sortie restant finie, son entrée, et donc \(\underline{s}\), est très petite.
+
+Aux hautes fréquences, le condensateur du premier étage est équivalent à un fil qui relie la sortie à l’entrée inverseuse : \(\underline{s}\) est nulle.
+
+En multipliant le numérateur et le dénominateur de \(\underline{H}\) par \(\mathrm{j}\omega\,\omega_{\mathrm{o}}/Q\), la relation (2) s’écrit \(\left[\left(\mathrm{j}\omega\right)^{2}+\mathrm{j}\omega\,\omega_{\mathrm{o}}/Q+\omega_{\mathrm{o}}^{2}\right]\underline{s}=-\left(\mathrm{j}\omega\,\omega_{\mathrm{o}}/Q\right)\underline{e}\). La multiplication par \(\mathrm{j}\omega\) traduisant une dérivation, il vient
+
+@eq \frac{d^{2}s}{dt^{2}}+\frac{\omega_{\mathrm{o}}}{Q}\frac{ds}{dt}+\omega_{\mathrm{o}}^{2}s=-\,\frac{\omega_{\mathrm{o}}}{Q}\frac{de}{dt}
+~~~
+\begin{gathered}\frac{d^{2}s}{dt^{2}}+\frac{\omega_{\mathrm{o}}}{Q}\frac{ds}{dt}+\omega_{\mathrm{o}}^{2}s\\[4pt]=-\,\frac{\omega_{\mathrm{o}}}{Q}\frac{de}{dt}\end{gathered}
+
+Les coefficients du premier membre de cette équation différentielle sont positifs : le montage est stable. Si \(Q\gt1/2\), ce qui est le cas avec les valeurs données, le régime libre est une sinusoïde amortie, de constante de temps \(2Q/\omega_{\mathrm{o}}=2RC=9{,}2\ \mathrm{ms}\).
 
 @h2 2. Résonance et bande passante.
 
-L'identification avec la forme de l'énoncé, \(Q/\omega_o=RC\) et \(Q\,\omega_o=R/R_2R_3C\), donne
+Les limites de la bande passante vérifient \(\left|\underline{H}\right|=1/\sqrt{2}\), soit, en posant \(x=\omega/\omega_{\mathrm{o}}\), \(Q\left(x-1/x\right)=\pm1\). En multipliant par \(x/Q\), on obtient
 
-@res(2) \omega_o=\frac{1}{C\sqrt{R_2R_3}}
+@eq x^{2}\mp\frac{x}{Q}-1=0
 
-@res(3) Q=\frac{R}{\sqrt{R_2R_3}}
+Chacune de ces équations a une seule racine positive :
 
-Les limites de la bande passante vérifient \(Q\left(x-1/x\right)=\pm 1\). Chacune de ces équations a une seule racine positive, et leurs racines positives, \(\sqrt{1+1/\left(4Q^{2}\right)}\pm1/\left(2Q\right)\), diffèrent de \(1/Q\), d'où
+@eq x=\sqrt{1+\frac{1}{4Q^{2}}}\pm\frac{1}{2Q}
 
-@res(4) \Delta\omega=\frac{\omega_o}{Q}=\frac{1}{RC}
+Les deux racines positives diffèrent de \(1/Q\). Comme \(\omega=x\,\omega_{\mathrm{o}}\),
 
-@num \begin{gathered}\omega_o=3{,}13\times 10^{4}\ \mathrm{rad\cdot s^{-1}} \\[4pt] f_o=4{,}98\ \mathrm{kHz} \\[4pt] Q=145 \\[4pt] \Delta f=34\ \mathrm{Hz}\end{gathered}
+@res(4) \Delta\omega=\frac{\omega_{\mathrm{o}}}{Q}=\frac{1}{RC}
+
+ce qui vérifie \(Q=\omega_{\mathrm{o}}/\Delta\omega\).
+
+La bande passante ne dépend pas de \(R_2\) ni de \(R_3\) : ces deux résistances règlent la fréquence centrale sans changer la largeur.
+
+Avec les valeurs données,
+
+@num \begin{gathered}\omega_{\mathrm{o}}=3{,}13\times 10^{4}\ \mathrm{rad\cdot s^{-1}} \\[4pt] f_{\mathrm{o}}=4{,}98\ \mathrm{kHz} \\[4pt] Q=145 \\[4pt] \Delta f=34\ \mathrm{Hz}\end{gathered}
 
 @h2 3. Diagramme de Bode.
 
-Le gain en décibels est
+Le gain en décibels, \(G_{\mathrm{dB}}=20\log\left|\underline{H}\right|\), est
 
 @eq G_{\mathrm{dB}}=-10\log\left[1+Q^{2}\left(x-\frac{1}{x}\right)^{2}\right]
 
-Aux basses fréquences, le diagramme asymptotique est la droite
+Aux basses fréquences, le terme \(Q^{2}/x^{2}\) domine, et le diagramme asymptotique est la droite
 
 @eq G_{\mathrm{dB}}=20X-20\log Q
 
-et, aux hautes fréquences,
+Aux hautes fréquences, le terme \(Q^{2}x^{2}\) domine, et l’asymptote est la droite
 
 @eq G_{\mathrm{dB}}=-20X-20\log Q
 
-Les deux droites se coupent en \(X=0\), à l'ordonnée
+Les deux droites se coupent en \(X=0\), à l’ordonnée
 
-@res(5) -20\log Q=-43\ \mathrm{dB}
+@res(5) -20\log Q\simeq-43\ \mathrm{dB}
 
-En \(X=0\), la courbe réelle atteint 0 dB : elle présente un pic très étroit.
+En \(X=0\), la courbe réelle atteint 0 dB, soit 43 dB au-dessus de ce point : elle présente un pic très étroit.
 
-@fig E6_7_cor_img1.svg | Gain en décibels en fonction de X : pic très aigu atteignant zéro en X nul, au-dessus de deux asymptotes qui se coupent à moins 43 décibels.
+Les points de la courbe à \(-3\ \mathrm{dB}\) sont en \(x\simeq1\pm1/\left(2Q\right)\), c’est-à-dire 0,997 et 1,003.
+
+La courbe est symétrique par rapport à l’axe des ordonnées, car remplacer \(x\) par \(1/x\) ne change pas le gain.
+
+@fig E6_7_cor_img1.svg | Gain en décibels en fonction de X : pic très aigu atteignant zéro en X nul, au-dessus de deux asymptotes en tirets qui se coupent à moins 43 décibels.
 
 @h2 4. Décomposition du signal carré.
 
-La valeur moyenne du signal est nulle, donc \(a_0=0\). La fonction \(e\) étant impaire, les coefficients \(b_n\) des cosinus sont nuls. Les coefficients des sinus sont \(a_n=\dfrac{2}{T}\int_0^{T}e(t)\sin n\omega t\,\mathrm{d}t\), avec \(T=2\pi/\omega\), soit, avec \(T=2\pi/\omega\),
+La valeur moyenne du signal est nulle : \(a_0=0\). La fonction \(e\) est impaire, donc les coefficients \(b_n\) des cosinus sont nuls.
 
-@eq a_n=\frac{2E}{T}\left(\int_{0}^{T/2}\sin n\omega t\,dt-\int_{T/2}^{T}\sin n\omega t\,dt\right)
+Le signal vaut \(E\) sur la première demi-période et \(-E\) sur la seconde :
+
+@eq a_n=\frac{2E}{T}\left(\int_{0}^{T/2}\sin n\omega t\,\mathrm{d}t-\int_{T/2}^{T}\sin n\omega t\,\mathrm{d}t\right)
 ~~~
-\begin{aligned}a_n={}&\frac{2E}{T}\int_{0}^{T/2}\sin n\omega t\,dt\\&-\frac{2E}{T}\int_{T/2}^{T}\sin n\omega t\,dt\end{aligned}
+\begin{aligned}a_n={}&\frac{2E}{T}\int_{0}^{T/2}\sin n\omega t\,\mathrm{d}t\\&-\frac{2E}{T}\int_{T/2}^{T}\sin n\omega t\,\mathrm{d}t\end{aligned}
 
-La première intégrale vaut \(\left[1-\left(-1\right)^{n}\right]/n\omega\), la seconde lui est opposée. Il vient
+Une primitive de \(\sin n\omega t\) est \(-\left(\cos n\omega t\right)/n\omega\). Comme \(\omega T=2\pi\), la première intégrale vaut \(\left[1-\left(-1\right)^{n}\right]/n\omega\) et la seconde son opposé. La parenthèse vaut donc le double de la première intégrale, d’où
 
 @res(6) a_n=\frac{2E}{n\pi}\left[1-\left(-1\right)^{n}\right]
 
-Les harmoniques de rang pair sont absents, et les trois premiers termes présents ont pour amplitudes
+Les harmoniques de rang pair sont absents. Les trois premiers termes présents ont pour amplitudes
 
 @num \begin{gathered}a_1=12{,}7\ \mathrm{V} \\[4pt] a_3=4{,}24\ \mathrm{V} \\[4pt] a_5=2{,}55\ \mathrm{V}\end{gathered}
 
 @h2 5. Signal de sortie.
 
-L'harmonique de rang 3, de fréquence \(3f=4950\ \mathrm{Hz}\), est le seul proche de \(f_o\). Sa fréquence est à 30 Hz de \(f_o\), plus que la demi-largeur \(\Delta f/2=17\ \mathrm{Hz}\) de la bande passante : pour lui, \(Q\left(x-1/x\right)=-1{,}74\) et \(\left|\underline{H}\right|=0{,}50\). Le fondamental et l'harmonique de rang 5 ne sortent qu'avec des amplitudes de 33 mV et 17 mV. La sortie est donc pratiquement sinusoïdale, de fréquence 4950 Hz et d'amplitude
+Le terme de rang \(n\) sort avec l’amplitude \(a_n\left|\underline{H}\right|\), le module étant calculé en \(x=nf/f_{\mathrm{o}}\).
 
-@res(7) \frac{4E}{3\pi}\left|\underline{H}\right|=2{,}1\ \mathrm{V}
+Pour le fondamental, \(x=0{,}331\) et \(\left|\underline{H}\right|=2{,}6\times10^{-3}\) : il ne sort qu’avec une amplitude de 33 mV.
+
+Pour le rang 3, de fréquence \(3f=4950\ \mathrm{Hz}\), \(x=0{,}994\) et \(Q\left(x-1/x\right)=-1{,}74\) : \(\left|\underline{H}\right|=0{,}50\), d’où une amplitude
+
+@eq a_3\left|\underline{H}\right|=4{,}24\times0{,}50=2{,}1\ \mathrm{V}
+
+Pour le rang 5, \(\left|\underline{H}\right|=6{,}6\times10^{-3}\), et l’amplitude n’est que de 17 mV. Les rangs suivants sortent avec des amplitudes encore plus faibles.
+
+La sortie est donc pratiquement sinusoïdale, de fréquence 4950 Hz. Le terme de rang 3 de \(e\) étant \(a_3\sin 3\omega t\), la phase de la sortie est l’argument de \(\underline{H}\), \(\pi-\arctan\left(-1{,}74\right)\), soit, à \(2\pi\) près, \(-2{,}09\) rad :
+
+@res(7) s\left(t\right)\simeq2{,}1\sin\left(3\omega t-2{,}09\right)\quad\left(\mathrm{V}\right)
+
+La figure suivante représente \(e\) et \(s\) sur une période.
+
+@fig E6_7_cor_img2.svg | Sur une période du créneau e, la tension de sortie s effectue trois oscillations sinusoïdales d'amplitude 2,1 volts.
+
+Cette amplitude dépend beaucoup de la valeur exacte de \(f_{\mathrm{o}}\). La fréquence \(3f\) est à 30 Hz de \(f_{\mathrm{o}}\), plus que la demi-largeur \(\Delta f/2=17\ \mathrm{Hz}\) de la bande passante ; si \(3f\) était égale à \(f_{\mathrm{o}}\), l’amplitude doublerait.
+
+Comme \(\underline{s}_2=-\,\underline{s}\) et que, d’après (1), \(\left|\underline{s}_3\right|=\left|\underline{s}\right|/\left(3R_2C\omega\right)\simeq\left|\underline{s}\right|\), les sorties des trois amplificateurs ont des amplitudes voisines de 2 V, loin de la tension de saturation.
+
+Les résistances de 47 Ω sont en revanche parcourues par des courants d’amplitude 45 mA, et la sortie du troisième amplificateur, qui alimente aussi son condensateur, débite la somme de deux courants de 45 mA en quadrature, d’amplitude \(45\sqrt{2}\simeq64\) mA. Un montage réel exige des amplificateurs capables de fournir ces courants.

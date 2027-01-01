@@ -7,7 +7,7 @@ marge: non
 
 @enonce
 
-On considère le montage suivant, dont la sortie est ouverte.
+On considère le montage suivant, dont la sortie est ouverte, étudié en régime sinusoïdal de pulsation \(\omega\).
 
 @fig E5_7_enon_img1.svg | Double T entre l'entrée E et la sortie S : une branche à deux résistances R avec au point milieu A un condensateur 2C vers la masse ; une branche à deux condensateurs C avec au point milieu B une résistance R sur 2 vers la masse.
 
@@ -21,13 +21,15 @@ On considère le montage suivant, dont la sortie est ouverte.
 
 @corrige
 
-On étudie le régime sinusoïdal établi, en notation complexe.
+On se place dans l’approximation des régimes quasi stationnaires, en régime sinusoïdal établi, et l’on emploie la notation complexe.
 
 Trois potentiels sont inconnus, ceux des points \(A\), \(B\) et \(S\), la masse étant prise pour origine : on écrit le théorème de Millman en chacun d'eux.
 
+Le théorème de Millman, conséquence de la loi des nœuds, s’applique à un nœud : son potentiel, multiplié par la somme des admittances des branches qui y aboutissent, est égal à la somme des produits de chaque admittance par le potentiel de l’autre extrémité de la branche.
+
 @h2 1. Fonction de transfert.
 
-La sortie est ouverte : aucun courant ne sort par la borne \(S\). Le théorème de Millman, écrit aux points \(A\), \(B\) et \(S\), donne
+La sortie est ouverte : aucun courant ne sort par la borne \(S\). Le théorème de Millman, écrit aux points \(A\), \(B\) et \(S\), donne les trois relations suivantes
 
 @eq \underline{V}_A\left(\frac{2}{R}+2\,\mathrm{j}C\omega\right)=\frac{\underline{e}+\underline{s}}{R}
 
@@ -51,13 +53,21 @@ Comme \(2\left(1+\mathrm{j}x\right)^{2}-\left(1-x^{2}\right)=1-x^{2}+4\,\mathrm{
 
 @res(4) \underline{H}=\frac{1-x^{2}}{1-x^{2}+4\,\mathrm{j}x}
 
+En basse fréquence, les condensateurs sont coupés : la sortie, ouverte, est au potentiel de l’entrée.
+
+En haute fréquence, ils se comportent comme des fils et la sortie est de nouveau au potentiel de l’entrée. Dans les deux cas, on retrouve \(\underline{H}\to 1\).
+
 @h2 2. Gain et comportement asymptotique.
 
 Pour \(x\neq 1\), la relation (4) s'écrit \(\underline{H}=1/\left[1+4\,\mathrm{j}x/\left(1-x^{2}\right)\right]\). Le gain en décibels est donc
 
 @res(5) G_{\mathrm{dB}}=-10\log\left[1+\frac{16x^{2}}{\left(1-x^{2}\right)^{2}}\right]
 
-Le gain tend vers zéro aux basses comme aux hautes fréquences, et vers \(-\infty\) pour \(x=1\).
+Le terme \(16x^{2}/\left(1-x^{2}\right)^{2}\) équivaut à \(16x^{2}\) quand \(x\) tend vers zéro et à \(16/x^{2}\) quand \(x\) tend vers l’infini : le gain tend vers \(0\ \mathrm{dB}\) dans les deux cas.
+
+Il tend vers \(-\infty\) pour \(x=1\) : la courbe admet l’asymptote verticale \(X=0\).
+
+La relation (5) étant inchangée quand \(x\) devient \(1/x\), la courbe est symétrique par rapport à cet axe.
 
 @h2 3. Bande de réjection.
 
@@ -65,16 +75,24 @@ La valeur maximale du module est 1. La condition \(\left|\underline{H}\right|\le
 
 @res(6) \begin{gathered}x_1=\sqrt{5}-2\simeq 0{,}24 \\[6pt]  x_2=\sqrt{5}+2\simeq 4{,}24\end{gathered}
 
-La bande de réjection est \(x_1\leqslant x\leqslant x_2\), soit, avec \(X=\log x\), de \(X=-0{,}63\) à \(X=0{,}63\). Sa largeur est \(\Delta x=4\), soit \(\Delta\omega=4/RC\). La relation (4) a la forme obtenue à l'exercice E5.2, avec \(Q=1/4\) : la réjection est peu sélective.
+La bande de réjection est \(x_1\leqslant x\leqslant x_2\), c’est-à-dire
+
+@res \frac{\sqrt{5}-2}{RC}\leqslant\omega\leqslant\frac{\sqrt{5}+2}{RC}
+
+soit, avec \(X=\log x\), de \(X=-0{,}63\) à \(X=0{,}63\). Sa largeur est \(\Delta x=4\), soit \(\Delta\omega=4/RC\). La relation (4) a la forme obtenue à l'exercice E5.2, avec \(Q=1/4\) : la réjection est peu sélective.
 
 @h2 4. Courbes de réponse.
 
 @fig E5_7_cor_img1.svg | Gain en décibels en fonction de X : nul aux extrémités, creux infini en zéro, moins 3 décibels en moins 0,63 et plus 0,63.
 
-La phase est
+Le dénominateur \(1+4\,\mathrm{j}x/\left(1-x^{2}\right)\) a une partie réelle positive, d’où
 
 @res(7) \varphi=-\arctan\frac{4x}{1-x^{2}}
 
-Comme \(x/\left(1-x^{2}\right)\) croît sur chaque intervalle, elle décroît de \(0\) à \(-\pi/2\) pour \(x\lt 1\), puis de \(\pi/2\) à \(0\) pour \(x\gt 1\). En \(x=1\), \(\underline{H}\) est nul : son argument n'est pas défini, et le changement de signe de \(1-x^{2}\) produit un saut de \(\pi\). La phase vaut \(-\pi/4\) pour \(x=x_1\) et \(\pi/4\) pour \(x=x_2\).
+La dérivée de \(x/\left(1-x^{2}\right)\), égale à \(\left(1+x^{2}\right)/\left(1-x^{2}\right)^{2}\), est positive. La phase décroît donc de \(0\) à \(-\pi/2\) pour \(x\lt 1\), puis de \(\pi/2\) à \(0\) pour \(x\gt 1\).
+
+En \(x=1\), \(\underline{H}\) est nul : son argument n'est pas défini, et le changement de signe de \(1-x^{2}\) produit un saut de \(\pi\).
+
+La phase vaut \(-\pi/4\) pour \(x=x_1\) et \(\pi/4\) pour \(x=x_2\).
 
 @fig E5_7_cor_img2.svg | Phase en fonction de X : de zéro à moins pi sur deux, saut en X nul, puis de pi sur deux à zéro.

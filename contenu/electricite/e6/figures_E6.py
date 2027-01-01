@@ -3,7 +3,7 @@ expressions du corrigé."""
 import cmath, math, os, sys
 ICI = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(ICI, '..', '..', '..', 'scripts'))
-from schemas import Dessin, planche   # noqa: E402
+from schemas import Dessin, planche, COURBES   # noqa: E402
 
 F = os.path.join(ICI, 'figures')
 PI = math.pi
@@ -73,18 +73,40 @@ def H1(x):
 
 d = Dessin()
 g = d.bode(0, 0, 24, .9, -2, 2.25, -46, 13, 'G_{dB}', xt=(-2, -1, 1, 2), yt=((-20, '-`20`'), (-40, '-`40`')))
-d.asymptote(g, (-2, -40), (L10(.5), 20 * L10(.5)), (0, 20 * L10(2)), (2, 20 * L10(2) - 40))
+asymptote_rouge(d, g, (-2, -40), (L10(.5), 20 * L10(.5)), (0, 20 * L10(2)), (2, 20 * L10(2) - 40))
 d.courbe(g, lambda X: dB(H1(10**X)), -2, 2)
 d.nommer(g, L10(.5), 0, '-`0,30`', -.5, -1.6, 'end')
 d.rappel(g, (L10(.5), 0), (L10(.5), 20 * L10(.5)))
+d.repere(g, y=20 * L10(2), nom='`6`')
 d.save('E6_1_cor_img1', F)
 
 d = Dessin()
 g = d.bode(0, 0, 24, 9, -2, 2.25, -1.5 * PI - .3, .45, 'φ', xt=(-2, -1, 1, 2),
            yt=((-PI / 2, ('-π', '2'), 'd'), (-PI, '-π'), (-1.5 * PI, ('-`3`π', '2'))))
-d.asymptote(g, (-2, -PI / 2), (0, -PI / 2)); d.asymptote(g, (0, -1.5 * PI), (2, -1.5 * PI))
+asymptote_rouge(d, g, (-2, -PI / 2), (0, -PI / 2)); asymptote_rouge(d, g, (0, -1.5 * PI), (2, -1.5 * PI))
 d.courbe(g, lambda X: -PI / 2 + math.atan(2 * 10**X) - 3 * math.atan(10**X), -2, 2)
 d.save('E6_1_cor_img2', F)
+
+# schémas équivalents : (a) basses fréquences, condensateurs ouverts ; (b) hautes fréquences, condensateurs en fils
+d = Dessin()
+for dx, rep in ((0, 'a'), (112, 'b')):
+    a = d.aop(dx + 58, 48)
+    d.fil((dx + .6, 44), (dx + 1, 44)); d.res((dx + 20, 44), (dx + 40, 44), 'R')
+    d.fil((dx + 40, 44), a['m']); d.fil((dx + 46, 44), (dx + 46, 8)); d.res((dx + 46, 8), (dx + 82, 8), 'R')
+    d.fil((dx + 82, 8), (dx + 82, 48)); d.fil(a['s'], (dx + 90, 48))
+    d.res((dx + 64, 22), (dx + 64, 34), 'R', 'd'); d.masse((dx + 64, 34))
+    d.fil(a['p'], (dx + 52, 52)); d.res((dx + 52, 52), (dx + 52, 70), 'R', 'g'); d.fil((dx + 52, 70), (dx + 52, 72))
+    if rep == 'b':
+        d.fil((dx + 1, 44), (dx + 20, 44)); d.fil((dx + 46, 22), (dx + 82, 22))
+    quadripole(d, dx + 0, dx + 90.6, 44, 48, 72, nom_e='E', nom_s='S')
+    noeuds(d, (dx + 46, 44), (dx + 82, 48), (dx + 52, 72))
+    if rep == 'b':
+        noeuds(d, (dx + 46, 22), (dx + 82, 22))
+        d.noeud((dx + 64, 22), 'A', 'h')
+    else:
+        d.borne((dx + 19.4, 44)); d.borne((dx + 64, 21.4)); d.texte(dx + 64, 18, 'A')
+    d.texte(dx + 45, 84, '(`%s`)' % rep)
+d.save('E6_1_cor_img3', F)
 
 # ------------------------------------------------------------------ E6.2  passe-bande
 d = Dessin()
@@ -111,10 +133,55 @@ sommet = 20 * L10(abs(H0))
 coude = 20 * L10(abs(H0) / Q2)
 for v, nom in ((sommet, '`14`'), (coude, '-`6`'), (coude - 20, '-`26`')):
     d.repere(g, y=v, nom=nom)
-d.asymptote(g, (-1.2, coude - 24), (0, coude), (1.2, coude - 24))
+asymptote_rouge(d, g, (-1.2, coude - 24), (0, coude), (1.2, coude - 24))
 d.courbe(g, lambda X: dB(H2(10**X)), -1.2, 1.2, n=2400)
 d.rappel(g, (1, 0), (1, coude - 20)); d.rappel(g, (0, coude - 20), (1, coude - 20))
 d.save('E6_2_cor_img1', F)
+
+# schémas équivalents : (a) basses fréquences, condensateurs ouverts ; (b) hautes fréquences, condensateurs en fils
+d = Dessin()
+for dx, rep in ((0, 'a'), (112, 'b')):
+    a = d.aop(dx + 58, 40)
+    d.res((dx + .6, 36), (dx + 24, 36), 'R_1'); d.fil((dx + 24, 36), (dx + 30, 36))
+    d.fil((dx + 48, 36), a['m']); d.fil((dx + 52, 36), (dx + 52, 20)); d.res((dx + 52, 20), (dx + 80, 20), 'R_2')
+    d.fil((dx + 80, 20), (dx + 80, 40))
+    d.res((dx + 28, 36), (dx + 28, 62), 'R', 'g'); d.fil(a['p'], (dx + 52, 44), (dx + 52, 62)); d.fil(a['s'], (dx + 88, 40))
+    if rep == 'b':
+        d.fil((dx + 30, 36), (dx + 48, 36)); d.fil((dx + 28, 36), (dx + 28, 6), (dx + 80, 6), (dx + 80, 20))
+    quadripole(d, dx + 0, dx + 88.6, 36, 40, 62)
+    noeuds(d, (dx + 80, 40), (dx + 52, 62))
+    if rep == 'b':
+        noeuds(d, (dx + 52, 36), (dx + 80, 20), (dx + 28, 62))
+        d.noeud((dx + 28, 36), 'A', 'hg')
+    else:
+        noeuds(d, (dx + 28, 62))
+        d.point((dx + 28, 36), 'A', 'h')
+        d.borne((dx + 30.6, 36)); d.borne((dx + 47.4, 36))
+    d.texte(dx + 44, 74, '(`%s`)' % rep)
+d.save('E6_2_cor_img2', F)
+
+# signal carré d'entrée et sortie, sur une période du créneau (temps en périodes, tensions en E_o)
+X1 = 4800 / (1 / (2 * PI * 1e-9 * math.sqrt(220e3 * (560 * 22e3 / 22560))))
+TERMES = [(n, 2 / (n * PI) * abs(H2(n * X1)), cmath.phase(H2(n * X1))) for n in range(1, 402, 2)]
+
+
+def s2(u):
+    return sum(a * math.sin(2 * PI * n * u + p) for n, a, p in TERMES)
+
+
+d = Dessin()
+g = d.graphe(0, 0, 70, 17)
+d.axes(g, 1.1, -1.5, 1.55, 't')
+for v, nom in ((.5, '`0,5`'), (-.5, '-`0,5`'), (1, '`1`'), (-1, '-`1`')):
+    d.repere(g, y=v, nom=nom)
+d.fleche((g.X(0), g.Y(-1.42)), (g.X(1), g.Y(-1.42)), 'T', 'b')
+d.rappel(g, (1, 0), (1, -1.42))
+d.courbe(g, lambda u: .5 if (u % 1) < .5 else -.5, 0.0, 1.0, couleur=3, n=2000)
+d.courbe(g, s2, 0.0, 1.0, couleur=0, n=1200)
+d.texte(g.X(.40), g.Y(.5) - 1.4, 'e', color=COURBES[3])
+d.texte(g.X(.64), g.Y(1.2), 's', color=COURBES[0])
+d.texte(g.X(0) + 2.0, g.Y(1.55) + 2.0, '(e, s)/E_o', 'start')
+d.save('E6_2_cor_img3', F)
 
 
 # ------------------------------------------------------------------ E6.3 et E6.4  Rauch
@@ -146,6 +213,7 @@ d.fil((0, 48), (60, 48)); d.borne((60.6, 30), 'S', 'h'); d.borne((60.6, 48)); d.
 d.fleche((1.5, 45.5), (1.5, 28.5), 'v_e', 'd'); d.fleche((58.5, 45.5), (58.5, 32.5), 'v_s', 'g')
 noeuds(d, (52, 30), (22, 48))
 d.res((12, 26), (12, 48), 'R', 'd'); d.point((12, 26), 'A', 'h'); d.noeud((12, 48)); d.masse((44, 48))
+d.texte(22, 24.5, 'B')
 d.save('E6_4_cor_img1', F)
 
 
@@ -154,21 +222,46 @@ def H3(x):
 
 
 d = Dessin()
-g = d.bode(0, 0, 28, 1.1, -1.5, 1.75, -40, 7, 'G_{dB}', xt=(-1, 1), yt=((-20, '-`20`'),))
+g = d.bode(0, 0, 32, 1.5, -1.5, 1.75, -40, 7, 'G_{dB}', xt=(-1, 1), yt=((-20, '-`20`'),))
 XI = L10(math.sqrt(2))
-d.asymptote(g, (-1.5, -36.02), (XI, -3.01), (1.75, -35))
+X1, X2 = L10(math.sqrt(3) - 1), L10(math.sqrt(3) + 1)
+G3 = dB(H3(math.sqrt(3) - 1))
+asymptote_rouge(d, g, (-1.5, -36.02), (XI, -3.01), (1.75, -35))
 d.courbe(g, lambda X: dB(H3(10**X)), -1.5, 1.75)
 d.rappel(g, (XI, 0), (XI, -6.02)); d.rappel(g, (0, -6.02), (XI, -6.02))
-d.nommer(g, XI, 0, '`0,15`', 1.2, -1.6, 'start'); d.nommer(g, 0, -6.02, '-`6`', -1.5, 1.2, 'end')
+d.rappel(g, (X1, -13), (X1, G3)); d.rappel(g, (X1, G3), (X2, G3)); d.rappel(g, (X2, G3), (X2, -13))
+d.nommer(g, XI, 0, '`0,15`', 1.2, -1.6, 'start'); d.nommer(g, 0, -6.02, '-`6`', -1.5, -.2, 'end')
+d.nommer(g, 0, G3, '-`9`', 1.5, 3.4, 'start')
+d.nommer(g, X1, -13, 'X_1', 0, 3.6, 'middle'); d.nommer(g, X2, -13, 'X_2', 0, 3.6, 'middle')
 d.save('E6_3_cor_img1', F)
 
 d = Dessin()
 g = d.bode(0, 0, 28, 9, -1.5, 1.75, -1.5 * PI - .3, .45, 'φ', xt=(-1, 1),
            yt=((-PI / 2, ('-π', '2'), 'hg'), (-PI, '-π'), (-1.5 * PI, ('-`3`π', '2'))))
-d.asymptote(g, (-1.5, -PI / 2), (XI, -PI / 2)); d.asymptote(g, (XI, -1.5 * PI), (1.75, -1.5 * PI))
+asymptote_rouge(d, g, (-1.5, -PI / 2), (XI, -PI / 2)); asymptote_rouge(d, g, (XI, -1.5 * PI), (1.75, -1.5 * PI))
 d.courbe(g, lambda X: -PI - math.atan(10**X / 2 - 10**-X), -1.5, 1.75)
 d.rappel(g, (XI, 0), (XI, -PI)); d.rappel(g, (0, -PI), (XI, -PI))
 d.save('E6_3_cor_img2', F)
+
+# E6.3 : schémas équivalents : (a) basses fréquences, condensateurs ouverts ; (b) hautes fréquences, condensateurs en fils
+d = Dessin()
+for dx, rep in ((0, 'a'), (112, 'b')):
+    a = d.aop(dx + 58, 40)
+    d.res((dx + .6, 36), (dx + 20, 36), 'R'); d.fil((dx + 20, 36), (dx + 26, 36)); d.res((dx + 26, 36), (dx + 26, 62), 'R', 'g')
+    d.fil((dx + 46, 36), a['m']); d.fil((dx + 50, 36), (dx + 50, 22)); d.res((dx + 50, 22), (dx + 80, 22), 'R')
+    d.fil((dx + 80, 22), (dx + 80, 40)); d.fil(a['p'], (dx + 52, 44), (dx + 52, 62)); d.fil(a['s'], (dx + 88, 40))
+    if rep == 'b':
+        d.fil((dx + 26, 36), (dx + 46, 36)); d.fil((dx + 26, 36), (dx + 26, 8), (dx + 80, 8), (dx + 80, 22))
+    quadripole(d, dx + 0, dx + 88.6, 36, 40, 62, e='v_e', s='v_s', nom_e='E', nom_s='S')
+    noeuds(d, (dx + 80, 40), (dx + 52, 62))
+    if rep == 'b':
+        noeuds(d, (dx + 80, 22), (dx + 26, 62), (dx + 50, 36))
+        d.noeud((dx + 26, 36), 'A', 'hg'); d.texte(dx + 46, 33.5, 'B')
+    else:
+        noeuds(d, (dx + 26, 62))
+        d.point((dx + 26, 36), 'A', 'h'); d.borne((dx + 45.4, 36)); d.texte(dx + 46, 33.5, 'B')
+    d.texte(dx + 44, 74, '(`%s`)' % rep)
+d.save('E6_3_cor_img3', F)
 
 
 def H4(x):
@@ -177,15 +270,19 @@ def H4(x):
 
 d = Dessin()
 g = d.bode(0, 0, 28, 1.0, -1.25, 1.75, -52, 8, 'G_{dB}', xt=(-1, 1), yt=((-20, '-`20`'), (-40, '-`40`')))
-d.asymptote(g, (-1.25, -50), (0, 0), (1.75, 0))
-d.courbe(g, lambda X: dB(H4(10**X)), -1.25, 1.75)
+asymptote_rouge(d, g, (-1.25, -50), (0, 0), (1.6, 0))
+d.courbe(g, lambda X: dB(H4(10**X)), -1.25, 1.6)
+XC4 = L10(math.sqrt((7 + math.sqrt(53)) / 2))
+d.rappel(g, (XC4, 0), (XC4, -3.01)); d.nommer(g, XC4, 0, '`0,43`', 0, -1.6, 'middle')
+d.rappel(g, (XC4, -3.01), (XC4 + .6, -8)); d.nommer(g, XC4 + .6, -8, '-`3`', .5, 2.5, 'start')
 d.rappel(g, (0, dB(1 / 3)), (.55, dB(1 / 3) - 4)); d.nommer(g, .55, dB(1 / 3) - 4, '-`9,5`', 1.0, 1.0)
 d.save('E6_4_cor_img2', F)
 
 d = Dessin()
 g = d.bode(0, 0, 28, 11, -1.5, 1.75, -PI - .25, .45, 'φ', xt=(-1, 1),
            yt=((-PI / 2, ('-π', '2'), 'hd'), (-PI, '-π')))
-d.asymptote(g, (0, -PI), (1.75, -PI))
+asymptote_rouge(d, g, (-1.5, 0), (0, 0))
+asymptote_rouge(d, g, (0, -PI), (1.75, -PI))
 d.courbe(g, lambda X: phase(H4(10**X), -PI / 2), -1.5, 1.75, n=800)
 d.save('E6_4_cor_img3', F)
 
@@ -217,7 +314,7 @@ for dx, rep in ((0, 'a'), (112, 'b')):
     else:
         noeuds(d, (dx + 80, 40), (dx + 52, 62))
         d.noeud((dx + 28, 36), 'B', 'hg')
-    d.texte(dx + 44, 74, '(%s)' % rep)
+    d.texte(dx + 44, 74, '(`%s`)' % rep)
 d.save('E6_5_cor_img3', F)
 
 
@@ -258,6 +355,39 @@ quadripole(d, 0, 108.6, 66, 70, 92, nom_s='S')
 noeuds(d, (46, 40), (100, 40), (46, 66), (100, 70), (52, 92))
 d.noeud((73, 22), 'A', 'hg'); d.noeud((73, 40), 'B', 'hg')
 d.save('E6_6_enon_img1', F)
+
+# E6.6 : schémas équivalents : (a) basses fréquences, condensateurs ouverts ; (b) hautes fréquences, condensateurs en fils
+d = Dessin()
+for dx, rep in ((0, 'a'), (130, 'b')):
+    a = d.aop(dx + 58, 70)
+    d.res((dx + .6, 66), (dx + 20, 66), '`2`R'); d.fil(a['p'], (dx + 52, 74), (dx + 52, 92)); d.fil(a['s'], (dx + 108, 70))
+    d.fil((dx + 46, 66), a['m']); d.fil((dx + 46, 66), (dx + 46, 22)); d.fil((dx + 100, 22), (dx + 100, 70))
+    d.res((dx + 46, 22), (dx + 73, 22), 'R', 'b'); d.res((dx + 73, 22), (dx + 100, 22), 'R', 'b')
+    d.res((dx + 73, 40), (dx + 73, 54), 'R/`2`', 'd'); d.masse((dx + 73, 54))
+    quadripole(d, dx + 0, dx + 108.6, 66, 70, 92, nom_s='S')
+    noeuds(d, (dx + 100, 70), (dx + 52, 92))
+    if rep == 'b':
+        d.fil((dx + 20, 66), (dx + 46, 66)); d.fil((dx + 46, 40), (dx + 100, 40)); d.fil((dx + 73, 22), (dx + 73, 10))
+        d.masse((dx + 73, 10), haut=True)
+        noeuds(d, (dx + 46, 66), (dx + 46, 40), (dx + 100, 40))
+        d.noeud((dx + 73, 22), 'A', 'hg'); d.noeud((dx + 73, 40), 'B', 'hg')
+    else:
+        d.fil((dx + 20, 66), (dx + 24, 66)); d.borne((dx + 24.6, 66))
+        d.point((dx + 73, 22), 'A', 'h'); d.borne((dx + 73, 39.4)); d.texte(dx + 73, 36, 'B')
+    d.texte(dx + 54, 104, '(`%s`)' % rep)
+d.save('E6_6_cor_img1', F)
+
+
+def H6(x):
+    return -1j * x / (1 - x * x)
+
+
+d = Dessin()
+g = d.bode(0, 0, 32, .75, -1.25, 1.4, -32, 48, 'G_{dB}', xt=(-1, 1), yt=((20, '`20`'), (40, '`40`'), (-20, '-`20`')))
+asymptote_rouge(d, g, (-1.25, -25), (0, 0), (1.25, -25))
+d.courbe(g, lambda X: dB(H6(10**X)), -1.25, -.0025, n=4000)
+d.courbe(g, lambda X: dB(H6(10**X)), .0025, 1.25, n=4000)
+d.save('E6_6_cor_img2', F)
 
 # ------------------------------------------------------------------ E6.7  trois amplificateurs
 d = Dessin()
@@ -304,9 +434,32 @@ g = d.bode(0, 0, 34, .75, -1.2, 1.25, -68, 8, 'G_{dB}', xt=(-1, 1))
 I = -20 * L10(Q7)
 d.repere(g, y=I - 20, nom='-`63`')
 d.rappel(g, (0, I), (.55, I + 6)); d.nommer(g, .55, I + 6, '-`43`', 1.0, 1.0)
-d.asymptote(g, (-1.2, I - 24), (0, I), (1.2, I - 24))
+asymptote_rouge(d, g, (-1.2, I - 24), (0, I), (1.2, I - 24))
 d.courbe(g, lambda X: dB(H7(10**X)), -1.2, 1.2, n=12000)
 d.save('E6_7_cor_img1', F)
+
+# E6.7 : signal carré d'entrée et sortie, sur une période du créneau
+F0 = 1 / (2 * PI * C7 * R27)
+TERMES7 = [(n, 40 / (n * PI) * abs(H7(n * 1650 / F0)), cmath.phase(H7(n * 1650 / F0))) for n in range(1, 402, 2)]
+
+
+def s7(u):
+    return sum(a * math.sin(2 * PI * n * u + p) for n, a, p in TERMES7)
+
+
+d = Dessin()
+g = d.graphe(0, 0, 70, 2.2)
+d.axes(g, 1.1, -13.5, 14, 't')
+for v, nom in ((10, '`10`'), (2.1, '`2,1`'), (-2.1, '-`2,1`'), (-10, '-`10`')):
+    d.repere(g, y=v, nom=nom)
+d.fleche((g.X(0), g.Y(-12.4)), (g.X(1), g.Y(-12.4)), 'T', 'b')
+d.rappel(g, (1, 0), (1, -12.4))
+d.courbe(g, lambda u: 10 if (u % 1) < .5 else -10, 0.0, 1.0, couleur=3, n=2000)
+d.courbe(g, s7, 0.0, 1.0, couleur=0, n=1200)
+d.texte(g.X(.40), g.Y(10) - 1.4, 'e', color=COURBES[3])
+d.texte(g.X(.62), g.Y(4.2), 's', color=COURBES[0])
+d.texte(g.X(0) + 2.0, g.Y(14) + 2.0, '(e, s)` en V`', 'start')
+d.save('E6_7_cor_img2', F)
 
 # ------------------------------------------------------------------ E6.8  déphaseur
 d = Dessin()
@@ -322,6 +475,7 @@ d.save('E6_8_enon_img1', F)
 d = Dessin()
 g = d.graphe(0, 0, 22, 7)
 d.axes(g, 3.2, -PI - .35, PI + .55, 'f/f_o', 'φ')
+d.repere(g, y=PI / 2, nom=('π', '2')); d.repere(g, y=-PI / 2, nom=('-π', '2'))
 d.repere(g, y=PI, nom='π'); d.repere(g, y=-PI, nom='-π')
 for v in (1, 2, 3):
     d.repere(g, x=v, nom='`%d`' % v, cote='bg' if v == 1 else 'h')
@@ -331,6 +485,74 @@ d.nommer(g, 2.4, -2 * math.atan(.1 * (2.4 - 1 / 2.4)), 'Q = `0,1`', 0, 3.6, 'mid
 d.nommer(g, 2.0, -2 * math.atan(1.5), 'Q = `1`', 0, -1.2)
 d.nommer(g, 1.25, -2.2, 'Q = `10`')
 d.save('E6_8_cor_img1', F)
+
+# E6.8 : schémas équivalents : (a) aux deux extrémités du spectre, branche LC ouverte ; (b) à f_o, branche LC en fil
+d = Dessin()
+for dx, rep in ((0, 'a'), (122, 'b')):
+    a = d.aop(dx + 70, 36)
+    d.fil((dx + .6, 40), (dx + 8, 40), (dx + 8, 32)); d.res((dx + 8, 32), (dx + 56, 32), "R'"); d.fil((dx + 56, 32), a['m'])
+    d.fil((dx + 50, 40), a['p']); d.res((dx + 56, 40), (dx + 56, 62), 'R', 'g')
+    d.fil((dx + 62, 32), (dx + 62, 14)); d.res((dx + 62, 14), (dx + 92, 14), "R'"); d.fil((dx + 92, 14), (dx + 92, 36))
+    d.fil(a['s'], (dx + 100, 36))
+    quadripole(d, dx + 0, dx + 100.6, 40, 36, 62, e='v_e', s='v_s')
+    noeuds(d, (dx + 62, 32), (dx + 92, 36), (dx + 56, 62))
+    if rep == 'b':
+        d.fil((dx + 8, 40), (dx + 50, 40))
+        noeuds(d, (dx + 8, 40), (dx + 56, 40))
+    else:
+        d.borne((dx + 49.4, 40))
+    d.texte(dx + 50, 76, '(`%s`)' % rep)
+d.save('E6_8_cor_img2', F)
+
+# E6.8 : créneau de fréquence f_o/10 et sortie pour Q = 10, sur une période du créneau.
+# Solution exacte du régime périodique (ω_o = 1, L = C = 1, R = 1/Q) : s = 2 R i - e.
+R8, T8 = 1 / 10, 20 * PI
+AL8 = R8 / 2
+OM8 = math.sqrt(1 - AL8 ** 2)
+
+
+def etat(i0, y0, t):
+    # i et y = v_C - e, solution de y'' + R y' + y = 0 avec y' = i
+    A, B = y0, (i0 + AL8 * y0) / OM8
+    c, sn, ex = math.cos(OM8 * t), math.sin(OM8 * t), math.exp(-AL8 * t)
+    y = ex * (A * c + B * sn)
+    i = ex * ((-AL8 * A + OM8 * B) * c + (-AL8 * B - OM8 * A) * sn)
+    return i, y
+
+
+# x(T/2) = -x(0), avec x = (i, v_C) et e = +1 sur la première demi-période
+P1, P2 = etat(1, 0, T8 / 2), etat(0, 1, T8 / 2)
+m11, m12, m21, m22 = P1[0], P2[0], P1[1], P2[1]          # Phi
+r1, r2 = m12, m22 - 1                                    # (Phi - I) (0, 1)
+det = (m11 + 1) * (m22 + 1) - m12 * m21
+I0 = (r1 * (m22 + 1) - m12 * r2) / det
+V0 = ((m11 + 1) * r2 - m21 * r1) / det
+
+
+def s8(u):
+    sg = 1
+    if u >= .5:
+        u, sg = u - .5, -1
+    i, _ = etat(I0, V0 - 1, u * T8)
+    return sg * (2 * R8 * i - 1)
+
+
+d = Dessin()
+g = d.graphe(0, 0, 70, 12)
+d.axes(g, 1.1, -2.05, 2.05, 't')
+for v, nom in ((1, '`1`'), (-1, '−`1`')):
+    d.repere(g, y=v, nom=nom)
+d.fleche((g.X(.5), g.Y(-1.85)), (g.X(0), g.Y(-1.85)))
+d.fleche((g.X(.5), g.Y(-1.85)), (g.X(1), g.Y(-1.85)))
+d.texte(g.X(.5), g.Y(-1.85) + 3.6, 'T')
+d.rappel(g, (1, 0), (1, -1.85))
+d.courbe(g, lambda u: 1 if (u % 1) < .5 else -1, 0.0, 1.0, couleur=3, n=2000)
+d.courbe(g, s8, 0.0, .5 - 1e-9, couleur=0, n=1200)
+d.courbe(g, s8, .5, 1.0 - 1e-9, couleur=0, n=1200)
+d.texte(g.X(.30), g.Y(1) - 1.4, 'v_e', color=COURBES[3])
+d.texte(g.X(.80), g.Y(1.65), 'v_s', color=COURBES[0])
+d.texte(g.X(0) + 2.0, g.Y(2.05) + 2.0, '(v_e, v_s)/E', 'start')
+d.save('E6_8_cor_img3', F)
 
 planche(F, os.path.join(os.environ.get('TEMP', ICI), 'planche_E6.png'))
 print('figures écrites')

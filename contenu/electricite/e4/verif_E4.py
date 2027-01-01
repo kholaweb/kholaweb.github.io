@@ -153,4 +153,14 @@ proche('E4.8 i', i, E * math.sqrt(2) / R / (-1 + 4j))
 vrai('E4.8 valeurs', abs(abs(i) - .686) < 5e-4 and abs(cmath.phase(i) + 1.816) < 5e-4
      and abs(math.degrees(cmath.phase(i)) + 104) < .1, '%.4f %.4f' % (abs(i), cmath.phase(i)))
 
+# points ajoutés à la reprise du 1er janvier 2027
+vrai('E4.5 degrés et nœud K', round(math.degrees(math.atan(.5))) == 27 and abs(abs((1 + 1j) / (2 + 1j)) - math.sqrt(.4)) < 1e-12)
+vrai('E4.6 en phase', round(57.8 * math.cos(math.radians(55.1))) == 33 and round(109 * math.cos(math.radians(72.3))) == 33)
+vrai('E4.7 courbe', abs(math.sqrt(2e-3 / 1e-9 * (2 - 2e-3 * 1e-9 * 5e5 ** 2)) - 2000 * math.sqrt(.75)) < 1e-6)
+L, C = 2e-3, 1e-9
+for w in (5e5, 2e6, 1e7):
+    Zc = cmath.sqrt((L / C) * (2 - L * C * w**2)) if w < 1e6 else 1j * math.sqrt(L * L * w * w - 2 * L / C)
+    V, _ = resoudre([('A', 'K', yL(L, w)), ('K', '0', yC(C, w)), ('K', 'B', yL(L, w)), ('B', '0', 1 / Zc)], [('A', '0', 1.0)])
+    proche('E4.7 transmission', V['B'], (Zc - 1j * L * w) / (Zc + 1j * L * w), 1e-8)
+vrai('E4.8 phases', abs(math.degrees(cmath.phase(3 - 2j)) + 34) < .4 and abs(-104 - 34 + 138) < 1e-9)
 bilan()
